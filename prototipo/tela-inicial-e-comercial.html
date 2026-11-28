@@ -652,6 +652,13 @@ textarea.falta{border-color:var(--bad)!important}
 .pm-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line-2);border-radius:99px;padding:2px 4px 2px 6px;background:var(--surface-2);font-size:12px}
 .pm-chip select{border:0;background:transparent;font-size:11.5px;max-width:210px}
 .pm-chip button{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:14px;line-height:1}
+.pm-apr{border:1px solid var(--line);border-radius:10px;padding:7px 10px;display:grid;gap:6px;background:var(--surface-2)}
+.pm-apr-cab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pm-apr-mes{display:grid;grid-template-columns:1fr 1fr 1.3fr auto;gap:10px;align-items:end;font-size:12.5px}
+.pm-apr-mes span{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.pm-apr-prev{padding:4px 8px;border-radius:7px;background:var(--info-soft)}
+.pm-apr .btn2{padding:4px 10px;font-size:12px}
+@media (max-width:900px){.pm-apr-mes{grid-template-columns:1fr}}
 .pm-ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px}
 .pm-ufs div{display:flex;align-items:center;gap:4px;font-size:12px}.pm-ufs b{width:26px}
 .pm-imp .pm-sobe{color:var(--bad);font-weight:700}.pm-imp .pm-desce{color:var(--ok);font-weight:700}
@@ -4355,6 +4362,22 @@ const MOTOR = {
 function cobPadrao(it){ const c = MOTOR.cob; return it.impTipo === 'Chapado' ? c.chapado : (+it.c || 0) <= c.limiteC ? c.padrao : c.grande; }
 function cobMotivo(it){ const c = MOTOR.cob; return it.impTipo === 'Chapado' ? 'chapado' : (+it.c || 0) <= c.limiteC ? `caixa até ${c.limiteC} mm` : `caixa acima de ${c.limiteC} mm`; }
 const COB_FILA = [10,20,30,40,50,60,70,80,90,95,100];
+/* Aprendizado do limite de tinta (decisão do usuário): todo orçamento aprovado na Central guarda
+   C da caixa e a % final (padrão aceito ou alterado). Uma vez por mês o sistema lê o mês anterior:
+   média de C das caixas que ficaram no % menor e das que ficaram no % maior → novo limite no meio.
+   Só ajusta com o mínimo de casos de cada lado; chapado fica de fora. Ajusta sozinho e registra. */
+const APREND_TINTA = { ligado:true, minCasos:20, ultimo:'01/11/2026',
+  historico:[ { mes:'Outubro/2026', de:1000, para:1000, n30:38, n40:16, m30:812, m40:1308, semMin:true }, { mes:'Setembro/2026', de:1000, para:1000, n30:26, n40:11, m30:790, m40:1290, semMin:true } ],
+  casosMes:[] };
+(() => { let x = 7; const r = () => (x = (x * 9301 + 49297) % 233280) / 233280; // casos de exemplo deste mês (novembro)
+  for (let i = 0; i < 31; i++) APREND_TINTA.casosMes.push({ c: Math.round(450 + r() * 700), cob: 30 });
+  for (let i = 0; i < 22; i++) APREND_TINTA.casosMes.push({ c: Math.round(950 + r() * 900), cob: 40 }); })();
+function calcAprendizado(casos, cfg){
+  const baixo = casos.filter(k => k.cob < cfg.cobGrande), alto = casos.filter(k => k.cob >= cfg.cobGrande && k.cob < cfg.cobChapado);
+  const media = (l) => l.length ? l.reduce((a, k) => a + k.c, 0) / l.length : 0;
+  const m30 = media(baixo), m40 = media(alto), ok = baixo.length >= APREND_TINTA.minCasos && alto.length >= APREND_TINTA.minCasos;
+  return { n30: baixo.length, n40: alto.length, m30: Math.round(m30), m40: Math.round(m40), ok, novo: ok ? Math.round((m30 + m40) / 2 / 10) * 10 : cfg.cobLimiteC };
+}
 const MOTOR_TEXTO = 'Versão de exemplo do motor do Novo Comercial (CRM Salute): chapa, bobina, máquina, custos e markup.';
 function prazoMedioDias(prazo){ const n = String(prazo || '').match(/\d+/g); return n ? n.reduce((a, b) => a + +b, 0) / n.length : 0; }
 function calcMotor(it, o = {}){
@@ -4529,6 +4552,7 @@ TELAS.custosFila = (box) => {
     if (q('[data-fo-enviar]')) {
       const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = d.itens[0], r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n] });
       so.faixas = r.erros && r.erros.length ? [[it.qtd, parseBR(s.ajuste[it.n])]] : [1000, 2000, 5000, 10000].map(qq => [qq, Math.round(calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], qtd: qq }).preco * 100) / 100]);
+      d.itens.forEach(x => { if (x.cores && x.cores.length && x.impTipo !== 'Chapado' && x.tipo === 'MN') APREND_TINTA.casosMes.push({ c: +x.c, cob: +s.cob[x.n] || cobPadrao(x) }); });
       so.etapa = 2; so.resp = 'Representante'; so.visto = false; so.email = so.email || d.email; if (!d.cliId) { so.novo = false; so.cli = d.nome; }
       const orc = 'ORC-2026-' + String(800 + (+so.p.slice(-3))).padStart(4, '0');
       box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Orçamento <b class="proto">${orc}</b> gerado e enviado para <b>${esc(d.rep)}</b>.<br>Ele já recebeu o aviso no sino e por e-mail. Entrou no follow-up (cobrar resposta em 5 dias).</span></div><div><button class="btn2" type="button" data-fo-volta>Voltar à fila</button></div></div>`;
@@ -4632,7 +4656,13 @@ function pmSecao(sec, box){
       ${pmCampo('Cola da aba', 'colas.abaG', PM.colas.abaG, 'g por m de altura', 4, 'Fórmula: (A × 0,025) × 0,00025 kg')}${pmCampo('Cola da aba (PVA)', 'colas.abaRs', PM.colas.abaRs, 'R$/kg')}${pmCampo('Colagem só manual a partir de C', 'colas.manualC', PM.colas.manualC, 'mm', 0, 'Caixa com C maior ou igual a isto não cola na máquina')}
       ${pmCampo('Tinta com 100% de cobertura', 'colas.tinta100', PM.colas.tinta100, 'g/m² impresso', 4, '2 faces: área 2 × C × A · 4 faces: área 2 × (C + L) × A')}${pmCampo('Tinta "A DEFINIR"', 'colas.aDefinir', PM.colas.aDefinir, 'R$/kg')}</div>
       <div class="pm-sub">Cobertura padrão da tinta</div><p class="cl-txt">O representante só marca Normal ou Chapado. A Central de orçamentos recebe a % por esta regra e pode alterar item a item.</p>
-      <div class="pm-grade">${pmCampo('Caixa até (comprimento C)', 'colas.cobLimiteC', PM.colas.cobLimiteC, 'mm', 0)}${pmCampo('Cobertura até esse C', 'colas.cobPadrao', PM.colas.cobPadrao, '%', 0)}${pmCampo('Cobertura acima desse C', 'colas.cobGrande', PM.colas.cobGrande, '%', 0)}${pmCampo('Cobertura chapado', 'colas.cobChapado', PM.colas.cobChapado, '%', 0)}</div>`;
+      <div class="pm-grade">${pmCampo('Caixa até (comprimento C)', 'colas.cobLimiteC', PM.colas.cobLimiteC, 'mm', 0)}${pmCampo('Cobertura até esse C', 'colas.cobPadrao', PM.colas.cobPadrao, '%', 0)}${pmCampo('Cobertura acima desse C', 'colas.cobGrande', PM.colas.cobGrande, '%', 0)}${pmCampo('Cobertura chapado', 'colas.cobChapado', PM.colas.cobChapado, '%', 0)}</div>
+      ${(() => { const A = APREND_TINTA, prev = calcAprendizado(A.casosMes, PM.colas); return `<section class="pm-apr">
+        <div class="pm-apr-cab"><b>Ajuste automático do limite</b><label class="pm-sn"><input type="checkbox" data-pm-apr${A.ligado ? ' checked' : ''}> ligado</label><span class="cl-txt">uma vez por mês, no dia 1, com os orçamentos do mês anterior · mínimo de</span>${`<input class="pm-in pm-xs" data-pm-aprmin value="${A.minCasos}">`}<span class="cl-txt">casos de cada lado · chapado fica de fora</span></div>
+        <div class="pm-apr-mes"><div><span>Novembro/2026 (até agora)</span><b>${prev.n30}</b> caixas com ${PM.colas.cobPadrao}% · média C <b>${pmN(prev.m30, 0)} mm</b></div><div><span>&nbsp;</span><b>${prev.n40}</b> caixas com ${PM.colas.cobGrande}% · média C <b>${pmN(prev.m40, 0)} mm</b></div>
+          <div class="pm-apr-prev"><span>Próximo ajuste · 01/12/2026</span>${prev.ok ? `limite iria de <b>${pmN(PM.colas.cobLimiteC, 0)}</b> para <b>${pmN(prev.novo, 0)} mm</b>` : `ainda sem o mínimo de casos: mantém <b>${pmN(PM.colas.cobLimiteC, 0)} mm</b>`}</div>
+          <button type="button" class="btn2" data-pm-aprsim>Simular o ajuste agora</button></div>
+        <table class="pd-tab pm-tab"><thead><tr><th>Mês lido</th><th class="num">Caixas 30%</th><th class="num">Média C</th><th class="num">Caixas 40%</th><th class="num">Média C</th><th>Limite</th></tr></thead><tbody>${A.historico.map(h => `<tr><td>${h.mes}</td><td class="num">${h.n30}</td><td class="num">${pmN(h.m30, 0)} mm</td><td class="num">${h.n40}</td><td class="num">${pmN(h.m40, 0)} mm</td><td>${h.semMin ? `mantido em ${pmN(h.de, 0)} mm <span class="cl-txt">(menos de ${A.minCasos} casos)</span>` : `${pmN(h.de, 0)} → <b>${pmN(h.para, 0)} mm</b>`}</td></tr>`).join('')}</tbody></table></section>`; })()}`;
     case 'maquinas': return `<p class="pm-desc">Impressoras e colagem: custo da máquina por hora, velocidade, acerto, limites e equipe. O <b>custo total/h</b> soma a máquina e a equipe. ${fonte('limites e velocidade: Engenharia industrial · custo hora: Custos › Custo hora das máquinas')}</p>
       ${PM.maquinas.map((m, i) => `<section class="pm-maq${m.ativa ? '' : ' off'}"><div class="pm-mcab"><span class="mono">${m.id}</span><input class="pm-nome" data-pm-txt="maquinas.${i}.nome" value="${esc(m.nome)}"><span class="pill ${m.tipo === 'Impressora' ? 'p-info' : 'p-warn'}">${m.tipo}</span><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.ativa"${m.ativa ? ' checked' : ''}> ativa</label><span class="sa-sp"></span><span class="pm-tot">Custo total <b>R$ ${pmN(m.uo + moHora(PM, m.equipe))}/h</b></span></div>
         <div class="pm-grade pm-g6">${pmCampo('Máquina', `maquinas.${i}.uo`, m.uo, 'R$/h')}${pmCampo('Velocidade', `maquinas.${i}.cxh`, m.cxh, 'cx/h', 0)}${pmCampo('Acerto', `maquinas.${i}.acerto`, m.acerto, 'min', 0)}
@@ -4696,6 +4726,7 @@ TELAS.custosMotor = (box) => {
       </div></div>`;
   };
   box.addEventListener('input', (e) => { const t = e.target;
+    if (t.dataset.pmAprmin !== undefined) { APREND_TINTA.minCasos = Math.max(1, parseBR(t.value) || 1); return; }
     if (t.dataset.pmBusca !== undefined) { box._q = t.value; const pos = t.selectionStart; desenha(); const n = box.querySelector('[data-pm-busca]'); n.focus(); n.setSelectionRange(pos, pos); return; }
     if (t.dataset.pmMotivo !== undefined) box._motivo = t.value;
     if (t.dataset.pmVale !== undefined) box._vale = t.value; });
@@ -4703,11 +4734,19 @@ TELAS.custosMotor = (box) => {
     if (t.dataset.pm) { pmSet(t.dataset.pm, parseBR(t.value)); return desenha(); }
     if (t.dataset.pmTxt) { pmSet(t.dataset.pmTxt, t.value); return desenha(); }
     if (t.dataset.pmSel) { pmSet(t.dataset.pmSel, t.value); return desenha(); }
+    if (t.dataset.pmApr !== undefined) { APREND_TINTA.ligado = t.checked; return desenha(); }
+    if (t.dataset.pmAprmin !== undefined) return desenha();
     if (t.dataset.pmChk) { pmSet(t.dataset.pmChk, t.checked); return desenha(); }
     if (t.dataset.pmEqf) { const ks = t.dataset.pmEqf.split('.'), j = ks.pop(); pmGet(ks.join('.'))[+j][0] = t.value; return desenha(); }
     if (t.dataset.pmQp) { const [i, k] = t.dataset.pmQp.split('.'); PM.qualidades[+i][+k][0] = t.value; return desenha(); } });
   box.addEventListener('click', (e) => { const q = (s) => e.target.closest(s);
     const sc = q('[data-pm-sec]'); if (sc) { box._sec = sc.dataset.pmSec; box._q = ''; return desenha(); }
+    if (q('[data-pm-aprsim]')) { const r = calcAprendizado(APREND_TINTA.casosMes, PM.colas);
+      if (!APREND_TINTA.ligado) return toast('Ajuste automático desligado');
+      APREND_TINTA.historico.unshift({ mes:'Novembro/2026', de: PM.colas.cobLimiteC, para: r.novo, n30: r.n30, n40: r.n40, m30: r.m30, m40: r.m40, semMin: !r.ok });
+      if (r.ok && r.novo !== PM.colas.cobLimiteC) { PM.colas.cobLimiteC = PM_SALVO.colas.cobLimiteC = r.novo; MOTOR.cob.limiteC = r.novo;
+        PM_VERSOES.unshift({ v: PM_VERSOES[0].v + 1, quando:'01/12/2026 00:00', quem:'Sistema (ajuste mensal)', vale:'01/12/2026', oque:'Colas e tinta', motivo:`Limite da tinta aprendido: ${r.n30 + r.n40} orçamentos de novembro` }); }
+      APREND_TINTA.casosMes = []; toast(r.ok ? `Limite ajustado para ${pmN(r.novo, 0)} mm` : 'Sem o mínimo de casos: limite mantido'); return desenha(); }
     if (q('[data-pm-hist]')) { box._hist = !box._hist; return desenha(); }
     if (q('[data-pm-impacto]')) { box._impacto = !box._impacto; return desenha(); }
     if (q('[data-pm-desfazer]')) { PM = JSON.parse(JSON.stringify(PM_SALVO)); toast('Alterações desfeitas'); return desenha(); }

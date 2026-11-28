@@ -814,6 +814,11 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   Colas e tinta): caixa com C até **1.000 mm** → **30%**; acima → **40%**; **chapado → 95%**
   (padrão inicial definido pelo usuário; depois o sistema aprende o limite com os orçamentos — ver abaixo). A Central vê "padrão (caixa até 1000 mm)" e
   **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
+- **Limite da tinta aprende sozinho (decisão do usuário):** cada orçamento aprovado na Central guarda o
+  C da caixa e a % final. **Uma vez por mês (dia 1)** o sistema lê o mês anterior: média de C das caixas
+  que ficaram com 30% e das que ficaram com 40% → novo limite no meio das duas. Só ajusta com o
+  **mínimo de casos de cada lado** (20, configurável); chapado fica de fora. **Ajusta sozinho** e
+  registra no histórico dos Parâmetros (versão feita por "Sistema (ajuste mensal)"); pode desligar.
 - **Faces impressas (2 ou 4):** 2 faces = os dois lados do comprimento → área impressa **2 × C × A**;
   4 faces = também as larguras → **2 × (C + L) × A**. (O motor atual do CRM Salute usa C × A × faces,
   que em 4 faces conta as larguras como se fossem comprimentos.) **Confirmado pelo usuário (28/11):**
