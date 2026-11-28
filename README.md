@@ -836,6 +836,11 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
     ajustar e registro de quem alterou.
   - **Faixas do orçamento**: a quantidade pedida + as que o representante marcou em "também cotar"
     (**opcional**); se ele não marcou nenhuma, usa as faixas padrão dos Parâmetros (1.000/2.000/5.000/10.000).
+- **Mais ajustes (28/11):** observação do item menor; **desenho da caixa em 3D** (arrasta para girar e ver
+  de cima/de lado; duplo clique volta; maleta fechada com a linha das abas, corte e vinco como bandeja
+  aberta, chapa como placa); botões **"▾ Mostrar item" / "▴ Ocultar item"** no item conferido; botão
+  **"⤢ Ver item"** em todo item (formulário, Central e consulta): abre o item na tela inteira, com desenho
+  grande e vistas (3D, Frente, Lado, De cima); fecha no "✕ Fechar" ou Esc.
 - **Mesmo layout em todas as etapas (pedido do usuário):** a solicitação enviada aparece **no mesmo layout
   da Solicitação de orçamento (Ideia A), só leitura**, com o desenho da caixa: na Central de orçamentos é
   o passo **0 · Solicitação** (abre por ele, botão "Começar a conferência"); no Portal, em Minhas
