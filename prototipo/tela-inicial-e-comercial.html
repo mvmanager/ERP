@@ -4348,7 +4348,7 @@ const MOTOR = {
   coladeira: { nome:'Coladeira automática', cxh:5000, acerto:30, rsH:27.69 + 68.8 },
   manual: { nome:'Colagem manual (mesa)', cxh:300, acerto:30, rsH:9.85 + 185.5 },
   manualAPartirC: 800, tintaRsKg: 30, tintaGm2: 17, faces: 2,
-  cob: { padrao:30, grande:40, limiteC:500, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
+  cob: { padrao:30, grande:40, limiteC:1000, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
   markups: { A:31.9, B:25.95, C:17 }, icms: 18, pisCofins: 9.25, freteInclusoKm: 100, finPor30: 1,
 };
 /* Cobertura padrão da tinta (regra da empresa): o comercial só confere; pode alterar. */
@@ -4560,7 +4560,7 @@ const PM_BASE = {
   ],
   ond: { uo:256.14, mmin:110, equipe:[['AUXILIAR DE PRODUÇÃO',3],['FORMATEIRO DE ONDULADEIRA',1],['OPERADOR DE FORRADEIRA',1],['OPERADOR DE ONDA',2],['LIDER DE ONDULADEIRA',1]] },
   chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
-  colas: { ondS:13, ondD:26, ondRs:0.5593, abaG:6.25, abaRs:9.8674, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:500, cobChapado:95 },
+  colas: { ondS:13, ondD:26, ondRs:0.5593, abaG:6.25, abaRs:9.8674, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
   emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.0347, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.2375, arqM:12, arqRs:0.0934, palMin:5, palUo:27.69, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
   margens: { A:{ adm:4.19, ind:12.71, com:5, lucro:10 }, B:{ adm:4.10, ind:9.28, com:4.19, lucro:8.38 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
   frete: { inclusoKm:100, reducao:3, ferramental:20, finMes:1 },

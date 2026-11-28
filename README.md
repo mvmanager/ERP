@@ -811,8 +811,8 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Custos continua na Controladoria**: custo padrão, custo hora, rateios, pós-cálculo e os
   **Parâmetros do motor** (define os números; a Central só usa).
 - **Tinta sem passo técnico: % padrão por regra** (parâmetro da empresa, em Parâmetros do motor ›
-  Colas e tinta): caixa com C até **500 mm** → **30%**; acima → **40%**; **chapado → 95%**
-  (o limite de 500 mm é exemplo, a empresa ajusta). A Central vê "padrão (caixa até 500 mm)" e
+  Colas e tinta): caixa com C até **1.000 mm** → **30%**; acima → **40%**; **chapado → 95%**
+  (padrão inicial definido pelo usuário; depois o sistema aprende o limite com os orçamentos — ver abaixo). A Central vê "padrão (caixa até 1000 mm)" e
   **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
 - **Faces impressas (2 ou 4):** 2 faces = os dois lados do comprimento → área impressa **2 × C × A**;
   4 faces = também as larguras → **2 × (C + L) × A**. (O motor atual do CRM Salute usa C × A × faces,
