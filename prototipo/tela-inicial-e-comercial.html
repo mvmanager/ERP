@@ -781,6 +781,28 @@ textarea.falta{border-color:var(--bad)!important}
 .ps-revs span{padding:1px 8px;border-radius:99px;background:var(--surface-2)}
 .ps-revs .vig{background:var(--ok-soft)}.ps-revs .pend{background:var(--warn-soft)}.ps-revs .sub{color:var(--muted);text-decoration:line-through}
 .pc-sel{width:16px;height:16px}
+.ps-its{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.ps-it>b{font-size:12.5px}
+.ps-follow{font-size:12.5px}.ps-follow .ok{color:var(--ok)}.ps-follow .ruim{color:var(--bad)}
+.ps-aceite,.ps-aceito,.ps-recusado{border:1px solid var(--line-2);border-radius:10px;padding:8px 12px;display:grid;gap:8px;background:var(--surface-2)}
+.ps-aceite{border-color:var(--kraft);border-top:3px solid var(--kraft)}
+.ps-aceito{background:var(--ok-soft);border-color:var(--ok)}.ps-recusado{background:var(--bad-soft);border-color:var(--bad)}
+.ps-aceite h4,.ps-aceito h4,.ps-recusado h4{margin:0;font-size:13px}
+.ps-ac-l{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+.ps-ac-l input{min-width:220px}
+.ps-ac-ok{font-weight:700;font-size:12.5px;align-self:center}
+.ps-ac-tab tr.ok td{background:var(--ok-soft)}
+.ps-ac-tab select{padding:3px 6px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+.ps-ac-tab .fo-ok{margin-left:0}
+.ps-anx{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:end;font-size:12.5px}
+.ps-file{cursor:pointer;display:inline-flex;align-items:center}
+.fo-falta-b{border-color:var(--warn)!important;background:var(--warn-soft)!important}
+.ps-audio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px}
+.ps-audio audio,.ps-anx audio{height:32px}
+.rec{border-color:var(--bad)!important;color:var(--bad)!important}
+.rec-dot{color:var(--bad);font-weight:700;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.3}}
+.ap-data{width:110px;padding:3px 6px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;text-align:center}
 .fo-enviar{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);box-shadow:0 -8px 18px -14px var(--shadow);font-size:12.5px}
 .pm-ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px}
 .pm-ufs div{display:flex;align-items:center;gap:4px;font-size:12px}.pm-ufs b{width:26px}
@@ -2947,6 +2969,7 @@ const TOPICOS = {
        entrega a partir de pedido horizonte planejado". As 13 alterações do sistema atual
        viraram uma janela só, "Alterar pedido" (cada usuário altera só o que tiver permissão). */
     { nome:'Pedidos', itens:[
+      { ic:'check', t:'Orçamentos aprovados', d:'Aceitos pelo cliente, com a confirmação anexada: converter em pedido', tela:'vendasAprovados' },
       { ic:'doc', t:'Pedidos', d:'Lançar, consultar e imprimir pedidos', tela:'pedidos' },
       { ic:'lapis', t:'Alterar pedido', d:'Datas, quantidades, preço, prazo, endereços, frete e mais' },
       { ic:'check', t:'Liberação de pedidos', d:'Liberar pedidos para produção' },
@@ -4094,7 +4117,7 @@ const REP_LOGADO = 'Matheus';
 const SOLICITACOES = [
   { p:'SO-2026-0121', tipo:'Orçamento', cli:'Serra Azul', prod:'CX EMB 12KG, BANDEJA 30', data:'27/11', etapa:0, resp:'Central de orçamentos', rep:'Sandro Lima' },
   { p:'SO-2026-0118', tipo:'Orçamento', cli:'Doces Bela Vista', novo:true, prod:'CX DOCES 2KG, CHAPA DIVISÓRIA', data:'26/11', etapa:1, resp:'Central de orçamentos' },
-  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'Caixa congelados 8 kg (nova)', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'renata@horizonte.exemplo', orc:'ORC-2026-0912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ],
+  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'Caixa congelados 8 kg (nova)', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'renata@horizonte.exemplo', orc:'ORC-2026-0912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'PRD-05313', desc:'CX MALETA 400×300×250 1CR70BC COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] } ],
     faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
   { p:'SO-2026-0109', tipo:'Amostra', cli:'Horizonte', prod:'Caixa congelados 8 kg', data:'18/11', etapa:1, resp:'Engenharia de produto' },
   { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509' },
@@ -4109,7 +4132,7 @@ const TIPOS_CAIXA = [
   ['chapa','Chapa','<path d="M3 9l9-4 9 4-9 4z"/>'],
 ];
 const minhaCarteira = () => CLIENTES.filter(c => c.rep === REP_LOGADO);
-const pillSol = (s) => { const et = ETAPAS_SOL[s.tipo]; const fim = s.etapa >= et.length - 1; return `<span class="pill ${fim ? 'p-ok' : s.etapa >= 2 ? 'p-warn' : 'p-info'}">${et[s.etapa]}</span>`; };
+const pillSol = (s) => { if (s.recusa) return '<span class="pill p-bad">Recusado</span>'; if (s.pedido) return `<span class="pill p-ok">Virou pedido ${s.pedido}</span>`; if (s.aceite) return '<span class="pill p-ok">Aceito · vira pedido</span>'; const et = ETAPAS_SOL[s.tipo]; const fim = s.etapa >= et.length - 1; return `<span class="pill ${fim ? 'p-ok' : s.etapa >= 2 ? 'p-warn' : 'p-info'}">${et[s.etapa]}</span>`; };
 
 /* ── Solicitar orçamento: MESMO LAYOUT da "Solicitação de Orçamento" do CRM Salute (ficha RG 23),
    com as cores do nosso ERP. Regras de cálculo iguais às do CRM Salute:
@@ -4556,9 +4579,7 @@ TELAS.portalSolicitacoes = (box) => {
         <div class="pd-corpo">
           <section class="cl-bloco"><h4>Com quem está</h4><p class="cl-txt">${esc(s.resp)}${s.etapa === 0 ? ' · ainda não foi aberta' : ''}</p></section>
           ${DADOS_SOL[s.p] ? `<details class="cl-bloco ps-sol"${s.etapa < 2 ? ' open' : ''}><summary><h4>Solicitação enviada <small>mesmo layout em todas as etapas</small></h4></summary>${verSolicitacaoHTML(DADOS_SOL[s.p], s.p)}</details>` : ''}
-          ${s.faixas ? `<section class="cl-bloco"><h4>Preço pronto <small>preço unitário por quantidade · válido 30 dias</small></h4><table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço unitário</th><th class="num">Total</th></tr></thead><tbody>${s.faixas.map(([q, v]) => `<tr><td>${un(q)}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join('')}</tbody></table>
-            <div class="cl-dica">Leve ao cliente. Quando ele aceitar, avise Vendas: o orçamento é aprovado e vira pedido.</div>${s.orc ? `<div class="ps-revs"><b>${esc(s.orc)}</b>${(s.revs || []).map((r, i, a) => `<span class="${i === a.length - 1 && !s.revPend ? 'vig' : 'sub'}">Rev. ${r.n} · ${r.data} · ${esc(r.motivo)}${i === a.length - 1 && !s.revPend ? ' · <b>vigente</b>' : ' · substituída'}</span>`).join('')}${s.revPend ? `<span class="pend">Rev. ${s.revPend.n} · ${esc(s.revPend.motivo)} · em análise na Central</span>` : ''}</div>` : ''}
-            <div class="ps-pdf"><button class="go" type="button" data-ps-aceito>Cliente aceitou</button><button class="btn2" type="button" data-ps-alt>Pedir alteração</button><span>Enviar PDF ao comprador:</span><input data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar PDF</button><button class="mini" type="button" data-ps-ver>Ver PDF</button></div>${s.pdfEnviado ? `<div class="cl-txt">✓ PDF enviado para ${esc(s.pdfEnviado)}</div>` : ''}</section>` : ''}
+          ${precoProntoHTML(s, box)}
           ${s.pedido ? `<section class="cl-bloco"><h4>Virou o pedido ${s.pedido}</h4><p class="cl-txt">Acompanhe em Meus pedidos.</p></section>` : ''}
           <section class="cl-bloco"><h4>Conversa</h4><div class="so-edicao-sempre cl-novo-reg"><input placeholder="Escreva uma dúvida ou complemento para ${esc(s.resp)}…"><button class="mini" type="button" data-ps-msg>Enviar</button></div></section>
         </div></div>`; return;
@@ -4566,12 +4587,11 @@ TELAS.portalSolicitacoes = (box) => {
     box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Tudo que você pediu, e em que pé está.</span></div><div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Tipo</th><th>Cliente</th><th>Produto</th><th>Enviada</th><th>Com quem</th><th>Situação</th></tr></thead><tbody>
       ${SOLICITACOES.filter(s => (s.rep || REP_LOGADO) === REP_LOGADO).map(s => `<tr data-ps="${s.p}"><td class="mono">${s.p}</td><td>${s.tipo}</td><td><b>${esc(s.cli)}</b>${s.novo ? ' <span class="pill p-info">novo</span>' : ''}</td><td>${esc(s.prod)}</td><td>${s.data}</td><td>${esc(s.resp)}</td><td>${pillSol(s)}</td></tr>`).join('')}</tbody></table></div>`;
   };
-  box._redesenha = desenha;
+  box._redesenha = desenha; eventosAceite(box);
   box.addEventListener('click', (e) => {
     const r = e.target.closest('[data-ps]'); if (r) { box._sel = r.dataset.ps; return desenha(); }
     if (e.target.closest('[data-ps-volta]')) { box._sel = null; return desenha(); }
     if (e.target.closest('[data-ps-alt]')) { const p = box._sel; return abrirTelaPortal('portalOrcamento', (n) => { n._revDe = p; }); }
-    if (e.target.closest('[data-ps-aceito]')) { const s = SOLICITACOES.find(x => x.p === box._sel); s.etapa = 3; s.resp = 'Vendas'; desenha(); return toast('Vendas foi avisada para aprovar e gerar o pedido'); }
     if (e.target.closest('[data-ps-ver]')) return toast('Abriria o PDF do orçamento com a cara da empresa (só preço, sem custo)');
     if (e.target.closest('[data-ps-pdf]')) { const s = SOLICITACOES.find(x => x.p === box._sel), em = box.querySelector('[data-ps-email]').value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('Informe um e-mail válido');
@@ -4800,6 +4820,10 @@ ${exp}${chk}</div>
       if (f0.length) { desenha(); return toast('Falta: ' + f0.join(', ')); }
       const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = s.qtd[d.itens[0].n] ? { ...d.itens[0], qtd: s.qtd[d.itens[0].n] } : d.itens[0], op = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], cob: +s.cob[it.n] || cobPadrao(it) }, r = calcMotor(it, op);
       so.faixas = r.erros && r.erros.length ? [[it.qtd, parseBR(s.ajuste[it.n])]] : faixasDe(it).map(qq => [qq, Math.round(calcMotor(it, { ...op, qtd: qq }).preco * 100) / 100]);
+      so.itensOrc = d.itens.map(x => { const xi = s.qtd[x.n] ? { ...x, qtd: s.qtd[x.n] } : x, opx = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[x.n] || 'A', impId: s.imp[x.n], cob: +s.cob[x.n] || cobPadrao(xi), aj: s.ajMk[x.n] || null }, rx = calcMotor(xi, opx), manual = !!(rx.erros && rx.erros.length && !rx.chapa);
+        return { n: x.n, ref: x.ref, cod: x.existente && !x.existente.alterado ? x.existente.cod : 'PRD-' + String(5200 + x.n + (+so.p.slice(-3))).padStart(5, '0'), desc: manual ? x.ref : descProduto(xi), qtd: xi.qtd, pesoUn: rx.pesoUn || 0,
+          faixas: manual ? [[xi.qtd, parseBR(s.ajuste[x.n])]] : faixasDe(xi).map(q2 => [q2, Math.round(calcMotor(xi, { ...opx, qtd: q2 }).preco * 100) / 100]) }; });
+      so.aceite = null; so.recusa = null; so.follow = { cobrarEm: '03/12', rev: so.revPend ? so.revPend.n : 0 };
       d.itens.forEach(x => { if (x.cores && x.cores.length && x.impTipo !== 'Chapado' && x.tipo === 'MN') APREND_TINTA.casosMes.push({ c: +x.c, cob: +s.cob[x.n] || cobPadrao(x) }); });
       so.etapa = 2; so.resp = 'Representante'; so.visto = false; so.email = so.email || d.email; if (!d.cliId) { so.novo = false; so.cli = d.nome; }
       const orc = so.orc || 'ORC-2026-' + String(800 + (+so.p.slice(-3))).padStart(4, '0'), revN = so.revPend ? so.revPend.n : 0;
@@ -5013,6 +5037,137 @@ TELAS.custosMotor = (box) => {
       PM_SALVO = JSON.parse(JSON.stringify(PM)); aplicarMotor(PM); box._motivo = ''; box._impacto = false;
       document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
       toast(`Versão v${PM_VERSOES[0].v} salva · a Fila de orçamentos já calcula com ela`); return desenha(); }
+  });
+  desenha();
+};
+
+/* ── Aceite do cliente → pedido (decisões do usuário, 28/11) ──
+   "Cliente aceitou" NÃO aprova num clique: o representante DIGITA o nº do orçamento, marca VERIFICADO
+   em cada item (com a quantidade aceita) e ANEXA A CONFIRMAÇÃO DO CLIENTE (e-mail, OC, print, PDF…).
+   A palavra do representante sozinha nunca basta. Áudio é OPCIONAL: recado de voz para a equipe interna.
+   Depois vai para Vendas › Pedidos › Orçamentos aprovados, onde alguém de Vendas converte em pedido.
+   Recusa: motivo obrigatório (relatório de ganhos e perdas). Follow-up recomeça a cada revisão. */
+const MOTIVOS_RECUSA = ['Preço','Prazo de entrega','Prazo de pagamento','Concorrente','Cliente desistiu / sem demanda','Qualidade / especificação','Outro'];
+const itensOrcDe = (s) => s.itensOrc || (s.faixas ? [{ n:1, ref: s.prod, cod:'—', desc: s.prod, qtd: s.faixas[0][0], faixas: s.faixas }] : []);
+const digitos = (v) => String(v || '').replace(/\D/g, '');
+function numeroConfere(s, v){ const d = digitos(v), o = digitos(s.orc); return !!d && (d === o || (d.length >= 3 && o.endsWith(d))); }
+function precoProntoHTML(s, box){
+  if (!s.faixas && !s.itensOrc) return '';
+  const its = itensOrcDe(s), ac = box._ac && box._ac.p === s.p ? box._ac : null, rc = box._rc === s.p;
+  const fu = s.follow ? `<div class="ps-follow">Follow-up: ${s.aceite ? '<b class="ok">fechado · ganho</b>' : s.recusa ? '<b class="ruim">fechado · perdido</b>' : `cobrar resposta do cliente até <b>${s.follow.cobrarEm}</b>${s.follow.rev ? ` · <span class="pill p-warn">recomeçou na Rev. ${s.follow.rev}</span>` : ''}`}</div>` : '';
+  const revs = s.orc ? `<div class="ps-revs"><b>${esc(s.orc)}</b>${(s.revs || []).map((r, i, a) => `<span class="${i === a.length - 1 && !s.revPend ? 'vig' : 'sub'}">Rev. ${r.n} · ${r.data} · ${esc(r.motivo)}${i === a.length - 1 && !s.revPend ? ' · <b>vigente</b>' : ' · substituída'}</span>`).join('')}${s.revPend ? `<span class="pend">Rev. ${s.revPend.n} · ${esc(s.revPend.motivo)} · em análise na Central</span>` : ''}</div>` : '';
+  const tabela = its.map(it => `<div class="ps-it"><b>Item ${it.n} · ${esc(it.ref)}</b><table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço unitário</th><th class="num">Total</th></tr></thead><tbody>${it.faixas.map(([q, v]) => `<tr${q === it.qtd ? ' class="fo-esc"' : ''}><td>${un(q)}${q === it.qtd ? ' <small>(pedida)</small>' : ''}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  let acoes = '';
+  if (s.pedido) acoes = '';
+  else if (s.aceite) acoes = `<section class="ps-aceito"><h4>✓ Aceite do cliente registrado · ${s.aceite.data}</h4>
+      <table class="pd-tab"><tbody>${s.aceite.itens.map(i => `<tr><td>✓ Item ${i.n} · ${esc(i.ref)}</td><td class="num">${un(i.qtd)} un.</td><td class="num">${brl(i.preco)}</td><td class="num"><b>${brl(i.qtd * i.preco)}</b></td></tr>`).join('')}</tbody></table>
+      <div class="ps-anx">${s.aceite.oc ? `<span>OC <b>${esc(s.aceite.oc)}</b></span>` : ''}${s.aceite.anexos.map(a => `<span class="pd-ent">📎 ${esc(a)}</span>`).join('')}${s.aceite.audioUrl ? `<span>🎙 recado: <audio controls src="${s.aceite.audioUrl}"></audio></span>` : s.aceite.audioNome ? `<span class="pd-ent">🎙 ${esc(s.aceite.audioNome)}</span>` : ''}</div>
+      <div class="fo-linha"><span class="cl-txt">Está com <b>Vendas › Pedidos › Orçamentos aprovados</b> para virar pedido.</span><button class="btn2" type="button" data-ps-desfazer>Desfazer aceite</button></div></section>`;
+  else if (s.recusa) acoes = `<section class="ps-recusado"><h4>✗ Cliente recusou · ${s.recusa.data}</h4><p class="cl-txt">Motivo: <b>${esc(s.recusa.motivo)}</b>${s.recusa.obs ? ' · ' + esc(s.recusa.obs) : ''}</p><div><button class="btn2" type="button" data-ps-reabrir>Reabrir</button></div></section>`;
+  else if (ac) acoes = `<section class="ps-aceite"><h4>Confirmar aceite do cliente <small>${esc(s.orc)} · Rev. ${s.rev || 0} vigente</small></h4>
+      <div class="ps-ac-l"><label class="fo-mini${ac.numOk ? '' : ' fo-falta'}"><span>Digite o nº do orçamento *</span><input data-ac-num value="${esc(ac.num || '')}" placeholder="ex.: ${esc(s.orc)}" autocomplete="off"></label><span class="ps-ac-ok">${ac.num ? (ac.numOk ? '✓ confere' : '✗ não confere com o orçamento vigente') : ''}</span></div>
+      <table class="pd-tab ps-ac-tab"><thead><tr><th>Verificado *</th><th>Item</th><th>Quantidade aceita</th><th class="num">Preço un.</th><th class="num">Total</th></tr></thead><tbody>
+      ${its.map(it => { const sel = ac.qtd[it.n] ?? it.faixas.findIndex(f => f[0] === it.qtd), [q, v] = it.faixas[Math.max(0, sel)] || it.faixas[0];
+        return `<tr class="${ac.ver[it.n] ? 'ok' : ''}"><td><label class="fo-ok${ac.ver[it.n] ? ' on' : ''}"><input type="checkbox" data-ac-ver="${it.n}"${ac.ver[it.n] ? ' checked' : ''}> verificado</label></td><td><b>${esc(it.ref)}</b></td>
+          <td><select data-ac-qtd="${it.n}">${it.faixas.map(([fq, fv], k) => `<option value="${k}"${k === Math.max(0, sel) ? ' selected' : ''}>${un(fq)} un. · ${brl(fv)}</option>`).join('')}</select></td><td class="num">${brl(v)}</td><td class="num"><b>${brl(q * v)}</b></td></tr>`; }).join('')}</tbody></table>
+      <div class="ps-anx"><label class="fo-mini"><span>Nº da OC do cliente (se tiver)</span><input data-ac-oc value="${esc(ac.oc || '')}"></label>
+        <label class="btn2 ps-file${ac.anexos.length ? '' : ' fo-falta-b'}">📎 Anexar confirmação do cliente *<input type="file" multiple data-ac-anexo hidden accept=".pdf,.png,.jpg,.jpeg,.eml,.msg,.txt,image/*,audio/*"></label>
+        ${ac.anexos.length ? ac.anexos.map(a => `<span class="pd-ent">📎 ${esc(a)}</span>`).join('') : '<span class="cl-txt">e-mail, OC, print do WhatsApp, PDF assinado…</span>'}</div>
+      <div class="ps-audio"><span>🎙 Recado de voz para a equipe interna <small>(opcional)</small></span>${ac.gravando ? '<button class="btn2 rec" type="button" data-ac-gravar>■ Parar gravação</button><span class="rec-dot">gravando…</span>' : `<button class="btn2" type="button" data-ac-gravar>${ac.audioUrl ? '🎙 Gravar de novo' : '🎙 Gravar recado'}</button>`}${ac.audioUrl ? `<audio controls src="${ac.audioUrl}"></audio>` : ''}</div>
+      <div class="fo-linha"><span class="so-erro" data-ac-falta></span><span><button class="btn2" type="button" data-ac-cancelar>Cancelar</button> <button class="go" type="button" data-ac-confirmar>Confirmar aceite</button></span></div></section>`;
+  else if (rc) acoes = `<section class="ps-aceite ps-rc"><h4>Cliente recusou</h4><div class="ps-ac-l"><label class="fo-mini fo-falta"><span>Motivo *</span><select data-rc-mot><option value="">Escolha…</option>${MOTIVOS_RECUSA.map(m => `<option>${m}</option>`).join('')}</select></label><label class="fo-mini" style="flex:1"><span>Observação</span><input data-rc-obs placeholder="Ex.: concorrente fez R$ 9,20"></label></div>
+      <div class="fo-linha"><span class="cl-txt">O follow-up fecha como perdido e o motivo vai para o relatório de ganhos e perdas.</span><span><button class="btn2" type="button" data-rc-cancelar>Cancelar</button> <button class="go" type="button" data-rc-confirmar>Confirmar recusa</button></span></div></section>`;
+  else acoes = `<div class="ps-pdf"><button class="go" type="button" data-ps-aceito${s.revPend ? ' disabled title="Aguarde a revisão em análise"' : ''}>Cliente aceitou</button><button class="btn2" type="button" data-ps-recusou>Cliente recusou</button><button class="btn2" type="button" data-ps-alt>Pedir alteração</button><span>Enviar PDF ao comprador:</span><input data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar PDF</button><button class="mini" type="button" data-ps-ver>Ver PDF</button></div>${s.pdfEnviado ? `<div class="cl-txt">✓ PDF enviado para ${esc(s.pdfEnviado)}</div>` : ''}`;
+  return `<section class="cl-bloco"><h4>Preço pronto <small>preço unitário por quantidade · válido 30 dias</small></h4>${revs}${fu}<div class="ps-its">${tabela}</div>${acoes}</section>`;
+}
+function eventosAceite(box){
+  const s = () => SOLICITACOES.find(x => x.p === box._sel), red = () => box._redesenha();
+  box.addEventListener('input', (e) => { const ac = box._ac; if (!ac) return; const t = e.target;
+    if (t.matches('[data-ac-num]')) { ac.num = t.value; ac.numOk = numeroConfere(s(), t.value); const ok = box.querySelector('.ps-ac-ok'); if (ok) ok.textContent = t.value ? (ac.numOk ? '✓ confere' : '✗ não confere com o orçamento vigente') : ''; t.closest('.fo-mini').classList.toggle('fo-falta', !ac.numOk); }
+    if (t.matches('[data-ac-oc]')) ac.oc = t.value; });
+  box.addEventListener('change', (e) => { const t = e.target, ac = box._ac;
+    if (ac && t.matches('[data-ac-ver]')) { ac.ver[t.dataset.acVer] = t.checked; return red(); }
+    if (ac && t.matches('[data-ac-qtd]')) { ac.qtd[t.dataset.acQtd] = +t.value; ac.ver[t.dataset.acQtd] = false; return red(); }
+    if (ac && t.matches('[data-ac-anexo]')) { ac.anexos = ac.anexos.concat([...t.files].map(f => f.name)); return red(); } });
+  box.addEventListener('click', async (e) => { const q = (x) => e.target.closest(x), so = s(); if (!so) return;
+    if (q('[data-ps-aceito]')) { box._rc = null; box._ac = { p: so.p, num:'', numOk:false, ver:{}, qtd:{}, anexos:[], oc:'' }; return red(); }
+    if (q('[data-ps-recusou]')) { box._ac = null; box._rc = so.p; return red(); }
+    if (q('[data-ac-cancelar]') || q('[data-rc-cancelar]')) { box._ac = null; box._rc = null; return red(); }
+    if (q('[data-ac-gravar]')) { const ac = box._ac;
+      if (ac.gravando) { ac.rec.stop(); return; }
+      try { const stream = await navigator.mediaDevices.getUserMedia({ audio:true }), rec = new MediaRecorder(stream), partes = [];
+        rec.ondataavailable = (ev) => partes.push(ev.data);
+        rec.onstop = () => { stream.getTracks().forEach(tr => tr.stop()); ac.audioUrl = URL.createObjectURL(new Blob(partes, { type: rec.mimeType || 'audio/webm' })); ac.gravando = false; red(); };
+        ac.rec = rec; ac.gravando = true; rec.start(); red();
+      } catch { toast('Sem acesso ao microfone neste aparelho. Você pode anexar um arquivo de áudio junto da confirmação.'); }
+      return; }
+    if (q('[data-ac-confirmar]')) { const ac = box._ac, its = itensOrcDe(so), falta = [];
+      if (!numeroConfere(so, ac.num)) falta.push('nº do orçamento');
+      if (its.some(it => !ac.ver[it.n])) falta.push('marcar "verificado" em todos os itens');
+      if (!ac.anexos.length) falta.push('anexar a confirmação do cliente');
+      if (falta.length) { const f = box.querySelector('[data-ac-falta]'); if (f) f.textContent = 'Falta: ' + falta.join(' · '); return toast('Falta: ' + falta.join(', ')); }
+      so.aceite = { data:'28/11', itens: its.map(it => { const k = ac.qtd[it.n] ?? Math.max(0, it.faixas.findIndex(f => f[0] === it.qtd)), [qq, vv] = it.faixas[k] || it.faixas[0]; return { n: it.n, ref: it.ref, cod: it.cod, desc: it.desc, qtd: qq, preco: vv }; }),
+        oc: ac.oc, anexos: ac.anexos, audioUrl: ac.audioUrl || null, rev: so.rev || 0 };
+      so.etapa = 3; so.resp = 'Vendas › Pedidos'; box._ac = null; red(); document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
+      return toast('Aceite registrado: Vendas recebeu para converter em pedido'); }
+    if (q('[data-ps-desfazer]')) { so.aceite = null; so.etapa = 2; so.resp = 'Representante'; red(); return toast('Aceite desfeito (fica registrado no histórico)'); }
+    if (q('[data-rc-confirmar]')) { const m = box.querySelector('[data-rc-mot]').value; if (!m) return toast('Escolha o motivo da recusa');
+      so.recusa = { motivo: m, obs: box.querySelector('[data-rc-obs]').value, data:'28/11' }; box._rc = null; red(); return toast('Recusa registrada'); }
+    if (q('[data-ps-reabrir]')) { so.recusa = null; red(); }
+  });
+}
+
+/* ── Vendas › Pedidos › Orçamentos aprovados (converter em pedido) ── */
+function alertasAprov(so){ const d = DADOS_SOL[so.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, a = [], total = so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0);
+  if (!c) a.push(['bad','Prospect: completar o cadastro de cliente antes do pedido']);
+  else { if (c.credito.atraso) a.push(['warn','Cliente com título em atraso: o pedido vai passar pelo Crédito']); else if (total * 1.05 > c.credito.limite - c.credito.usado) a.push(['warn','Passa do limite de crédito livre: vai para aprovação do Crédito']); }
+  (d.itens || []).forEach(it => { if (it.cliche === 'Novo') a.push(['info',`Item ${it.n}: clichê novo, a Engenharia de produto precisa liberar`]); if (it.faca === 'Novo') a.push(['info',`Item ${it.n}: faca nova, a Engenharia de produto precisa liberar`]); });
+  return a; }
+TELAS.vendasAprovados = (box) => {
+  box.classList.add('cl-box'); box.dataset.poLista = ''; box._sel = null;
+  const lista = () => SOLICITACOES.filter(s => s.aceite && !s.pedido);
+  const desenha = () => {
+    if (!box._sel) { const l = lista();
+      box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> orçamentos aceitos pelo cliente esperando virar pedido · confira a confirmação do cliente e converta</span></div>
+      <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Orçamento</th><th>Cliente</th><th>Representante</th><th class="num">Itens</th><th class="num">Valor</th><th>Aceite</th><th>Confirmação do cliente</th><th>Alertas</th><th></th></tr></thead><tbody>
+      ${l.map(s => { const d = DADOS_SOL[s.p] || {}, tot = s.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0), al = alertasAprov(s);
+        return `<tr data-ap="${s.p}"><td class="mono">${esc(s.orc)} · Rev. ${s.aceite.rev}</td><td><b>${esc(d.nome || s.cli)}</b></td><td>${esc(d.rep || s.rep || REP_LOGADO)}</td><td class="num">${s.aceite.itens.length}</td><td class="num">${brl(tot)}</td><td>${s.aceite.data}${s.aceite.oc ? ' · OC ' + esc(s.aceite.oc) : ''}</td>
+          <td>📎 ${s.aceite.anexos.length}${s.aceite.audioUrl ? ' · 🎙 recado' : ''}</td><td>${al.length ? al.map(([t]) => `<span class="pill p-${t === 'bad' ? 'bad' : t === 'warn' ? 'warn' : 'info'}">!</span>`).join(' ') : '<span class="pill p-ok">ok</span>'}</td><td><button class="mini" type="button">Converter</button></td></tr>`; }).join('') || '<tr><td colspan="9" class="cl-txt">Nenhum orçamento aceito esperando.</td></tr>'}</tbody></table></div>`;
+      return; }
+    const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, al = alertasAprov(so), ac = so.aceite, tot = ac.itens.reduce((x, i) => x + i.qtd * i.preco, 0);
+    box._ent = box._ent || {};
+    box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-ap-volta>‹ Lista</button><div class="cl-nome"><b>${esc(so.orc)} · Rev. ${ac.rev} → novo pedido</b><small>${esc(d.nome || so.cli)} · rep. ${esc(d.rep || REP_LOGADO)} · aceite ${ac.data}</small></div>
+      <span class="cl-acoes"><button class="btn2" type="button" data-ap-devolver>Devolver ao representante</button><button class="go" type="button" data-ap-gerar${c ? '' : ' disabled'}>Gerar pedido</button></span></div>
+      ${al.map(([t, txt]) => `<div class="cl-aviso ${t === 'bad' ? 'pd-bloq' : ''}">${IAVISO}<span>${esc(txt)}</span></div>`).join('')}
+      <div class="pd-corpo">
+        <section class="cl-bloco"><h4>Confirmação do cliente <small>confira antes de converter</small></h4><div class="ps-anx">${ac.oc ? `<span>OC <b>${esc(ac.oc)}</b></span>` : '<span class="cl-txt">sem OC</span>'}${ac.anexos.map(a => `<button type="button" class="pd-ent" data-ap-anx>📎 ${esc(a)}</button>`).join('')}${ac.audioUrl ? `<span>🎙 recado do representante: <audio controls src="${ac.audioUrl}"></audio></span>` : ''}</div></section>
+        <section class="cl-bloco"><h4>Pedido <small>tudo veio do orçamento aceito · ajuste só as entregas se precisar</small></h4><div class="cl-grade">
+          ${f('Cliente', c ? nomeExib(c) : (d.nome || ''))}${f('OC do cliente', ac.oc || '')}${f('Local de entrega', c ? (c.entregas[0] || {}).nome : d.entrega)}${f('Prazo de pagamento', d.prazo)}${f('Frete', d.frete || 'CIF')}${f('Representante', d.rep || REP_LOGADO)}</div>
+          <table class="pd-tab"><thead><tr><th>Código</th><th>Produto</th><th class="num">Quantidade</th><th class="num">Preço un.</th><th class="num">Total</th><th>1ª entrega</th></tr></thead><tbody>
+          ${ac.itens.map(i => `<tr><td class="mono">${esc(i.cod || '—')}</td><td>${esc(i.desc || i.ref)}</td><td class="num">${un(i.qtd)}</td><td class="num">${brl(i.preco)}</td><td class="num">${brl(i.qtd * i.preco)}</td><td><input class="ap-data" data-ap-ent="${i.n}" value="${esc(box._ent[i.n] || '15/12/2026')}"></td></tr>`).join('')}
+          <tr><td colspan="4" class="num"><b>Total (sem IPI)</b></td><td class="num"><b>${brl(tot)}</b></td><td></td></tr></tbody></table></section>
+      </div></div>`;
+    box.querySelectorAll('input:not([data-ap-ent])').forEach(x => x.disabled = true);
+  };
+  box._redesenha = desenha;
+  box.addEventListener('input', (e) => { if (e.target.dataset.apEnt) box._ent[e.target.dataset.apEnt] = e.target.value; });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    const r = q('[data-ap]'); if (r) { box._sel = r.dataset.ap; box._ent = {}; return desenha(); }
+    if (q('[data-ap-volta]')) { box._sel = null; return desenha(); }
+    if (q('[data-ap-anx]')) return toast('Abriria o arquivo da confirmação do cliente');
+    if (q('[data-ap-devolver]')) return toast('Abriria a conversa com o representante (ex.: confirmação ilegível ou quantidade diferente da OC)');
+    if (q('[data-ap-gerar]')) { const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = cliDe(d.cliId); if (!c) return;
+      const prods = PRODUTOS_CLI[c.id] || (PRODUTOS_CLI[c.id] = []);
+      so.aceite.itens.forEach(i => { if (!prods.find(p => p.cod === i.cod)) { const it = (d.itens || []).find(x => x.n === i.n) || {}, q2 = QD[it.qual] || { onda:'C' };
+        prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: it.tipo === 'CH' ? 'chapa' : 'caixa', faixas:[{ min: i.qtd, preco: i.preco }] }); } });
+      const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
+      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa:0, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', obs:`Gerado do ${so.orc} Rev. ${so.aceite.rev} (aceite do cliente anexado)`,
+        itens: so.aceite.itens.map(i => ({ cod: i.cod, qtd: i.qtd, preco: i.preco, ents:[{ data: box._ent[i.n] || '15/12/2026', qtd: i.qtd }] })),
+        hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ]] });
+      so.pedido = n; so.etapa = 4; so.resp = 'Vendas';
+      document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${esc(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Já está em Vendas › Pedidos e segue para o Crédito. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div>`;
+      box._sel = null; }
   });
   desenha();
 };

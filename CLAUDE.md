@@ -24,9 +24,11 @@ próximo passo, com estas palavras (pode adaptar levemente):
 > de preço** (Controladoria › Custos), com o limite da tinta aprendido sozinho todo mês.
 > Também: **orçamento de produtos já cadastrados** (Carteira → marcar produtos → gerar solicitação) e
 > **revisões** de orçamento em aberto (Pedir alteração → motivo → Central vê antes → depois → nova revisão vigente).
+> E o fechamento: **Cliente aceitou** (digita nº do orçamento + verificado por item + confirmação do cliente
+> anexada; áudio opcional) / **Cliente recusou** (motivo) → **Vendas › Pedidos › Orçamentos aprovados** → Gerar pedido.
 > Pendências com o usuário: **preço de corte e vinco pela área** (cliente passa área em m² ou medidas
 > da chapa aberta? quantas máquinas de corte e vinco?), aprovação dos Parâmetros, prints do CRM Salute
-> de **clichê e amostra**. Depois: tela de Orçamentos (negociar → pedido), Operações, Follow-up, Consultas.
+> de **clichê e amostra**. Depois: tela de Follow-up, Operações, Consultas.
 > Ver README › Telas desenhadas por dentro.
 > Regra: o sistema atual é só referência de campos; o desenho é do nosso jeito.
 

@@ -885,6 +885,25 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   a revisão ser aprovada). O representante vê a linha do tempo das revisões. Os motivos alimentam um
   futuro relatório de "por que ganhamos/perdemos".
 
+### Aceite do cliente → pedido (decidido e desenhado em 28/11)
+- **Follow-up recomeça a cada revisão**: ao aprovar uma revisão, a cobrança de resposta volta a contar
+  (aparece "recomeçou na Rev. N"); aceite fecha como **ganho**, recusa como **perdido**.
+- **"Cliente aceitou" não aprova num clique** (decisão do usuário): o representante **digita o nº do
+  orçamento** (tem que conferir com o vigente), marca **"verificado" em cada item** escolhendo a
+  quantidade/faixa aceita e **anexa a confirmação do cliente** (e-mail, OC, print do WhatsApp, PDF…) —
+  **obrigatória: a palavra do representante sozinha nunca basta**. Nº da OC opcional. **Recado de voz
+  opcional** (🎙 gravar pelo microfone) para a equipe interna. Pode **desfazer** enquanto não virou pedido.
+- **"Cliente recusou"**: motivo obrigatório (preço, prazo de entrega, prazo de pagamento, concorrente,
+  desistiu, qualidade, outro) + observação → relatório de ganhos e perdas.
+- **Vendas › Pedidos › Orçamentos aprovados** (novo): lista dos aceitos esperando virar pedido, com a
+  confirmação do cliente (📎/🎙) e **alertas** (prospect sem cadastro de cliente, crédito/atraso,
+  clichê ou faca novos). Abrir → tudo preenchido do orçamento (cliente, OC, entrega, prazo, frete,
+  itens, quantidade e preço aceitos); ajusta só a data de entrega → **"Gerar pedido"**: entra em
+  Vendas › Pedidos (segue para o Crédito), o produto novo entra no cadastro do cliente, o
+  representante vê "Virou pedido N". Quem converte é sempre alguém de Vendas.
+- No sistema de verdade: anexos e áudios no armazenamento separado e protegido, sem poder apagar;
+  aviso de gravação/LGPD; futuramente o **link de aprovação** para o próprio cliente aprovar.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -931,6 +950,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Portal › Pedir alteração (revisão) | Vendas › Central de orçamentos | revisão N com motivo e antes → depois |
 | Central (revisão aprovada) | Portal › Minhas solicitações + Follow-up | nova revisão vigente; anterior substituída; follow-up recomeça |
 | Motivos de revisão | Gerencial › Relatórios (futuro) | por que ganhamos/perdemos |
+| Portal › Cliente aceitou (nº + verificado + confirmação anexada) | Vendas › Pedidos › Orçamentos aprovados | itens/quantidade/preço aceitos, OC, anexos, recado de voz |
+| Orçamentos aprovados › Gerar pedido | Vendas › Pedidos → Crédito → PCP; Engenharia de produto (cadastro do produto novo) | pedido completo, sem redigitar |
+| Portal › Cliente recusou | Follow-up (perdido) + Relatórios (futuro) | motivo da perda |
 | Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
