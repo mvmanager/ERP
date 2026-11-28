@@ -714,6 +714,10 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
   (10–90% ou chapado), clichê e faca (novo / já existe / não precisa — clichê obrigatório com
   impressão, faca obrigatória em corte e vinco) e "também cotar" (1.000 a 20.000). As 3 ideias
   ficam em `prototipo/ideias-solicitacao-orcamento.html` (fotos 61–63).
+  **Ajuste (28/11):** o representante **não informa a % de cobertura** (sempre colocaria pouco); ele só
+  marca a impressão **Normal ou Chapado**. A **cobertura real (%)** é definida pela responsável na
+  Fila de solicitações (passo Produto) — obrigatória para item impresso normal; chapado já entra
+  como chapado.
   **Melhorias aprovadas:**
   - **CNPJ busca na Receita** e preenche razão social, endereço, telefone e e-mail; CNPJ novo vai
     como Prospect. Se o CNPJ já é da carteira dele, puxa o cadastro nosso.
@@ -825,7 +829,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Prazos de pagamento (cadastro) | Portal › Solicitar orçamento | lista para buscar o prazo |
 | Custos (preço pronto) | Portal › Minhas solicitações | preço unitário por quantidade (sem custo/margem) |
 | Portal › "Cliente aceitou" | Vendas › Orçamentos | aprovar e converter em pedido |
-| Portal › Solicitar orçamento | Custos › Fila de solicitações | todos os dados (cliente, itens, prazo, entrega, alvo) — sem redigitar |
+| Portal › Solicitar orçamento | Custos › Fila de solicitações | todos os dados (cliente, itens, prazo, entrega, alvo; impressão normal/chapado — a % de cobertura é a responsável que define) — sem redigitar |
 | Custos › Fila (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Custos › Fila (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Custos › Fila (item sem preço automático) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |

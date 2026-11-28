@@ -679,6 +679,8 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-fatos div{display:grid}
 .fo-fatos span,.fo-rota>span,.fo-comp>span{font-size:11px;color:var(--muted);font-weight:600}
 .fo-fatos .fo-larga{grid-column:span 2}
+.fo-cob select{padding:3px 6px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600}
+.fo-cob.fo-falta select{border-color:var(--warn);background:var(--warn-soft)}
 .fo-rota{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;padding:5px 8px;border-radius:8px;background:var(--surface-2)}
 .fo-rota i{font-style:normal;color:var(--kraft);font-weight:700}
 .fo-rota select{padding:3px 6px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600}
@@ -3927,7 +3929,7 @@ const SEGMENTOS_SO = ['Alimentos','Avicultura (ovos)','Bebidas (refrigerantes e 
 const PRAZOS_SO = ['10 DD','14-28 DD','21-28-35 DD','28 DD','28-35-42','28-42-56 DD','30 DD','30-45 DD','30-60 DD','35 DD','42 DD','45-60 DD','30-45-60','120 DD'];
 const CORES_SO = ['Preto','Azul','Vermelho','Verde','Amarelo','Laranja','Marrom','Branco'];
 const COMPONENTES_SO = ['Caixa','Colmeia','Divisória','Tabuleiro','Separador','Calço','Cantoneira','Divisória montada','Cinta'];
-const novoItemSO = (n) => ({ n, ref:'', qtd:0, c:0, l:0, a:0, qual:'', fech:'', cores:[], tipo:'MN', conj:false, comps:[], preco:'', alvo:'', obs:'', faces:'2', cob:'30', cliche:'', faca:'', cotar:[] });
+const novoItemSO = (n) => ({ n, ref:'', qtd:0, c:0, l:0, a:0, qual:'', fech:'', cores:[], tipo:'MN', conj:false, comps:[], preco:'', alvo:'', obs:'', faces:'2', impTipo:'Normal', cliche:'', faca:'', cotar:[] });
 /* Rascunho automático: no protótipo fica no navegador; no sistema de verdade fica no servidor, por usuário. */
 const RASC_SO = 'rascunhoOrcamento';
 function lerRascunhoSO(){ try { const r = JSON.parse(localStorage.getItem(RASC_SO)); if (r && r.st) return r; } catch {} return null; }
@@ -4130,7 +4132,7 @@ function desenharSO(box){
       <div class="sa-bl"><div class="sa-sub">Papelão</div><div class="sa-g">${cpo(ob('Qualidade'), sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'))}${cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]))}</div>
         <div class="sa-onda" data-calc="${i}.onda">${r.onda ? `Onda ${r.onda} · ${QD[it.qual].gram} g/m²` : 'Onda e gramatura vêm da qualidade'}</div></div>
       <div class="sa-bl"><div class="sa-sub">Impressão</div>${cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`)}
-        <div class="sa-g" style="grid-template-columns:auto 1fr">${cpo('Faces' + NOVO, segSO(k('faces'), it.faces, ['1','2','4']))}${cpo('Cobertura' + NOVO, sel(k('cob'), it.cob, COBERTURAS_SO))}</div></div>
+        <div class="sa-g" style="grid-template-columns:auto 1fr">${cpo('Faces' + NOVO, segSO(k('faces'), it.faces, ['1','2','4']))}${cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado']))}</div></div>
       <div class="sa-bl"><div class="sa-sub">Ferramentas ${NOVO}</div><div class="sa-g">${cpo('Clichê <i title="obrigatório quando tem impressão">*</i>', sel(k('cliche'), it.cliche, FERRAM_SO))}${cpo(it.tipo === 'CV' ? ob('Faca') : 'Faca', sel(k('faca'), it.faca, FERRAM_SO))}</div></div>
       <div class="sa-bl sa-l2"><div class="sa-sub">Também cotar ${NOVO}</div><div class="sa-chips">${COTAR_SO.map(q => `<button type="button" data-so-cotar="${i}|${q}" aria-pressed="${it.cotar.includes(q)}">${un(q)}</button>`).join('')}</div></div>
       <div class="sa-bl"><div class="sa-sub">Preços de referência (R$/un.)</div><div class="sa-g" style="grid-template-columns:1fr 1fr">${cpo('Concorrente', inp(k('preco'), it.preco, '0,00', 'class="num"'))}${cpo('Alvo do cliente', inp(k('alvo'), it.alvo, '0,00', 'class="num"'))}</div></div>
@@ -4319,7 +4321,8 @@ function calcMotor(it, o = {}){
     else if (ok.length) imp = ok.sort((a, c) => a.custo - c.custo)[0].m;
     if (!imp) erros.push('Nenhuma impressora comporta esta caixa (ver medidas ou meia caixa).'); }
   const col = imp ? colagemDe(imp) : null, fabric = imp ? rota(imp) : 0;
-  const nCores = (it.cores || []).length, tinta = nCores * it.c * Math.max(it.a, 1) / 1e6 * MOTOR.faces * MOTOR.tintaGm2 * MOTOR.cobertura / 1000 * Q * MOTOR.tintaRsKg;
+  const nCores = (it.cores || []).length, cob = o.cob || (it.impTipo === 'Chapado' ? 'chapado' : '30'), faces = +it.faces || MOTOR.faces;
+  const tinta = cob === 'chapado' ? nCores * areaUn * 16 / 1000 * Q * MOTOR.tintaRsKg : nCores * it.c * Math.max(it.a, 1) / 1e6 * faces * MOTOR.tintaGm2 * (+cob / 100) / 1000 * Q * MOTOR.tintaRsKg;
   const materiais = tinta + (colaFech ? 6.25 * it.a / 1000 * Q / 1000 * 9.87 : 0);
   const palet = o.paletizado ? Q / 1000 * 21 : 0;
   const custo = custoChapa + materiais + fabric + palet, custoUn = custo / Q;
@@ -4347,7 +4350,7 @@ const parseBR = (v) => +String(v || '').replace(/[^\d,.-]/g, '').replace(/\./g, 
 /* Solicitações completas que chegaram do Portal (exemplo). As enviadas pelo Portal entram aqui também. */
 const DADOS_SOL = {
   'SO-2026-0118': { rep:'Matheus', recebida:'26/11 15:12', cliId:null, tipo:'Prospect', cnpj:'11.222.333/0001-81', nome:'Doces Bela Vista Ltda', end:'Rua das Flores', num:'120', cep:'13030-000', bairro:'Jardim Paulista', cidade:'Campinas', uf:'SP', tel1:'(19) 3333-4444', comprador:'Ana Souza', email:'compras@belavista.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true, concorrente:'Papelão Sul',
-    itens:[ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'1CR40C', fech:'COLA', cores:['Vermelho'], tipo:'MN', preco:'1,95', alvo:'1,62', obs:'Caixa para 12 potes de doce de 150 g.' },
+    itens:[ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'1CR40C', fech:'COLA', cores:['Vermelho'], faces:'2', impTipo:'Normal', tipo:'MN', preco:'1,95', alvo:'1,62', obs:'Caixa para 12 potes de doce de 150 g.' },
             { n:2, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'BFS', fech:'S/ F.', cores:[], tipo:'CH', preco:'', alvo:'', obs:'' } ] },
   'SO-2026-0112': { rep:'Matheus', recebida:'20/11 10:40', cliId:1, tipo:'Cliente', nome:'Embalagens Horizonte Ltda', cidade:'Campinas', uf:'SP', comprador:'Renata Lopes', email:'renata@horizonte.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true,
     itens:[ { n:1, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'1CR70BC', fech:'COLA', cores:['Azul','Preto'], tipo:'MN', preco:'', alvo:'', obs:'' } ] },
@@ -4357,7 +4360,7 @@ const DADOS_SOL = {
 };
 const PASSOS_FILA = ['Cliente', 'Produto', 'Preço', 'Enviar'];
 const FILA_ESTADO = {};
-const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: 0, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, pre: null });
+const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: 0, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, cob: {}, pre: null });
 function filaOrc(){ return SOLICITACOES.filter(s => s.tipo === 'Orçamento' && DADOS_SOL[s.p] && s.etapa <= 1); }
 function avisosSol(d){ let n = 0; d.itens.forEach(it => { const r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado }); n += (r.erros || []).length + (r.avisos || []).length; if (parseBR(it.alvo) && r.preco > parseBR(it.alvo)) n++; }); return n; }
 
@@ -4372,7 +4375,7 @@ TELAS.custosFila = (box) => {
       return;
     }
     const s = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[s.p], e = estadoFila(s.p);
-    const o = (it) => ({ prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: e.markup[it.n] || 'A', impId: e.imp[it.n] });
+    const o = (it) => ({ prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: e.markup[it.n] || 'A', impId: e.imp[it.n], cob: e.cob[it.n] || (it.impTipo === 'Chapado' ? 'chapado' : '') });
     const feito = [e.cliOk, d.itens.every(it => e.prodOk[it.n]), d.itens.every(it => e.precoOk[it.n]), false];
     const cab = `<div class="cl-cab"><button class="voltar" type="button" data-fo-volta>‹ Fila</button><div class="cl-nome"><b>${s.p} · ${esc(d.nome || s.cli)}</b><small>${esc(d.rep)} · recebida ${d.recebida} · ${d.itens.length} ${d.itens.length > 1 ? 'itens' : 'item'} · prazo ${esc(d.prazo)} · entrega a ${d.dist || '?'} km</small></div>
       <span class="cl-acoes"><button class="btn2" type="button" data-fo-devolver>Devolver com pergunta</button></span></div>
@@ -4398,7 +4401,8 @@ TELAS.custosFila = (box) => {
           <div><span>Código</span><b class="mono">${cod}</b></div><div class="fo-larga"><span>Descrição gerada</span><b>${esc(descProduto(it))}</b></div>
           <div><span>Medidas (C×L×A)</span><b>${it.c}×${it.l}${it.a ? '×' + it.a : ''} mm</b></div><div><span>Qualidade</span><b>${it.qual} · onda ${r.onda} · ${r.gram} g/m²</b></div>
           <div><span>Chapa</span><b>${r.chapa.comp} × ${r.chapa.larg} mm</b></div><div><span>Bobina</span><b>${r.bob.fmt} mm · ${r.bob.n} chapa${r.bob.n > 1 ? 's' : ''} · quebra ${n2(r.bob.quebra)}%</b></div>
-          <div><span>Peso unit.</span><b>${n2(r.pesoUn * 1000, 1)} g</b></div><div><span>Fechamento · cores</span><b>${esc(it.fech)} · ${it.cores.length ? esc(it.cores.join(', ')) : 'sem impressão'}</b></div>
+          <div><span>Peso unit.</span><b>${n2(r.pesoUn * 1000, 1)} g</b></div><div><span>Fechamento · cores</span><b>${esc(it.fech)} · ${it.cores.length ? esc(it.cores.join(', ')) + ' · ' + (it.faces || 2) + ' faces' : 'sem impressão'}</b></div>
+          ${it.cores.length ? `<div class="fo-cob${o(it).cob ? '' : ' fo-falta'}"><span>Cobertura real · rep. informou <b>${esc(it.impTipo || 'Normal')}</b></span><select data-fo-cob="${it.n}"><option value="">Defina a %…</option>${COBERTURAS_SO.map(([v, t]) => `<option value="${v}"${o(it).cob === v ? ' selected' : ''}>${t}</option>`).join('')}</select></div>` : ''}
         </div>
         <div class="fo-rota"><span>Roteiro</span><b>Onduladeira</b>${r.imp ? `<i>›</i><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? '' : ' (não cabe)'}</option>`).join('')}</select>` : ''}${r.col ? `<i>›</i><b>${esc(r.col.nome)}</b>` : r.imp && it.tipo === 'MN' && it.fech !== 'S/ F.' ? '<i>›</i><b>cola na própria impressora</b>' : ''}${d.paletizado ? '<i>›</i><b>Paletizadora</b>' : ''}<small>${e.imp[it.n] ? 'escolhida por você' : 'o sistema escolheu a de menor custo entre as que cabem'}</small></div>
         ${r.viab.length ? `<table class="pd-tab fo-viab"><thead><tr><th>Impressora</th><th>Cabe?</th><th>Por quê</th><th class="num">Custo da rota (imprimir + colar)</th></tr></thead><tbody>${r.viab.map(v => `<tr${r.imp && v.m.id === r.imp.id ? ' class="fo-esc"' : ''}><td>${esc(v.m.nome)}</td><td>${v.ok ? '<span class="pill p-ok">sim</span>' : '<span class="pill p-bad">não</span>'}</td><td class="cl-txt">${v.ok ? 'dentro dos limites' : esc(v.mot.join('; '))}</td><td class="num">${brl(v.custo)}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -4435,6 +4439,7 @@ TELAS.custosFila = (box) => {
     if (t.dataset.foManual) s.ajuste[t.dataset.foManual] = t.value; });
   box.addEventListener('change', (ev) => { const t = ev.target, s = box._sel && estadoFila(box._sel); if (!s) return;
     if (t.dataset.foPre) { s.pre[t.dataset.foPre] = t.value; if (t.tagName === 'SELECT') desenha(); return; }
+    if (t.dataset.foCob) { s.cob[t.dataset.foCob] = t.value; s.prodOk[t.dataset.foCob] = false; s.precoOk[t.dataset.foCob] = false; return desenha(); }
     if (t.dataset.foImp) { s.imp[t.dataset.foImp] = t.value; s.prodOk[t.dataset.foImp] = false; s.precoOk[t.dataset.foImp] = false; return desenha(); }
     if (t.dataset.foMk) { s.markup[t.dataset.foMk] = t.value; s.precoOk[t.dataset.foMk] = false; return desenha(); } });
   box.addEventListener('click', (ev) => {
@@ -4446,7 +4451,8 @@ TELAS.custosFila = (box) => {
     const prox = () => { const d = DADOS_SOL[box._sel]; const ok = [s.cliOk, d.itens.every(it => s.prodOk[it.n]), d.itens.every(it => s.precoOk[it.n])]; if (ok[s.passo] && s.passo < 3) s.passo++; desenha(); };
     if (q('[data-fo-cliok]')) { s.cliOk = true; return prox(); }
     if (q('[data-fo-aprovcli]')) { const falta = [...box.querySelectorAll('.fo-falta')]; if (falta.length) return toast('Complete os campos obrigatórios do pré-cadastro'); s.cliOk = true; toast('Prospect cadastrado em Vendas › Prospects e clientes'); return prox(); }
-    const pk = q('[data-fo-prodok]'); if (pk) { s.prodOk[pk.dataset.foProdok] = !s.prodOk[pk.dataset.foProdok]; return prox(); }
+    const pk = q('[data-fo-prodok]'); if (pk) { const d0 = DADOS_SOL[box._sel], it0 = d0.itens.find(x => x.n === +pk.dataset.foProdok);
+      if (it0 && it0.cores.length && !s.prodOk[it0.n] && !s.cob[it0.n] && it0.impTipo !== 'Chapado') return toast('Defina a cobertura real da impressão deste item'); s.prodOk[pk.dataset.foProdok] = !s.prodOk[pk.dataset.foProdok]; return prox(); }
     const pc = q('[data-fo-precook]'); if (pc) { const n = pc.dataset.foPrecook, it = DADOS_SOL[box._sel].itens.find(x => x.n === +n), r = calcMotor(it, {});
       if (r.erros && r.erros.length && !parseBR(s.ajuste[n])) return toast('Informe o preço manual deste item');
       s.precoOk[n] = !s.precoOk[n]; return prox(); }
