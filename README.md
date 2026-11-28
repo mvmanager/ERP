@@ -825,6 +825,17 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Itens da solicitação compactos (28/11):** cada item em 3 linhas de campos (C · L · A · quantidade ·
   qualidade com onda · fechamento · cores / faces · impressão · clichê · faca · concorrente · alvo /
   também cotar · obs.) e desenho menor à direita com os calculados.
+- **Ajustes da Central (28/11, noite):**
+  - Item da solicitação em **2 linhas** (obs. e "também cotar" subiram para o espaço livre) e desenho com
+    os calculados **lado a lado** à direita.
+  - **Item conferido recolhe**: fica só o cabeçalho + uma linha de resumo (qtde, preço, máquina, tinta,
+    markup) com **Expandir/Recolher**.
+  - **Markup editável por item**: escolhe a base (A/B/C) e pode alterar **administrativa, indireta,
+    comissão e lucro**; **impostos não** (fixos, vêm dos Parâmetros). Item ajustado fica marcado
+    ("ajustado · fica no histórico") com "Voltar ao A". No sistema de verdade: permissão de quem pode
+    ajustar e registro de quem alterou.
+  - **Faixas do orçamento**: a quantidade pedida + as que o representante marcou em "também cotar"
+    (**opcional**); se ele não marcou nenhuma, usa as faixas padrão dos Parâmetros (1.000/2.000/5.000/10.000).
 - **Mesmo layout em todas as etapas (pedido do usuário):** a solicitação enviada aparece **no mesmo layout
   da Solicitação de orçamento (Ideia A), só leitura**, com o desenho da caixa: na Central de orçamentos é
   o passo **0 · Solicitação** (abre por ele, botão "Começar a conferência"); no Portal, em Minhas
