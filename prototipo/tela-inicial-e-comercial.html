@@ -3914,8 +3914,8 @@ function itensHTML(cli, itens, editavel){
     }).join('')}</tbody></table>`;
 }
 function totaisHTML(cli, itens){
-  const v = itens.reduce((a, i) => a + i.qtd * i.preco, 0), ipi = v * 0.05, q = itens.reduce((a, i) => a + i.qtd, 0);
-  return `<div class="pd-totais"><span>Quantidade <b data-tqtd>${un(q)} un</b></span><span>Peso <b data-tpeso>${kg(pesoPed(cli, itens))}</b></span><span>R$/kg médio <b data-tkg>${pesoPed(cli, itens) ? brl(v / pesoPed(cli, itens)) : '—'}</b></span><span>Mercadorias <b data-tmerc>${brl(v)}</b></span><span>IPI (5%) <b data-tipi>${brl(ipi)}</b></span><span class="pd-total">Total <b data-ttot>${brl(v + ipi)}</b></span></div>`;
+  const v = itens.reduce((a, i) => a + i.qtd * i.preco, 0), ipi = v * ipiPct() / 100, q = itens.reduce((a, i) => a + i.qtd, 0);
+  return `<div class="pd-totais"><span>Quantidade <b data-tqtd>${un(q)} un</b></span><span>Peso <b data-tpeso>${kg(pesoPed(cli, itens))}</b></span><span>R$/kg médio <b data-tkg>${pesoPed(cli, itens) ? brl(v / pesoPed(cli, itens)) : '—'}</b></span><span>Mercadorias <b data-tmerc>${brl(v)}</b></span><span>IPI (${n2(ipiPct(), 0)}%) <b data-tipi>${brl(ipi)}</b></span><span class="pd-total">Total <b data-ttot>${brl(v + ipi)}</b></span></div>`;
 }
 function abrirPedido(box){
   const p = PEDIDOS.find(x => x.n === box._sel), c = cliDe(p.cli);
@@ -3986,7 +3986,7 @@ function recalcNovo(box, redesenhar){
     alvo.querySelector('[data-tqtd]').textContent = un(nv.itens.reduce((a, i) => a + i.qtd, 0)) + ' un';
     alvo.querySelector('[data-tpeso]').textContent = kg(pesoPed(nv.cli, nv.itens));
     alvo.querySelector('[data-tkg]').textContent = pesoPed(nv.cli, nv.itens) ? brl(v / pesoPed(nv.cli, nv.itens)) : '—';
-    alvo.querySelector('[data-tmerc]').textContent = brl(v); alvo.querySelector('[data-tipi]').textContent = brl(v * .05); alvo.querySelector('[data-ttot]').textContent = brl(v * 1.05);
+    alvo.querySelector('[data-tmerc]').textContent = brl(v); alvo.querySelector('[data-tipi]').textContent = brl(v * ipiPct() / 100); alvo.querySelector('[data-ttot]').textContent = brl(v * (1 + ipiPct() / 100));
   } else alvo.innerHTML = nv.itens.length ? itensHTML(nv.cli, nv.itens, true) + totaisHTML(nv.cli, nv.itens) : '<p class="cl-txt">Clique num produto acima para incluir.</p>';
   const c = cliDe(nv.cli), barra = creditoBarra(c);
   box.querySelector('#pdCredito').innerHTML = !nv.itens.length ? '' : barra
@@ -4317,7 +4317,7 @@ function atualizarCalcSO(box){
    aberta (vê o fundo e as paredes por dentro); chapa: placa fina; outro: tracejado. */
 const VISTAS_CX = { '3d':[38, 28], frente:[0, 4], cima:[0, 89], lado:[90, 4] };
 function caixaSVG(it, yaw = 38, pitch = 28, grande = false){
-  const C = +it.c || 0, L = +it.l || 0, tipo = it.tipo || 'MN', A = tipo === 'CH' ? Math.max(3, (C + L) * 0.012) : (+it.a || 0);
+  const C = +it.c || 0, L = +it.l || 0, tipo0 = it.tipo || 'MN', tipo = tipo0 === 'CV' && !(+it.a) ? 'CH' : tipo0, A = tipo === 'CH' ? Math.max(3, (C + L) * 0.012) : (+it.a || 0);
   if (!C || !L || (tipo !== 'CH' && !A)) return `<div class="sa-semdes">Digite C × L${tipo === 'CH' ? '' : ' × A'}<br>para ver o desenho</div>`;
   const ry = yaw * Math.PI / 180, rp = pitch * Math.PI / 180, cy = Math.cos(ry), sy = Math.sin(ry), cp = Math.cos(rp), sp = Math.sin(rp);
   const rot = ([x, y, z]) => { x -= C / 2; y -= L / 2; z -= A / 2; const X = x * cy - y * sy, Y = x * sy + y * cy; return [X, Y * cp - z * sp, Y * sp + z * cp]; }; // [tela x, profundidade, altura]
@@ -4436,7 +4436,7 @@ function desenharSO(box){
       <button type="button" class="btn2 sa-ver" data-so-cheio="${ck}" title="Abrir o item na tela inteira">${SA_CHEIO === ck ? '✕ Fechar' : '⤢ Ver item'}</button><button type="button" class="btn2" data-so-prod="${i}">Buscar produto do cliente</button>${nItens > 1 ? `<button type="button" class="pd-x" data-so-rm="${i}" title="Remover item">×</button>` : ''}</div>
     <div class="sa-ib">
       <div class="sa-campos">
-        <div class="sa-lin">${cpo(ob('C'), inp(k('c'), it.c || '', '0', 'class="num"'), 'sa-w1')}${cpo(ob('L'), inp(k('l'), it.l || '', '0', 'class="num"'), 'sa-w1')}${cpo(it.tipo === 'CH' ? 'A' : ob('A'), inp(k('a'), it.a || '', it.tipo === 'CH' ? '—' : '0', 'class="num"'), 'sa-w1')}${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'), 'sa-w2')}
+        <div class="sa-lin">${cpo(it.tipo === 'CV' ? ob('C aberta') : ob('C'), inp(k('c'), it.c || '', '0', 'class="num" title="' + (it.tipo === 'CV' ? 'Comprimento da caixa ABERTA (chapa inteira)' : 'Comprimento interno') + '"'), 'sa-w1')}${cpo(it.tipo === 'CV' ? ob('L aberta') : ob('L'), inp(k('l'), it.l || '', '0', 'class="num"'), 'sa-w1')}${cpo(it.tipo === 'CH' ? 'A' : it.tipo === 'CV' ? 'A (desenho)' : ob('A'), inp(k('a'), it.a || '', it.tipo === 'CH' ? '—' : it.tipo === 'CV' ? 'opc.' : '0', 'class="num"'), 'sa-w1')}${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'), 'sa-w2')}
           ${cpo(ob('Qualidade') + ` <small class="sa-onda" data-calc="${i}.onda">${r.onda ? `onda ${r.onda} · ${QD[it.qual].gram} g/m²` : ''}</small>`, sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'), 'sa-w4')}${cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]), 'sa-w3')}
           ${cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`, 'sa-w5')}
           ${cpo('Obs. do item', `<input data-so="${k('obs')}" value="${esc(it.obs || '')}" placeholder="O que vai dentro, restrições…">`, 'sa-w4')}</div>
@@ -4666,6 +4666,9 @@ const MOTOR = {
     { id:'1037', nome:'Impressora 6 Jumbo', cxh:2000, acerto:60, rsH:37.84 + 121.1, colaDepois:'manual', compMax:3100, largMin:600, esloteMax:1500 },
   ],
   coladeira: { nome:'Coladeira automática', cxh:5000, acerto:30, rsH:27.69 + 68.8 },
+  /* Corte e vinco: o cliente informa C × L da CHAPA ABERTA; soma-se o refile (30 mm em cada lado) e
+     o preço/peso saem dessa área. Máquina com valores de EXEMPLO até o usuário passar os reais. */
+  cv: { refile:30, maq:{ id:'CV1', nome:'Corte e vinco (plana)', cxh:1500, acerto:45, rsH:35 + 32.88 + 37.11, compMax:1600, largMin:300 } },
   manual: { nome:'Colagem manual (mesa)', cxh:300, acerto:30, rsH:9.85 + 185.5 },
   manualAPartirC: 800, tintaRsKg: 30, tintaGm2: 17, faces: 2,
   cob: { padrao:30, grande:40, limiteC:1000, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
@@ -4698,19 +4701,20 @@ function prazoMedioDias(prazo){ const n = String(prazo || '').match(/\d+/g); ret
 function calcMotor(it, o = {}){
   const Q = o.qtd || it.qtd, qual = o.qual || it.qual, q = QD[qual], avisos = [], erros = [];
   if (!q) return { erros:['Qualidade sem composição cadastrada'] };
-  if (!['MN','CH'].includes(it.tipo)) return { erros:[`O motor ainda não calcula o tipo "${it.tipo || '?'}" (corte e vinco / outros): completar à mão.`] };
-  const dupla = q.onda === 'BC', b = MOTOR.bob;
-  const chapa = it.tipo === 'CH' ? { comp: it.c, larg: it.l } : { comp: 2 * (it.c + it.l) + (dupla ? MOTOR.acresc.compD : MOTOR.acresc.compS), larg: it.l + it.a + (dupla ? MOTOR.acresc.largD : MOTOR.acresc.largS) };
-  let bob = null;
-  for (let n = 1; n <= b.maxChapas; n++) { const nec = n * chapa.larg + b.refileLarg; if (nec > b.max) break; const fmt = Math.max(b.min, Math.ceil(nec / b.passo) * b.passo), quebra = Math.round((fmt - n * chapa.larg) / fmt * 10000) / 100;
-    if (!bob || quebra < bob.quebra || (quebra === bob.quebra && n > bob.n)) bob = { n, fmt, quebra }; }
+  if (!['MN','CH','CV'].includes(it.tipo)) return { erros:[`O motor ainda não calcula o tipo "${it.tipo || '?'}" (outros): completar à mão.`] };
+  const dupla = q.onda === 'BC', b = MOTOR.bob, cv = it.tipo === 'CV';
+  const acharBob = (larg) => { let r = null; for (let n = 1; n <= b.maxChapas; n++) { const nec = n * larg + b.refileLarg; if (nec > b.max) break; const fmt = Math.max(b.min, Math.ceil(nec / b.passo) * b.passo), quebra = Math.round((fmt - n * larg) / fmt * 10000) / 100;
+    if (!r || quebra < r.quebra || (quebra === r.quebra && n > r.n)) r = { n, fmt, quebra }; } return r; };
+  let chapa = it.tipo === 'CH' ? { comp: it.c, larg: it.l } : cv ? { comp: it.c + MOTOR.cv.refile, larg: it.l + MOTOR.cv.refile } : { comp: 2 * (it.c + it.l) + (dupla ? MOTOR.acresc.compD : MOTOR.acresc.compS), larg: it.l + it.a + (dupla ? MOTOR.acresc.largD : MOTOR.acresc.largS) };
+  let bob = acharBob(chapa.larg);
+  if (cv) { const girada = acharBob(chapa.comp); if (girada && (!bob || girada.quebra < bob.quebra)) { chapa = { comp: chapa.larg, larg: chapa.comp, girada: true }; bob = girada; } }
   if (!bob) return { erros:[`Largura da chapa ${chapa.larg} mm passa da maior bobina: não dá para produzir.`] };
   const areaUn = (chapa.comp + b.refileComp) / 1000 * chapa.larg / 1000, area = areaUn * Q;
   const pesoUn = areaUn * q.gram / 1000, papel = pesoUn * Q * MOTOR.papelRsKg, cola = area * MOTOR.colaOndGm2[dupla ? 'd' : 's'] / 1000 * MOTOR.colaOndRsKg;
   const avancos = Math.max(1, Math.floor(MOTOR.ond.metrosMin / ((chapa.comp + b.refileComp) / 1000))), tOnd = Q / (bob.n * avancos);
   const baseCh = papel + cola + tOnd * MOTOR.ond.rsMin, custoChapa = baseCh * (1 + bob.quebra / 100);
   const eslote = it.l / 2 + (dupla ? 4 : 2) + it.a, temImpr = it.tipo === 'MN' || (it.cores || []).length;
-  const viab = it.tipo === 'CH' && !temImpr ? [] : MOTOR.maquinas.map(m => { const mot = [];
+  const viab = (it.tipo === 'CH' || cv) && !temImpr ? [] : MOTOR.maquinas.map(m => { const mot = [];
     if (chapa.comp > m.compMax) mot.push(`comprimento ${chapa.comp} > ${m.compMax} mm`); if (chapa.larg < m.largMin) mot.push(`largura ${chapa.larg} < ${m.largMin} mm`); if (it.tipo === 'MN' && eslote > m.esloteMax) mot.push(`eslote ${Math.round(eslote)} > ${m.esloteMax} mm`);
     return { m, ok: !mot.length, mot }; });
   const colaFech = it.tipo === 'MN' && it.fech !== 'S/ F.', soManual = colaFech && it.c >= MOTOR.manualAPartirC;
@@ -4725,10 +4729,13 @@ function calcMotor(it, o = {}){
     if (o.impId) { imp = (viab.find(v => v.m.id === o.impId) || {}).m || null; const v = viab.find(x => x.m.id === o.impId); if (v && !v.ok) avisos.push(`${v.m.nome} não comporta: ${v.mot.join('; ')}.`); }
     else if (ok.length) imp = ok.sort((a, c) => a.custo - c.custo)[0].m;
     if (!imp) erros.push('Nenhuma impressora comporta esta caixa (ver medidas ou meia caixa).'); }
-  const col = imp ? colagemDe(imp) : null, fabric = imp ? rota(imp) : 0;
+  const col = imp ? colagemDe(imp) : null, cvm = cv ? MOTOR.cv.maq : null;
+  if (cvm && (chapa.comp > cvm.compMax || chapa.larg < cvm.largMin)) avisos.push(`Chapa ${chapa.comp}×${chapa.larg} fora dos limites da ${cvm.nome}: conferir.`);
+  if (cv && it.fech === 'COLA') avisos.push('Corte e vinco com colagem: conferir a colagem à mão.');
+  const fabric = (imp ? rota(imp) : 0) + (cvm ? cm(cvm) : 0);
   const nCores = (it.cores || []).length, cob = o.cob === 'chapado' ? MOTOR.cob.chapado : (+o.cob || cobPadrao(it)), faces = +it.faces || MOTOR.faces;
   /* Área impressa: 2 faces = os dois lados do comprimento (2 × C × A); 4 faces = também as larguras (2 × (C + L) × A). */
-  const areaImpr = (faces >= 4 ? 2 * (it.c + it.l) : 2 * it.c) * Math.max(it.a, 1) / 1e6;
+  const areaImpr = cv ? it.c * it.l / 1e6 : (faces >= 4 ? 2 * (it.c + it.l) : 2 * it.c) * Math.max(it.a, 1) / 1e6;
   const tinta = nCores * areaImpr * MOTOR.tintaGm2 * (cob / 100) / 1000 * Q * MOTOR.tintaRsKg;
   const materiais = tinta + (colaFech ? 6.25 * it.a / 1000 * Q / 1000 * 9.87 : 0);
   const palet = o.paletizado ? Q / 1000 * 21 : 0;
@@ -4736,9 +4743,9 @@ function calcMotor(it, o = {}){
   const mk = (o.aj ? o.aj.adm + o.aj.ind + o.aj.com + o.aj.lucro : MOTOR.markups[o.markup || 'A']) - ((o.fob || (o.dist || 0) > MOTOR.freteInclusoKm) ? 3 : 0) + (o.semFin ? 0 : MOTOR.finPor30 * prazoMedioDias(o.prazo) / 30);
   const ic = MOTOR.icms / 100, pc = MOTOR.pisCofins / 100, preco = custoUn / (1 - mk / 100 - ic - pc * (1 - ic));
   if ((o.dist || 0) > MOTOR.freteInclusoKm && !o.fob) avisos.push(`Entrega a ${o.dist} km (acima de ${MOTOR.freteInclusoKm} km): incluir o frete cotado.`);
-  return { erros, avisos, chapa, bob, pesoUn, viab, imp, col, custoUn, preco, rkg: preco / pesoUn, resumo: { chapa: custoChapa / Q, materiais: materiais / Q, fabric: fabric / Q, palet: palet / Q }, onda: q.onda, gram: q.gram };
+  return { erros, avisos, chapa, bob, pesoUn, viab, imp, col, cvm, custoUn, preco, rkg: preco / pesoUn, resumo: { chapa: custoChapa / Q, materiais: materiais / Q, fabric: fabric / Q, palet: palet / Q }, onda: q.onda, gram: q.gram };
 }
-const descProduto = (it) => `CX ${it.tipo === 'CH' ? 'CHAPA' : 'MALETA'} ${it.c}×${it.l}${it.a ? '×' + it.a : ''} ${it.qual} ${it.fech || ''} ${(it.cores || []).length ? it.cores.length + ' COR' + (it.cores.length > 1 ? 'ES' : '') : 'S/ IMPR.'}`.replace(/\s+/g, ' ').trim();
+const descProduto = (it) => `${it.tipo === 'CH' ? 'CHAPA' : it.tipo === 'CV' ? 'CORTE E VINCO (aberta)' : 'CX MALETA'} ${it.c}×${it.l}${it.a ? '×' + it.a : ''} ${it.qual} ${it.fech || ''} ${(it.cores || []).length ? it.cores.length + ' COR' + (it.cores.length > 1 ? 'ES' : '') : 'S/ IMPR.'}`.replace(/\s+/g, ' ').trim();
 /* Análise do preço-alvo: não aprova nada; mostra se dá para chegar e o que precisaria mudar. */
 function analisarAlvo(it, o, alvo){
   const base = calcMotor(it, o); if (base.erros && base.erros.length) return null;
@@ -4765,7 +4772,7 @@ const DADOS_SOL = {
             { n:3, ref:'CH-0210 · Chapa divisória', qtd:12000, c:380, l:280, a:0, qual:'1CR40B', fech:'S/ F.', cores:[], cliche:'Não precisa', faca:'Não precisa', tipo:'CH', preco:'', alvo:'', obs:'' } ] },
   'SO-2026-0121': { rep:'Sandro Lima', recebida:'27/11 17:05', cliId:2, tipo:'Cliente', nome:'Frigorífico Serra Azul S.A.', cidade:'Araraquara', uf:'SP', comprador:'Marcos Teixeira', email:'compras@serraazul.exemplo', segmento:'Proteínas (abates e processados)', prazo:'30-60 DD', usarEnd:true, dist:'190', paletizado:true,
     itens:[ { n:1, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'1CR80BC', fech:'COLA', cores:['Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'9,60', alvo:'9,40', obs:'Câmara fria.' },
-            { n:2, ref:'BANDEJA 30', qtd:4000, c:300, l:200, a:60, qual:'1CR40B', fech:'S/ F.', cores:[], tipo:'CV', preco:'', alvo:'', obs:'Faca nova.' } ] },
+            { n:2, ref:'BANDEJA 30', qtd:4000, c:460, l:360, a:0, qual:'1CR40B', fech:'S/ F.', cores:[], tipo:'CV', preco:'', alvo:'', obs:'Faca nova.' } ] },
 };
 const PASSOS_FILA = ['Cliente', 'Produto', 'Preço', 'Enviar'];
 const FILA_ESTADO = {};
@@ -4813,9 +4820,9 @@ TELAS.custosFila = (box) => {
       const faixas = faixasDe(it), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
       const cod = it.existente && !it.existente.alterado ? it.existente.cod : 'PRD-' + String(5200 + it.n + (+s.p.slice(-3))).padStart(5, '0'), cadastrado = it.existente && !it.existente.alterado;
       return `<div class="fo-conf${ok ? ' feito' : ''}">
-        <div class="fo-l1"><span class="fo-tag">Conferência</span>${cadastrado ? '<span class="pill p-ok">produto cadastrado: confira só o preço</span>' : ''}<label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
+        <div class="fo-l1"><span class="fo-tag">Conferência</span>${cadastrado ? '<span class="pill p-ok">produto cadastrado: confira só o preço</span>' : ''}<label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg}${it.tipo === 'CV' ? ` <small>(aberta ${it.c}×${it.l} + ${MOTOR.cv.refile} mm de refile${r.chapa.girada ? ', girada para enquadrar' : ''})</small>` : ''} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
           ${r.viab.length ? `<label class="fo-mini"><span>Máquina${e.imp[it.n] ? ' (sua escolha)' : ' (sistema)'}</span><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${r.imp && v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? ' · R$ ' + pmN(v.custo, 0) : ' (não cabe)'}</option>`).join('')}</select></label>
-          <span class="cl-txt">${r.col ? '› ' + esc(r.col.nome) : it.tipo === 'MN' && it.fech !== 'S/ F.' ? '› cola na impressora' : ''}</span>` : '<span class="cl-txt">só onduladeira</span>'}
+          <span class="cl-txt">${r.col ? '› ' + esc(r.col.nome) : it.tipo === 'MN' && it.fech !== 'S/ F.' ? '› cola na impressora' : ''}${r.cvm ? ' › ' + esc(r.cvm.nome) : ''}</span>` : `<span class="cl-txt">onduladeira${r.cvm ? ' › ' + esc(r.cvm.nome) : ''}</span>`}
           ${it.cores.length ? `<label class="fo-mini"><span>Tinta ${e.cob[it.n] ? '(alterada)' : '(padrão)'}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${op.cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></label>` : ''}
 ${exp}${chk}</div>
         <div class="fo-l2"><label class="fo-mini"><span>Markup base</span><select data-fo-mk="${it.n}">${['A','B','C'].map(m => `<option value="${m}"${mb === m ? ' selected' : ''}>${m} · ${n2(MOTOR.markups[m], 2)}%</option>`).join('')}</select></label>
@@ -4902,10 +4909,11 @@ const PM_BASE = {
     { id:'982', nome:'Impressora 3 Chinesa', tipo:'Impressora', ativa:true, uo:37.84, cxh:6000, acerto:30, colaNaMaq:false, depois:'Automática ou manual', compMax:2300, largMin:270, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
     { id:'1037', nome:'Impressora 6 Jumbo', tipo:'Impressora', ativa:true, uo:37.84, cxh:2000, acerto:60, colaNaMaq:false, depois:'Sempre manual', compMax:3100, largMin:600, esloteMax:1500, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
     { id:'3345', nome:'Coladeira automática', tipo:'Colagem', ativa:true, uo:27.69, cxh:5000, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'CV1', nome:'Corte e vinco (plana) · valores de exemplo', tipo:'Corte e vinco', ativa:true, uo:35, cxh:1500, acerto:45, colaNaMaq:false, depois:'—', compMax:1600, largMin:300, equipe:[['OPERADOR DE CORTE E VINCO',1],['AUXILIAR DE PRODUÇÃO',1]] },
     { id:'9875', nome:'Colagem manual (mesa)', tipo:'Colagem', ativa:true, uo:9.85, cxh:300, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE MÁQUINA',1],['AUXILIAR DE PRODUÇÃO',4]] },
   ],
   ond: { uo:256.14, mmin:110, equipe:[['AUXILIAR DE PRODUÇÃO',3],['FORMATEIRO DE ONDULADEIRA',1],['OPERADOR DE FORRADEIRA',1],['OPERADOR DE ONDA',2],['LIDER DE ONDULADEIRA',1]] },
-  chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
+  chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, cvRefile:30, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
   colas: { ondS:13, ondD:26, ondRs:0.5593, abaG:6.25, abaRs:9.8674, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
   emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.0347, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.2375, arqM:12, arqRs:0.0934, palMin:5, palUo:27.69, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
   margens: { A:{ adm:4.19, ind:12.71, com:5, lucro:10 }, B:{ adm:4.10, ind:9.28, com:4.19, lucro:8.38 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
@@ -4928,6 +4936,8 @@ function aplicarMotor(cfg){
   MOTOR.maquinas = imp.map(m => ({ id:m.id, nome:m.nome, cxh:m.cxh, acerto:m.acerto, rsH: m.uo + moHora(cfg, m.equipe), colaNaMaq:m.colaNaMaq, colaDepois: m.depois === 'Sempre manual' ? 'manual' : m.depois === '—' ? undefined : 'auto', compMax:m.compMax, largMin:m.largMin, esloteMax:m.esloteMax }));
   const col = cfg.maquinas.find(m => m.id === '3345'), man = cfg.maquinas.find(m => m.id === '9875');
   if (col) MOTOR.coladeira = { nome:col.nome, cxh:col.cxh, acerto:col.acerto, rsH: col.uo + moHora(cfg, col.equipe) };
+  const cvq = cfg.maquinas.find(m => m.tipo === 'Corte e vinco' && m.ativa); if (cvq) MOTOR.cv.maq = { id:cvq.id, nome:cvq.nome.replace(' · valores de exemplo', ''), cxh:cvq.cxh, acerto:cvq.acerto, rsH: cvq.uo + moHora(cfg, cvq.equipe), compMax:cvq.compMax, largMin:cvq.largMin };
+  MOTOR.cv.refile = cfg.chapa.cvRefile;
   if (man) MOTOR.manual = { nome:man.nome, cxh:man.cxh, acerto:man.acerto, rsH: man.uo + moHora(cfg, man.equipe) };
   MOTOR.ond = { rsMin: (cfg.ond.uo + moHora(cfg, cfg.ond.equipe)) / 60, metrosMin: cfg.ond.mmin };
   const p = (s) => (cfg.papeis.find(x => x[0] === s) || [0, 0, 0, 3.5])[3]; MOTOR.papelRsKg = (p('CR') + p('MSZ') + p('MC')) / 3 * 1.1;
@@ -4988,6 +4998,7 @@ function pmSecao(sec, box){
     case 'maquinas': return `<p class="pm-desc">Impressoras e colagem: custo da máquina por hora, velocidade, acerto, limites e equipe. O <b>custo total/h</b> soma a máquina e a equipe. ${fonte('limites e velocidade: Engenharia industrial · custo hora: Custos › Custo hora das máquinas')}</p>
       ${PM.maquinas.map((m, i) => `<section class="pm-maq${m.ativa ? '' : ' off'}"><div class="pm-mcab"><span class="mono">${m.id}</span><input class="pm-nome" data-pm-txt="maquinas.${i}.nome" value="${esc(m.nome)}"><span class="pill ${m.tipo === 'Impressora' ? 'p-info' : 'p-warn'}">${m.tipo}</span><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.ativa"${m.ativa ? ' checked' : ''}> ativa</label><span class="sa-sp"></span><span class="pm-tot">Custo total <b>R$ ${pmN(m.uo + moHora(PM, m.equipe))}/h</b></span></div>
         <div class="pm-grade pm-g6">${pmCampo('Máquina', `maquinas.${i}.uo`, m.uo, 'R$/h')}${pmCampo('Velocidade', `maquinas.${i}.cxh`, m.cxh, 'cx/h', 0)}${pmCampo('Acerto', `maquinas.${i}.acerto`, m.acerto, 'min', 0)}
+        ${m.tipo === 'Corte e vinco' ? `${pmCampo('Comp. máx. chapa', `maquinas.${i}.compMax`, m.compMax, 'mm', 0)}${pmCampo('Larg. mín. chapa', `maquinas.${i}.largMin`, m.largMin, 'mm', 0)}` : ''}
         ${m.tipo === 'Impressora' ? `${pmCampo('Comp. máx. chapa', `maquinas.${i}.compMax`, m.compMax, 'mm', 0)}${pmCampo('Larg. mín. chapa', `maquinas.${i}.largMin`, m.largMin, 'mm', 0)}${pmCampo('Eslote máx.', `maquinas.${i}.esloteMax`, m.esloteMax, 'mm', 0)}
         <label class="pm-c"><span>Cola</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.colaNaMaq"${m.colaNaMaq ? ' checked' : ''}> na própria máquina</label></div></label>
         <label class="pm-c"><span>Colagem depois</span><div><select data-pm-sel="maquinas.${i}.depois">${['—','Automática ou manual','Sempre manual'].map(o => `<option${m.depois === o ? ' selected' : ''}>${o}</option>`).join('')}</select></div></label>` : ''}</div>
@@ -5003,6 +5014,8 @@ function pmSecao(sec, box){
     case 'chapa': return `<p class="pm-desc">Como o motor monta a chapa e escolhe a bobina (caixa maleta).</p>
       <div class="pm-sub">Chapa</div><div class="pm-grade">${pmCampo('Comprimento: acréscimo onda simples', 'chapa.compS', PM.chapa.compS, 'mm', 0)}${pmCampo('Comprimento: acréscimo onda dupla', 'chapa.compD', PM.chapa.compD, 'mm', 0)}${pmCampo('Refile no comprimento', 'chapa.refComp', PM.chapa.refComp, 'mm', 0)}
       ${pmCampo('Largura: acréscimo onda simples', 'chapa.largS', PM.chapa.largS, 'mm', 0)}${pmCampo('Largura: acréscimo onda dupla', 'chapa.largD', PM.chapa.largD, 'mm', 0)}${pmCampo('Refile na largura (por bobina)', 'chapa.refLarg', PM.chapa.refLarg, 'mm', 0)}</div>
+      <div class="pm-sub">Corte e vinco</div><p class="cl-txt">O cliente informa C × L da caixa ABERTA (chapa inteira). Soma-se este refile em cada lado e o preço e o peso saem dessa área; o sistema enquadra na bobina (850 a 1.600 mm) girando a chapa se der menos perda.</p>
+      <div class="pm-grade">${pmCampo('Refile do corte e vinco (C e L)', 'chapa.cvRefile', PM.chapa.cvRefile, 'mm', 0)}</div>
       <div class="pm-sub">Bobina e ondulação</div><div class="pm-grade">${pmCampo('Bobina mínima', 'chapa.bobMin', PM.chapa.bobMin, 'mm', 0)}${pmCampo('Bobina máxima', 'chapa.bobMax', PM.chapa.bobMax, 'mm', 0)}${pmCampo('Passo entre bobinas', 'chapa.bobPasso', PM.chapa.bobPasso, 'mm', 0)}
       ${pmCampo('Máx. chapas por bobina', 'chapa.maxChapas', PM.chapa.maxChapas, '', 0)}${pmCampo('Fator miolo B', 'chapa.mioloB', PM.chapa.mioloB, '×')}${pmCampo('Fator miolo C', 'chapa.mioloC', PM.chapa.mioloC, '×')}</div>`;
     case 'emb': return `<p class="pm-desc">Amarração em pacotes e paletização.</p>

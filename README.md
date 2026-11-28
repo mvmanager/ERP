@@ -915,6 +915,20 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - No sistema de verdade: anexos e áudios no armazenamento separado e protegido, sem poder apagar;
   aviso de gravação/LGPD; futuramente o **link de aprovação** para o próprio cliente aprovar.
 
+### Corte e vinco: preço pela área aberta (explicado pelo usuário, 28/11)
+- Na solicitação, com tipo **Corte e vinco**, os campos viram **"C aberta"** e **"L aberta"**: o cliente
+  mede a caixa **aberta** (a chapa inteira) — a medida interna pode ser outra. A altura é opcional (só
+  para o desenho; sem ela o desenho mostra a chapa aberta).
+- O sistema **soma 30 mm de refile** no comprimento e na largura (parâmetro "Refile do corte e vinco",
+  Parâmetros do motor › Chapa e bobina) e calcula **peso e preço sobre essa área**, pela qualidade.
+- **Enquadramento na bobina** (850, 900, 950… até 1.600 mm, passo 50): testa a chapa nos dois sentidos
+  (gira se der menos perda) e quantas chapas cabem na largura da bobina.
+- Roteiro: onduladeira › (impressora, se tiver cor) › **máquina de corte e vinco**. A máquina entrou nos
+  Parâmetros com **valores de exemplo** (1.500 cx/h, acerto 45 min, limites 1.600 × 300 mm) até o
+  usuário passar os reais. Tinta no corte e vinco sobre a área aberta × cobertura.
+- Na Central aparece "chapa 390×490 (aberta 460×360 + 30 mm de refile, girada para enquadrar) · bobina
+  1500 (3 ch., quebra 2%) · onduladeira › Corte e vinco" — o corte e vinco agora tem preço automático.
+
 ### Regra de crédito (decisão do usuário, 28/11)
 - O **Crédito só barra o prospect** (primeiro pedido: análise de crédito obrigatória) ou o **cliente
   bloqueado manualmente** pela área de Crédito.
@@ -934,7 +948,7 @@ em pedido por Vendas — cada etapa ganha um campo de observação que aparece n
 `prototipo/ideias-pedido.html` (fotos 92–94): **A** documento formal (folha) · **B** tela com resumo ao
 lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), com os ajustes do usuário:
 - **Sem linha de ICMS**: o preço já tem o ICMS embutido; só **Total** e **Total com IPI** (IPI dos
-  Parâmetros; alíquota a confirmar: 15% × 5%).
+  Parâmetros; **confirmado: 15%**, vale também na tela de pedidos).
 - **Sem nº de revisão no pedido** (revisão é uso interno); aparece só "Orçamento ORC-…".
 - **Validade** = data do pedido + N meses (parâmetro da empresa, Parâmetros do motor › Gerais; hoje 3).
 - **Observações**: não vai a observação do representante; **um só campo de observação do orçamento**
