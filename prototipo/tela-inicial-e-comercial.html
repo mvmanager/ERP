@@ -734,9 +734,15 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-cheio .sa-ih .sa-ref{font-size:16px;min-height:36px;width:260px}
 .sa-cheio .sa-ih .sa-seg button{font-size:14px;padding:7px 12px}
 .sa-cheio .sa-campos{gap:14px}
-.sa-cheio .sa-lin{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 18px;align-items:end}
+.sa-cheio .sa-campos{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 16px;align-items:end;align-content:start}
+.sa-cheio .sa-lin{display:contents}
 .sa-cheio .sa-lin>.sa-c{width:auto!important;min-width:0}
-.sa-cheio .sa-lin>.sa-w4,.sa-cheio .sa-lin>.sa-w5,.sa-cheio .sa-lin>.sa-c:has(.sa-chips),.sa-cheio .sa-lin>.sa-c:has(.so-cores){grid-column:span 2}
+.sa-cheio .sa-c:has([data-so$=".qual"]),.sa-cheio .sa-c:has(.so-cores),.sa-cheio .sa-c:has([data-so-set*=".faces|"]),.sa-cheio .sa-c:has([data-so-set*=".impTipo|"]){grid-column:span 2}
+.sa-cheio .sa-c:has([data-so$=".obs"]){grid-column:span 3}
+.sa-cheio .sa-c:has(.sa-chips){grid-column:span 4}
+.sa-cheio .sa-lin .sa-seg{display:flex;width:100%}
+.sa-cheio .sa-lin .sa-seg button{flex:1 1 0;white-space:nowrap}
+.sa-cheio .sa-chips{flex-wrap:nowrap}
 .sa-cheio .sa-c>span,.sa-cheio .sa-lin .sa-c>span{font-size:13px}
 .sa-cheio .sa-onda{font-size:12.5px}
 .sa-cheio .sa-c input,.sa-cheio .sa-c select{font-size:17px;min-height:42px;padding:6px 10px}
@@ -758,7 +764,8 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .fo-exp{padding:2px 10px!important;font-size:12px!important;align-self:center}
 .fo-l2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end;padding:3px 0;border-top:1px dashed var(--line-2)}
-.fo-pct{width:64px;text-align:right;font-family:var(--f-mono)}
+.fo-pct{width:64px;text-align:center;font-family:var(--f-mono)}
+.fo-qtd{width:84px}
 .fo-mud input{border-color:var(--warn)!important;background:var(--warn-soft)!important}
 .fo-soma{font-size:11.5px;color:var(--muted);align-self:center}.fo-soma b{color:var(--ink)}
 .fo-enviar{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);box-shadow:0 -8px 18px -14px var(--shadow);font-size:12.5px}
@@ -790,7 +797,7 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-c>span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
 .sa-c>span i,.sa-sub i{font-style:normal;color:var(--bad)}
 .sa-c input,.sa-c select,.sa-bl textarea,.sa-ih .sa-ref,.sa-comps input,.sa-comps select{width:100%;min-width:0;padding:4px 7px;min-height:28px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px}
-.sa-c input.num,.sa-comps input.num{text-align:right;font-family:var(--f-mono)}
+.sa-c input.num,.sa-comps input.num{text-align:center;font-family:var(--f-mono)}
 .sa-c input:focus,.sa-c select:focus,.sa-bl textarea:focus,.sa-ref:focus{outline:2px solid var(--kraft-hi);outline-offset:-1px}
 .sa-rel{position:relative}
 .sa-rel em{position:absolute;right:7px;bottom:7px;font-size:10px;font-style:normal;color:var(--muted)}
@@ -4612,7 +4619,7 @@ const DADOS_SOL = {
 };
 const PASSOS_FILA = ['Cliente', 'Produto', 'Preço', 'Enviar'];
 const FILA_ESTADO = {};
-const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: -1, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, cob: {}, ajMk: {}, aberto: {}, pre: null });
+const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: -1, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, cob: {}, ajMk: {}, aberto: {}, qtd: {}, pre: null });
 function filaOrc(){ return SOLICITACOES.filter(s => s.tipo === 'Orçamento' && DADOS_SOL[s.p] && s.etapa <= 1); }
 function avisosSol(d){ let n = 0; d.itens.forEach(it => { const r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado }); n += (r.erros || []).length + (r.avisos || []).length; if (parseBR(it.alvo) && r.preco > parseBR(it.alvo)) n++; }); return n; }
 
@@ -4643,7 +4650,7 @@ TELAS.custosFila = (box) => {
       ${PRE.map(([k, r, ops]) => `<label class="fo-mini${pre[k] ? '' : ' fo-falta'}"><span>${r} *</span>${ops ? `<select data-fo-pre="${k}"><option value="">—</option>${ops.map(x => `<option${pre[k] === x ? ' selected' : ''}>${x}</option>`).join('')}</select>` : `<input data-fo-pre="${k}" value="${esc(pre[k])}">`}</label>`).join('')}
       <span class="cl-txt">${cliOk ? 'vira prospect em Vendas ao enviar' : ''}</span></div>`;
     /* Conferência embaixo de cada item */
-    const confItem = (i) => { const it = d.itens[i], op = o(it), r = calcMotor(it, op), ok = e.prodOk[it.n], aberto = e.aberto[it.n];
+    const confItem = (i) => { const it0 = d.itens[i], it = e.qtd[it0.n] ? { ...it0, qtd: e.qtd[it0.n] } : it0, op = o(it), r = calcMotor(it, op), ok = e.prodOk[it.n], aberto = e.aberto[it.n];
       const chk = `<label class="fo-ok${ok ? ' on' : ''}"><input type="checkbox" data-fo-itok="${it.n}"${ok ? ' checked' : ''}> Item conferido</label>`;
       const mb = e.markup[it.n] || 'A', mg = op.aj || MOTOR.margens[mb], ajustado = !!op.aj;
       if (ok && !aberto) { const pr = r.erros && r.erros.length && !r.chapa ? parseBR(e.ajuste[it.n]) : r.preco;
@@ -4654,7 +4661,7 @@ TELAS.custosFila = (box) => {
       const faixas = faixasDe(it), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
       const cod = 'PRD-' + String(5200 + it.n + (+s.p.slice(-3))).padStart(5, '0');
       return `<div class="fo-conf${ok ? ' feito' : ''}">
-        <div class="fo-l1"><span class="fo-tag">Conferência</span><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
+        <div class="fo-l1"><span class="fo-tag">Conferência</span><label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
           ${r.viab.length ? `<label class="fo-mini"><span>Máquina${e.imp[it.n] ? ' (sua escolha)' : ' (sistema)'}</span><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${r.imp && v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? ' · R$ ' + pmN(v.custo, 0) : ' (não cabe)'}</option>`).join('')}</select></label>
           <span class="cl-txt">${r.col ? '› ' + esc(r.col.nome) : it.tipo === 'MN' && it.fech !== 'S/ F.' ? '› cola na impressora' : ''}</span>` : '<span class="cl-txt">só onduladeira</span>'}
           ${it.cores.length ? `<label class="fo-mini"><span>Tinta ${e.cob[it.n] ? '(alterada)' : '(padrão)'}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${op.cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></label>` : ''}
@@ -4686,6 +4693,7 @@ ${exp}${chk}</div>
   box.addEventListener('change', (ev) => { const t = ev.target, s = box._sel && estadoFila(box._sel); if (!s) return;
     if (t.dataset.foPre) { s.pre[t.dataset.foPre] = t.value; if (t.tagName === 'SELECT') desenha(); return; }
     if (t.dataset.foManual) return;
+    if (t.dataset.foQtd) { const n = t.dataset.foQtd, v = parseBR(t.value), orig = DADOS_SOL[box._sel].itens.find(x => x.n === +n).qtd; s.qtd[n] = v > 0 && v !== orig ? v : null; s.prodOk[n] = false; return desenha(); }
     if (t.dataset.foItok) { s.prodOk[t.dataset.foItok] = t.checked; s.aberto[t.dataset.foItok] = false; return desenha(); }
     if (t.dataset.foCob) { s.cob[t.dataset.foCob] = t.value; s.prodOk[t.dataset.foCob] = false; return desenha(); }
     if (t.dataset.foImp) { s.imp[t.dataset.foImp] = t.value; s.prodOk[t.dataset.foImp] = false; return desenha(); }
@@ -4705,7 +4713,7 @@ ${exp}${chk}</div>
       if (d0.itens.some(it => !s.prodOk[it.n])) f0.push('itens a conferir');
       d0.itens.forEach(it => { const r0 = calcMotor(it, {}); if (r0.erros && r0.erros.length && !r0.chapa && !parseBR(s.ajuste[it.n])) f0.push(`preço manual do item ${it.n}`); });
       if (f0.length) { desenha(); return toast('Falta: ' + f0.join(', ')); }
-      const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = d.itens[0], op = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], cob: +s.cob[it.n] || cobPadrao(it) }, r = calcMotor(it, op);
+      const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = s.qtd[d.itens[0].n] ? { ...d.itens[0], qtd: s.qtd[d.itens[0].n] } : d.itens[0], op = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], cob: +s.cob[it.n] || cobPadrao(it) }, r = calcMotor(it, op);
       so.faixas = r.erros && r.erros.length ? [[it.qtd, parseBR(s.ajuste[it.n])]] : faixasDe(it).map(qq => [qq, Math.round(calcMotor(it, { ...op, qtd: qq }).preco * 100) / 100]);
       d.itens.forEach(x => { if (x.cores && x.cores.length && x.impTipo !== 'Chapado' && x.tipo === 'MN') APREND_TINTA.casosMes.push({ c: +x.c, cob: +s.cob[x.n] || cobPadrao(x) }); });
       so.etapa = 2; so.resp = 'Representante'; so.visto = false; so.email = so.email || d.email; if (!d.cliId) { so.novo = false; so.cli = d.nome; }

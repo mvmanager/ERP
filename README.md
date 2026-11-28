@@ -841,7 +841,11 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   aberta, chapa como placa); botões **"▾ Mostrar item" / "▴ Ocultar item"** no item conferido; botão
   **"⤢ Ver item"** em todo item (formulário, Central e consulta): abre o item na tela inteira, com desenho
   grande e vistas (3D, Frente, Lado, De cima); fecha no "✕ Fechar" ou Esc. No "Ver item" campos, letras,
-  botões e a conferência ficam **maiores** (aproveita o espaço da tela).
+  botões e a conferência ficam **maiores** (aproveita o espaço da tela). Grade organizada em 6 colunas (medidas e
+  quantidade · qualidade / fechamento · cores · obs. / faces · impressão · clichê · faca / concorrente ·
+  alvo · também cotar). **Números centralizados** nos campos.
+- **Quantidade editável na Central:** "Qtde a orçar" na conferência de cada item (quando o representante
+  pede uma quantidade que não atendemos); fica marcado "rep. pediu X" e o preço/faixas recalculam.
 - **Mesmo layout em todas as etapas (pedido do usuário):** a solicitação enviada aparece **no mesmo layout
   da Solicitação de orçamento (Ideia A), só leitura**, com o desenho da caixa: na Central de orçamentos é
   o passo **0 · Solicitação** (abre por ele, botão "Começar a conferência"); no Portal, em Minhas
