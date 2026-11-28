@@ -924,6 +924,16 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - Comercial › Crédito: "Análise de crédito" (prospects antes do 1º pedido, revisões de limite,
   bloquear/desbloquear) e "Liberação de pedidos" só com prospects e bloqueados.
 
+### Pedido: formato (pedido do usuário, 28/11 — 3 modelos para aprovar)
+O pedido tem layout próprio (diferente do de Vendas): **dados cadastrais do cliente** (razão, CNPJ, IE,
+endereço, cobrança), **local e endereço de entrega**, **comprador**, **representante**, **validade**
+(**parâmetro da empresa**, hoje **3 meses**: da data de geração do pedido até 3 meses depois — em
+Parâmetros do motor › Gerais), **itens com total por item**, **total dos itens**, **total da nota com
+impostos** e **observações de cada etapa** (solicitação do representante, orçamento da Central, conversão
+em pedido por Vendas — cada etapa ganha um campo de observação que aparece no pedido). Modelos em
+`prototipo/ideias-pedido.html` (fotos 92–94): **A** documento formal (folha) · **B** tela com resumo ao
+lado · **C** compacto em faixas. Aguardando a escolha.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os

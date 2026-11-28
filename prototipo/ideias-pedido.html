@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideias do pedido</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--paper:#f3ece1;--surface:#fffaf2;--surface-2:#f8f0e4;--ink:#2a1f16;--muted:#7a6652;--line:#dccbb2;--line-2:#cdb898;--kraft:#a8692e;--kraft-deep:#6b4120;--kraft-soft:#f0dbbd;--info:#3d5f7c;--info-soft:#dfe8ef;--ok:#3d7a4c;--ok-soft:#dcebdc;--warn:#a96d12;--warn-soft:#f5e3bf;--bad:#b0432f;--f-d:"Archivo","Segoe UI",Arial,sans-serif;--f-b:"Inter","Segoe UI",Arial,sans-serif;--f-m:"IBM Plex Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c1712;--surface:#262019;--surface-2:#2e261e;--ink:#f1e6d6;--muted:#b9a58c;--line:#43382c;--line-2:#54463a;--kraft:#d39a5c;--kraft-deep:#f0c48f;--kraft-soft:#3e2f20;--info-soft:#22313d;--ok-soft:#1f3324;--warn-soft:#3d2f17}}
+:root[data-theme="dark"]{--paper:#1c1712;--surface:#262019;--surface-2:#2e261e;--ink:#f1e6d6;--muted:#b9a58c;--line:#43382c;--line-2:#54463a;--kraft:#d39a5c;--kraft-deep:#f0c48f;--kraft-soft:#3e2f20;--info-soft:#22313d;--ok-soft:#1f3324;--warn-soft:#3d2f17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:12.5px;line-height:1.4}
+.ideia{max-width:1360px;margin:0 auto 26px;padding:16px}
+.rot{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.rot b{font-family:var(--f-d);font-size:20px;font-weight:800;font-stretch:110%}
+.rot span{color:var(--muted)}
+.tela{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(80,50,20,.35)}
+.mono{font-family:var(--f-m)}
+.num{text-align:right;font-family:var(--f-m)}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:10.5px;font-weight:700}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-info{background:var(--info-soft);color:var(--info)}
+h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-deep)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px}.kv span{color:var(--muted)}.kv b{font-weight:600}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+td{padding:4px 6px;border-bottom:1px solid var(--line)}
+th.num,td.num{text-align:right}
+.tot td{border:0;padding:2px 6px}
+.tot .grande td{font-size:14px;font-weight:800;border-top:2px solid var(--ink);padding-top:5px}
+.obs{display:grid;gap:4px}
+.obs div{padding:4px 8px;border-left:3px solid var(--kraft);background:var(--surface-2);border-radius:0 6px 6px 0}
+.obs i{font-style:normal;font-size:10px;font-weight:700;color:var(--kraft-deep);text-transform:uppercase;letter-spacing:.04em;margin-right:6px}
+.btn{border:0;border-radius:8px;padding:6px 14px;background:linear-gradient(var(--kraft),var(--kraft-deep));color:#fff;font-weight:700;font-size:12.5px}
+.btn2{border:1px solid var(--line-2);border-radius:8px;padding:5px 11px;background:var(--surface);font-weight:600;font-size:12px;color:var(--ink)}
+.val{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:99px;background:var(--warn-soft);font-weight:600}
+/* A — documento formal */
+.a-folha{padding:18px 22px;display:grid;gap:12px}
+.a-cab{display:grid;grid-template-columns:1.2fr 2fr 1.3fr;gap:12px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.a-emp{font-weight:800;font-size:12px;line-height:1.25}
+.a-tit{text-align:center;font-family:var(--f-d);font-weight:800;font-size:22px;letter-spacing:.04em}
+.a-num{display:grid;gap:2px;font-size:12px}.a-num b{font-family:var(--f-m)}
+.a-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.a-box{border:1px solid var(--line-2);border-radius:6px;padding:7px 10px}
+.a-rod{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+.a-ass{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:10px;text-align:center;color:var(--muted);font-size:11px}
+.a-ass div{border-top:1px solid var(--ink);padding-top:3px}
+/* B — tela com resumo lateral */
+.b-cab{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap}
+.b-cab b.t{font-family:var(--f-d);font-size:16px;font-weight:800}
+.b-cab .sp{flex:1}
+.b-etapas{display:flex;margin:8px 14px 0}
+.b-etapas div{flex:1;border-top:3px solid var(--line);padding:3px 4px;font-size:11px;color:var(--muted)}
+.b-etapas .ok{border-color:var(--ok);color:var(--ink)}.b-etapas .at{border-color:var(--kraft);color:var(--ink);font-weight:700}
+.b-wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px}
+.b-corpo{padding:10px 14px;display:grid;gap:8px}
+.b-g{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.cx{border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.b-lado{border-left:1px solid var(--line);background:var(--surface-2);padding:12px;display:grid;gap:10px;align-content:start}
+.b-lado .tot{width:100%}
+/* C — compacto: cabeçalho em faixas + itens em linhas largas */
+.c-faixa{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px 14px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.c-faixa.top{background:var(--kraft-soft);grid-template-columns:auto 1fr auto auto auto;align-items:center}
+.c-faixa .k{display:grid}.c-faixa .k span{font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase}.c-faixa .k b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-it{display:grid;grid-template-columns:30px 1.7fr 1fr .7fr .8fr .9fr 1.2fr;gap:8px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line)}
+.c-it.h{font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--surface-2)}
+.c-ent{display:flex;gap:4px;flex-wrap:wrap}.c-ent span{font-size:11px;padding:1px 6px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line)}
+.c-pe{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;padding:10px 14px;align-items:start}
+@media (max-width:900px){.a-cab,.a-g3,.a-rod,.b-wrap,.b-g,.c-faixa,.c-pe{grid-template-columns:1fr}.c-it{grid-template-columns:1fr 1fr}.b-lado{border:0}}
+</style></head><body>
+
+<!-- ═════════ MODELO A ═════════ -->
+<section class="ideia" id="A">
+  <div class="rot"><b>Modelo A · Documento formal (folha do pedido)</b><span>parece o papel do pedido: cabeçalho da empresa, quadros de cadastro, tabela de itens, totais e observações por etapa; bom para imprimir e mandar em PDF</span></div>
+  <div class="tela"><div class="a-folha">
+    <div class="a-cab">
+      <div class="a-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA<br><span class="muted" style="font-weight:500">CNPJ 00.000.000/0001-00</span></div>
+      <div class="a-tit">PEDIDO DE VENDA</div>
+      <div class="a-num"><div>Nº <b>4531</b></div><div>Emitido <b>28/11/2026</b></div><div>Orçamento <b>ORC-2026-0912 · Rev. 0</b></div><div><span class="val">Validade até 28/02/2027 <small>(3 meses)</small></span></div></div>
+    </div>
+    <div class="a-g3">
+      <div class="a-box"><h4>Cliente</h4><div class="kv"><span>Razão</span><b>Embalagens Horizonte Ltda</b><span>CNPJ</span><b class="mono">12.345.678/0001-90</b><span>IE</span><b class="mono">244.512.880.114</b><span>Endereço</span><b>Rua das Indústrias, 450 · Galpão 2</b><span></span><b>Distrito Industrial · Campinas/SP · 13010-000</b><span>Cobrança</span><b>Financeiro matriz</b></div></div>
+      <div class="a-box"><h4>Entrega</h4><div class="kv"><span>Local</span><b>Fábrica Campinas</b><span>Endereço</span><b>Rua das Indústrias, 450 · Campinas/SP</b><span>Frete</span><b>CIF · 12 km</b><span>Transport.</span><b>Transportes Rápido Sul</b><span>Embalagem</span><b>Paletizado</b></div></div>
+      <div class="a-box"><h4>Comprador · Representante · Condições</h4><div class="kv"><span>Comprador</span><b>Renata Lopes</b><span>E-mail</span><b>renata@horizonte.exemplo</b><span>Telefone</span><b>(19) 3232-1000</b><span>Representante</span><b>Matheus · matheus@salute.exemplo</b><span>Prazo pgto.</span><b>28-42-56 DD</b><span>OC do cliente</span><b class="mono">OC-88120</b></div></div>
+    </div>
+    <table><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total do item</th><th>Entregas</th></tr></thead><tbody>
+      <tr><td>1</td><td class="mono">PRD-05313</td><td>CX MALETA 1CR70BC COLA 2 CORES</td><td>400×300×250</td><td class="num">5.000</td><td class="num">R$ 3,78</td><td class="num"><b>R$ 18.900,00</b></td><td>15/12 · 5.000</td></tr>
+      <tr><td>2</td><td class="mono">CH-0210</td><td>Chapa divisória 1CR40B</td><td>380×280</td><td class="num">20.000</td><td class="num">R$ 0,60</td><td class="num"><b>R$ 12.000,00</b></td><td>15/12 · 10.000 · 05/01 · 10.000</td></tr>
+    </tbody></table>
+    <div class="a-rod">
+      <div><h4>Observações</h4><div class="obs"><div><i>Solicitação (rep.)</i>Cliente pede paletes de 1,20 m e filme stretch.</div><div><i>Orçamento (Central)</i>Preço com margem B por volume anual.</div><div><i>Pedido (Vendas)</i>Entregar pela doca 3, das 7h às 15h.</div></div></div>
+      <table class="tot"><tr><td>Total dos itens</td><td class="num">R$ 30.900,00</td></tr><tr><td class="muted">ICMS 18% (incluso no preço)</td><td class="num muted">R$ 5.562,00</td></tr><tr><td>IPI 15%</td><td class="num">R$ 4.635,00</td></tr><tr class="grande"><td>Total da nota com impostos</td><td class="num">R$ 35.535,00</td></tr></table>
+    </div>
+    <div class="a-ass"><div>Representante · Matheus</div><div>Vendas · conferido por Carla</div></div>
+  </div></div>
+</section>
+
+<!-- ═════════ MODELO B ═════════ -->
+<section class="ideia" id="B">
+  <div class="rot"><b>Modelo B · Tela com resumo ao lado</b><span>dados do cadastro em quadros, itens no meio e, à direita, sempre visíveis: totais, validade (quantos dias faltam), etapa do pedido e observações</span></div>
+  <div class="tela">
+    <div class="b-cab"><b class="t">Pedido 4531</b><span class="muted">de ORC-2026-0912 · Rev. 0 · emitido 28/11/2026</span><span class="pill p-ok">Cliente ativo · segue para o PCP</span><span class="sp"></span><button class="btn2">PDF</button><button class="btn2">Alterar pedido</button></div>
+    <div class="b-etapas"><div class="ok">✓ Lançado</div><div class="at">● PCP</div><div>Produção</div><div>Expedição</div><div>Faturado</div><div>Entregue</div></div>
+    <div class="b-wrap">
+      <div class="b-corpo">
+        <div class="b-g">
+          <div class="cx"><h4>Cliente</h4><div class="kv"><span>Razão</span><b>Embalagens Horizonte Ltda</b><span>CNPJ · IE</span><b class="mono">12.345.678/0001-90 · 244.512.880.114</b><span>Endereço</span><b>Rua das Indústrias, 450 · Distrito Industrial</b><span></span><b>Campinas/SP · 13010-000</b></div></div>
+          <div class="cx"><h4>Entrega</h4><div class="kv"><span>Local</span><b>Fábrica Campinas</b><span>Endereço</span><b>Rua das Indústrias, 450</b><span>Frete</span><b>CIF · Transp. Rápido Sul</b></div></div>
+          <div class="cx"><h4>Comprador e representante</h4><div class="kv"><span>Comprador</span><b>Renata Lopes</b><span>Contato</span><b>(19) 3232-1000 · renata@…</b><span>Rep.</span><b>Matheus</b><span>OC</span><b class="mono">OC-88120</b></div></div>
+        </div>
+        <table><thead><tr><th>#</th><th>Produto</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total do item</th><th>Entregas</th><th>Situação</th></tr></thead><tbody>
+          <tr><td>1</td><td><b>PRD-05313</b> · CX MALETA 400×300×250 1CR70BC</td><td class="num">5.000</td><td class="num">R$ 3,78</td><td class="num"><b>R$ 18.900,00</b></td><td>15/12 · 5.000</td><td><span class="pill p-info">PCP</span></td></tr>
+          <tr><td>2</td><td><b>CH-0210</b> · Chapa divisória 380×280</td><td class="num">20.000</td><td class="num">R$ 0,60</td><td class="num"><b>R$ 12.000,00</b></td><td>15/12 · 10.000<br>05/01 · 10.000</td><td><span class="pill p-info">PCP</span></td></tr>
+        </tbody></table>
+      </div>
+      <aside class="b-lado">
+        <div><h4>Validade</h4><span class="val">até 28/02/2027 · faltam 92 dias</span><div class="muted" style="font-size:11px;margin-top:3px">3 meses (Parâmetros › Gerais)</div></div>
+        <div><h4>Condições</h4><div class="kv"><span>Prazo</span><b>28-42-56 DD</b><span>Embalagem</span><b>Paletizado</b></div></div>
+        <div><h4>Totais</h4><table class="tot"><tr><td>Itens</td><td class="num">R$ 30.900,00</td></tr><tr><td class="muted">ICMS 18% incl.</td><td class="num muted">R$ 5.562,00</td></tr><tr><td>IPI 15%</td><td class="num">R$ 4.635,00</td></tr><tr class="grande"><td>Nota c/ impostos</td><td class="num">R$ 35.535,00</td></tr></table></div>
+        <div><h4>Observações</h4><div class="obs"><div><i>Solicitação</i>Paletes de 1,20 m.</div><div><i>Orçamento</i>Margem B por volume anual.</div><div><i>Pedido</i>Doca 3, 7h–15h.</div></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ MODELO C ═════════ -->
+<section class="ideia" id="C">
+  <div class="rot"><b>Modelo C · Compacto em faixas</b><span>tudo em linhas corridas, máximo de informação por tela: faixa do pedido, faixa do cadastro, itens em linhas largas com as entregas, e totais + observações no fim</span></div>
+  <div class="tela">
+    <div class="c-faixa top"><b style="font-family:var(--f-d);font-size:16px">Pedido 4531</b><span class="muted">ORC-2026-0912 · Rev. 0 · OC-88120</span><span>Emitido <b>28/11/2026</b></span><span class="val">Válido até 28/02/2027</span><span class="pill p-info">PCP</span></div>
+    <div class="c-faixa">
+      <div class="k" style="grid-column:span 2"><span>Cliente</span><b>Embalagens Horizonte Ltda</b></div><div class="k"><span>CNPJ</span><b class="mono">12.345.678/0001-90</b></div><div class="k"><span>IE</span><b class="mono">244.512.880.114</b></div><div class="k" style="grid-column:span 2"><span>Endereço</span><b>Rua das Indústrias, 450 · Campinas/SP · 13010-000</b></div>
+      <div class="k" style="grid-column:span 2"><span>Local de entrega</span><b>Fábrica Campinas · Rua das Indústrias, 450</b></div><div class="k"><span>Frete</span><b>CIF · 12 km</b></div><div class="k"><span>Prazo pgto.</span><b>28-42-56 DD</b></div><div class="k"><span>Comprador</span><b>Renata Lopes · (19) 3232-1000</b></div><div class="k"><span>Representante</span><b>Matheus</b></div>
+    </div>
+    <div class="c-it h"><span>#</span><span>Produto</span><span>Medidas · qualidade</span><span class="num">Qtde</span><span class="num">Preço un.</span><span class="num">Total do item</span><span>Entregas</span></div>
+    <div class="c-it"><span>1</span><span><b>PRD-05313</b> CX MALETA 2 cores</span><span>400×300×250 · 1CR70BC</span><span class="num">5.000</span><span class="num">R$ 3,78</span><span class="num"><b>R$ 18.900,00</b></span><span class="c-ent"><span>15/12 · 5.000</span></span></div>
+    <div class="c-it"><span>2</span><span><b>CH-0210</b> Chapa divisória</span><span>380×280 · 1CR40B</span><span class="num">20.000</span><span class="num">R$ 0,60</span><span class="num"><b>R$ 12.000,00</b></span><span class="c-ent"><span>15/12 · 10.000</span><span>05/01 · 10.000</span></span></div>
+    <div class="c-pe">
+      <div><h4>Observações</h4><div class="obs"><div><i>Solicitação (rep.)</i>Cliente pede paletes de 1,20 m e filme stretch.</div><div><i>Orçamento (Central)</i>Preço com margem B por volume anual.</div><div><i>Pedido (Vendas)</i>Entregar pela doca 3, das 7h às 15h.</div></div></div>
+      <table class="tot"><tr><td>Total dos itens</td><td class="num">R$ 30.900,00</td></tr><tr><td class="muted">ICMS 18% (incluso)</td><td class="num muted">R$ 5.562,00</td></tr><tr><td>IPI 15%</td><td class="num">R$ 4.635,00</td></tr><tr class="grande"><td>Total da nota c/ impostos</td><td class="num">R$ 35.535,00</td></tr></table>
+    </div>
+  </div>
+</section>
+</body></html>
