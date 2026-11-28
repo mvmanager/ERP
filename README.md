@@ -867,6 +867,24 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   papelão por m² × área + máquina de corte e vinco + faca diluída. Aguardando: área em m² ou
   medidas da chapa? Quantas máquinas de corte e vinco (plana/rotativa)?
 
+### Orçamento de produtos já cadastrados e revisões (decidido e desenhado em 28/11)
+- **Produtos que o cliente já compra:** na Carteira (ficha do cliente) a lista "Produtos que compra" tem
+  caixinhas, último preço, última compra e quantidade de costume → **"Gerar solicitação com os
+  selecionados"**: a solicitação abre com o cliente e os itens vindos do cadastro (medidas, qualidade,
+  cores, clichê "já existe"…); o representante só ajusta a quantidade/condições. Também dá para escolher
+  na lista do botão "Buscar produto do cliente" de cada item. Item marcado **"✓ produto cadastrado"**;
+  se mexer na especificação vira **"alterado · vira produto novo"**. Na Central: **"produto cadastrado:
+  confira só o preço"** e **último preço pago × novo (%)**. Pode misturar itens cadastrados e novos.
+- **Revisões de orçamento em aberto:** em Minhas solicitações, o orçamento com preço tem **"Pedir
+  alteração"** → abre o mesmo layout preenchido com a faixa **"Revisão N do ORC-…"**, **motivo
+  obrigatório** (cliente pediu desconto · mudou medida/especificação · mudou quantidade · mudou prazo ·
+  mudou frete/entrega · concorrente ofereceu menos · incluir/retirar item · outro), contador de
+  alterações e **campos alterados destacados**. A revisão vai para a Central marcada "Rev. N · motivo";
+  lá aparece o painel **antes → depois** e o aviso "só condição comercial mudou" ou "o produto mudou".
+  Ao aprovar: **Rev. N passa a valer e a anterior fica "substituída"** (o orçamento anterior vale até
+  a revisão ser aprovada). O representante vê a linha do tempo das revisões. Os motivos alimentam um
+  futuro relatório de "por que ganhamos/perdemos".
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -909,6 +927,10 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (preço pronto) | Portal › Minhas solicitações | preço unitário por quantidade (sem custo/margem) |
 | Portal › "Cliente aceitou" | Vendas › Orçamentos | aprovar e converter em pedido |
 | Portal › Solicitar orçamento | Vendas › Central de orçamentos | todos os dados (cliente, itens, prazo, entrega, alvo; impressão normal/chapado — a % de cobertura é a responsável que define) — sem redigitar |
+| Engenharia de produto › Produtos do cliente + Pedidos (última compra) | Portal › Carteira / Solicitar orçamento | produtos cadastrados, último preço, última compra, qtde de costume |
+| Portal › Pedir alteração (revisão) | Vendas › Central de orçamentos | revisão N com motivo e antes → depois |
+| Central (revisão aprovada) | Portal › Minhas solicitações + Follow-up | nova revisão vigente; anterior substituída; follow-up recomeça |
+| Motivos de revisão | Gerencial › Relatórios (futuro) | por que ganhamos/perdemos |
 | Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |

@@ -22,6 +22,8 @@ próximo passo, com estas palavras (pode adaptar levemente):
 > orçamentos** (Comercial › Vendas, tela única: uma pessoa confere cliente, máquina, tinta e preço dentro
 > da própria solicitação e envia) → aviso ao representante → follow-up. Por trás, **Parâmetros do motor
 > de preço** (Controladoria › Custos), com o limite da tinta aprendido sozinho todo mês.
+> Também: **orçamento de produtos já cadastrados** (Carteira → marcar produtos → gerar solicitação) e
+> **revisões** de orçamento em aberto (Pedir alteração → motivo → Central vê antes → depois → nova revisão vigente).
 > Pendências com o usuário: **preço de corte e vinco pela área** (cliente passa área em m² ou medidas
 > da chapa aberta? quantas máquinas de corte e vinco?), aprovação dos Parâmetros, prints do CRM Salute
 > de **clichê e amostra**. Depois: tela de Orçamentos (negociar → pedido), Operações, Follow-up, Consultas.
