@@ -781,6 +781,18 @@ textarea.falta{border-color:var(--bad)!important}
 .ps-revs span{padding:1px 8px;border-radius:99px;background:var(--surface-2)}
 .ps-revs .vig{background:var(--ok-soft)}.ps-revs .pend{background:var(--warn-soft)}.ps-revs .sub{color:var(--muted);text-decoration:line-through}
 .pc-sel{width:16px;height:16px}
+.fo-enviar .ps-ac-l{flex:0 0 auto;display:flex;gap:10px;align-items:center}
+.fo-enviar .ps-ac-l .fo-ok{margin-left:0;flex:0 0 auto!important;width:auto!important;display:inline-flex}
+.fo-enviar .ps-ac-l{flex:0 0 auto!important;width:auto!important}
+.fo-enviar>span:first-child{flex:1 1 300px;min-width:0}
+.fo-enviar{flex-wrap:wrap}
+.fo-conf.repr{background:var(--bad-soft);border-top-color:var(--bad)}
+.fo-tag.ruim{color:var(--bad)}
+.ps-dec{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
+.ps-dec button{border:0;background:var(--surface);padding:5px 12px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.ps-dec button+button{border-left:1px solid var(--line-2)}
+.ps-dec button[data-ac-dec$="|ap"][aria-pressed="true"]{background:var(--ok);color:#fff}
+.ps-dec button[data-ac-dec$="|rp"][aria-pressed="true"]{background:var(--bad);color:#fff}
 .ps-topo{border:1px solid var(--line-2);border-top:2px solid var(--kraft);border-radius:8px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:-2px}
 .ps-item .fo-faixas td,.ps-item .fo-faixas th{min-width:90px}
 .ps-bar{display:grid!important;gap:6px;justify-content:stretch!important}
@@ -4122,7 +4134,9 @@ const REP_LOGADO = 'Matheus';
 const SOLICITACOES = [
   { p:'SO-2026-0121', tipo:'Orçamento', cli:'Serra Azul', prod:'CX EMB 12KG, BANDEJA 30', data:'27/11', etapa:0, resp:'Central de orçamentos', rep:'Sandro Lima' },
   { p:'SO-2026-0118', tipo:'Orçamento', cli:'Doces Bela Vista', novo:true, prod:'CX DOCES 2KG, CHAPA DIVISÓRIA', data:'26/11', etapa:1, resp:'Central de orçamentos' },
-  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'Caixa congelados 8 kg (nova)', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'renata@horizonte.exemplo', orc:'ORC-2026-0912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'PRD-05313', desc:'CX MALETA 400×300×250 1CR70BC COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] } ],
+  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'CX CONG 8KG, CX-1042, CH-0210', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'renata@horizonte.exemplo', orc:'ORC-2026-0912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'PRD-05313', desc:'CX MALETA 400×300×250 1CR70BC COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
+      { n:2, ref:'CX-1042 · Caixa congelados 5 kg', cod:'CX-1042', desc:'Caixa congelados 5 kg', qtd:10000, pesoUn:0.62, faixas:[ [5000, 2.91], [10000, 2.80], [20000, 2.72] ] },
+      { n:3, ref:'CH-0210 · Chapa divisória', cod:'CH-0210', desc:'Chapa divisória', qtd:12000, pesoUn:0.11, faixas:[ [5000, 0.64], [12000, 0.62], [20000, 0.60] ] } ],
     faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
   { p:'SO-2026-0109', tipo:'Amostra', cli:'Horizonte', prod:'Caixa congelados 8 kg', data:'18/11', etapa:1, resp:'Engenharia de produto' },
   { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509' },
@@ -4720,7 +4734,9 @@ const DADOS_SOL = {
     itens:[ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'1CR40C', fech:'COLA', cores:['Vermelho'], faces:'2', impTipo:'Normal', cliche:'Novo', faca:'Não precisa', tipo:'MN', preco:'1,95', alvo:'1,62', obs:'Caixa para 12 potes de doce de 150 g.' },
             { n:2, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'BFS', fech:'S/ F.', cores:[], tipo:'CH', preco:'', alvo:'', obs:'' } ] },
   'SO-2026-0112': { rep:'Matheus', recebida:'20/11 10:40', cliId:1, tipo:'Cliente', nome:'Embalagens Horizonte Ltda', cidade:'Campinas', uf:'SP', comprador:'Renata Lopes', email:'renata@horizonte.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true,
-    itens:[ { n:1, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'1CR70BC', fech:'COLA', cores:['Azul','Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' } ] },
+    itens:[ { n:1, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'1CR70BC', fech:'COLA', cores:['Azul','Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
+            { n:2, ref:'CX-1042 · Caixa congelados 5 kg', qtd:10000, c:400, l:300, a:200, qual:'1CR70BC', fech:'COLA', cores:['Azul'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
+            { n:3, ref:'CH-0210 · Chapa divisória', qtd:12000, c:380, l:280, a:0, qual:'1CR40B', fech:'S/ F.', cores:[], cliche:'Não precisa', faca:'Não precisa', tipo:'CH', preco:'', alvo:'', obs:'' } ] },
   'SO-2026-0121': { rep:'Sandro Lima', recebida:'27/11 17:05', cliId:2, tipo:'Cliente', nome:'Frigorífico Serra Azul S.A.', cidade:'Araraquara', uf:'SP', comprador:'Marcos Teixeira', email:'compras@serraazul.exemplo', segmento:'Proteínas (abates e processados)', prazo:'30-60 DD', usarEnd:true, dist:'190', paletizado:true,
     itens:[ { n:1, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'1CR80BC', fech:'COLA', cores:['Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'9,60', alvo:'9,40', obs:'Câmara fria.' },
             { n:2, ref:'BANDEJA 30', qtd:4000, c:300, l:200, a:60, qual:'1CR40B', fech:'S/ F.', cores:[], tipo:'CV', preco:'', alvo:'', obs:'Faca nova.' } ] },
@@ -5092,10 +5108,12 @@ function eventosAceite(box){
     if (t.matches('[data-ac-oc]')) ac.oc = t.value; });
   box.addEventListener('change', (e) => { const t = e.target, ac = box._ac;
     if (ac && t.matches('[data-ac-ver]')) { ac.ver[t.dataset.acVer] = t.checked; return red(); }
-    if (ac && t.matches('[data-ac-qtd]')) { ac.qtd[t.dataset.acQtd] = +t.value; ac.ver[t.dataset.acQtd] = false; return red(); }
+    if (ac && t.matches('[data-ac-qtd]')) { ac.qtd[t.dataset.acQtd] = +t.value; return red(); }
+    if (ac && t.matches('[data-ac-mot]')) { ac.mot[t.dataset.acMot] = t.value; return; }
     if (ac && t.matches('[data-ac-anexo]')) { ac.anexos = ac.anexos.concat([...t.files].map(f => f.name)); return red(); } });
   box.addEventListener('click', async (e) => { const q = (x) => e.target.closest(x), so = s(); if (!so) return;
-    if (q('[data-ps-aceito]')) { box._rc = null; box._ac = { p: so.p, num:'', numOk:false, ver:{}, qtd:{}, anexos:[], oc:'' }; return red(); }
+    if (q('[data-ps-aceito]')) { box._rc = null; box._ac = { p: so.p, num:'', numOk:false, dec:{}, mot:{}, qtd:{}, anexos:[], oc:'' }; return red(); }
+    const dc = q('[data-ac-dec]'); if (dc && box._ac) { const [n, v] = dc.dataset.acDec.split('|'); box._ac.dec[n] = v; return red(); }
     if (q('[data-ps-recusou]')) { box._ac = null; box._rc = so.p; return red(); }
     if (q('[data-ac-cancelar]') || q('[data-rc-cancelar]')) { box._ac = null; box._rc = null; return red(); }
     if (q('[data-ac-gravar]')) { const ac = box._ac;
@@ -5108,10 +5126,11 @@ function eventosAceite(box){
       return; }
     if (q('[data-ac-confirmar]')) { const ac = box._ac, its = itensOrcDe(so), falta = [];
       if (!numeroConfere(so, ac.num)) falta.push('nº do orçamento');
-      if (its.some(it => !ac.ver[it.n])) falta.push('marcar "verificado" em todos os itens');
+      if (its.some(it => !ac.dec[it.n])) falta.push('aprovar ou reprovar todos os itens');
+      else if (!its.some(it => ac.dec[it.n] === 'ap')) falta.push('nenhum item aprovado: se o cliente não quer nada, use "Cliente recusou"');
       if (!ac.anexos.length) falta.push('anexar a confirmação do cliente');
       if (falta.length) { const f = box.querySelector('[data-ac-falta]'); if (f) f.textContent = 'Falta: ' + falta.join(' · '); return toast('Falta: ' + falta.join(', ')); }
-      so.aceite = { data:'28/11', itens: its.map(it => { const k = ac.qtd[it.n] ?? Math.max(0, it.faixas.findIndex(f => f[0] === it.qtd)), [qq, vv] = it.faixas[k] || it.faixas[0]; return { n: it.n, ref: it.ref, cod: it.cod, desc: it.desc, qtd: qq, preco: vv }; }),
+      so.aceite = { data:'28/11', reprovados: its.filter(it => ac.dec[it.n] === 'rp').map(it => ({ n: it.n, ref: it.ref, motivo: ac.mot[it.n] || '' })), itens: its.filter(it => ac.dec[it.n] === 'ap').map(it => { const k = ac.qtd[it.n] ?? Math.max(0, it.faixas.findIndex(f => f[0] === it.qtd)), [qq, vv] = it.faixas[k] || it.faixas[0]; return { n: it.n, ref: it.ref, cod: it.cod, desc: it.desc, qtd: qq, preco: vv }; }),
         oc: ac.oc, anexos: ac.anexos, audioUrl: ac.audioUrl || null, rev: so.rev || 0 };
       so.etapa = 3; so.resp = 'Vendas › Pedidos'; box._ac = null; red(); document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
       return toast('Aceite registrado: Vendas recebeu para converter em pedido'); }
@@ -5138,20 +5157,25 @@ function psItemHTML(s, d, i, box){
     <tr><td>Preço un.</td>${it.faixas.map(([q, v], k) => `<td class="${(ace ? q === ace.qtd : ac ? k === sel : q === it.qtd) ? 'ped' : ''}"><b>${brl(v)}</b></td>`).join('')}</tr>
     <tr><td>Total</td>${it.faixas.map(([q, v], k) => `<td class="${(ace ? q === ace.qtd : ac ? k === sel : q === it.qtd) ? 'ped' : ''}">${brl(q * v)}</td>`).join('')}</tr></table>`;
   let extra = '';
-  if (ace) extra = `<span class="fo-tag ok">✓ Aceito: ${un(ace.qtd)} un. × ${brl(ace.preco)} = ${brl(ace.qtd * ace.preco)}</span>`;
-  else if (ac) extra = `<label class="fo-mini"><span>Quantidade aceita</span><select data-ac-qtd="${it.n}">${it.faixas.map(([fq, fv], k) => `<option value="${k}"${k === sel ? ' selected' : ''}>${un(fq)} un. · ${brl(fv)}</option>`).join('')}</select></label><label class="fo-ok${ac.ver[it.n] ? ' on' : ''}"><input type="checkbox" data-ac-ver="${it.n}"${ac.ver[it.n] ? ' checked' : ''}> Verificado</label>`;
-  return `<div class="fo-conf ps-item${ace || (ac && ac.ver[it.n]) ? ' feito' : ''}"><div class="fo-l1"><span class="fo-tag">Preço</span>${it.cod && it.cod !== '—' ? `<span class="mono">${esc(it.cod)}</span>` : ''}${extra}</div>${tab}</div>`;
+  const repr = s.aceite && (s.aceite.reprovados || []).find(x => x.n === it.n), dec = ac ? ac.dec[it.n] : null;
+  if (ace) extra = `<span class="fo-tag ok">✓ Aprovado pelo cliente: ${un(ace.qtd)} un. × ${brl(ace.preco)} = ${brl(ace.qtd * ace.preco)}</span>`;
+  else if (repr) extra = `<span class="fo-tag ruim">✗ Reprovado pelo cliente${repr.motivo ? ' · ' + esc(repr.motivo) : ''}: fica fora do pedido</span>`;
+  else if (ac) extra = `<span class="ps-dec"><button type="button" data-ac-dec="${it.n}|ap" aria-pressed="${dec === 'ap'}">✓ Aprovado</button><button type="button" data-ac-dec="${it.n}|rp" aria-pressed="${dec === 'rp'}">✗ Reprovado</button></span>
+    ${dec === 'ap' ? `<label class="fo-mini"><span>Quantidade aceita</span><select data-ac-qtd="${it.n}">${it.faixas.map(([fq, fv], k) => `<option value="${k}"${k === sel ? ' selected' : ''}>${un(fq)} un. · ${brl(fv)}</option>`).join('')}</select></label>` : ''}
+    ${dec === 'rp' ? `<label class="fo-mini"><span>Motivo (opcional)</span><select data-ac-mot="${it.n}"><option value="">—</option>${MOTIVOS_RECUSA.map(m => `<option${ac.mot[it.n] === m ? ' selected' : ''}>${m}</option>`).join('')}</select></label>` : ''}
+    ${!dec ? '<span class="so-erro">aprove ou reprove este item</span>' : ''}`;
+  return `<div class="fo-conf ps-item${ace || dec === 'ap' ? ' feito' : repr || dec === 'rp' ? ' repr' : ''}"><div class="fo-l1"><span class="fo-tag">Preço</span>${it.cod && it.cod !== '—' ? `<span class="mono">${esc(it.cod)}</span>` : ''}${extra}</div>${tab}</div>`;
 }
 function psAcoesHTML(s, box){
   const ac = box._ac && box._ac.p === s.p ? box._ac : null, rc = box._rc === s.p;
   if (s.pedido) return `<div class="fo-enviar"><span>✓ Virou o pedido <b>${s.pedido}</b>. Acompanhe em Meus pedidos.</span></div>`;
-  if (s.aceite) return `<div class="fo-enviar ps-bar"><span>✓ <b>Aceite registrado</b> ${s.aceite.data}${s.aceite.oc ? ' · OC ' + esc(s.aceite.oc) : ''} · ${s.aceite.anexos.map(a => `📎 ${esc(a)}`).join(' ')}${s.aceite.audioUrl ? ' · 🎙 <audio controls src="' + s.aceite.audioUrl + '"></audio>' : ''} · está com Vendas › Pedidos › Orçamentos aprovados</span><button class="btn2" type="button" data-ps-desfazer>Desfazer aceite</button></div>`;
+  if (s.aceite) return `<div class="fo-enviar ps-bar"><span>✓ <b>Aceite registrado</b> ${s.aceite.data} · ${s.aceite.itens.length} item(ns) aprovado(s)${(s.aceite.reprovados || []).length ? ` · ${s.aceite.reprovados.length} reprovado(s)` : ''}${s.aceite.oc ? ' · OC ' + esc(s.aceite.oc) : ''} · ${s.aceite.anexos.map(a => `📎 ${esc(a)}`).join(' ')}${s.aceite.audioUrl ? ' · 🎙 <audio controls src="' + s.aceite.audioUrl + '"></audio>' : ''} · está com Vendas › Pedidos › Orçamentos aprovados</span><button class="btn2" type="button" data-ps-desfazer>Desfazer aceite</button></div>`;
   if (s.recusa) return `<div class="fo-enviar ps-bar"><span>✗ <b>Cliente recusou</b> ${s.recusa.data} · motivo: <b>${esc(s.recusa.motivo)}</b>${s.recusa.obs ? ' · ' + esc(s.recusa.obs) : ''}</span><button class="btn2" type="button" data-ps-reabrir>Reabrir</button></div>`;
   if (ac) return `<div class="fo-enviar ps-bar ps-acbar"><div class="ps-ac-l"><b>Confirmar aceite</b><label class="fo-mini${ac.numOk ? '' : ' fo-falta'}"><span>Digite o nº do orçamento *</span><input data-ac-num value="${esc(ac.num || '')}" placeholder="ex.: ${esc(s.orc)}" autocomplete="off"></label><span class="ps-ac-ok">${ac.num ? (ac.numOk ? '✓ confere' : '✗ não confere') : ''}</span>
       <label class="fo-mini"><span>Nº da OC (se tiver)</span><input data-ac-oc value="${esc(ac.oc || '')}"></label>
       <label class="btn2 ps-file${ac.anexos.length ? '' : ' fo-falta-b'}">📎 Confirmação do cliente *<input type="file" multiple data-ac-anexo hidden accept=".pdf,.png,.jpg,.jpeg,.eml,.msg,.txt,image/*,audio/*"></label>${ac.anexos.map(a => `<span class="pd-ent">📎 ${esc(a)}</span>`).join('')}
       ${ac.gravando ? '<button class="btn2 rec" type="button" data-ac-gravar>■ Parar</button><span class="rec-dot">gravando…</span>' : `<button class="btn2" type="button" data-ac-gravar title="Recado de voz para a equipe interna (opcional)">🎙 ${ac.audioUrl ? 'Gravar de novo' : 'Recado de voz (opcional)'}</button>`}${ac.audioUrl ? `<audio controls src="${ac.audioUrl}"></audio>` : ''}</div>
-    <div class="ps-ac-l"><span class="so-erro" data-ac-falta>Marque "Verificado" em cada item, acima.</span><span><button class="btn2" type="button" data-ac-cancelar>Cancelar</button> <button class="go" type="button" data-ac-confirmar>Confirmar aceite</button></span></div></div>`;
+    <div class="ps-ac-l"><span class="so-erro" data-ac-falta>Em cada item acima: ✓ Aprovado (com a quantidade) ou ✗ Reprovado.</span><span><button class="btn2" type="button" data-ac-cancelar>Cancelar</button> <button class="go" type="button" data-ac-confirmar>Confirmar aceite</button></span></div></div>`;
   if (rc) return `<div class="fo-enviar ps-bar"><div class="ps-ac-l"><b>Cliente recusou</b><label class="fo-mini fo-falta"><span>Motivo *</span><select data-rc-mot><option value="">Escolha…</option>${MOTIVOS_RECUSA.map(m => `<option>${m}</option>`).join('')}</select></label><label class="fo-mini" style="flex:1"><span>Observação</span><input data-rc-obs placeholder="Ex.: concorrente fez R$ 9,20"></label></div><span><button class="btn2" type="button" data-rc-cancelar>Cancelar</button> <button class="go" type="button" data-rc-confirmar>Confirmar recusa</button></span></div>`;
   return `<div class="fo-enviar ps-bar"><div class="ps-ac-l"><button class="go" type="button" data-ps-aceito${s.revPend ? ' disabled title="Aguarde a revisão em análise"' : ''}>Cliente aceitou</button><button class="btn2" type="button" data-ps-recusou>Cliente recusou</button><button class="btn2" type="button" data-ps-alt>Pedir alteração</button></div>
     <div class="ps-ac-l"><span class="cl-txt">PDF ao comprador:</span><input class="ps-mail" data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar PDF</button><button class="mini" type="button" data-ps-ver>Ver PDF</button>${s.pdfEnviado ? `<span class="cl-txt">✓ enviado para ${esc(s.pdfEnviado)}</span>` : ''}</div></div>`;
@@ -5173,30 +5197,31 @@ TELAS.vendasAprovados = (box) => {
   const desenha = () => {
     if (!box._sel) { const l = lista();
       box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> orçamentos aceitos pelo cliente esperando virar pedido · confira a confirmação do cliente e converta</span></div>
-      <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Orçamento</th><th>Cliente</th><th>Representante</th><th class="num">Itens</th><th class="num">Valor</th><th>Aceite</th><th>Confirmação do cliente</th><th>Alertas</th><th></th></tr></thead><tbody>
+      <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Orçamento</th><th>Cliente</th><th>Representante</th><th class="num">Itens aprovados</th><th class="num">Valor</th><th>Aceite</th><th>Confirmação do cliente</th><th>Alertas</th><th></th></tr></thead><tbody>
       ${l.map(s => { const d = DADOS_SOL[s.p] || {}, tot = s.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0), al = alertasAprov(s);
-        return `<tr data-ap="${s.p}"><td class="mono">${esc(s.orc)} · Rev. ${s.aceite.rev}</td><td><b>${esc(d.nome || s.cli)}</b></td><td>${esc(d.rep || s.rep || REP_LOGADO)}</td><td class="num">${s.aceite.itens.length}</td><td class="num">${brl(tot)}</td><td>${s.aceite.data}${s.aceite.oc ? ' · OC ' + esc(s.aceite.oc) : ''}</td>
+        return `<tr data-ap="${s.p}"><td class="mono">${esc(s.orc)} · Rev. ${s.aceite.rev}</td><td><b>${esc(d.nome || s.cli)}</b></td><td>${esc(d.rep || s.rep || REP_LOGADO)}</td><td class="num">${s.aceite.itens.length} de ${(DADOS_SOL[s.p] || {}).itens ? DADOS_SOL[s.p].itens.length : s.aceite.itens.length}</td><td class="num">${brl(tot)}</td><td>${s.aceite.data}${s.aceite.oc ? ' · OC ' + esc(s.aceite.oc) : ''}</td>
           <td>📎 ${s.aceite.anexos.length}${s.aceite.audioUrl ? ' · 🎙 recado' : ''}</td><td>${al.length ? al.map(([t]) => `<span class="pill p-${t === 'bad' ? 'bad' : t === 'warn' ? 'warn' : 'info'}">!</span>`).join(' ') : '<span class="pill p-ok">ok</span>'}</td><td><button class="mini" type="button">Converter</button></td></tr>`; }).join('') || '<tr><td colspan="9" class="cl-txt">Nenhum orçamento aceito esperando.</td></tr>'}</tbody></table></div>`;
       return; }
     const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, al = alertasAprov(so), ac = so.aceite, tot = ac.itens.reduce((x, i) => x + i.qtd * i.preco, 0);
     box._ent = box._ent || {};
     const topo = `<div class="fo-conf ps-topo"><span class="fo-tag">Confirmação do cliente</span>${ac.oc ? `<span>OC <b>${esc(ac.oc)}</b></span>` : '<span class="cl-txt">sem OC</span>'}${ac.anexos.map(a => `<button type="button" class="pd-ent" data-ap-anx>📎 ${esc(a)}</button>`).join('')}${ac.audioUrl ? `<span>🎙 recado: <audio controls src="${ac.audioUrl}"></audio></span>` : ''}<span class="cl-txt">aceite ${ac.data} · confira antes de converter</span></div>`
       + al.map(([t, txt]) => `<div class="fo-conf ${t === 'bad' ? 'fo-revp' : ''}"><span class="fo-av">${IAVISO} ${esc(txt)}</span></div>`).join('');
-    const itemPed = (i) => { const ai = ac.itens.find(x => x.n === d.itens[i].n); if (!ai) return '<div class="fo-conf"><span class="cl-txt">Item não aceito pelo cliente: fica fora do pedido.</span></div>';
-      return `<div class="fo-conf feito"><div class="fo-l1"><span class="fo-tag ok">Pedido</span><span class="mono">${esc(ai.cod || '—')}</span><span>${un(ai.qtd)} un. × ${brl(ai.preco)} = <b>${brl(ai.qtd * ai.preco)}</b></span><label class="fo-mini"><span>1ª entrega</span><input class="ap-data" data-ap-ent="${ai.n}" value="${esc(box._ent[ai.n] || '15/12/2026')}"></label></div></div>`; };
+    const itemPed = (i) => { const ai = ac.itens.find(x => x.n === d.itens[i].n); if (!ai) { const rp = (ac.reprovados || []).find(x => x.n === d.itens[i].n); return `<div class="fo-conf repr"><span class="fo-tag ruim">✗ Reprovado pelo cliente${rp && rp.motivo ? ' · ' + esc(rp.motivo) : ''}</span><span class="cl-txt">não entra no pedido</span></div>`; }
+      return `<div class="fo-conf feito"><div class="fo-l1"><span class="fo-tag ok">✓ Aprovado → pedido</span><span class="mono">${esc(ai.cod || '—')}</span><span>${un(ai.qtd)} un. × ${brl(ai.preco)} = <b>${brl(ai.qtd * ai.preco)}</b></span><label class="fo-mini"><span>1ª entrega</span><input class="ap-data" data-ap-ent="${ai.n}" value="${esc(box._ent[ai.n] || '15/12/2026')}"></label></div></div>`; };
     box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-ap-volta>‹ Lista</button><div class="cl-nome"><b>${esc(so.orc)} · Rev. ${ac.rev} → novo pedido</b><small>${esc(d.nome || so.cli)} · rep. ${esc(d.rep || REP_LOGADO)} · aceite ${ac.data}</small></div>
       <span class="cl-acoes"><button class="btn2" type="button" data-ap-devolver>Devolver ao representante</button></span></div>
       <div class="pd-corpo">${verSolicitacaoHTML(d, so.orc, { aposTopo: topo, aposItem: itemPed })}
-      <div class="fo-enviar"><span>Pedido: <b>${esc(c ? nomeExib(c) : d.nome)}</b> · OC ${esc(ac.oc || '—')} · entrega ${esc(c ? (c.entregas[0] || {}).nome : d.entrega || '')} · ${esc(d.prazo || '')} · ${esc(d.frete || 'CIF')} · total <b>${brl(tot)}</b> (sem IPI)</span><button class="go" type="button" data-ap-gerar${c ? '' : ' disabled'}>Gerar pedido</button></div></div></div>`;
+      <div class="fo-enviar"><span>Pedido: <b>${esc(c ? nomeExib(c) : d.nome)}</b> · OC ${esc(ac.oc || '—')} · entrega ${esc(c ? (c.entregas[0] || {}).nome : d.entrega || '')} · ${esc(d.prazo || '')} · ${esc(d.frete || 'CIF')} · <b>${ac.itens.length} de ${d.itens.length}</b> itens aprovados · total <b>${brl(tot)}</b> (sem IPI)</span><span class="ps-ac-l"><label class="fo-ok${box._verif ? ' on' : ''}"><input type="checkbox" data-ap-verif${box._verif ? ' checked' : ''}> Informações verificadas</label><button class="go" type="button" data-ap-gerar${c && box._verif ? '' : ' disabled'}>Gerar pedido com os itens aprovados</button></span></div></div></div>`;
   };
   box._redesenha = desenha;
   box.addEventListener('input', (e) => { if (e.target.dataset.apEnt) box._ent[e.target.dataset.apEnt] = e.target.value; });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
-    const r = q('[data-ap]'); if (r) { box._sel = r.dataset.ap; box._ent = {}; return desenha(); }
+    const r = q('[data-ap]'); if (r) { box._sel = r.dataset.ap; box._ent = {}; box._verif = false; return desenha(); }
     if (q('[data-ap-volta]')) { box._sel = null; return desenha(); }
     if (q('[data-ap-anx]')) return toast('Abriria o arquivo da confirmação do cliente');
     if (q('[data-ap-devolver]')) return toast('Abriria a conversa com o representante (ex.: confirmação ilegível ou quantidade diferente da OC)');
-    if (q('[data-ap-gerar]')) { const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = cliDe(d.cliId); if (!c) return;
+    if (e.target.matches('[data-ap-verif]')) { box._verif = e.target.checked; return desenha(); }
+    if (q('[data-ap-gerar]')) { if (!box._verif) return toast('Marque "Informações verificadas"'); const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = cliDe(d.cliId); if (!c) return;
       const prods = PRODUTOS_CLI[c.id] || (PRODUTOS_CLI[c.id] = []);
       so.aceite.itens.forEach(i => { if (!prods.find(p => p.cod === i.cod)) { const it = (d.itens || []).find(x => x.n === i.n) || {}, q2 = QD[it.qual] || { onda:'C' };
         prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: it.tipo === 'CH' ? 'chapa' : 'caixa', faixas:[{ min: i.qtd, preco: i.preco }] }); } });

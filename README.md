@@ -901,6 +901,12 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   itens, quantidade e preço aceitos); ajusta só a data de entrega → **"Gerar pedido"**: entra em
   Vendas › Pedidos (segue para o Crédito), o produto novo entra no cadastro do cliente, o
   representante vê "Virou pedido N". Quem converte é sempre alguém de Vendas.
+- **Aprovação parcial por item (pedido do usuário):** no aceite, cada item é marcado **✓ Aprovado** (com a
+  quantidade aceita) ou **✗ Reprovado** (motivo opcional) — ex.: cliente pediu 10 itens e aprovou 3.
+  Obrigatório decidir todos; pelo menos um aprovado (se nenhum, é "Cliente recusou"). Em **Orçamentos
+  aprovados**, Vendas vê cada item como "✓ Aprovado → pedido" ou "✗ Reprovado pelo cliente · não entra
+  no pedido", a confirmação do cliente no topo e "X de Y itens aprovados"; marca **"Informações
+  verificadas"** e clica **"Gerar pedido com os itens aprovados"**: o pedido nasce **só com os aprovados**.
 - **Mesmo layout do começo ao fim (pedido do usuário):** o orçamento com preço (Minhas solicitações), o
   aceite e a conversão em pedido (Orçamentos aprovados) usam **a mesma ficha da solicitação**; muda só a
   faixa de cada etapa: Central → "Conferência"; representante → "Orçamento" (revisões, follow-up) e
