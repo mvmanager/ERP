@@ -15,15 +15,13 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    (link antigo: https://claude.ai/artifact/KrHFXtBn5s9YtySNMPGRM1 — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
-**Onde paramos (28/11/2026):** o usuário pediu **3 modelos do pedido** (A documento formal · B tela com
-resumo ao lado · C compacto em faixas — `prototipo/ideias-pedido.html`, fotos 92–94) e **ainda não
-escolheu**. Sugestão dada: B na tela + A no PDF/impressão.
+**Onde paramos (28/11/2026):** o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
+no protótipo (Vendas › Pedidos; fotos 96): sem linha de ICMS (preço já com ICMS), Total + Total com IPI,
+sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observação única do orçamento com
+**sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95).
 
 **Perguntas esperando resposta do usuário:**
-1. Qual **modelo do pedido** (A, B, C ou B na tela + A no PDF)? Depois de escolher: construir o pedido no
-   protótipo com **validade como parâmetro da empresa** (Parâmetros do motor › Gerais, hoje 3 meses,
-   contando da data em que o pedido é gerado) e **campo de observação em cada etapa** (solicitação do
-   representante, Central de orçamentos, conversão em pedido por Vendas) aparecendo no pedido.
+1. O usuário precisa **ver e aprovar o pedido no Modelo A** já montado (e a busca de orçamentos).
 2. **IPI**: os modelos usaram 15% (Parâmetros do motor); a tela de pedidos atual usa 5%. Qual vale?
 3. **Corte e vinco pela área**: o cliente passa a **área em m²** ou as **medidas da chapa aberta**? Quantas
    máquinas de corte e vinco (plana/rotativa), velocidade e custo hora?

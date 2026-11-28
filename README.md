@@ -932,7 +932,16 @@ Parâmetros do motor › Gerais), **itens com total por item**, **total dos iten
 impostos** e **observações de cada etapa** (solicitação do representante, orçamento da Central, conversão
 em pedido por Vendas — cada etapa ganha um campo de observação que aparece no pedido). Modelos em
 `prototipo/ideias-pedido.html` (fotos 92–94): **A** documento formal (folha) · **B** tela com resumo ao
-lado · **C** compacto em faixas. Aguardando a escolha.
+lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), com os ajustes do usuário:
+- **Sem linha de ICMS**: o preço já tem o ICMS embutido; só **Total** e **Total com IPI** (IPI dos
+  Parâmetros; alíquota a confirmar: 15% × 5%).
+- **Sem nº de revisão no pedido** (revisão é uso interno); aparece só "Orçamento ORC-…".
+- **Validade** = data do pedido + N meses (parâmetro da empresa, Parâmetros do motor › Gerais; hoje 3).
+- **Observações**: não vai a observação do representante; **um só campo de observação do orçamento**
+  (Central e Vendas/compras escrevem nele), **cada linha com a sigla de quem escreveu** (ex.: CAR, MAT).
+- Já no protótipo: Vendas › Pedidos (abrir um pedido) e logo após "Gerar pedido".
+- **Buscar orçamento** (Vendas › Orçamentos): pelo nº (ex.: 0912) ou cliente → mostra **todas as
+  revisões**, qual está **ativa** e qual foi substituída, e a situação (em aberto, aceito, virou pedido).
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na

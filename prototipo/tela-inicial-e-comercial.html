@@ -787,6 +787,32 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-enviar>span:first-child{flex:1 1 300px;min-width:0}
 .fo-enviar{flex-wrap:wrap}
 .pd-cr-info{margin:4px 0 0;font-size:12px}
+/* pedido · modelo A */
+.pa-folha{border:1px solid var(--line-2);border-radius:10px;background:var(--surface);padding:14px 18px;display:grid;gap:10px}
+.pa-cab{display:grid;grid-template-columns:1.2fr 2fr 1.3fr;gap:12px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.pa-emp{font-weight:800;font-size:12px;line-height:1.25}
+.pa-tit{text-align:center;font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:.04em}
+.pa-num{display:grid;gap:1px;font-size:12px}.pa-num b{font-family:var(--f-mono)}
+.pa-val{display:inline-flex;gap:5px;align-items:center;padding:2px 10px;border-radius:99px;background:var(--warn-soft);font-weight:600}
+.pa-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pa-box{border:1px solid var(--line-2);border-radius:6px;padding:6px 10px;font-size:12.5px}
+.pa-box h4,.pa-rod h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--kraft-deep)}
+.pa-kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px}.pa-kv span{color:var(--muted)}.pa-kv b{font-weight:600}
+.pa-tab{width:100%;border-collapse:collapse;font-size:12.5px}
+.pa-tab th{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line-2)}
+.pa-tab td{padding:4px 6px;border-bottom:1px solid var(--line)}
+.pa-tab .num{text-align:right;font-family:var(--f-mono)}
+.pa-rod{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:start}
+.pa-obs{display:grid;gap:3px}
+.pa-obs div,.pa-obs1{padding:3px 8px;border-left:3px solid var(--kraft);background:var(--surface-2);border-radius:0 6px 6px 0;font-size:12.5px}
+.pa-obs i,.pa-obs1 i{font-style:normal;font-family:var(--f-mono);font-weight:700;color:var(--kraft-deep);margin-right:8px}
+.pa-tot{width:100%;border-collapse:collapse;font-size:13px}.pa-tot td{padding:2px 6px}.pa-tot .num{text-align:right;font-family:var(--f-mono)}
+.pa-tot .grande td{font-size:15px;font-weight:800;border-top:2px solid var(--ink);padding-top:5px}
+.pa-ass{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:6px;text-align:center;color:var(--muted);font-size:11px}
+.pa-ass div{border-top:1px solid var(--ink);padding-top:3px}
+.fo-obsorc{border:1px solid var(--line-2);border-radius:8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:end;margin:6px 0}
+.ob-lista{display:grid;gap:8px;padding:8px 12px}
+@media (max-width:900px){.pa-cab,.pa-g3,.pa-rod{grid-template-columns:1fr}}
 .fo-conf.repr{background:var(--bad-soft);border-top-color:var(--bad)}
 .fo-tag.ruim{color:var(--bad)}
 .ps-dec{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
@@ -2965,7 +2991,7 @@ const TOPICOS = {
        Custos (Controladoria) cuida dos Parâmetros do motor. */
     { nome:'Orçamentos', itens:[
       { ic:'importar', t:'Central de orçamentos', d:'Solicitações dos representantes: conferir cliente, máquina e preço montados pelo sistema e enviar', tela:'custosFila' },
-      { ic:'etiqueta', t:'Orçamentos', d:'Orçamentos enviados: consultar, negociar, imprimir, aprovar e converter em pedido' },
+      { ic:'lupa', t:'Buscar orçamento', d:'Pelo nº do orçamento ou cliente: todas as revisões, qual está ativa', tela:'vendasOrcBusca' },
     ]},
     /* Operações: o antigo "Eventos" (ações que a gente executa). Sem Digitação, Revisão,
        Cancelamento e "Marcar como transformados" de programa, nem Convênios produto × prospect.
@@ -3815,7 +3841,7 @@ const PEDIDOS = [
   { n:'4521', cli:1, data:'21/11/2026', oc:'OC-77812', etapa:3, rep:'Matheus', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-1042', qtd:15000, preco:2.85, ents:[ { data:'05/12/2026', qtd:10000 }, { data:'19/12/2026', qtd:5000 } ] }, { cod:'CH-0210', qtd:12000, preco:0.61, ents:[ { data:'05/12/2026', qtd:12000 } ] } ],
     hist:[ ['21/11 09:12','Pedido lançado','Matheus'], ['21/11 10:40','Crédito liberado','Crédito'], ['22/11 08:05','Programado na onduladeira (OF 9921)','PCP'], ['26/11 14:20','Em produção','Produção'] ] },
-  { n:'4509', cli:2, data:'18/11/2026', oc:'PC 3310', etapa:2, rep:'Matheus', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'Câmara fria: entregar em paletes filmados.',
+  { n:'4509', cli:2, data:'18/11/2026', oc:'PC 3310', orc:'ORC-2026-0897', obsLista:[ { sigla:'CAR', txt:'Preço com margem B por volume anual.' }, { sigla:'MAT', txt:'Câmara fria: entregar em paletes filmados.' } ], etapa:2, rep:'Matheus', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'Câmara fria: entregar em paletes filmados.',
     itens:[ { cod:'CX-2201', qtd:5000, preco:4.71, ents:[ { data:'02/12/2026', qtd:5000 } ] }, { cod:'CX-2205', qtd:1500, preco:2.34, ents:[ { data:'02/12/2026', qtd:1500 } ] } ],
     hist:[ ['18/11 15:30','Pedido lançado','Matheus'], ['19/11 09:00','Crédito liberado pela gerência (limite em 95%)','Crédito'] ] },
   { n:'4488', cli:1, data:'12/11/2026', oc:'OC-77640', etapa:5, rep:'Matheus', entrega:'CD Sumaré', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
@@ -3904,12 +3930,7 @@ function abrirPedido(box){
     ${p.bloqueio ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Bloqueado:</b> ${esc(p.bloqueio)}</span></div>` : ''}
     ${c.advert.vendas ? `<div class="cl-aviso">${IAVISO}<span><b>Aviso do cliente:</b> ${esc(c.advert.vendas)}</span></div>` : ''}
     <div class="pd-corpo">
-      <section class="cl-bloco"><h4>Cliente e entrega</h4><div class="pd-info">
-        <span><small>Cliente</small>${esc(nomeExib(c))}</span><span><small>Local de entrega</small>${esc(p.entrega)}</span>
-        <span><small>Cobrança</small>${esc(p.cobranca)}</span><span><small>Representante</small>${esc(p.rep)}</span>
-        <span><small>Prazo de pagamento</small>${esc(p.prazo)}</span><span><small>Frete</small>${p.frete} · ${esc(p.transp)}</span></div></section>
-      <section class="cl-bloco"><h4>Itens</h4>${itensHTML(p.cli, p.itens, false)}${totaisHTML(p.cli, p.itens)}</section>
-      ${p.obs ? `<section class="cl-bloco"><h4>Observações</h4><p class="cl-txt">${esc(p.obs)}</p></section>` : ''}
+      ${pedidoDocHTML(p)}
       <section class="cl-bloco"><h4>Andamento</h4><ul class="cl-tempo">${p.hist.map(h => `<li><span class="mono">${h[0]}</span><div>${esc(h[1])}<small>${esc(h[2])}</small></div></li>`).join('')}</ul></section>
     </div></div>`;
 }
@@ -4144,7 +4165,7 @@ const SOLICITACOES = [
       { n:3, ref:'CH-0210 · Chapa divisória', cod:'CH-0210', desc:'Chapa divisória', qtd:12000, pesoUn:0.11, faixas:[ [5000, 0.64], [12000, 0.62], [20000, 0.60] ] } ],
     faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
   { p:'SO-2026-0109', tipo:'Amostra', cli:'Horizonte', prod:'Caixa congelados 8 kg', data:'18/11', etapa:1, resp:'Engenharia de produto' },
-  { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509' },
+  { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509', orc:'ORC-2026-0897', rev:2, revs:[ { n:0, data:'05/11', motivo:'Orçamento original' }, { n:1, data:'08/11', motivo:'Cliente pediu desconto' }, { n:2, data:'12/11', motivo:'Mudou quantidade' } ] },
   { p:'SO-2026-0090', tipo:'Clichê', cli:'Serra Azul', prod:'Nova arte: logo 2027', data:'29/10', etapa:3, resp:'Engenharia de produto' },
 ];
 const ETAPAS_SOL = { 'Orçamento':['Enviada','Em análise','Preço pronto','Aprovada','Virou pedido'], 'Amostra':['Enviada','Em análise','Em produção','Enviada ao cliente'], 'Clichê':['Enviada','Arte em análise','Aprovação do cliente','Pronto'], 'Desenvolvimento':['Enviada','Em análise','Projeto pronto','Concluído'] };
@@ -4815,6 +4836,7 @@ ${exp}${chk}</div>
       <span class="pill ${cliOk ? 'p-ok' : 'p-warn'}">Cliente ${cliOk ? '✓' : 'pendente'}</span><span class="pill ${itensOk === d.itens.length ? 'p-ok' : 'p-warn'}">Itens ${itensOk}/${d.itens.length}</span>
       <span class="cl-acoes"><button class="btn2" type="button" data-fo-devolver>Devolver com pergunta</button></span></div>
       <div class="pd-corpo">${verSolicitacaoHTML(d, s.p, { aposTopo: painelRev + topo, aposItem: confItem, mudou: dif.map(x => x.chave), recolher: (i) => e.prodOk[d.itens[i].n] && !e.aberto[d.itens[i].n] })}
+      <div class="fo-conf fo-obsorc"><span class="fo-tag">Obs. do orçamento</span>${(s.obsLista || []).map(o => `<span class="pa-obs1"><i>${esc(o.sigla)}</i>${esc(o.txt)}</span>`).join('')}<label class="fo-mini" style="flex:1"><span>Nova observação (vai para o pedido) · sigla <b>${SIGLA_USUARIO}</b></span><input data-fo-obs placeholder="Ex.: preço com margem B por volume anual"></label><button class="btn2" type="button" data-fo-obsadd>Adicionar</button></div>
       <div class="fo-enviar"><span>${falta.length ? `<b class="so-erro">Falta:</b> ${falta.join(' · ')}` : `Tudo conferido. O representante <b>${esc(d.rep)}</b> recebe o aviso no sino e por e-mail, com o PDF (só preço). Entra no follow-up (5 dias).`}</span><button class="go" type="button" data-fo-enviar>Aprovar e enviar orçamento</button></div></div></div>`;
   };
   box._redesenha = desenha; box.dataset.poLista = '';
@@ -4837,6 +4859,7 @@ ${exp}${chk}</div>
     const s = box._sel && estadoFila(box._sel); if (!s) return;
     const ex = q('[data-fo-exp]'); if (ex) { s.aberto[ex.dataset.foExp] = !s.aberto[ex.dataset.foExp]; return desenha(); }
     const ar = q('[data-fo-ajreset]'); if (ar) { s.ajMk[ar.dataset.foAjreset] = null; return desenha(); }
+    if (q('[data-fo-obsadd]')) { const i = box.querySelector('[data-fo-obs]'), so = SOLICITACOES.find(x => x.p === box._sel); if (!i.value.trim()) return; so.obsLista = (so.obsLista || []).concat({ sigla: SIGLA_USUARIO, txt: i.value.trim() }); return desenha(); }
     if (q('[data-fo-devolver]')) return toast('Abriria a conversa com o representante; a solicitação fica parada até ele responder');
     if (q('[data-fo-enviar]')) {
       const d0 = DADOS_SOL[box._sel], f0 = [];
@@ -5190,6 +5213,61 @@ function orcamentoMesmoLayoutHTML(s, box){
   return `${verSolicitacaoHTML(d, s.orc || s.p, { aposTopo: psTopoHTML(s), aposItem: (i) => psItemHTML(s, d, i, box) })}${psAcoesHTML(s, box)}`;
 }
 
+/* ── Pedido no MODELO A (escolhido pelo usuário, 28/11): documento formal ──
+   Cadastro do cliente, entrega, comprador, representante, condições, VALIDADE (parâmetro da empresa:
+   Parâmetros do motor › Gerais, hoje 3 meses a partir da data do pedido), itens com total por item,
+   total (preço já com ICMS embutido) e total com IPI. SEM nº de revisão (é só uso interno).
+   Observações: um só campo de observação do orçamento, cada linha com a SIGLA de quem escreveu
+   (orçamentista, Vendas/compras…); não entra a observação do representante. */
+const siglaDe = (nome) => String(nome || '').normalize('NFD').replace(/[^A-Za-z ]/g, '').trim().slice(0, 3).toUpperCase() || '—';
+const SIGLA_USUARIO = siglaDe(USUARIO.nome);
+function somaMeses(dataBR, meses){ const [d, m, a] = dataBR.split('/').map(Number), dt = new Date(a, m - 1 + meses, d); return dt.toLocaleDateString('pt-BR'); }
+const ipiPct = () => (typeof PM !== 'undefined' ? PM.impostos.ipi : 15);
+const validadeMeses = () => (typeof PM !== 'undefined' ? PM.gerais.validade : 3);
+function pedidoDocHTML(p){
+  const c = cliDe(p.cli), k = c.contatos[0] || {}, ent = c.entregas.find(e => e.nome === p.entrega) || c.entregas[0] || {}, cob = c.cobrancas.find(x => x.nome === p.cobranca) || c.cobrancas[0] || {};
+  const itens = p.itens.map((i, n) => { const pr = prodDe(p.cli, i.cod) || {}; return { n: n + 1, cod: i.cod, desc: pr.desc || i.cod, med: pr.med || '—', qtd: i.qtd, preco: i.preco, tot: i.qtd * i.preco, ents: i.ents || [] }; });
+  const tot = itens.reduce((a, i) => a + i.tot, 0), ipi = tot * ipiPct() / 100;
+  const obs = p.obsLista || (p.obs ? [{ sigla:'VEN', txt: p.obs }] : []);
+  return `<div class="pa-folha">
+    <div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
+      <div class="pa-tit">PEDIDO DE VENDA</div>
+      <div class="pa-num"><div>Nº <b>${p.n}</b></div><div>Emitido <b>${p.data}</b></div>${p.orc ? `<div>Orçamento <b>${esc(p.orc)}</b></div>` : ''}<div><span class="pa-val">Validade até ${somaMeses(p.data, validadeMeses())} <small>(${validadeMeses()} ${validadeMeses() === 1 ? 'mês' : 'meses'})</small></span></div></div></div>
+    <div class="pa-g3">
+      <div class="pa-box"><h4>Cliente</h4><div class="pa-kv"><span>Razão</span><b>${esc(c.razao)}</b><span>CNPJ</span><b class="mono">${c.cnpj}</b><span>IE</span><b class="mono">${esc(c.ie || '—')}</b><span>Endereço</span><b>${esc(c.end.log)}, ${esc(c.end.num)}${c.end.comp ? ' · ' + esc(c.end.comp) : ''}</b><span></span><b>${esc(c.end.bairro)} · ${esc(c.end.cidade)}/${c.end.uf} · ${c.end.cep}</b><span>Cobrança</span><b>${esc(cob.nome || '—')}</b></div></div>
+      <div class="pa-box"><h4>Entrega</h4><div class="pa-kv"><span>Local</span><b>${esc(ent.nome || p.entrega || '—')}</b><span>Endereço</span><b>${esc(ent.end || '—')}</b><span>Frete</span><b>${esc(p.frete || 'CIF')}</b><span>Transport.</span><b>${esc(p.transp || '—')}</b></div></div>
+      <div class="pa-box"><h4>Comprador · Representante · Condições</h4><div class="pa-kv"><span>Comprador</span><b>${esc(k.nome || '—')}</b><span>E-mail</span><b>${esc(k.email || '—')}</b><span>Telefone</span><b>${esc(k.tel || k.cel || '—')}</b><span>Representante</span><b>${esc(p.rep)} · ${esc(siglaDe(p.rep).toLowerCase() === 'mat' ? 'matheus' : p.rep.split(' ')[0].toLowerCase())}@salute.exemplo</b><span>Prazo pgto.</span><b>${esc(p.prazo)}</b><span>OC do cliente</span><b class="mono">${esc(p.oc || '—')}</b></div></div>
+    </div>
+    <table class="pa-tab"><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total do item</th><th>Entregas</th></tr></thead><tbody>
+      ${itens.map(i => `<tr><td>${i.n}</td><td class="mono">${esc(i.cod)}</td><td>${esc(i.desc)}</td><td>${esc(i.med)}</td><td class="num">${un(i.qtd)}</td><td class="num">${brl(i.preco)}</td><td class="num"><b>${brl(i.tot)}</b></td><td>${i.ents.map(e => `${e.data.slice(0, 5)} · ${un(e.qtd)}`).join(' · ')}</td></tr>`).join('')}</tbody></table>
+    <div class="pa-rod">
+      <div><h4>Observações</h4>${obs.length ? `<div class="pa-obs">${obs.map(o => `<div><i>${esc(o.sigla)}</i>${esc(o.txt)}</div>`).join('')}</div>` : '<p class="cl-txt">Sem observações.</p>'}</div>
+      <table class="pa-tot"><tr><td>Total</td><td class="num">${brl(tot)}</td></tr><tr><td>IPI ${n2(ipiPct(), 0)}%</td><td class="num">${brl(ipi)}</td></tr><tr class="grande"><td>Total com IPI</td><td class="num">${brl(tot + ipi)}</td></tr></table>
+    </div>
+    <div class="pa-ass"><div>Representante · ${esc(p.rep)}</div><div>Vendas · conferido</div></div>
+  </div>`;
+}
+
+/* ── Vendas › Orçamentos › Orçamentos: busca por nº (mostra TODAS as revisões, qual está vigente) ── */
+TELAS.vendasOrcBusca = (box) => {
+  box.classList.add('cl-box'); box.dataset.poLista = ''; box._q = box._q || '';
+  const status = (s) => s.pedido ? `<span class="pill p-ok">virou pedido ${s.pedido}</span>` : s.aceite ? '<span class="pill p-ok">aceito</span>' : s.recusa ? '<span class="pill p-bad">recusado</span>' : '<span class="pill p-warn">em aberto</span>';
+  const desenha = () => {
+    const q = norm(box._q), qd = digitos(box._q);
+    const l = SOLICITACOES.filter(s => s.orc).filter(s => { const d = DADOS_SOL[s.p] || {}; return !q || (qd && digitos(s.orc).includes(qd)) || norm((d.nome || s.cli) + ' ' + s.p).includes(q); });
+    box.innerHTML = `<div class="cl-topo"><label class="srch pc-srch" style="margin-left:0;flex:1 1 360px">${LUPA}<input data-ob-busca placeholder="Nº do orçamento (ex.: 0912), cliente ou solicitação…" value="${esc(box._q)}" autocomplete="off"></label><span class="cl-txt"><b>${l.length}</b> orçamento(s) · as revisões são de uso interno</span></div>
+      <div class="pd-linhas ob-lista">${l.map(s => { const d = DADOS_SOL[s.p] || {}, revs = (s.revs || []).slice().reverse();
+        return `<section class="cl-bloco"><h4><span class="mono">${esc(s.orc)}</span> · ${esc(d.nome || s.cli)} <small>rep. ${esc(d.rep || s.rep || REP_LOGADO)} · solicitação ${s.p}</small> ${status(s)}</h4>
+          <table class="pd-tab"><thead><tr><th>Revisão</th><th>Data</th><th>Motivo</th><th>Situação</th></tr></thead><tbody>
+          ${s.revPend ? `<tr><td><b>Rev. ${s.revPend.n}</b></td><td>—</td><td>${esc(s.revPend.motivo)}</td><td><span class="pill p-info">em análise na Central</span></td></tr>` : ''}
+          ${revs.map((r, i) => `<tr class="${i === 0 && !s.revPend ? 'fo-esc' : ''}"><td><b>Rev. ${r.n}</b></td><td>${r.data}</td><td>${esc(r.motivo)}</td><td>${i === 0 && !s.revPend ? '<span class="pill p-ok">✓ ativa</span>' : i === 0 ? '<span class="pill p-ok">ativa até aprovar a nova</span>' : '<span class="cl-txt">substituída</span>'}</td></tr>`).join('')}</tbody></table></section>`; }).join('') || '<p class="cl-txt">Nenhum orçamento encontrado.</p>'}</div>`;
+    const i = box.querySelector('[data-ob-busca]'); i.focus(); i.setSelectionRange(i.value.length, i.value.length);
+  };
+  box._redesenha = desenha;
+  box.addEventListener('input', (e) => { if (e.target.matches('[data-ob-busca]')) { box._q = e.target.value; desenha(); } });
+  desenha();
+};
+
 /* ── Vendas › Pedidos › Orçamentos aprovados (converter em pedido) ── */
 function alertasAprov(so){ const d = DADOS_SOL[so.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, a = [], total = so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0);
   if (!c) a.push(['bad','Prospect: completar o cadastro de cliente antes do pedido']);
@@ -5217,6 +5295,7 @@ TELAS.vendasAprovados = (box) => {
     box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-ap-volta>‹ Lista</button><div class="cl-nome"><b>${esc(so.orc)} · Rev. ${ac.rev} → novo pedido</b><small>${esc(d.nome || so.cli)} · rep. ${esc(d.rep || REP_LOGADO)} · aceite ${ac.data}</small></div>
       <span class="cl-acoes"><button class="btn2" type="button" data-ap-devolver>Devolver ao representante</button></span></div>
       <div class="pd-corpo">${verSolicitacaoHTML(d, so.orc, { aposTopo: topo, aposItem: itemPed })}
+      <div class="fo-conf fo-obsorc"><span class="fo-tag">Obs. do orçamento</span>${(so.obsLista || []).map(o => `<span class="pa-obs1"><i>${esc(o.sigla)}</i>${esc(o.txt)}</span>`).join('') || '<span class="cl-txt">nenhuma</span>'}<label class="fo-mini" style="flex:1"><span>Nova observação (vai para o pedido) · sigla <b>${SIGLA_USUARIO}</b></span><input data-ap-obs placeholder="Ex.: entregar pela doca 3, das 7h às 15h"></label><button class="btn2" type="button" data-ap-obsadd>Adicionar</button></div>
       <div class="fo-enviar"><span>Pedido: <b>${esc(c ? nomeExib(c) : d.nome)}</b> · OC ${esc(ac.oc || '—')} · entrega ${esc(c ? (c.entregas[0] || {}).nome : d.entrega || '')} · ${esc(d.prazo || '')} · ${esc(d.frete || 'CIF')} · <b>${ac.itens.length} de ${d.itens.length}</b> itens aprovados · total <b>${brl(tot)}</b> (sem IPI)</span><span class="ps-ac-l"><label class="fo-ok${box._verif ? ' on' : ''}"><input type="checkbox" data-ap-verif${box._verif ? ' checked' : ''}> Informações verificadas</label><button class="go" type="button" data-ap-gerar${c && box._verif ? '' : ' disabled'}>Gerar pedido com os itens aprovados</button></span></div></div></div>`;
   };
   box._redesenha = desenha;
@@ -5226,6 +5305,7 @@ TELAS.vendasAprovados = (box) => {
     if (q('[data-ap-volta]')) { box._sel = null; return desenha(); }
     if (q('[data-ap-anx]')) return toast('Abriria o arquivo da confirmação do cliente');
     if (q('[data-ap-devolver]')) return toast('Abriria a conversa com o representante (ex.: confirmação ilegível ou quantidade diferente da OC)');
+    if (q('[data-ap-obsadd]')) { const i = box.querySelector('[data-ap-obs]'), so = SOLICITACOES.find(x => x.p === box._sel); if (!i.value.trim()) return; so.obsLista = (so.obsLista || []).concat({ sigla: SIGLA_USUARIO, txt: i.value.trim() }); return desenha(); }
     if (e.target.matches('[data-ap-verif]')) { box._verif = e.target.checked; return desenha(); }
     if (q('[data-ap-gerar]')) { if (!box._verif) return toast('Marque "Informações verificadas"'); const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = cliDe(d.cliId); if (!c) return;
       const prods = PRODUTOS_CLI[c.id] || (PRODUTOS_CLI[c.id] = []);
@@ -5233,12 +5313,12 @@ TELAS.vendasAprovados = (box) => {
         prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: it.tipo === 'CH' ? 'chapa' : 'caixa', faixas:[{ min: i.qtd, preco: i.preco }] }); } });
       const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
       const barraCr = creditoBarra(c);
-      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: barraCr ? 1 : 2, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', obs:`Gerado do ${so.orc} Rev. ${so.aceite.rev} (aceite do cliente anexado)`,
+      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: barraCr ? 1 : 2, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', orc: so.orc, obsLista: (so.obsLista || []).slice(), obs:'',
         itens: so.aceite.itens.map(i => ({ cod: i.cod, qtd: i.qtd, preco: i.preco, ents:[{ data: box._ent[i.n] || '15/12/2026', qtd: i.qtd }] })),
         hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ], barraCr ? ['28/11 agora','Aguardando análise de crédito','Sistema'] : ['28/11 agora','Cliente ativo: segue direto para o PCP','Sistema']] });
       so.pedido = n; so.etapa = 4; so.resp = 'Vendas';
       document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
-      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${esc(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Já está em Vendas › Pedidos e ${creditoBarra(cliDe((DADOS_SOL[so.p] || {}).cliId)) ? 'vai para análise do Crédito' : 'segue direto para o PCP (cliente ativo)'}. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div>`;
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${esc(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Já está em Vendas › Pedidos e ${creditoBarra(cliDe((DADOS_SOL[so.p] || {}).cliId)) ? 'vai para análise do Crédito' : 'segue direto para o PCP (cliente ativo)'}. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div><div class="pd-corpo">${pedidoDocHTML(PEDIDOS.find(x => x.n === n))}</div>`;
       box._sel = null; }
   });
   desenha();
