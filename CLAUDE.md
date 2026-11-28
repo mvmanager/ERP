@@ -22,7 +22,8 @@ próximo passo, com estas palavras (pode adaptar levemente):
 > (Custos: uma pessoa confere cliente, produto e preço montados pelo sistema — primeira versão).
 > A Solicitação de orçamento ganhou o layout novo aprovado ("Ideia A", com desenho da caixa
 > proporcional às medidas e os campos que o motor precisa).
-> Próximo: Parâmetros do motor por empresa, e clichê/amostra (aguardando prints do CRM Salute).
+> Também desenhados os **Parâmetros do motor de preço** (Custos; por empresa, com versões, histórico
+> e "ver impacto"). Próximo: aprovação dos Parâmetros e clichê/amostra (aguardando prints do CRM Salute).
 > Ver README › Telas desenhadas por dentro.
 > Regra: o sistema atual é só referência de campos; o desenho é do nosso jeito.
 

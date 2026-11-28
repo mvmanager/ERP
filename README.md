@@ -788,6 +788,20 @@ composição do custo; preço do concorrente; análise do preço-alvo) · **4 En
 enviar orçamento" gera ORC-ano-nº, avisa o representante no sino e por e-mail e cria o follow-up).
 "Devolver com pergunta" em qualquer passo. O representante só vê as solicitações dele.
 
+**Tela: Controladoria › Custos › Orçamentos › Parâmetros do motor de preço** (primeira versão; base
+nos prints da "Sala de Controle" do Novo Comercial, do nosso jeito). Tudo que o motor usa é
+**parâmetro da empresa** (outra empresa só troca os valores). Menu lateral agrupado: **Materiais**
+(Papéis · Qualidades · Tintas · Colas e tinta) · **Produção** (Máquinas · Onduladeira · Mão de obra ·
+Chapa e bobina · Pacote e palete) · **Comercial** (Margens A/B/C · Impostos/ICMS por UF · Frete e
+financeiro · Gerais). Melhorias sobre o sistema atual: mostra **de onde vem cada valor** (papel:
+última compra em Suprimentos, com botão "usar"; mão de obra: Custo hora; máquinas: Engenharia
+industrial); máquina com **custo total/h = máquina + equipe** e equipe em etiquetas editáveis;
+qualidades com **gramatura total calculada**; mão de obra mostra **em que máquinas é usada**;
+**"Ver impacto no preço"** antes de salvar (produtos de exemplo, preço hoje × novo, %);
+**salvar = nova versão** com "vale a partir de" e **motivo obrigatório**; **histórico** com quem,
+quando e o que mudou (auditoria); "Desfazer". Números sem erro de casas (o sistema atual mostra
+ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a nova versão.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -834,6 +848,10 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Custos › Fila (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Custos › Fila (item sem preço automático) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
 | Custos › Parâmetros do motor (por empresa) | Fila de solicitações / Calcular preço | máquinas, papéis, mão de obra, margens, impostos |
+| Suprimentos › Compras (última compra de papel) | Parâmetros do motor › Papéis | sugestão de custo (botão "usar") |
+| Suprimentos › Materiais (custo padrão das tintas) | Parâmetros do motor › Tintas | R$/kg das tintas |
+| Custos › Custo hora (mão de obra, máquinas) + RH › Folha | Parâmetros do motor › Mão de obra / Máquinas / Onduladeira | R$/h |
+| Controladoria › Fiscal | Parâmetros do motor › Impostos | ICMS por UF, PIS/COFINS, IPI |
 | Engenharia industrial (máquinas) + Custo hora | Parâmetros do motor | limites, velocidade e custo hora das máquinas |
 | Custos › Fila (Aprovar e enviar) | Vendas › Orçamentos + Portal (sino/e-mail) + Vendas › Follow-up | orçamento ORC, aviso ao representante, cobrança em 5 dias |
 | Portal › Pedir amostra / clichê / desenvolvimento | Industrial › Engenharia de produto | solicitação com anexos |
