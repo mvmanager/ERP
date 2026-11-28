@@ -702,6 +702,18 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
   enviada); **Rep. resp. = nome do usuário logado**, fixo; Tipo sem frase explicativa; **prazo de
   pagamento é campo de digitar com busca**; **CEP busca o endereço sozinho** (rua, bairro,
   cidade, UF) — no sistema de verdade a consulta passa pelo servidor (ViaCEP / BrasilAPI).
+  **Novo layout aprovado (28/11/2026): "Ideia A · ficha única em blocos"** — substitui a grade do
+  CRM Salute. Três quadros no topo (**1 Cliente** · **2 Contato** · **3 Entrega e condições**) e cada
+  item num **cartão** dividido pelas partes da caixa: medidas e quantidade · papelão · impressão ·
+  ferramentas · também cotar · preços de referência · obs.; à direita o **desenho da caixa** (pedido
+  do usuário, vindo da ideia B) **proporcional às medidas digitadas**, que muda na hora: maleta
+  fechada com a linha das abas, corte e vinco como bandeja aberta, chapa como placa, "outro"
+  tracejado; embaixo os calculados (área, peso unit., peso total, qtde mín.) e o aviso de mínima.
+  Tipo de embalagem e único/conjunto viraram botões. Campos **novos** (etiqueta azul): contribuinte
+  de ICMS, frete CIF/FOB, consumo mensal previsto, faces impressas (1/2/4), cobertura da impressão
+  (10–90% ou chapado), clichê e faca (novo / já existe / não precisa — clichê obrigatório com
+  impressão, faca obrigatória em corte e vinco) e "também cotar" (1.000 a 20.000). As 3 ideias
+  ficam em `prototipo/ideias-solicitacao-orcamento.html` (fotos 61–63).
   **Melhorias aprovadas:**
   - **CNPJ busca na Receita** e preenche razão social, endereço, telefone e e-mail; CNPJ novo vai
     como Prospect. Se o CNPJ já é da carteira dele, puxa o cadastro nosso.

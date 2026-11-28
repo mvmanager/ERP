@@ -602,6 +602,75 @@ textarea.falta{border-color:var(--bad)!important}
 .so-lista small{color:var(--muted)}
 .so-dest select{background:var(--warn-soft)}
 .so-cep{position:relative}
+/* Solicitação de orçamento — Ideia A (ficha única em blocos) */
+.sa-folha{padding:8px 10px 12px;display:grid;gap:8px;font-size:12.5px}
+.sa-tit{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sa-tit>b{font-family:var(--f-display);font-size:15px;font-weight:800}
+.sa-tit>span{color:var(--muted);font-size:12px}
+.sa-sp{flex:1}
+.sa-peso{padding:3px 10px;border-radius:99px;background:var(--kraft-soft);color:var(--ink)!important}
+.sa-peso b{font-family:var(--f-mono)}
+.sa-top{display:grid;grid-template-columns:1.3fr 1fr 1.15fr;gap:8px;align-items:start}
+.sa-cx{border:1px solid var(--line);border-radius:10px;padding:7px 10px 9px;background:var(--surface);display:grid;gap:5px}
+.sa-cx h4{margin:0;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep);display:flex;align-items:center;gap:6px}
+.sa-cx h4 i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--kraft);color:#fff;display:grid;place-items:center;font-size:10px}
+.sa-cx h4 .so-busca{margin:0 0 0 auto;text-transform:none;letter-spacing:0;padding:2px 8px;font-size:11.5px;color:var(--ink)}
+.sa-g{display:grid;gap:5px 8px}
+.sa-l2{grid-column:span 2}
+.sa-c{display:grid;gap:1px;min-width:0}
+.sa-c>span{font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.sa-c>span i,.sa-sub i{font-style:normal;color:var(--bad)}
+.sa-c input,.sa-c select,.sa-bl textarea,.sa-ih .sa-ref,.sa-comps input,.sa-comps select{width:100%;min-width:0;padding:4px 7px;min-height:28px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px}
+.sa-c input.num,.sa-comps input.num{text-align:right;font-family:var(--f-mono)}
+.sa-c input:focus,.sa-c select:focus,.sa-bl textarea:focus,.sa-ref:focus{outline:2px solid var(--kraft-hi);outline-offset:-1px}
+.sa-rel{position:relative}
+.sa-rel em{position:absolute;right:7px;bottom:7px;font-size:10px;font-style:normal;color:var(--muted)}
+.sa-auto{color:var(--ok);font-weight:700;font-size:10px}
+.sa-novo{display:inline-block;margin-left:4px;padding:0 4px;border-radius:4px;background:var(--info);color:#fff;font-size:9px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;vertical-align:1px;line-height:1.5}
+.sa-fixo{padding:4px 7px;min-height:28px;border-radius:7px;background:var(--surface-2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sa-cx .so-ent{border:1px solid var(--line-2);border-radius:7px;overflow:hidden}
+.sa-cx .so-ent input{border:0;border-radius:0}
+.sa-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;background:var(--surface);flex:none;width:max-content}
+.sa-seg button{border:0;background:transparent;padding:4px 9px;font:inherit;font-size:12px;color:var(--ink);cursor:pointer;min-height:26px;white-space:nowrap}
+.sa-seg button+button{border-left:1px solid var(--line)}
+.sa-seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:600}
+.sa-item{border:1px solid var(--line-2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.sa-ih{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--kraft-soft);flex-wrap:wrap}
+.sa-ih>b{font-size:13px;white-space:nowrap}
+.sa-ih .sa-ref{width:200px;font-weight:700}
+.sa-ih .btn2{padding:4px 10px;font-size:12px}
+.sa-ib{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:10px;padding:8px 10px}
+.sa-esq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;align-content:start}
+.sa-bl{display:grid;gap:5px;align-content:start;min-width:0}
+.sa-sub{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep);font-weight:700}
+.sa-onda{font-size:11.5px;color:var(--muted)}
+.sa-bl textarea{min-height:52px;resize:vertical}
+.sa-bl .so-cores summary{border:1px solid var(--line-2);border-radius:7px;min-height:28px;padding:4px 7px;color:var(--ink);max-width:none}
+.sa-des{border-left:1px dashed var(--line-2);padding-left:10px;display:grid;gap:5px;align-content:start}
+.sa-desbox{border:1px solid var(--line);border-radius:8px;background:var(--surface-2);display:grid;place-items:center;min-height:120px}
+.sa-svg{width:100%;max-width:240px;height:auto;display:block}
+.sa-svg polygon{stroke:var(--kraft-deep);stroke-width:1.3;stroke-linejoin:round}
+.sa-topo{fill:var(--k1)}.sa-frente{fill:var(--k2)}.sa-lado{fill:var(--k3)}.sa-lado2{fill:var(--k4)}.sa-dentro{fill:var(--k5)}
+.sa-ln{stroke:var(--kraft-deep);stroke-width:1.3}
+.sa-aba{stroke:var(--kraft-deep);stroke-width:1.1;stroke-dasharray:5 3}
+.sa-txt text{font-family:var(--f-mono);font-size:10px;font-weight:600;fill:var(--ink)}
+.sa-semdes{font-size:11.5px;color:var(--muted);text-align:center;padding:10px}
+.sa-calc{display:grid;gap:1px}
+.sa-calc div{display:flex;justify-content:space-between;font-size:12px}
+.sa-calc b{font-family:var(--f-mono);font-size:12px}
+.sa-minav:empty{display:none}
+.sa-minav{padding:4px 8px;border-radius:7px;background:var(--warn-soft);font-size:11.5px}
+.sa-chips{display:flex;flex-wrap:wrap;gap:4px}
+.sa-chips button{border:1px solid var(--line-2);border-radius:99px;padding:2px 9px;font:inherit;font-size:12px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sa-chips button[aria-pressed="true"]{background:var(--kraft-soft);border-color:var(--kraft);color:var(--kraft-deep);font-weight:700}
+.sa-comps{padding:6px 10px 8px;border-top:1px dashed var(--line-2);background:var(--surface-2);display:grid;gap:5px}
+.so-itens-c{width:100%;border-collapse:collapse}
+.so-itens-c th{font-size:10px;text-align:left;color:var(--muted);padding:2px 4px;text-transform:uppercase}
+.so-itens-c td{padding:2px 4px}
+.sa-folha .so-rodape .sa-novo{vertical-align:0}
+@media (max-width:1100px){.sa-top{grid-template-columns:1fr 1fr}.sa-ib{grid-template-columns:1fr}.sa-esq{grid-template-columns:repeat(2,minmax(0,1fr))}.sa-des{border:0;padding:0}}
+@media (max-width:700px){.sa-top,.sa-esq{grid-template-columns:1fr}.sa-l2{grid-column:auto}.sa-ih .sa-ref{width:100%}}
+
 .fo-passos li{cursor:pointer}
 .fo-pre .cf input,.fo-pre .cf select{padding:5px 8px;border:1px solid var(--line-2);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit;font-weight:500}
 .fo-falta input,.fo-falta select{border-color:var(--warn);background:var(--warn-soft)}
@@ -3858,7 +3927,7 @@ const SEGMENTOS_SO = ['Alimentos','Avicultura (ovos)','Bebidas (refrigerantes e 
 const PRAZOS_SO = ['10 DD','14-28 DD','21-28-35 DD','28 DD','28-35-42','28-42-56 DD','30 DD','30-45 DD','30-60 DD','35 DD','42 DD','45-60 DD','30-45-60','120 DD'];
 const CORES_SO = ['Preto','Azul','Vermelho','Verde','Amarelo','Laranja','Marrom','Branco'];
 const COMPONENTES_SO = ['Caixa','Colmeia','Divisória','Tabuleiro','Separador','Calço','Cantoneira','Divisória montada','Cinta'];
-const novoItemSO = (n) => ({ n, ref:'', qtd:0, c:0, l:0, a:0, qual:'', fech:'', cores:[], tipo:'', conj:false, comps:[], preco:'', alvo:'', obs:'' });
+const novoItemSO = (n) => ({ n, ref:'', qtd:0, c:0, l:0, a:0, qual:'', fech:'', cores:[], tipo:'MN', conj:false, comps:[], preco:'', alvo:'', obs:'', faces:'2', cob:'30', cliche:'', faca:'', cotar:[] });
 /* Rascunho automático: no protótipo fica no navegador; no sistema de verdade fica no servidor, por usuário. */
 const RASC_SO = 'rascunhoOrcamento';
 function lerRascunhoSO(){ try { const r = JSON.parse(localStorage.getItem(RASC_SO)); if (r && r.st) return r; } catch {} return null; }
@@ -3889,9 +3958,9 @@ const inp = (k, val, ph = '', extra = '') => `<input data-so="${k}" value="${esc
 
 TELAS.portalOrcamento = (box) => {
   box.classList.add('cl-box');
-  const st = box._so = { tipo:'', cli:null, rep: REP_LOGADO, cnpj:'', nome:'', end:'', num:'', cep:'', bairro:'', cidade:'', uf:'', tel1:'', tel2:'', comprador:'', email:'', concorrente:'', segmento:'', entrega:'', usarEnd:false, dist:'', obs:'', prazo:'', paletizado:false, granel:false, itens:[ novoItemSO(1) ], ativo:0 };
+  const st = box._so = { tipo:'', cli:null, rep: REP_LOGADO, cnpj:'', nome:'', end:'', num:'', cep:'', bairro:'', cidade:'', uf:'', tel1:'', tel2:'', comprador:'', email:'', concorrente:'', segmento:'', entrega:'', usarEnd:false, dist:'', obs:'', prazo:'', paletizado:true, granel:false, contrib:'', frete:'CIF', consumo:'', itens:[ novoItemSO(1) ], ativo:0 };
   if (box._preCli) preencherCli(st, box._preCli);
-  else { const r = lerRascunhoSO(); if (r) { Object.assign(st, r.st, { buscando:false }); st._rascunho = r.quando; } }
+  else { const r = lerRascunhoSO(); if (r) { Object.assign(st, r.st, { buscando:false }); st.itens = (r.st.itens || []).map(x => ({ ...novoItemSO(x.n), ...x })); if (!st.itens.length) st.itens = [ novoItemSO(1) ]; st._rascunho = r.quando; } }
   desenharSO(box);
   box.addEventListener('input', (e) => lerCampoSO(box, e.target, false));
   box.addEventListener('change', (e) => lerCampoSO(box, e.target, true));
@@ -3901,7 +3970,7 @@ function preencherCli(st, id){
   const c = cliDe(id); if (!c) return;
   const k = c.contatos[0] || {};
   Object.assign(st, { tipo: ehCli(c) ? 'Cliente' : 'Prospect', cli:id, cnpj:c.cnpj, nome:c.razao, end:c.end.log, num:c.end.num, cep:c.end.cep, bairro:c.end.bairro, cidade:c.end.cidade, uf:c.end.uf,
-    tel1:k.tel || '', tel2:k.cel || '', comprador:k.nome || '', email:k.email || '', segmento: SEGMENTOS_SO.find(s => norm(s).includes(norm(c.segmento).slice(0,5))) || '', prazo:'28-42-56 DD', outraCarteira:false });
+    tel1:k.tel || '', tel2:k.cel || '', comprador:k.nome || '', email:k.email || '', segmento: SEGMENTOS_SO.find(s => norm(s).includes(norm(c.segmento).slice(0,5))) || '', prazo:'28-42-56 DD', outraCarteira:false, usarEnd:true, entrega:`${c.end.log}, ${c.end.num} · ${c.end.cidade}/${c.end.uf}`, contrib: /^contrib/i.test(c.ieInd || '') ? 'Sim' : '' });
   st._cnpjBuscado = c.cnpj.replace(/\D/g, ''); st._cepBuscado = c.end.cep.replace(/\D/g, '');
 }
 function lerCampoSO(box, el, redesenha){
@@ -3966,66 +4035,131 @@ function atualizarCalcSO(box){
   const st = box._so; let tot = 0;
   st.itens.forEach((it, i) => { const r = calcSO(it); tot += r.pt;
     const set = (s, t) => { const e = box.querySelector(`[data-calc="${i}.${s}"]`); if (e) e.textContent = t; };
-    set('area', n2(r.area, 4)); set('pu', n2(r.pu, 1)); set('pt', n2(r.pt)); set('min', r.min ? un(r.min) : '0'); });
+    set('area', n2(r.area, 4) + ' m²'); set('pu', n2(r.pu, 1) + ' g'); set('pt', n2(r.pt) + ' kg'); set('min', r.min ? un(r.min) : '0');
+    set('av', it.qtd && r.min && it.qtd < r.min ? `Quantidade abaixo da mínima (${un(r.min)})` : '');
+    const cx = box.querySelector(`[data-cx="${i}"]`); if (cx) cx.innerHTML = caixaSVG(it); });
   const h = box.querySelector('[data-so-peso]'); if (h) h.textContent = n2(tot);
   if (!st.distManual) { const e = box.querySelector('[data-so="dist"]'); if (e && document.activeElement !== e) e.value = distSO(st); }
   salvarRascunhoSO(box);
 }
+/* Desenho da caixa em perspectiva, proporcional às medidas digitadas (C × L × A).
+   Maleta: caixa fechada com as abas; corte e vinco: bandeja aberta; chapa: placa fina. */
+function caixaSVG(it){
+  const C = +it.c || 0, L = +it.l || 0, tipo = it.tipo || 'MN', A = tipo === 'CH' ? Math.max(4, (C + L) * 0.012) : (+it.a || 0);
+  if (!C || !L || (tipo !== 'CH' && !A)) return `<div class="sa-semdes">Digite C × L${tipo === 'CH' ? '' : ' × A'}<br>para ver o desenho</div>`;
+  const cs = Math.cos(Math.PI / 6), sn = 0.5, P = (x, y, z) => [x * cs - y * cs, x * sn + y * sn - z];
+  const pts = [[0,0,0],[C,0,0],[0,L,0],[C,L,0],[0,0,A],[C,0,A],[0,L,A],[C,L,A]].map(p => P(...p));
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), W = 230, H = 150, pad = 26;
+  const s = Math.min((W - 2 * pad) / (Math.max(...xs) - Math.min(...xs)), (H - 2 * pad) / (Math.max(...ys) - Math.min(...ys)));
+  const ox = W / 2 - s * (Math.max(...xs) + Math.min(...xs)) / 2, oy = H / 2 - s * (Math.max(...ys) + Math.min(...ys)) / 2;
+  const q = (x, y, z) => { const [a, b] = P(x, y, z); return [+(ox + a * s).toFixed(1), +(oy + b * s).toFixed(1)]; };
+  const poly = (l, cls) => `<polygon class="${cls}" points="${l.map(p => q(...p).join(',')).join(' ')}"/>`;
+  const line = (a, b, cls = 'sa-ln') => { const [x1, y1] = q(...a), [x2, y2] = q(...b); return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`; };
+  const txt = (p, t, dx = 0, dy = 0) => { const [x, y] = q(...p); return `<text x="${x + dx}" y="${y + dy}">${t}</text>`; };
+  let g = '';
+  if (tipo === 'CV') { // bandeja aberta: paredes internas aparecem
+    g = poly([[0,0,0],[C,0,0],[C,L,0],[0,L,0]], 'sa-dentro') + poly([[0,0,0],[0,L,0],[0,L,A],[0,0,A]], 'sa-lado2') + poly([[0,0,0],[C,0,0],[C,0,A],[0,0,A]], 'sa-lado2')
+      + poly([[C,0,0],[C,L,0],[C,L,A],[C,0,A]], 'sa-lado') + poly([[0,L,0],[C,L,0],[C,L,A],[0,L,A]], 'sa-frente');
+  } else {
+    g = poly([[0,L,0],[C,L,0],[C,L,A],[0,L,A]], 'sa-frente') + poly([[C,0,0],[C,L,0],[C,L,A],[C,0,A]], 'sa-lado') + poly([[0,0,A],[C,0,A],[C,L,A],[0,L,A]], 'sa-topo');
+    if (tipo === 'MN') g += line([0, L / 2, A], [C, L / 2, A], 'sa-aba') + line([0, L, A], [C, L, A], 'sa-ln');
+    if (tipo === 'O') g = g.replace(/class="sa-(frente|lado|topo)"/g, 'class="sa-$1" stroke-dasharray="4 3"');
+  }
+  const lab = tipo === 'CH' ? txt([C / 2, L, 0], `C ${C}`, -18, 16) + txt([C, L / 2, 0], `L ${L}`, 6, 14)
+    : txt([C / 2, L, 0], `C ${C}`, -16, 15) + txt([C, L / 2, 0], `L ${L}`, 4, 14) + txt([C, 0, A / 2], `A ${+it.a}`, 6, 4);
+  return `<svg viewBox="0 0 ${W} ${H}" class="sa-svg" role="img" aria-label="Desenho da caixa ${C} × ${L}${tipo === 'CH' ? '' : ' × ' + A} mm">${g}<g class="sa-txt">${lab}</g></svg>`;
+}
+const TIPOS_SO = [['MN','Caixa maleta'],['CV','Corte e vinco'],['CH','Chapa'],['O','Outro']];
+const COBERTURAS_SO = [['10','10%'],['20','20%'],['30','30%'],['40','40%'],['50','50%'],['60','60%'],['70','70%'],['80','80%'],['90','90%'],['chapado','Chapado']];
+const FERRAM_SO = ['Novo','Já existe','Não precisa'];
+const COTAR_SO = [1000, 2000, 5000, 10000, 20000];
+const segSO = (k, val, ops) => `<span class="sa-seg">${ops.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<button type="button" data-so-set="${k}|${v}" aria-pressed="${String(val) === String(v)}">${t}</button>`; }).join('')}</span>`;
+const cpo = (rot, html, extra = '') => `<label class="sa-c ${extra}"><span>${rot}</span>${html}</label>`;
+const NOVO = '<b class="sa-novo" title="Campo novo: o motor precisa dele para o preço sair sozinho">novo</b>';
 function desenharSO(box){
   const st = box._so, nItens = st.itens.length;
   const tot = st.itens.reduce((a, it) => a + calcSO(it).pt, 0);
-  const R = (rot, obrig) => `<th>${rot}${obrig ? ' <i>*</i>' : ''}</th>`;
-  box.innerHTML = `<div class="so-folha">
+  const ob = (t) => `${t} <i>*</i>`;
+  box.innerHTML = `<div class="sa-folha">
   ${st._rascunho ? `<div class="so-rasc">Rascunho de <b>${esc(st._rascunho.replace(',', ' às'))}</b> recuperado: continue de onde parou. <button type="button" class="mini" data-so-descartar>Descartar e começar do zero</button></div>` : ''}
-  <table class="so-cab"><tr>
-    <td class="so-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</td>
-    <td class="so-tit">SOLICITAÇÃO DE ORÇAMENTO</td>
-    <td class="so-doc"><div><span>DOCUMENTO:</span><b></b></div><div><span>DATA:</span><b></b></div><div class="so-peso"><span>PESO TOTAL (Kgs.):</span><b data-so-peso>${n2(tot)}</b></div></td>
-  </tr></table>
-  <table class="so-grade">
-    <colgroup><col style="width:12%"><col style="width:20%"><col style="width:6%"><col style="width:8%"><col style="width:12%"><col style="width:24%"><col style="width:9%"><col style="width:9%"></colgroup>
-    <tr>${R('TIPO:', 1)}<td>${sel('tipo', st.tipo, ['Cliente','Prospect'])}</td>
-      <td colspan="3"><button type="button" class="so-busca" data-so-buscar>${LUPA} Buscar informações de cliente</button>${st.buscando ? `<div class="so-lista">${minhaCarteira().map(c => `<button type="button" data-so-cli="${c.id}"><b>${esc(nomeExib(c))}</b> <small>${c.cnpj} · ${esc(c.end.cidade)}</small></button>`).join('')}</div>` : ''}</td>
-      ${R('REP. RESP.:', 1)}<td colspan="2" class="so-fixo"><b>${esc(REP_LOGADO)}</b></td></tr>
-    <tr>${R('CNPJ:')}<td colspan="3" class="so-cep">${inp('cnpj', st.cnpj, 'Digite o CNPJ: busca na Receita', 'maxlength="18" inputmode="numeric"')}<span data-so-cnpjst></span></td>${R('CLIENTE:', 1)}<td colspan="3">${inp('nome', st.nome, 'Nome do cliente / prospect *')}</td></tr>
-    <tr>${R('ENDEREÇO:')}<td>${inp('end', st.end, 'Rua / Av.')}</td>${R('Nº:')}<td>${inp('num', st.num, 'Nº')}</td>${R('CEP:')}<td class="so-cep">${inp('cep', st.cep, '00000-000', 'maxlength="9" inputmode="numeric"')}<span data-so-cepst></span></td><td colspan="2">${inp('bairro', st.bairro, 'Bairro')}</td></tr>
-    <tr>${R('CIDADE:')}<td>${inp('cidade', st.cidade, 'Cidade')}</td>${R('UF:')}<td>${inp('uf', st.uf, 'SP')}</td>${R('TEL. 1:')}<td>${inp('tel1', st.tel1, '(11) 00000-0000')}</td>${R('TEL. 2:')}<td>${inp('tel2', st.tel2, '(11) 00000-0000')}</td></tr>
-    <tr>${R('COMPRADOR(A):')}<td colspan="3">${inp('comprador', st.comprador, 'Nome do comprador')}</td>${R('E-MAIL (COMPRADOR):', 1)}<td colspan="3">${inp('email', st.email, 'email@empresa.com.br')}</td></tr>
-    <tr>${R('CONCORRENTE:')}<td colspan="3">${inp('concorrente', st.concorrente, 'Nome do concorrente')}</td>${R('E-MAIL (REP.):')}<td colspan="3" class="so-fixo">matheus@salute.exemplo</td></tr>
-    <tr>${R('SEGMENTO:', 1)}<td colspan="3">${sel('segmento', st.segmento, SEGMENTOS_SO)}</td>${R('LOCAL ENTREGA:', 1)}<td colspan="2"><div class="so-ent"><label class="so-usar${st.usarEnd ? ' on' : ''}"><input type="checkbox" data-so="usarEnd"${st.usarEnd ? ' checked' : ''}> Usar end. do cliente</label>${inp('entrega', st.entrega, 'Ou digite o endereço manualmente…')}</div></td><td class="so-dist"><span>DIST. (KM)${st.distManual ? '' : ' <i>auto</i>'}</span>${inp('dist', st.distManual ? st.dist : distSO(st), '—', 'title="Calculada pelo endereço de entrega. Pode corrigir."')}</td></tr>
-    <tr>${R('OBS.:')}<td colspan="3">${inp('obs', st.obs, 'Observações gerais')}</td>${R('PRAZO PAGAMENTO:', 1)}<td colspan="3">${inp('prazo', st.prazo, 'Digite para buscar (ex.: 28)', 'list="soPrazos" autocomplete="off"')}<datalist id="soPrazos">${PRAZOS_SO.map(x => `<option value="${x}">`).join('')}</datalist></td></tr>
-  </table>
+  <div class="sa-tit"><b>Solicitação de orçamento</b><span>Rep.: <b>${esc(REP_LOGADO)}</b> · nº e data saem ao enviar</span><span class="sa-sp"></span><span class="sa-peso">Peso total <b data-so-peso>${n2(tot)}</b> kg</span></div>
+  <div class="sa-top">
+    <section class="sa-cx"><h4><i>1</i>Cliente <button type="button" class="so-busca" data-so-buscar>${LUPA} Buscar da carteira</button></h4>
+      ${st.buscando ? `<div class="so-lista">${minhaCarteira().map(c => `<button type="button" data-so-cli="${c.id}"><b>${esc(nomeExib(c))}</b> <small>${c.cnpj} · ${esc(c.end.cidade)}</small></button>`).join('')}</div>` : ''}
+      <div class="sa-g" style="grid-template-columns:1.3fr .9fr">
+        ${cpo('CNPJ <small class="sa-auto">busca na Receita</small>', inp('cnpj', st.cnpj, 'Digite o CNPJ', 'maxlength="18" inputmode="numeric"') + '<em data-so-cnpjst></em>', 'sa-rel')}
+        ${cpo(ob('Tipo'), sel('tipo', st.tipo, ['Cliente','Prospect']))}
+        ${cpo(ob('Razão social'), inp('nome', st.nome, 'Nome do cliente / prospect'), 'sa-l2')}
+      </div>
+      <div class="sa-g" style="grid-template-columns:2.2fr .7fr 1fr">
+        ${cpo('Endereço', inp('end', st.end, 'Rua / Av.'))}${cpo('Nº', inp('num', st.num, 'Nº'))}${cpo('CEP', inp('cep', st.cep, '00000-000', 'maxlength="9" inputmode="numeric"') + '<em data-so-cepst></em>', 'sa-rel')}
+      </div>
+      <div class="sa-g" style="grid-template-columns:1.2fr 1.2fr .5fr">
+        ${cpo('Bairro', inp('bairro', st.bairro, 'Bairro'))}${cpo('Cidade', inp('cidade', st.cidade, 'Cidade'))}${cpo('UF', inp('uf', st.uf, 'SP'))}
+      </div>
+      <div class="sa-g" style="grid-template-columns:1.4fr 1fr">
+        ${cpo(ob('Segmento'), sel('segmento', st.segmento, SEGMENTOS_SO))}
+        ${cpo('Contribuinte ICMS' + NOVO, sel('contrib', st.contrib, ['Sim','Não','Isento']))}
+      </div></section>
+    <section class="sa-cx"><h4><i>2</i>Contato</h4>
+      <div class="sa-g">
+        ${cpo('Comprador(a)', inp('comprador', st.comprador, 'Nome do comprador'))}
+        ${cpo(ob('E-mail do comprador'), inp('email', st.email, 'email@empresa.com.br'))}
+      </div>
+      <div class="sa-g" style="grid-template-columns:1fr 1fr">${cpo('Telefone', inp('tel1', st.tel1, '(11) 0000-0000'))}${cpo('Celular', inp('tel2', st.tel2, '(11) 9 0000-0000'))}</div>
+      <div class="sa-g">${cpo('Concorrente atual', inp('concorrente', st.concorrente, 'Quem atende hoje'))}${cpo('Seu e-mail', `<div class="sa-fixo">${esc(REP_LOGADO.toLowerCase())}@salute.exemplo</div>`)}</div></section>
+    <section class="sa-cx"><h4><i>3</i>Entrega e condições</h4>
+      <div class="sa-g">${cpo(ob('Local de entrega'), `<div class="so-ent"><label class="so-usar${st.usarEnd ? ' on' : ''}"><input type="checkbox" data-so="usarEnd"${st.usarEnd ? ' checked' : ''}> Mesmo do cliente</label>${inp('entrega', st.entrega, 'Ou digite o endereço…')}</div>`)}</div>
+      <div class="sa-g" style="grid-template-columns:1fr 1fr">
+        ${cpo(`Distância (km)${st.distManual ? '' : ' <small class="sa-auto">auto</small>'}`, inp('dist', st.distManual ? st.dist : distSO(st), '—', 'title="Calculada pelo endereço de entrega. Pode corrigir."'))}
+        ${cpo('Frete' + NOVO, segSO('frete', st.frete, [['CIF','CIF (entregamos)'],['FOB','FOB (retira)']]))}
+        ${cpo(ob('Prazo de pagamento'), inp('prazo', st.prazo, 'Digite para buscar (ex.: 28)', 'list="soPrazos" autocomplete="off"') + `<datalist id="soPrazos">${PRAZOS_SO.map(x => `<option value="${x}">`).join('')}</datalist>`)}
+        ${cpo('Embalagem', segSO('emb', st.granel ? 'granel' : 'palete', [['palete','Paletizado'],['granel','A granel']]))}
+        ${cpo('Consumo mensal previsto' + NOVO, inp('consumo', st.consumo, 'Ex.: 3.000 caixas/mês'))}
+        ${cpo('Obs. geral', inp('obs', st.obs, 'Observações'))}
+      </div></section>
+  </div>
   ${st.outraCarteira ? `<div class="cl-aviso so-av">${IAVISO}<span><b>Este CNPJ já é atendido por outro representante.</b> Os dados desse cliente não aparecem para você. Se enviar, a solicitação passa primeiro pela <b>supervisão</b>, que decide quem atende.</span></div>` : ''}
-  <div class="so-secao"><b>INFORMAÇÕES DO ITEM</b><span><label><input type="checkbox" data-so="paletizado"${st.paletizado ? ' checked' : ''}> Paletizado</label><label><input type="checkbox" data-so="granel"${st.granel ? ' checked' : ''}> A granel</label><i>* Obrigatório</i></span></div>
-  <div class="so-rolagem"><table class="so-itens"><thead><tr><th>BUSCAR PROD.</th><th>ITEM</th>${R('REFERÊNCIA', 1)}${R('QTDE.', 1)}${R('C (mm)', 1)}${R('L (mm)', 1)}<th>A (mm)</th>${R('CÓD. QUALIDADE', 1)}${R('FECHAMENTO', 1)}<th>CORES</th>${R('TIPO CAIXA', 1)}<th>CONJ.</th><th class="so-calc">ÁREA BRUTA (m²)</th><th class="so-calc">PESO UNIT. (Gr.)</th><th class="so-calc">PESO TOTAL (Kg.)</th><th class="so-calc">QTDE. MÍN. (UN.)</th><th>PREÇO CONC. (R$/Unit.)</th><th>PREÇO ALVO (R$/Unit.)</th></tr></thead>
-  <tbody>${st.itens.map((it, i) => { const r = calcSO(it), k = (c) => `it${i}.${c}`; return `
-    <tr class="so-itcab"><td colspan="18"><span class="so-itnum">ITEM ${it.n}</span> Este item é: <span class="po-seg"><button type="button" data-so-conj="${i}.0" aria-pressed="${!it.conj}">Único</button><button type="button" data-so-conj="${i}.1" aria-pressed="${it.conj}">Conjunto</button></span>${nItens > 1 ? `<button type="button" class="pd-x" data-so-rm="${i}" title="Remover item">×</button>` : ''}</td></tr>
-    <tr><td class="so-bp"><button type="button" data-so-prod="${i}">${IIMG}<br>Buscar produto</button></td><td class="so-n">${it.n}</td>
-      <td>${inp(k('ref'), it.ref, 'Ref.')}</td><td>${inp(k('qtd'), it.qtd || '', '0', 'class="num"')}</td><td>${inp(k('c'), it.c || '', '0', 'class="num"')}</td><td>${inp(k('l'), it.l || '', '0', 'class="num"')}</td><td>${inp(k('a'), it.a || '', '0', 'class="num"')}</td>
-      <td>${sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"')}</td><td>${sel(k('fech'), it.fech, [['COLA','COLA'],['GRAMPO','GRAMPO'],['S/ F.','S/ F.']])}</td>
-      <td><details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Selecionar cores…'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details></td>
-      <td>${sel(k('tipo'), it.tipo, [['MN','MN'],['CV','CV'],['CH','CH'],['O','O']])}</td><td class="so-n">${it.conj ? it.comps.length + 1 : '—'}</td>
-      <td class="so-calc" data-calc="${i}.area">${n2(r.area, 4)}</td><td class="so-calc" data-calc="${i}.pu">${n2(r.pu, 1)}</td><td class="so-calc" data-calc="${i}.pt">${n2(r.pt)}</td><td class="so-calc" data-calc="${i}.min">${r.min ? un(r.min) : '0'}</td>
-      <td>${inp(k('preco'), it.preco, 'R$ 0,00', 'class="num"')}</td><td>${inp(k('alvo'), it.alvo, 'R$ 0,00', 'class="num" title="Quanto o cliente quer pagar"')}</td></tr>
-    ${it.conj ? `<tr class="so-comps"><td colspan="18"><table><thead><tr><th>COMPONENTE</th><th>REFERÊNCIA</th><th>QTDE.</th><th>C (mm)</th><th>L (mm)</th><th>A (mm)</th><th>CÓD. QUALIDADE</th><th></th></tr></thead><tbody>${it.comps.map((cp, j) => { const kk = (c) => `it${i}.comp${j}.${c}`; return `<tr><td>${sel(kk('tipo'), cp.tipo, COMPONENTES_SO)}</td><td>${inp(kk('ref'), cp.ref, 'Ref.')}</td><td>${inp(kk('qtd'), cp.qtd || '', '0', 'class="num"')}</td><td>${inp(kk('c'), cp.c || '', '0', 'class="num"')}</td><td>${inp(kk('l'), cp.l || '', '0', 'class="num"')}</td><td>${cp.tipo === 'Caixa' ? inp(kk('a'), cp.a || '', '0', 'class="num"') : '<span class="so-na">✕</span>'}</td><td>${sel(kk('qual'), cp.qual, QUALIDADES.map(q => q[0]))}</td><td><button type="button" class="pd-x" data-so-rmc="${i}.${j}">×</button></td></tr>`; }).join('')}</tbody></table><button type="button" class="pd-mais" data-so-addc="${i}">+ Componente</button></td></tr>` : ''}
-    <tr class="so-obs"><td class="so-obsrot">OBS.</td><td colspan="17"><textarea data-so="${k('obs')}" placeholder="Observações sobre este item (especificações, detalhes, restrições…)">${esc(it.obs)}</textarea></td></tr>`; }).join('')}
-  </tbody></table></div>
-  <div class="so-acoes-it"><button type="button" class="pd-mais" data-so-add${nItens >= 25 ? ' disabled' : ''}>+ Adicionar item (${nItens}/25)</button><button type="button" class="pd-mais" data-so-clonar>⧉ Clonar</button>
+  ${st.itens.map((it, i) => { const r = calcSO(it), k = (c) => `it${i}.${c}`, impr = it.cores.length > 0; return `
+  <section class="sa-item">
+    <div class="sa-ih"><b>Item ${it.n}</b>${inp(k('ref'), it.ref, 'Referência *', 'class="sa-ref"')}${segSO(k('tipo'), it.tipo, TIPOS_SO)}${segSO(k('conj'), it.conj ? '1' : '0', [['0','Único'],['1','Conjunto']])}<span class="sa-sp"></span>
+      <button type="button" class="btn2" data-so-prod="${i}">Buscar produto do cliente</button>${nItens > 1 ? `<button type="button" class="pd-x" data-so-rm="${i}" title="Remover item">×</button>` : ''}</div>
+    <div class="sa-ib"><div class="sa-esq">
+      <div class="sa-bl"><div class="sa-sub">Medidas internas (mm)</div><div class="sa-g" style="grid-template-columns:repeat(3,1fr)">${cpo(ob('C'), inp(k('c'), it.c || '', '0', 'class="num"'))}${cpo('L <i>*</i>', inp(k('l'), it.l || '', '0', 'class="num"'))}${cpo(it.tipo === 'CH' ? 'A' : ob('A'), inp(k('a'), it.a || '', it.tipo === 'CH' ? '—' : '0', 'class="num"'))}</div>
+        ${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'))}</div>
+      <div class="sa-bl"><div class="sa-sub">Papelão</div><div class="sa-g">${cpo(ob('Qualidade'), sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'))}${cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]))}</div>
+        <div class="sa-onda" data-calc="${i}.onda">${r.onda ? `Onda ${r.onda} · ${QD[it.qual].gram} g/m²` : 'Onda e gramatura vêm da qualidade'}</div></div>
+      <div class="sa-bl"><div class="sa-sub">Impressão</div>${cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`)}
+        <div class="sa-g" style="grid-template-columns:auto 1fr">${cpo('Faces' + NOVO, segSO(k('faces'), it.faces, ['1','2','4']))}${cpo('Cobertura' + NOVO, sel(k('cob'), it.cob, COBERTURAS_SO))}</div></div>
+      <div class="sa-bl"><div class="sa-sub">Ferramentas ${NOVO}</div><div class="sa-g">${cpo('Clichê <i title="obrigatório quando tem impressão">*</i>', sel(k('cliche'), it.cliche, FERRAM_SO))}${cpo(it.tipo === 'CV' ? ob('Faca') : 'Faca', sel(k('faca'), it.faca, FERRAM_SO))}</div></div>
+      <div class="sa-bl sa-l2"><div class="sa-sub">Também cotar ${NOVO}</div><div class="sa-chips">${COTAR_SO.map(q => `<button type="button" data-so-cotar="${i}|${q}" aria-pressed="${it.cotar.includes(q)}">${un(q)}</button>`).join('')}</div></div>
+      <div class="sa-bl"><div class="sa-sub">Preços de referência (R$/un.)</div><div class="sa-g" style="grid-template-columns:1fr 1fr">${cpo('Concorrente', inp(k('preco'), it.preco, '0,00', 'class="num"'))}${cpo('Alvo do cliente', inp(k('alvo'), it.alvo, '0,00', 'class="num"'))}</div></div>
+      <div class="sa-bl"><div class="sa-sub">Obs. do item</div><textarea data-so="${k('obs')}" placeholder="Especificações, o que vai dentro, restrições…">${esc(it.obs)}</textarea></div>
+      </div>
+      <div class="sa-des"><div class="sa-sub">Desenho · ${esc((TIPOS_SO.find(t => t[0] === it.tipo) || ['','—'])[1])}</div><div class="sa-desbox" data-cx="${i}">${caixaSVG(it)}</div>
+        <div class="sa-calc"><div>Área bruta <b data-calc="${i}.area">${n2(r.area, 4)} m²</b></div><div>Peso unit. <b data-calc="${i}.pu">${n2(r.pu, 1)} g</b></div><div>Peso total <b data-calc="${i}.pt">${n2(r.pt)} kg</b></div><div>Qtde mín. <b data-calc="${i}.min">${r.min ? un(r.min) : '0'}</b></div></div>
+        <div class="sa-minav" data-calc="${i}.av">${it.qtd && r.min && it.qtd < r.min ? `Quantidade abaixo da mínima (${un(r.min)})` : ''}</div></div>
+    </div>
+    ${it.conj ? `<div class="sa-comps"><div class="sa-sub">Componentes do conjunto</div><table class="so-itens-c"><thead><tr><th>Componente</th><th>Referência</th><th>Qtde.</th><th>C</th><th>L</th><th>A</th><th>Qualidade</th><th></th></tr></thead><tbody>${it.comps.map((cp, j) => { const kk = (c) => `it${i}.comp${j}.${c}`; return `<tr><td>${sel(kk('tipo'), cp.tipo, COMPONENTES_SO)}</td><td>${inp(kk('ref'), cp.ref, 'Ref.')}</td><td>${inp(kk('qtd'), cp.qtd || '', '0', 'class="num"')}</td><td>${inp(kk('c'), cp.c || '', '0', 'class="num"')}</td><td>${inp(kk('l'), cp.l || '', '0', 'class="num"')}</td><td>${cp.tipo === 'Caixa' ? inp(kk('a'), cp.a || '', '0', 'class="num"') : '<span class="so-na">—</span>'}</td><td>${sel(kk('qual'), cp.qual, QUALIDADES.map(q => q[0]))}</td><td><button type="button" class="pd-x" data-so-rmc="${i}.${j}">×</button></td></tr>`; }).join('')}</tbody></table><button type="button" class="pd-mais" data-so-addc="${i}">+ Componente</button></div>` : ''}
+  </section>`; }).join('')}
+  <div class="so-acoes-it"><button type="button" class="pd-mais" data-so-add${nItens >= 25 ? ' disabled' : ''}>+ Adicionar item (${nItens}/25)</button><button type="button" class="pd-mais" data-so-clonar>⧉ Clonar último item</button>
     <span class="so-anexos">${(st.anexos || []).map(a => `<span class="pd-ent">📎 ${esc(a)}</span>`).join('')}<button type="button" class="pd-mais" data-so-anexo>+ Anexo (foto, desenho, arte)</button></span></div>
-  <table class="so-legenda"><tr>
-    <td><b>FECHAMENTOS:</b><br>COLA — Colada<br>GRAMPO — Grampeada<br>S/ F. — Sem fechamento</td>
-    <td><b>TIPOS DE ONDAS:</b><br>B — Onda B (3 mm)<br>C — Onda C (4,5 mm)<br>BC — Onda BC (7 mm)</td>
-    <td><b>TIPO DE CAIXA:</b><br>MN — Maleta normal (RSC)<br>CV — Corte e vinco<br>CH — Chapa · O — Outros</td>
-    <td><b>OBSERVAÇÕES:</b><br>Qtd mín. = qtd mínima de produção<br>Área bruta = chapa C × L / 1.000.000<br>Peso unit. = área × gramatura (g)</td>
-  </tr></table>
   ${st._confere ? `<div class="so-confere"><b>Confira antes de enviar:</b><ul>${st._confere.map(a => `<li>${esc(a)}</li>`).join('')}</ul><span><button type="button" class="mini" data-so-corrigir>Corrigir</button><button type="button" class="go" data-so-enviar-mesmo>Enviar assim mesmo</button></span></div>` : ''}
-  <div class="so-rodape"><span>A onda e a gramatura vêm do código de qualidade.</span><small data-so-salvo>${st._mexeu || st._rascunho ? 'Rascunho salvo automaticamente' : ''}</small><button type="button" class="go" data-so-enviar>${st.outraCarteira ? 'Enviar para a supervisão' : 'Enviar para Custos'}</button></div>
+  <div class="so-rodape"><span>Campos ${NOVO} são os que o motor precisa para o preço sair sozinho. <i class="so-erro">*</i> obrigatório.</span><small data-so-salvo>${st._mexeu || st._rascunho ? 'Rascunho salvo automaticamente' : ''}</small><button type="button" class="go" data-so-enviar>${st.outraCarteira ? 'Enviar para a supervisão' : 'Enviar para Custos'}</button></div>
   </div>`;
   salvarRascunhoSO(box);
 }
 function cliqueSO(box, e){
   const st = box._so, t = (s) => e.target.closest(s);
   if (e.target.closest('button,input[type=checkbox]') && !t('[data-so-enviar],[data-so-nova],[data-so-descartar]')) st._mexeu = true;
+  box.querySelectorAll('details.so-cores[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
+  const sv = t('[data-so-set]');
+  if (sv) { const [k, v] = sv.dataset.soSet.split('|'), m = k.match(/^it(\d+)\.(\w+)$/);
+    if (m) { const it = st.itens[+m[1]]; if (m[2] === 'conj') { it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Divisória', ref:'', qtd:0, c:0, l:0, a:0, qual:'' }); } else it[m[2]] = v; }
+    else if (k === 'emb') { st.granel = v === 'granel'; st.paletizado = !st.granel; } else st[k] = v;
+    return desenharSO(box); }
+  const cq = t('[data-so-cotar]');
+  if (cq) { const [i, q] = cq.dataset.soCotar.split('|').map(Number), it = st.itens[i]; it.cotar = it.cotar.includes(q) ? it.cotar.filter(x => x !== q) : it.cotar.concat(q).sort((a, b) => a - b); cq.setAttribute('aria-pressed', String(it.cotar.includes(q))); return salvarRascunhoSO(box); }
   if (t('[data-so-descartar]')) { apagarRascunhoSO(); box._preCli = null; const novo = document.createElement('div'); novo.className = 'jan-corpo'; box.replaceWith(novo); TELAS.portalOrcamento(novo); return toast('Rascunho descartado'); }
   if (t('[data-so-corrigir]')) { st._confere = null; return desenharSO(box); }
   if (t('[data-so-enviar-mesmo]')) return enviarSO(box, true);
@@ -4053,7 +4187,8 @@ function enviarSO(box, forcar){
   if (!st.tipo) falta.push('Tipo'); if (!st.nome && !st.outraCarteira) falta.push('Cliente'); if (!st.email) falta.push('E-mail do comprador'); if (!st.segmento) falta.push('Segmento');
   if (!st.entrega && !st.usarEnd) falta.push('Local de entrega'); if (!st.prazo) falta.push('Prazo de pagamento');
   st.itens.forEach(it => { const f = []; if (!it.ref) f.push('Referência'); if (!it.qtd) f.push('Qtde'); if (!it.c) f.push('C'); if (!it.l) f.push('L');
-    if (it.tipo === 'MN' && !it.a) f.push('A (altura: obrigatória em caixa maleta)'); if (!it.qual) f.push('Cód. qualidade'); if (!it.fech) f.push('Fechamento'); if (!it.tipo) f.push('Tipo caixa');
+    if (it.tipo === 'MN' && !it.a) f.push('A (altura: obrigatória em caixa maleta)');
+    if (it.cores.length && !it.cliche) f.push('Clichê (novo ou já existe)'); if (it.tipo === 'CV' && !it.faca) f.push('Faca (corte e vinco)'); if (!it.qual) f.push('Cód. qualidade'); if (!it.fech) f.push('Fechamento'); if (!it.tipo) f.push('Tipo caixa');
     if (f.length) falta.push(`Item ${it.n}: ${f.join(', ')}`);
     const r = calcSO(it); if (it.qtd && r.min && it.qtd < r.min) avisos.push(`Item ${it.n}: quantidade ${un(it.qtd)} está abaixo da mínima de produção (${un(r.min)} un.). O preço tende a sair alto.`);
     if (it.conj && !it.comps.some(cp => cp.qtd && cp.c && cp.l)) avisos.push(`Item ${it.n}: marcado como conjunto, mas os componentes estão sem medida ou quantidade.`); });
