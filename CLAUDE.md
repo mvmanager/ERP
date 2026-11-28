@@ -16,18 +16,20 @@ próximo passo, com estas palavras (pode adaptar levemente):
 > Treinamento), Suporte › Usuários e permissões e Gerencial › Relatórios.
 >
 > Agora estamos na fase de **construção**: desenhar cada tela por dentro e montar a base do
-> sistema de verdade. Já desenhadas no protótipo: a **ficha de Prospects e clientes**
-> (aprovada), **Pedidos** e **Comissões** (Vendas), o **Portal do representante** (com a
-> Solicitação de orçamento) e a **Central de orçamentos** (Comercial › Vendas: uma pessoa confere
-> cliente, máquina e preço montados pelo sistema; tinta por % padrão; Engenharia de produto só nas
-> exceções).
-> A Solicitação de orçamento ganhou o layout novo aprovado ("Ideia A", com desenho da caixa
-> proporcional às medidas e os campos que o motor precisa).
-> Também desenhados os **Parâmetros do motor de preço** (Custos; por empresa, com versões, histórico
-> e "ver impacto"). Próximo: preço de **corte e vinco pela área** (aguardando respostas), aprovação
-> dos Parâmetros e clichê/amostra (aguardando prints do CRM Salute).
+> sistema de verdade. Já desenhadas no protótipo: a **ficha de Prospects e clientes** (aprovada),
+> **Pedidos** e **Comissões** (Vendas), o **Portal do representante** e todo o **fluxo do orçamento**:
+> Solicitação de orçamento (layout "Ideia A", itens compactos, desenho da caixa) → **Central de
+> orçamentos** (Comercial › Vendas, tela única: uma pessoa confere cliente, máquina, tinta e preço dentro
+> da própria solicitação e envia) → aviso ao representante → follow-up. Por trás, **Parâmetros do motor
+> de preço** (Controladoria › Custos), com o limite da tinta aprendido sozinho todo mês.
+> Pendências com o usuário: **preço de corte e vinco pela área** (cliente passa área em m² ou medidas
+> da chapa aberta? quantas máquinas de corte e vinco?), aprovação dos Parâmetros, prints do CRM Salute
+> de **clichê e amostra**. Depois: tela de Orçamentos (negociar → pedido), Operações, Follow-up, Consultas.
 > Ver README › Telas desenhadas por dentro.
 > Regra: o sistema atual é só referência de campos; o desenho é do nosso jeito.
+
+**Regra (pedido do usuário, 28/11): tudo que for feito sobe também para a `main`** — o usuário pode
+continuar de outra conta. Depois de cada entrega: commit na branch de trabalho, merge na `main` e push.
 
 Depois disso, siga o que o usuário pedir. Quando o próximo passo mudar, atualize
 esta seção para a conversa seguinte saber de onde continuar.

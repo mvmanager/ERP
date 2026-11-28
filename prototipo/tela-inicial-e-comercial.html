@@ -667,6 +667,44 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-leitura .sa-chips button:disabled{cursor:default;color:var(--ink)}
 .ps-sol summary{list-style:none;cursor:pointer}.ps-sol summary::-webkit-details-marker{display:none}
 .ps-sol summary h4::before{content:"▸ ";color:var(--kraft)}.ps-sol[open] summary h4::before{content:"▾ "}
+/* item compacto (pedido: sem espaço ocioso) */
+.sa-ib{grid-template-columns:minmax(0,1fr) 210px!important;gap:8px!important;padding:6px 10px!important}
+.sa-campos{display:grid;gap:5px;align-content:start}
+.sa-lin{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:end}
+.sa-lin>.sa-c{flex:0 0 auto}
+.sa-w1{width:70px}.sa-w2{width:96px}.sa-w3{width:150px}.sa-w4{width:215px}
+.sa-lin>.sa-wfill{flex:1 1 200px}
+.sa-onda{font-weight:500;color:var(--muted);font-size:10px}
+.sa-des{gap:3px!important}
+.sa-desbox{min-height:0!important;padding:2px}
+.sa-desbox .sa-svg{max-height:84px}
+.sa-calc{grid-template-columns:1fr;display:grid;gap:0!important}
+.sa-calc div{font-size:11px!important}.sa-calc b{font-size:11px!important}
+.sa-minav{font-size:11px!important;padding:2px 6px!important}
+.sa-lin .so-cores summary{max-width:none}
+/* Central: conferência junto da solicitação */
+.fo-conf{border-top:2px solid var(--kraft);background:var(--info-soft);padding:5px 10px;display:grid;gap:4px;font-size:12px}
+.fo-conf.feito{background:var(--ok-soft);border-top-color:var(--ok)}
+.fo-cliente{border:1px solid var(--line-2);border-top:2px solid var(--kraft);border-radius:8px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:end;margin-top:-2px}
+.fo-l1,.fo-l3{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:end}
+.fo-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep);align-self:center}
+.fo-tag.ok{color:var(--ok)}.fo-tag.ruim{color:var(--bad)}
+.fo-mini{display:grid;gap:0;font-size:10px;font-weight:600;color:var(--muted)}
+.fo-mini input,.fo-mini select{padding:2px 6px;min-height:24px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;font-weight:600}
+.fo-mini.fo-falta input,.fo-mini.fo-falta select{border-color:var(--warn);background:var(--warn-soft)}
+.fo-ok{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);font-weight:700;cursor:pointer;align-self:center}
+.fo-ok.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.fo-faixas{border-collapse:collapse;font-size:11.5px;width:auto}
+.fo-faixas th,.fo-faixas td{padding:1px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.fo-faixas th:first-child,.fo-faixas td:first-child{text-align:left;color:var(--muted);font-weight:600;padding-left:0}
+.fo-faixas th{font-size:10.5px;color:var(--muted)}
+.fo-faixas .ped{background:var(--kraft-soft)}
+.fo-faixas .fo-custo td{color:var(--muted);font-size:10.5px}
+.fo-l3 .ok{color:var(--ok)}.fo-l3 .ruim{color:var(--bad)}
+.fo-l3 em{font-style:normal;color:var(--ok);font-weight:600;margin-right:6px}
+.fo-av{display:inline-flex;gap:4px;align-items:center;color:var(--warn)}
+.fo-av svg{width:13px;height:13px}
+.fo-enviar{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);box-shadow:0 -8px 18px -14px var(--shadow);font-size:12.5px}
 .pm-ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px}
 .pm-ufs div{display:flex;align-items:center;gap:4px;font-size:12px}.pm-ufs b{width:26px}
 .pm-imp .pm-sobe{color:var(--bad);font-weight:700}.pm-imp .pm-desce{color:var(--ok);font-weight:700}
@@ -4203,21 +4241,19 @@ function desenharSO(box){
   <section class="sa-item">
     <div class="sa-ih"><b>Item ${it.n}</b>${inp(k('ref'), it.ref, 'Referência *', 'class="sa-ref"')}${segSO(k('tipo'), it.tipo, TIPOS_SO)}${segSO(k('conj'), it.conj ? '1' : '0', [['0','Único'],['1','Conjunto']])}<span class="sa-sp"></span>
       <button type="button" class="btn2" data-so-prod="${i}">Buscar produto do cliente</button>${nItens > 1 ? `<button type="button" class="pd-x" data-so-rm="${i}" title="Remover item">×</button>` : ''}</div>
-    <div class="sa-ib"><div class="sa-esq">
-      <div class="sa-bl"><div class="sa-sub">Medidas internas (mm)</div><div class="sa-g" style="grid-template-columns:repeat(3,1fr)">${cpo(ob('C'), inp(k('c'), it.c || '', '0', 'class="num"'))}${cpo('L <i>*</i>', inp(k('l'), it.l || '', '0', 'class="num"'))}${cpo(it.tipo === 'CH' ? 'A' : ob('A'), inp(k('a'), it.a || '', it.tipo === 'CH' ? '—' : '0', 'class="num"'))}</div>
-        ${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'))}</div>
-      <div class="sa-bl"><div class="sa-sub">Papelão</div><div class="sa-g">${cpo(ob('Qualidade'), sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'))}${cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]))}</div>
-        <div class="sa-onda" data-calc="${i}.onda">${r.onda ? `Onda ${r.onda} · ${QD[it.qual].gram} g/m²` : 'Onda e gramatura vêm da qualidade'}</div></div>
-      <div class="sa-bl"><div class="sa-sub">Impressão</div>${cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`)}
-        <div class="sa-g">${cpo('Faces' + NOVO, `<span title="2 faces: os dois lados do comprimento · 4 faces: também as larguras">${segSO(k('faces'), it.faces, [['2','2 (comprimento)'],['4','4 (+ larguras)']])}</span>`)}${cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado']))}</div></div>
-      <div class="sa-bl"><div class="sa-sub">Ferramentas ${NOVO}</div><div class="sa-g">${cpo('Clichê <i title="obrigatório quando tem impressão">*</i>', sel(k('cliche'), it.cliche, FERRAM_SO))}${cpo(it.tipo === 'CV' ? ob('Faca') : 'Faca', sel(k('faca'), it.faca, FERRAM_SO))}</div></div>
-      <div class="sa-bl sa-l2"><div class="sa-sub">Também cotar ${NOVO}</div><div class="sa-chips">${COTAR_SO.map(q => `<button type="button" data-so-cotar="${i}|${q}" aria-pressed="${it.cotar.includes(q)}">${un(q)}</button>`).join('')}</div></div>
-      <div class="sa-bl"><div class="sa-sub">Preços de referência (R$/un.)</div><div class="sa-g" style="grid-template-columns:1fr 1fr">${cpo('Concorrente', inp(k('preco'), it.preco, '0,00', 'class="num"'))}${cpo('Alvo do cliente', inp(k('alvo'), it.alvo, '0,00', 'class="num"'))}</div></div>
-      <div class="sa-bl"><div class="sa-sub">Obs. do item</div><textarea data-so="${k('obs')}" placeholder="Especificações, o que vai dentro, restrições…">${esc(it.obs)}</textarea></div>
+    <div class="sa-ib">
+      <div class="sa-campos">
+        <div class="sa-lin">${cpo(ob('C'), inp(k('c'), it.c || '', '0', 'class="num"'), 'sa-w1')}${cpo(ob('L'), inp(k('l'), it.l || '', '0', 'class="num"'), 'sa-w1')}${cpo(it.tipo === 'CH' ? 'A' : ob('A'), inp(k('a'), it.a || '', it.tipo === 'CH' ? '—' : '0', 'class="num"'), 'sa-w1')}${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'), 'sa-w2')}
+          ${cpo(ob('Qualidade') + ` <small class="sa-onda" data-calc="${i}.onda">${r.onda ? `onda ${r.onda} · ${QD[it.qual].gram} g/m²` : ''}</small>`, sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'), 'sa-w4')}${cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]), 'sa-w3')}
+          ${cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`, 'sa-wfill')}</div>
+        <div class="sa-lin">${cpo('Faces' + NOVO, `<span title="2 faces: os dois lados do comprimento · 4 faces: também as larguras">${segSO(k('faces'), it.faces, [['2','2 (compr.)'],['4','4 (+ larg.)']])}</span>`)}${cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado']))}
+          ${cpo('Clichê <i title="obrigatório quando tem impressão">*</i>' + NOVO, sel(k('cliche'), it.cliche, FERRAM_SO), 'sa-w3')}${cpo((it.tipo === 'CV' ? ob('Faca') : 'Faca') + NOVO, sel(k('faca'), it.faca, FERRAM_SO), 'sa-w3')}
+          ${cpo('Concorrente R$/un.', inp(k('preco'), it.preco, '0,00', 'class="num"'), 'sa-w2')}${cpo('Alvo R$/un.', inp(k('alvo'), it.alvo, '0,00', 'class="num"'), 'sa-w2')}</div>
+        <div class="sa-lin">${cpo('Também cotar' + NOVO, `<div class="sa-chips">${COTAR_SO.map(q => `<button type="button" data-so-cotar="${i}|${q}" aria-pressed="${it.cotar.includes(q)}">${un(q)}</button>`).join('')}</div>`)}${cpo('Obs. do item', `<input data-so="${k('obs')}" value="${esc(it.obs || '')}" placeholder="Especificações, o que vai dentro, restrições…">`, 'sa-wfill')}</div>
       </div>
-      <div class="sa-des"><div class="sa-sub">Desenho · ${esc((TIPOS_SO.find(t => t[0] === it.tipo) || ['','—'])[1])}</div><div class="sa-desbox" data-cx="${i}">${caixaSVG(it)}</div>
-        <div class="sa-calc"><div>Área bruta <b data-calc="${i}.area">${n2(r.area, 4)} m²</b></div><div>Peso unit. <b data-calc="${i}.pu">${n2(r.pu, 1)} g</b></div><div>Peso total <b data-calc="${i}.pt">${n2(r.pt)} kg</b></div><div>Qtde mín. <b data-calc="${i}.min">${r.min ? un(r.min) : '0'}</b></div></div>
-        <div class="sa-minav" data-calc="${i}.av">${it.qtd && r.min && it.qtd < r.min ? `Quantidade abaixo da mínima (${un(r.min)})` : ''}</div></div>
+      <div class="sa-des"><div class="sa-desbox" data-cx="${i}" title="${esc((TIPOS_SO.find(t => t[0] === it.tipo) || ['','—'])[1])}">${caixaSVG(it)}</div>
+        <div class="sa-calc"><div>Área <b data-calc="${i}.area">${n2(r.area, 4)} m²</b></div><div>Peso un. <b data-calc="${i}.pu">${n2(r.pu, 1)} g</b></div><div>Peso tot. <b data-calc="${i}.pt">${n2(r.pt)} kg</b></div><div>Mín. <b data-calc="${i}.min">${r.min ? un(r.min) : '0'}</b></div></div>
+        <div class="sa-minav" data-calc="${i}.av">${it.qtd && r.min && it.qtd < r.min ? `Abaixo da mínima (${un(r.min)})` : ''}</div></div>
     </div>
     ${it.conj ? `<div class="sa-comps"><div class="sa-sub">Componentes do conjunto</div><table class="so-itens-c"><thead><tr><th>Componente</th><th>Referência</th><th>Qtde.</th><th>C</th><th>L</th><th>A</th><th>Qualidade</th><th></th></tr></thead><tbody>${it.comps.map((cp, j) => { const kk = (c) => `it${i}.comp${j}.${c}`; return `<tr><td>${sel(kk('tipo'), cp.tipo, COMPONENTES_SO)}</td><td>${inp(kk('ref'), cp.ref, 'Ref.')}</td><td>${inp(kk('qtd'), cp.qtd || '', '0', 'class="num"')}</td><td>${inp(kk('c'), cp.c || '', '0', 'class="num"')}</td><td>${inp(kk('l'), cp.l || '', '0', 'class="num"')}</td><td>${cp.tipo === 'Caixa' ? inp(kk('a'), cp.a || '', '0', 'class="num"') : '<span class="so-na">—</span>'}</td><td>${sel(kk('qual'), cp.qual, QUALIDADES.map(q => q[0]))}</td><td><button type="button" class="pd-x" data-so-rmc="${i}.${j}">×</button></td></tr>`; }).join('')}</tbody></table><button type="button" class="pd-mais" data-so-addc="${i}">+ Componente</button></div>` : ''}
   </section>`; }).join('')}
@@ -4229,7 +4265,7 @@ function desenharSO(box){
   salvarRascunhoSO(box);
 }
 /* A solicitação enviada aparece nas próximas etapas no MESMO layout (só leitura) — pedido do usuário. */
-function verSolicitacaoHTML(d, protocolo){
+function verSolicitacaoHTML(d, protocolo, extra = {}){
   const el = document.createElement('div');
   el._so = { tipo:'', cli:null, cnpj:'', nome:'', end:'', num:'', cep:'', bairro:'', cidade:'', uf:'', tel1:'', tel2:'', comprador:'', email:'', concorrente:'', segmento:'', entrega:'', usarEnd:false, dist:'', obs:'', prazo:'', paletizado:true, granel:false, contrib:'', frete:'CIF', consumo:'',
     ...JSON.parse(JSON.stringify(d)), protocolo, repNome: d.rep, distManual: true, _mexeu:false, _rascunho:null, _confere:null, buscando:false, outraCarteira:false };
@@ -4242,6 +4278,8 @@ function verSolicitacaoHTML(d, protocolo){
   el.querySelectorAll('.sa-auto, .sa-novo, [data-so-cnpjst], [data-so-cepst]').forEach(x => x.remove());
   el.querySelectorAll('.sa-seg button, .sa-chips button').forEach(x => { x.disabled = true; });
   (d.anexos || []).length || el.querySelector('.so-acoes-it') && el.querySelector('.so-acoes-it').remove();
+  if (extra.aposTopo) el.querySelector('.sa-top').insertAdjacentHTML('afterend', extra.aposTopo);
+  if (extra.aposItem) el.querySelectorAll('.sa-item').forEach((sec, i) => sec.insertAdjacentHTML('beforeend', extra.aposItem(i)));
   return `<div class="sa-leitura">${el.innerHTML}</div>`;
 }
 function cliqueSO(box, e){
@@ -4481,107 +4519,90 @@ const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: -1, cliOk
 function filaOrc(){ return SOLICITACOES.filter(s => s.tipo === 'Orçamento' && DADOS_SOL[s.p] && s.etapa <= 1); }
 function avisosSol(d){ let n = 0; d.itens.forEach(it => { const r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado }); n += (r.erros || []).length + (r.avisos || []).length; if (parseBR(it.alvo) && r.preco > parseBR(it.alvo)) n++; }); return n; }
 
+/* Central de orçamentos (decisão 28/11): tela ÚNICA. A solicitação aparece no mesmo layout do
+   representante e a conferência fica junto: pré-cadastro do cliente logo abaixo dos dados do cliente e,
+   embaixo de cada item, o que o sistema montou (produto, máquina, tinta, preço) para conferir. No fim,
+   enviar. Sem passos separados. */
 TELAS.custosFila = (box) => {
   box.classList.add('cl-box'); box._sel = null;
+  const PRE = [['ie','Inscrição estadual'],['contrib','Contribuinte ICMS',['Sim','Não','Isento']],['finEmail','E-mail p/ NF-e e cobrança']];
   const desenha = () => {
     if (!box._sel) {
       const l = filaOrc();
       box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> solicitações para conferir · o sistema já montou cliente, produto e preço; você confere e envia</span></div>
-      <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Representante</th><th>Cliente</th><th class="num">Itens</th><th>Recebida</th><th>Passo</th><th>Avisos</th></tr></thead><tbody>
-      ${l.map(s => { const d = DADOS_SOL[s.p], e = estadoFila(s.p), av = avisosSol(d); return `<tr data-fo="${s.p}"><td class="mono">${s.p}</td><td>${esc(d.rep)}</td><td><b>${esc(d.nome || s.cli)}</b>${!d.cliId ? ' <span class="pill p-info">pré-cadastro</span>' : ''}${s.resp === 'Supervisão' ? ' <span class="pill p-bad">outra carteira</span>' : ''}</td><td class="num">${d.itens.length}</td><td>${d.recebida}</td><td>${e.passo < 0 ? 'Nova' : (e.passo + 1) + '. ' + PASSOS_FILA[e.passo]}</td><td>${av ? `<span class="pill p-warn">${av}</span>` : '<span class="pill p-ok">0</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nada na fila.</td></tr>'}</tbody></table></div>`;
+      <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Representante</th><th>Cliente</th><th class="num">Itens</th><th>Recebida</th><th>Conferidos</th><th>Avisos</th></tr></thead><tbody>
+      ${l.map(s => { const d = DADOS_SOL[s.p], e = estadoFila(s.p), av = avisosSol(d), nc = d.itens.filter(it => e.prodOk[it.n]).length; return `<tr data-fo="${s.p}"><td class="mono">${s.p}</td><td>${esc(d.rep)}</td><td><b>${esc(d.nome || s.cli)}</b>${!d.cliId ? ' <span class="pill p-info">pré-cadastro</span>' : ''}${s.resp === 'Supervisão' ? ' <span class="pill p-bad">outra carteira</span>' : ''}</td><td class="num">${d.itens.length}</td><td>${d.recebida}</td><td>${nc ? `${nc} de ${d.itens.length}` : 'Nova'}</td><td>${av ? `<span class="pill p-warn">${av}</span>` : '<span class="pill p-ok">0</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nada na fila.</td></tr>'}</tbody></table></div>`;
       return;
     }
     const s = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[s.p], e = estadoFila(s.p);
     const o = (it) => ({ prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: e.markup[it.n] || 'A', impId: e.imp[it.n], cob: +e.cob[it.n] || cobPadrao(it) });
-    const feito = [e.cliOk, d.itens.every(it => e.prodOk[it.n]), d.itens.every(it => e.precoOk[it.n]), false];
-    const cab = `<div class="cl-cab"><button class="voltar" type="button" data-fo-volta>‹ Fila</button><div class="cl-nome"><b>${s.p} · ${esc(d.nome || s.cli)}</b><small>${esc(d.rep)} · recebida ${d.recebida} · ${d.itens.length} ${d.itens.length > 1 ? 'itens' : 'item'} · prazo ${esc(d.prazo)} · entrega a ${d.dist || '?'} km</small></div>
-      <span class="cl-acoes"><button class="btn2" type="button" data-fo-devolver>Devolver com pergunta</button></span></div>
-      <ol class="pd-etapas fo-passos"><li class="${e.passo < 0 ? 'atual' : 'feita'}" data-fo-passo="-1"><span>${e.passo < 0 ? '0' : '✓'}</span>Solicitação</li>${PASSOS_FILA.map((p, i) => `<li class="${feito[i] ? 'feita' : i === e.passo ? 'atual' : ''}" data-fo-passo="${i}"><span>${feito[i] ? '✓' : i + 1}</span>${p}</li>`).join('')}</ol>`;
-    let corpo = '';
-    if (e.passo < 0) corpo = `${verSolicitacaoHTML(d, s.p)}<div class="fo-linha"><span class="cl-txt">É a solicitação como o representante enviou. O sistema já montou cliente, produto e preço.</span><button class="go" type="button" data-fo-passo="0">Começar a conferência ›</button></div>`;
-    if (e.passo === 0) {
-      if (d.cliId) { const c = cliDe(d.cliId); corpo = `<section class="cl-bloco"><h4>Cliente já cadastrado</h4><p class="cl-txt"><b>${esc(nomeExib(c))}</b> · ${esc(c.razao)} · ${c.cnpj} · ${esc(c.end.cidade)}/${c.end.uf} · representante ${esc(c.rep)}</p>${c.advert.vendas ? `<div class="cl-aviso" style="margin:0">${IAVISO}<span><b>Aviso:</b> ${esc(c.advert.vendas)}</span></div>` : ''}<div><button class="go" type="button" data-fo-cliok>Cliente conferido</button></div></section>`; }
-      else {
-        const pre = e.pre || (e.pre = { razao: d.nome, cnpj: d.cnpj, ie:'', contrib:'', end: `${d.end}, ${d.num}`, bairro: d.bairro, cidade: d.cidade, uf: d.uf, cep: d.cep, comprador: d.comprador, email: d.email, tel: d.tel1, segmento: d.segmento, rep: d.rep, prazo: d.prazo, finEmail:'' });
-        const CAMPOS = [['razao','Razão social',1],['cnpj','CNPJ',1],['ie','Inscrição estadual',1],['contrib','Contribuinte de ICMS',1,['Sim','Não','Isento']],['end','Endereço'],['bairro','Bairro'],['cidade','Cidade',1],['uf','UF',1],['cep','CEP'],['comprador','Comprador(a)'],['email','E-mail do comprador',1],['tel','Telefone'],['finEmail','E-mail para NF-e e cobrança',1],['segmento','Segmento',1],['rep','Representante',1],['prazo','Prazo de pagamento',1]];
-        const falta = CAMPOS.filter(c => c[2] && !pre[c[0]]);
-        corpo = `<section class="cl-bloco"><h4>Pré-cadastro do prospect <small>montado com a solicitação + Receita · complete o que falta e aprove</small></h4>
-          <div class="cl-grade fo-pre">${CAMPOS.map(([k, r, ob, ops]) => `<label class="cf${ob && !pre[k] ? ' fo-falta' : ''}"><span>${r}${ob ? ' *' : ''}</span>${ops ? `<select data-fo-pre="${k}"><option value="">Selecione…</option>${ops.map(x => `<option${pre[k] === x ? ' selected' : ''}>${x}</option>`).join('')}</select>` : `<input data-fo-pre="${k}" value="${esc(pre[k] || '')}">`}</label>`).join('')}</div>
-          <div class="fo-linha"><span class="cl-txt">${falta.length ? `Falta: <b>${falta.map(c => c[1]).join(', ')}</b>` : 'Tudo preenchido.'}</span><button class="go" type="button" data-fo-aprovcli>Aprovar cadastro (vira prospect)</button></div></section>`;
-      }
-    }
-    if (e.passo === 1) corpo = d.itens.map(it => { const r = calcMotor(it, o(it));
-      if (r.erros && r.erros.length && !r.chapa) return `<section class="cl-bloco"><h4>Item ${it.n} · ${esc(it.ref)} <span class="pill p-bad">completar à mão</span></h4><div class="cl-aviso" style="margin:0">${IAVISO}<span>${esc(r.erros.join(' '))} A Engenharia de produto recebe a tarefa automaticamente.</span></div>
-        <p class="cl-txt">${it.c}×${it.l}×${it.a} mm · ${it.qual} · ${esc(it.fech)} · ${it.cores.length ? esc(it.cores.join(', ')) : 'sem impressão'} · ${un(it.qtd)} un. ${it.obs ? '· ' + esc(it.obs) : ''}</p><div><button class="${e.prodOk[it.n] ? 'mini on' : 'go'}" type="button" data-fo-prodok="${it.n}">${e.prodOk[it.n] ? '✓ Encaminhado' : 'Encaminhar à Engenharia e marcar conferido'}</button></div></section>`;
+    const pre = e.pre || (e.pre = { ie:'', contrib: d.contrib || '', finEmail:'' });
+    const cliOk = !!d.cliId || PRE.every(([k]) => pre[k]);
+    const itensOk = d.itens.filter(it => e.prodOk[it.n]).length;
+    /* Cliente: logo abaixo dos dados do cliente */
+    let topo;
+    if (d.cliId) { const c = cliDe(d.cliId); topo = `<div class="fo-conf fo-cliente"><span class="fo-tag ok">✓ Cliente já cadastrado</span><span><b>${esc(nomeExib(c))}</b> · ${c.cnpj} · rep. ${esc(c.rep)}</span>${c.advert.vendas ? `<span class="fo-av">${IAVISO} ${esc(c.advert.vendas)}</span>` : ''}</div>`; }
+    else topo = `<div class="fo-conf fo-cliente"><span class="fo-tag ${cliOk ? 'ok' : ''}">${cliOk ? '✓ Pré-cadastro completo' : 'Pré-cadastro do prospect'}</span><span class="cl-txt">dados acima (solicitação + Receita) · complete:</span>
+      ${PRE.map(([k, r, ops]) => `<label class="fo-mini${pre[k] ? '' : ' fo-falta'}"><span>${r} *</span>${ops ? `<select data-fo-pre="${k}"><option value="">—</option>${ops.map(x => `<option${pre[k] === x ? ' selected' : ''}>${x}</option>`).join('')}</select>` : `<input data-fo-pre="${k}" value="${esc(pre[k])}">`}</label>`).join('')}
+      <span class="cl-txt">${cliOk ? 'vira prospect em Vendas ao enviar' : ''}</span></div>`;
+    /* Conferência embaixo de cada item */
+    const confItem = (i) => { const it = d.itens[i], op = o(it), r = calcMotor(it, op), ok = e.prodOk[it.n];
+      const chk = `<label class="fo-ok${ok ? ' on' : ''}"><input type="checkbox" data-fo-itok="${it.n}"${ok ? ' checked' : ''}> Item conferido</label>`;
+      if (r.erros && r.erros.length && !r.chapa) return `<div class="fo-conf${ok ? ' feito' : ''}"><div class="fo-l1"><span class="fo-tag ruim">Sem preço automático</span><span class="cl-txt">${esc(r.erros.join(' '))} A Engenharia de produto já recebeu a tarefa (faca / desenho).</span>
+        <label class="fo-mini"><span>Preço manual R$/un.</span><input data-fo-manual="${it.n}" value="${esc(e.ajuste[it.n] || '')}" placeholder="0,00"></label>${chk}</div></div>`;
+      const faixas = [...new Set([1000, 2000, 5000, 10000, it.qtd].concat(it.cotar || []))].sort((a, b) => a - b), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
       const cod = 'PRD-' + String(5200 + it.n + (+s.p.slice(-3))).padStart(5, '0');
-      return `<section class="cl-bloco"><h4>Item ${it.n} · ${esc(it.ref)} ${e.prodOk[it.n] ? '<span class="pill p-ok">conferido</span>' : '<span class="pill p-warn">para conferir</span>'}<small>produto montado pelo sistema</small></h4>
-        <div class="fo-fatos">
-          <div><span>Código</span><b class="mono">${cod}</b></div><div class="fo-larga"><span>Descrição gerada</span><b>${esc(descProduto(it))}</b></div>
-          <div><span>Medidas (C×L×A)</span><b>${it.c}×${it.l}${it.a ? '×' + it.a : ''} mm</b></div><div><span>Qualidade</span><b>${it.qual} · onda ${r.onda} · ${r.gram} g/m²</b></div>
-          <div><span>Chapa</span><b>${r.chapa.comp} × ${r.chapa.larg} mm</b></div><div><span>Bobina</span><b>${r.bob.fmt} mm · ${r.bob.n} chapa${r.bob.n > 1 ? 's' : ''} · quebra ${n2(r.bob.quebra)}%</b></div>
-          <div><span>Peso unit.</span><b>${n2(r.pesoUn * 1000, 1)} g</b></div><div><span>Fechamento · cores</span><b>${esc(it.fech)} · ${it.cores.length ? esc(it.cores.join(', ')) + ' · ' + (it.faces || 2) + ' faces' : 'sem impressão'}</b></div>
-          ${it.cores.length ? `<div class="fo-cob"><span>Tinta · ${e.cob[it.n] ? '<b>alterada por você</b>' : `padrão (${cobMotivo(it)})`} · rep.: ${esc(it.impTipo || 'Normal')}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${o(it).cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></div>` : ''}
-        </div>
-        <div class="fo-rota"><span>Roteiro</span><b>Onduladeira</b>${r.imp ? `<i>›</i><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? '' : ' (não cabe)'}</option>`).join('')}</select>` : ''}${r.col ? `<i>›</i><b>${esc(r.col.nome)}</b>` : r.imp && it.tipo === 'MN' && it.fech !== 'S/ F.' ? '<i>›</i><b>cola na própria impressora</b>' : ''}${d.paletizado ? '<i>›</i><b>Paletizadora</b>' : ''}<small>${e.imp[it.n] ? 'escolhida por você' : 'o sistema escolheu a de menor custo entre as que cabem'}</small></div>
-        ${r.viab.length ? `<table class="pd-tab fo-viab"><thead><tr><th>Impressora</th><th>Cabe?</th><th>Por quê</th><th class="num">Custo da rota (imprimir + colar)</th></tr></thead><tbody>${r.viab.map(v => `<tr${r.imp && v.m.id === r.imp.id ? ' class="fo-esc"' : ''}><td>${esc(v.m.nome)}</td><td>${v.ok ? '<span class="pill p-ok">sim</span>' : '<span class="pill p-bad">não</span>'}</td><td class="cl-txt">${v.ok ? 'dentro dos limites' : esc(v.mot.join('; '))}</td><td class="num">${brl(v.custo)}</td></tr>`).join('')}</tbody></table>` : ''}
-        ${r.avisos.length || r.erros.length ? `<div class="cl-aviso" style="margin:0">${IAVISO}<span>${esc(r.erros.concat(r.avisos).join(' '))}</span></div>` : ''}
-        <div><button class="${e.prodOk[it.n] ? 'mini on' : 'go'}" type="button" data-fo-prodok="${it.n}">${e.prodOk[it.n] ? '✓ Produto conferido' : 'Produto conferido'}</button></div></section>`; }).join('');
-    if (e.passo === 2) corpo = d.itens.map(it => { const op = o(it), r = calcMotor(it, op);
-      if (r.erros && r.erros.length) return `<section class="cl-bloco"><h4>Item ${it.n} · ${esc(it.ref)} <span class="pill p-bad">sem preço automático</span></h4><div class="fo-linha"><span class="cl-txt">${esc(r.erros.join(' '))}</span><label class="cf fo-manual"><span>Preço unitário (manual)</span><input data-fo-manual="${it.n}" value="${esc(e.ajuste[it.n] || '')}" placeholder="R$ 0,00"></label><button class="${e.precoOk[it.n] ? 'mini on' : 'go'}" type="button" data-fo-precook="${it.n}">${e.precoOk[it.n] ? '✓ Preço conferido' : 'Preço conferido'}</button></div></section>`;
-      const faixas = [...new Set([1000, 2000, 5000, 10000, it.qtd])].sort((a, b) => a - b), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
-      return `<section class="cl-bloco"><h4>Item ${it.n} · ${esc(it.ref)} ${e.precoOk[it.n] ? '<span class="pill p-ok">conferido</span>' : '<span class="pill p-warn">para conferir</span>'}<small>${esc(descProduto(it))} · ${r.imp ? esc(r.imp.nome) : 'só onduladeira'}</small></h4>
-        <div class="fo-preco">
-          <table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Custo unit.</th><th class="num">Preço unit.</th><th class="num">R$/kg</th><th class="num">Total</th></tr></thead><tbody>
-          ${faixas.map(qq => { const rr = calcMotor(it, { ...op, qtd: qq }); return `<tr${qq === it.qtd ? ' class="fo-esc"' : ''}><td>${un(qq)}${qq === it.qtd ? ' <small>(pedida)</small>' : ''}</td><td class="num">${brl4(rr.custoUn)}</td><td class="num"><b>${brl4(rr.preco)}</b></td><td class="num">${brl(rr.rkg)}</td><td class="num">${brl(rr.preco * qq)}</td></tr>`; }).join('')}</tbody></table>
-          <div class="fo-lado">
-            <label class="cf"><span>Margem</span><select data-fo-mk="${it.n}">${['A','B','C'].map(m => `<option value="${m}"${(e.markup[it.n] || 'A') === m ? ' selected' : ''}>${m} · ${n2(MOTOR.markups[m], 1)}%${m === 'A' ? ' (normal)' : ''}</option>`).join('')}</select></label>
-            <div class="fo-comp"><span>Composição do custo (por un.)</span><div>Chapa <b>${brl4(r.resumo.chapa)}</b></div><div>Tinta e cola <b>${brl4(r.resumo.materiais)}</b></div><div>Máquinas e equipe <b>${brl4(r.resumo.fabric)}</b></div>${r.resumo.palet ? `<div>Paletização <b>${brl4(r.resumo.palet)}</b></div>` : ''}</div>
-            ${conc ? `<div class="fo-comp"><span>Concorrente informou</span><p class="fo-txt"><b>${brl(conc)}</b> · nosso ${r.preco <= conc ? '<b class="ok">abaixo</b>' : `<b class="ruim">${n2((r.preco - conc) / conc * 100, 1)}% acima</b>`}</p></div>` : ''}
-          </div></div>
-        ${r.avisos.length ? `<div class="cl-aviso" style="margin:0">${IAVISO}<span>${esc(r.avisos.join(' '))}</span></div>` : ''}
-        ${an ? `<div class="fo-alvo ${an.base.preco <= alvo ? 'chega' : ''}"><b>Preço-alvo do cliente: ${brl(alvo)}</b> · nosso preço ${brl4(an.base.preco)} ${an.base.preco <= alvo ? '→ <b>já atende o alvo</b>' : `fica <b>${n2(an.dif, 1)}% acima</b>. O que precisaria mudar para chegar:`}
-          ${an.base.preco > alvo ? `<ul>${an.caminhos.map(c => `<li class="${c.chega ? 'sim' : ''}">${c.chega ? '✓' : '✗'} ${esc(c.txt)}: ${brl4(c.preco)}${c.extra ? ` <small>(${esc(c.extra)})</small>` : ''}</li>`).join('')}</ul><small>Só uma análise: a decisão é sua. Qualquer mudança combinada volta para o representante confirmar com o cliente.</small>` : ''}</div>` : ''}
-        <div><button class="${e.precoOk[it.n] ? 'mini on' : 'go'}" type="button" data-fo-precook="${it.n}">${e.precoOk[it.n] ? '✓ Preço conferido' : 'Preço conferido'}</button></div></section>`; }).join('');
-    if (e.passo === 3) {
-      const pend = []; if (!e.cliOk) pend.push('cliente'); if (!d.itens.every(it => e.prodOk[it.n])) pend.push('produto'); if (!d.itens.every(it => e.precoOk[it.n])) pend.push('preço');
-      corpo = `<section class="cl-bloco"><h4>Gerar orçamento e enviar ao representante</h4>
-        <table class="pd-tab"><thead><tr><th>Item</th><th>Produto</th><th class="num">Qtde pedida</th><th class="num">Preço unit.</th><th>Margem</th></tr></thead><tbody>${d.itens.map(it => { const r = calcMotor(it, o(it)); const p = r.erros && r.erros.length ? parseBR(e.ajuste[it.n]) : r.preco; return `<tr><td>${it.n}</td><td>${esc(descProduto(it))}</td><td class="num">${un(it.qtd)}</td><td class="num">${p ? brl4(p) : '—'}</td><td>${r.erros && r.erros.length ? 'manual' : e.markup[it.n] || 'A'}</td></tr>`; }).join('')}</tbody></table>
-        <p class="cl-txt">O representante <b>${esc(d.rep)}</b> recebe o aviso no sino e por e-mail, com o PDF (só preço, nunca custo). O orçamento entra no <b>follow-up</b> para cobrar a resposta em 5 dias.</p>
-        <div class="fo-linha">${pend.length ? `<span class="so-erro">Falta conferir: ${pend.join(', ')}</span>` : '<span class="cl-txt">Tudo conferido.</span>'}<button class="go" type="button" data-fo-enviar${pend.length ? ' disabled' : ''}>Aprovar e enviar orçamento</button></div></section>`;
-    }
-    box.innerHTML = `<div class="cl-ficha">${cab}<div class="pd-corpo">${corpo}</div></div>`;
+      return `<div class="fo-conf${ok ? ' feito' : ''}">
+        <div class="fo-l1"><span class="fo-tag">Conferência</span><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
+          ${r.viab.length ? `<label class="fo-mini"><span>Máquina${e.imp[it.n] ? ' (sua escolha)' : ' (sistema)'}</span><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${r.imp && v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? ' · R$ ' + pmN(v.custo, 0) : ' (não cabe)'}</option>`).join('')}</select></label>
+          <span class="cl-txt">${r.col ? '› ' + esc(r.col.nome) : it.tipo === 'MN' && it.fech !== 'S/ F.' ? '› cola na impressora' : ''}</span>` : '<span class="cl-txt">só onduladeira</span>'}
+          ${it.cores.length ? `<label class="fo-mini"><span>Tinta ${e.cob[it.n] ? '(alterada)' : '(padrão)'}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${op.cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></label>` : ''}
+          <label class="fo-mini"><span>Margem</span><select data-fo-mk="${it.n}">${['A','B','C'].map(m => `<option value="${m}"${(e.markup[it.n] || 'A') === m ? ' selected' : ''}>${m} · ${n2(MOTOR.markups[m], 1)}%</option>`).join('')}</select></label>${chk}</div>
+        <table class="fo-faixas"><tr><th>Qtde</th>${faixas.map(q => `<th class="${q === it.qtd ? 'ped' : ''}">${un(q)}${q === it.qtd ? ' ●' : ''}</th>`).join('')}</tr>
+          <tr><td>Preço un.</td>${faixas.map(q => { const rr = calcMotor(it, { ...op, qtd: q }); return `<td class="${q === it.qtd ? 'ped' : ''}"><b>${brl4(rr.preco)}</b></td>`; }).join('')}</tr>
+          <tr><td>R$/kg</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl(calcMotor(it, { ...op, qtd: q }).rkg)}</td>`).join('')}</tr>
+          <tr class="fo-custo"><td>Custo un.</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl4(calcMotor(it, { ...op, qtd: q }).custoUn)}</td>`).join('')}</tr></table>
+        ${conc || an || r.avisos.length ? `<div class="fo-l3">${conc ? `<span>Concorrente ${brl(conc)}: nosso ${r.preco <= conc ? '<b class="ok">abaixo</b>' : `<b class="ruim">${n2((r.preco - conc) / conc * 100, 1)}% acima</b>`}</span>` : ''}
+          ${an ? (an.base.preco <= alvo ? `<span>Alvo ${brl(alvo)}: <b class="ok">já atende</b></span>` : `<span>Alvo ${brl(alvo)}: <b class="ruim">${n2(an.dif, 1)}% acima</b> · para chegar: ${an.caminhos.filter(c => c.chega).map(c => `<em>✓ ${esc(c.txt)} (${brl4(c.preco)})</em>`).join(' ') || '<em>nenhuma alavanca sozinha chega</em>'}</span>`) : ''}
+          ${r.avisos.length ? `<span class="fo-av">${IAVISO} ${esc(r.avisos.join(' '))}</span>` : ''}</div>` : ''}
+      </div>`; };
+    const falta = []; if (!cliOk) falta.push('pré-cadastro do cliente'); if (itensOk < d.itens.length) falta.push(`${d.itens.length - itensOk} item(ns) a conferir`);
+    d.itens.forEach(it => { const r = calcMotor(it, {}); if (r.erros && r.erros.length && !r.chapa && !parseBR(e.ajuste[it.n])) falta.push(`preço manual do item ${it.n}`); });
+    box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-fo-volta>‹ Fila</button><div class="cl-nome"><b>${s.p} · ${esc(d.nome || s.cli)}</b><small>${esc(d.rep)} · recebida ${d.recebida} · ${d.itens.length} ${d.itens.length > 1 ? 'itens' : 'item'} · prazo ${esc(d.prazo)} · entrega a ${d.dist || '?'} km</small></div>
+      <span class="pill ${cliOk ? 'p-ok' : 'p-warn'}">Cliente ${cliOk ? '✓' : 'pendente'}</span><span class="pill ${itensOk === d.itens.length ? 'p-ok' : 'p-warn'}">Itens ${itensOk}/${d.itens.length}</span>
+      <span class="cl-acoes"><button class="btn2" type="button" data-fo-devolver>Devolver com pergunta</button></span></div>
+      <div class="pd-corpo">${verSolicitacaoHTML(d, s.p, { aposTopo: topo, aposItem: confItem })}
+      <div class="fo-enviar"><span>${falta.length ? `<b class="so-erro">Falta:</b> ${falta.join(' · ')}` : `Tudo conferido. O representante <b>${esc(d.rep)}</b> recebe o aviso no sino e por e-mail, com o PDF (só preço). Entra no follow-up (5 dias).`}</span><button class="go" type="button" data-fo-enviar>Aprovar e enviar orçamento</button></div></div></div>`;
   };
   box._redesenha = desenha; box.dataset.poLista = '';
-  box.addEventListener('input', (ev) => { const t = ev.target, s = box._sel && estadoFila(box._sel);
-    if (t.dataset.foPre) { s.pre[t.dataset.foPre] = t.value; t.closest('.cf').classList.toggle('fo-falta', !t.value && t.closest('.cf').querySelector('span').textContent.includes('*')); }
+  box.addEventListener('input', (ev) => { const t = ev.target, s = box._sel && estadoFila(box._sel); if (!s) return;
+    if (t.dataset.foPre && t.tagName === 'INPUT') { s.pre[t.dataset.foPre] = t.value; t.closest('.fo-mini').classList.toggle('fo-falta', !t.value); }
     if (t.dataset.foManual) s.ajuste[t.dataset.foManual] = t.value; });
   box.addEventListener('change', (ev) => { const t = ev.target, s = box._sel && estadoFila(box._sel); if (!s) return;
     if (t.dataset.foPre) { s.pre[t.dataset.foPre] = t.value; if (t.tagName === 'SELECT') desenha(); return; }
-    if (t.dataset.foCob) { s.cob[t.dataset.foCob] = t.value; s.prodOk[t.dataset.foCob] = false; s.precoOk[t.dataset.foCob] = false; return desenha(); }
-    if (t.dataset.foImp) { s.imp[t.dataset.foImp] = t.value; s.prodOk[t.dataset.foImp] = false; s.precoOk[t.dataset.foImp] = false; return desenha(); }
-    if (t.dataset.foMk) { s.markup[t.dataset.foMk] = t.value; s.precoOk[t.dataset.foMk] = false; return desenha(); } });
+    if (t.dataset.foManual) return;
+    if (t.dataset.foItok) { s.prodOk[t.dataset.foItok] = t.checked; return desenha(); }
+    if (t.dataset.foCob) { s.cob[t.dataset.foCob] = t.value; s.prodOk[t.dataset.foCob] = false; return desenha(); }
+    if (t.dataset.foImp) { s.imp[t.dataset.foImp] = t.value; s.prodOk[t.dataset.foImp] = false; return desenha(); }
+    if (t.dataset.foMk) { s.markup[t.dataset.foMk] = t.value; s.prodOk[t.dataset.foMk] = false; return desenha(); } });
   box.addEventListener('click', (ev) => {
     const q = (x) => ev.target.closest(x), r = q('[data-fo]');
     if (r) { box._sel = r.dataset.fo; const so = SOLICITACOES.find(x => x.p === box._sel); if (so.etapa === 0) { so.etapa = 1; so.resp = 'Central de orçamentos'; } return desenha(); }
     if (q('[data-fo-volta]')) { box._sel = null; return desenha(); }
     const s = box._sel && estadoFila(box._sel); if (!s) return;
-    const ps = q('[data-fo-passo]'); if (ps) { s.passo = +ps.dataset.foPasso; return desenha(); }
-    const prox = () => { const d = DADOS_SOL[box._sel]; const ok = [s.cliOk, d.itens.every(it => s.prodOk[it.n]), d.itens.every(it => s.precoOk[it.n])]; if (ok[s.passo] && s.passo < 3) s.passo++; desenha(); };
-    if (q('[data-fo-cliok]')) { s.cliOk = true; return prox(); }
-    if (q('[data-fo-aprovcli]')) { const falta = [...box.querySelectorAll('.fo-falta')]; if (falta.length) return toast('Complete os campos obrigatórios do pré-cadastro'); s.cliOk = true; toast('Prospect cadastrado em Vendas › Prospects e clientes'); return prox(); }
-    const pk = q('[data-fo-prodok]'); if (pk) { const d0 = DADOS_SOL[box._sel], it0 = d0.itens.find(x => x.n === +pk.dataset.foProdok);
-      s.prodOk[pk.dataset.foProdok] = !s.prodOk[pk.dataset.foProdok]; return prox(); }
-    const pc = q('[data-fo-precook]'); if (pc) { const n = pc.dataset.foPrecook, it = DADOS_SOL[box._sel].itens.find(x => x.n === +n), r = calcMotor(it, {});
-      if (r.erros && r.erros.length && !parseBR(s.ajuste[n])) return toast('Informe o preço manual deste item');
-      s.precoOk[n] = !s.precoOk[n]; return prox(); }
     if (q('[data-fo-devolver]')) return toast('Abriria a conversa com o representante; a solicitação fica parada até ele responder');
     if (q('[data-fo-enviar]')) {
-      const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = d.itens[0], r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n] });
-      so.faixas = r.erros && r.erros.length ? [[it.qtd, parseBR(s.ajuste[it.n])]] : [1000, 2000, 5000, 10000].map(qq => [qq, Math.round(calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], qtd: qq }).preco * 100) / 100]);
+      const d0 = DADOS_SOL[box._sel], f0 = [];
+      if (!d0.cliId && !PRE.every(([k]) => s.pre[k])) f0.push('pré-cadastro do cliente');
+      if (d0.itens.some(it => !s.prodOk[it.n])) f0.push('itens a conferir');
+      d0.itens.forEach(it => { const r0 = calcMotor(it, {}); if (r0.erros && r0.erros.length && !r0.chapa && !parseBR(s.ajuste[it.n])) f0.push(`preço manual do item ${it.n}`); });
+      if (f0.length) { desenha(); return toast('Falta: ' + f0.join(', ')); }
+      const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = d.itens[0], op = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], cob: +s.cob[it.n] || cobPadrao(it) }, r = calcMotor(it, op);
+      so.faixas = r.erros && r.erros.length ? [[it.qtd, parseBR(s.ajuste[it.n])]] : [1000, 2000, 5000, 10000].map(qq => [qq, Math.round(calcMotor(it, { ...op, qtd: qq }).preco * 100) / 100]);
       d.itens.forEach(x => { if (x.cores && x.cores.length && x.impTipo !== 'Chapado' && x.tipo === 'MN') APREND_TINTA.casosMes.push({ c: +x.c, cob: +s.cob[x.n] || cobPadrao(x) }); });
       so.etapa = 2; so.resp = 'Representante'; so.visto = false; so.email = so.email || d.email; if (!d.cliId) { so.novo = false; so.cli = d.nome; }
       const orc = 'ORC-2026-' + String(800 + (+so.p.slice(-3))).padStart(4, '0');
-      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Orçamento <b class="proto">${orc}</b> gerado e enviado para <b>${esc(d.rep)}</b>.<br>Ele já recebeu o aviso no sino e por e-mail. Entrou no follow-up (cobrar resposta em 5 dias).</span></div><div><button class="btn2" type="button" data-fo-volta>Voltar à fila</button></div></div>`;
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Orçamento <b class="proto">${orc}</b> gerado e enviado para <b>${esc(d.rep)}</b>.${!d.cliId ? '<br>O prospect foi cadastrado em Vendas › Prospects e clientes.' : ''}<br>Ele já recebeu o aviso no sino e por e-mail. Entrou no follow-up (cobrar resposta em 5 dias).</span></div><div><button class="btn2" type="button" data-fo-volta>Voltar à fila</button></div></div>`;
       box._sel = null; document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha()); if (typeof marcarNotif === 'function') marcarNotif();
     }
   });

@@ -814,6 +814,17 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   Colas e tinta): caixa com C até **1.000 mm** → **30%**; acima → **40%**; **chapado → 95%**
   (padrão inicial definido pelo usuário; depois o sistema aprende o limite com os orçamentos — ver abaixo). A Central vê "padrão (caixa até 1000 mm)" e
   **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
+- **Central de orçamentos em TELA ÚNICA (28/11, pedido do usuário):** sem passos. A solicitação aparece no
+  mesmo layout e a conferência fica **dentro dela**: abaixo dos dados do cliente, o **pré-cadastro**
+  (só o que falta: inscrição estadual, contribuinte, e-mail de NF-e/cobrança) ou "cliente já cadastrado";
+  **embaixo de cada item, uma faixa de conferência** com código do produto, chapa/bobina, **máquina**
+  (sistema escolhe, pode trocar), **tinta** (padrão, pode trocar), **margem**, tabela de **preço por
+  quantidade** (preço, R$/kg, custo), concorrente, **preço-alvo** (o que faz chegar) e avisos, e
+  "Item conferido". Item sem preço automático (corte e vinco): preço manual. No rodapé fixo: o que falta e
+  **Aprovar e enviar orçamento**.
+- **Itens da solicitação compactos (28/11):** cada item em 3 linhas de campos (C · L · A · quantidade ·
+  qualidade com onda · fechamento · cores / faces · impressão · clichê · faca · concorrente · alvo /
+  também cotar · obs.) e desenho menor à direita com os calculados.
 - **Mesmo layout em todas as etapas (pedido do usuário):** a solicitação enviada aparece **no mesmo layout
   da Solicitação de orçamento (Ideia A), só leitura**, com o desenho da caixa: na Central de orçamentos é
   o passo **0 · Solicitação** (abre por ele, botão "Começar a conferência"); no Portal, em Minhas
