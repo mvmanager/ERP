@@ -659,6 +659,14 @@ textarea.falta{border-color:var(--bad)!important}
 .pm-apr-prev{padding:4px 8px;border-radius:7px;background:var(--info-soft)}
 .pm-apr .btn2{padding:4px 10px;font-size:12px}
 @media (max-width:900px){.pm-apr-mes{grid-template-columns:1fr}}
+.sa-leitura .sa-folha{padding:0}
+.sa-leitura input:disabled,.sa-leitura select:disabled,.sa-leitura textarea:disabled{opacity:1;color:var(--ink);background:var(--surface-2);-webkit-text-fill-color:var(--ink);cursor:default}
+.sa-leitura select:disabled{appearance:none;-webkit-appearance:none}
+.sa-leitura .sa-seg button:disabled{cursor:default;color:var(--ink)}
+.sa-leitura .sa-seg button[aria-pressed="true"]:disabled{color:var(--surface)}
+.sa-leitura .sa-chips button:disabled{cursor:default;color:var(--ink)}
+.ps-sol summary{list-style:none;cursor:pointer}.ps-sol summary::-webkit-details-marker{display:none}
+.ps-sol summary h4::before{content:"▸ ";color:var(--kraft)}.ps-sol[open] summary h4::before{content:"▾ "}
 .pm-ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 10px}
 .pm-ufs div{display:flex;align-items:center;gap:4px;font-size:12px}.pm-ufs b{width:26px}
 .pm-imp .pm-sobe{color:var(--bad);font-weight:700}.pm-imp .pm-desce{color:var(--ok);font-weight:700}
@@ -4153,7 +4161,7 @@ function desenharSO(box){
   const ob = (t) => `${t} <i>*</i>`;
   box.innerHTML = `<div class="sa-folha">
   ${st._rascunho ? `<div class="so-rasc">Rascunho de <b>${esc(st._rascunho.replace(',', ' às'))}</b> recuperado: continue de onde parou. <button type="button" class="mini" data-so-descartar>Descartar e começar do zero</button></div>` : ''}
-  <div class="sa-tit"><b>Solicitação de orçamento</b><span>Rep.: <b>${esc(REP_LOGADO)}</b> · nº e data saem ao enviar</span><span class="sa-sp"></span><span class="sa-peso">Peso total <b data-so-peso>${n2(tot)}</b> kg</span></div>
+  <div class="sa-tit"><b>Solicitação de orçamento${st.protocolo ? ' · <span class="mono">' + st.protocolo + '</span>' : ''}</b><span>Rep.: <b>${esc(st.repNome || REP_LOGADO)}</b> · ${st.protocolo ? 'enviada ' + esc(st.recebida || '') : 'nº e data saem ao enviar'}</span><span class="sa-sp"></span><span class="sa-peso">Peso total <b data-so-peso>${n2(tot)}</b> kg</span></div>
   <div class="sa-top">
     <section class="sa-cx"><h4><i>1</i>Cliente <button type="button" class="so-busca" data-so-buscar>${LUPA} Buscar da carteira</button></h4>
       ${st.buscando ? `<div class="so-lista">${minhaCarteira().map(c => `<button type="button" data-so-cli="${c.id}"><b>${esc(nomeExib(c))}</b> <small>${c.cnpj} · ${esc(c.end.cidade)}</small></button>`).join('')}</div>` : ''}
@@ -4178,7 +4186,7 @@ function desenharSO(box){
         ${cpo(ob('E-mail do comprador'), inp('email', st.email, 'email@empresa.com.br'))}
       </div>
       <div class="sa-g" style="grid-template-columns:1fr 1fr">${cpo('Telefone', inp('tel1', st.tel1, '(11) 0000-0000'))}${cpo('Celular', inp('tel2', st.tel2, '(11) 9 0000-0000'))}</div>
-      <div class="sa-g">${cpo('Concorrente atual', inp('concorrente', st.concorrente, 'Quem atende hoje'))}${cpo('Seu e-mail', `<div class="sa-fixo">${esc(REP_LOGADO.toLowerCase())}@salute.exemplo</div>`)}</div></section>
+      <div class="sa-g">${cpo('Concorrente atual', inp('concorrente', st.concorrente, 'Quem atende hoje'))}${cpo(st.protocolo ? 'E-mail do rep.' : 'Seu e-mail', `<div class="sa-fixo">${esc((st.repNome || REP_LOGADO).split(' ')[0].toLowerCase())}@salute.exemplo</div>`)}</div></section>
     <section class="sa-cx"><h4><i>3</i>Entrega e condições</h4>
       <div class="sa-g">${cpo(ob('Local de entrega'), `<div class="so-ent"><label class="so-usar${st.usarEnd ? ' on' : ''}"><input type="checkbox" data-so="usarEnd"${st.usarEnd ? ' checked' : ''}> Mesmo do cliente</label>${inp('entrega', st.entrega, 'Ou digite o endereço…')}</div>`)}</div>
       <div class="sa-g" style="grid-template-columns:1fr 1fr">
@@ -4219,6 +4227,22 @@ function desenharSO(box){
   <div class="so-rodape"><span>Campos ${NOVO} são os que o motor precisa para o preço sair sozinho. <i class="so-erro">*</i> obrigatório.</span><small data-so-salvo>${st._mexeu || st._rascunho ? 'Rascunho salvo automaticamente' : ''}</small><button type="button" class="go" data-so-enviar>${st.outraCarteira ? 'Enviar para a supervisão' : 'Enviar solicitação'}</button></div>
   </div>`;
   salvarRascunhoSO(box);
+}
+/* A solicitação enviada aparece nas próximas etapas no MESMO layout (só leitura) — pedido do usuário. */
+function verSolicitacaoHTML(d, protocolo){
+  const el = document.createElement('div');
+  el._so = { tipo:'', cli:null, cnpj:'', nome:'', end:'', num:'', cep:'', bairro:'', cidade:'', uf:'', tel1:'', tel2:'', comprador:'', email:'', concorrente:'', segmento:'', entrega:'', usarEnd:false, dist:'', obs:'', prazo:'', paletizado:true, granel:false, contrib:'', frete:'CIF', consumo:'',
+    ...JSON.parse(JSON.stringify(d)), protocolo, repNome: d.rep, distManual: true, _mexeu:false, _rascunho:null, _confere:null, buscando:false, outraCarteira:false };
+  el._so.itens = (d.itens || []).map(x => ({ ...novoItemSO(x.n), ...JSON.parse(JSON.stringify(x)) }));
+  if (!el._so.end && d.cliId) { const c = cliDe(d.cliId); if (c) Object.assign(el._so, { cnpj: el._so.cnpj || c.cnpj, end: c.end.log, num: c.end.num, cep: c.end.cep, bairro: c.end.bairro }); }
+  desenharSO(el);
+  el.querySelectorAll('.so-acoes-it button, .so-rodape, [data-so-buscar], [data-so-prod], .pd-x, .so-rasc, [data-so-addc], [data-so-rmc]').forEach(x => x.remove());
+  el.querySelectorAll('input, select, textarea').forEach(x => { x.disabled = true; if ('placeholder' in x && x.placeholder) x.placeholder = '—'; });
+  el.querySelectorAll('select').forEach(x => { if (!x.value && x.options[0]) x.options[0].textContent = '—'; });
+  el.querySelectorAll('.sa-auto, .sa-novo, [data-so-cnpjst], [data-so-cepst]').forEach(x => x.remove());
+  el.querySelectorAll('.sa-seg button, .sa-chips button').forEach(x => { x.disabled = true; });
+  (d.anexos || []).length || el.querySelector('.so-acoes-it') && el.querySelector('.so-acoes-it').remove();
+  return `<div class="sa-leitura">${el.innerHTML}</div>`;
 }
 function cliqueSO(box, e){
   const st = box._so, t = (s) => e.target.closest(s);
@@ -4310,6 +4334,7 @@ TELAS.portalSolicitacoes = (box) => {
         <ol class="pd-etapas">${et.map((e, i) => `<li class="${i < s.etapa ? 'feita' : i === s.etapa ? 'atual' : ''}"><span>${i < s.etapa ? '✓' : i + 1}</span>${e}</li>`).join('')}</ol>
         <div class="pd-corpo">
           <section class="cl-bloco"><h4>Com quem está</h4><p class="cl-txt">${esc(s.resp)}${s.etapa === 0 ? ' · ainda não foi aberta' : ''}</p></section>
+          ${DADOS_SOL[s.p] ? `<details class="cl-bloco ps-sol"${s.etapa < 2 ? ' open' : ''}><summary><h4>Solicitação enviada <small>mesmo layout em todas as etapas</small></h4></summary>${verSolicitacaoHTML(DADOS_SOL[s.p], s.p)}</details>` : ''}
           ${s.faixas ? `<section class="cl-bloco"><h4>Preço pronto <small>preço unitário por quantidade · válido 30 dias</small></h4><table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço unitário</th><th class="num">Total</th></tr></thead><tbody>${s.faixas.map(([q, v]) => `<tr><td>${un(q)}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join('')}</tbody></table>
             <div class="cl-dica">Leve ao cliente. Quando ele aceitar, avise Vendas: o orçamento é aprovado e vira pedido.</div><div class="ps-pdf"><button class="go" type="button" data-ps-aceito>Cliente aceitou</button><span>Enviar PDF ao comprador:</span><input data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar PDF</button><button class="mini" type="button" data-ps-ver>Ver PDF</button></div>${s.pdfEnviado ? `<div class="cl-txt">✓ PDF enviado para ${esc(s.pdfEnviado)}</div>` : ''}</section>` : ''}
           ${s.pedido ? `<section class="cl-bloco"><h4>Virou o pedido ${s.pedido}</h4><p class="cl-txt">Acompanhe em Meus pedidos.</p></section>` : ''}
@@ -4452,7 +4477,7 @@ const DADOS_SOL = {
 };
 const PASSOS_FILA = ['Cliente', 'Produto', 'Preço', 'Enviar'];
 const FILA_ESTADO = {};
-const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: 0, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, cob: {}, pre: null });
+const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: -1, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, cob: {}, pre: null });
 function filaOrc(){ return SOLICITACOES.filter(s => s.tipo === 'Orçamento' && DADOS_SOL[s.p] && s.etapa <= 1); }
 function avisosSol(d){ let n = 0; d.itens.forEach(it => { const r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado }); n += (r.erros || []).length + (r.avisos || []).length; if (parseBR(it.alvo) && r.preco > parseBR(it.alvo)) n++; }); return n; }
 
@@ -4463,7 +4488,7 @@ TELAS.custosFila = (box) => {
       const l = filaOrc();
       box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> solicitações para conferir · o sistema já montou cliente, produto e preço; você confere e envia</span></div>
       <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Representante</th><th>Cliente</th><th class="num">Itens</th><th>Recebida</th><th>Passo</th><th>Avisos</th></tr></thead><tbody>
-      ${l.map(s => { const d = DADOS_SOL[s.p], e = estadoFila(s.p), av = avisosSol(d); return `<tr data-fo="${s.p}"><td class="mono">${s.p}</td><td>${esc(d.rep)}</td><td><b>${esc(d.nome || s.cli)}</b>${!d.cliId ? ' <span class="pill p-info">pré-cadastro</span>' : ''}${s.resp === 'Supervisão' ? ' <span class="pill p-bad">outra carteira</span>' : ''}</td><td class="num">${d.itens.length}</td><td>${d.recebida}</td><td>${e.passo + 1}. ${PASSOS_FILA[e.passo]}</td><td>${av ? `<span class="pill p-warn">${av}</span>` : '<span class="pill p-ok">0</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nada na fila.</td></tr>'}</tbody></table></div>`;
+      ${l.map(s => { const d = DADOS_SOL[s.p], e = estadoFila(s.p), av = avisosSol(d); return `<tr data-fo="${s.p}"><td class="mono">${s.p}</td><td>${esc(d.rep)}</td><td><b>${esc(d.nome || s.cli)}</b>${!d.cliId ? ' <span class="pill p-info">pré-cadastro</span>' : ''}${s.resp === 'Supervisão' ? ' <span class="pill p-bad">outra carteira</span>' : ''}</td><td class="num">${d.itens.length}</td><td>${d.recebida}</td><td>${e.passo < 0 ? 'Nova' : (e.passo + 1) + '. ' + PASSOS_FILA[e.passo]}</td><td>${av ? `<span class="pill p-warn">${av}</span>` : '<span class="pill p-ok">0</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nada na fila.</td></tr>'}</tbody></table></div>`;
       return;
     }
     const s = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[s.p], e = estadoFila(s.p);
@@ -4471,8 +4496,9 @@ TELAS.custosFila = (box) => {
     const feito = [e.cliOk, d.itens.every(it => e.prodOk[it.n]), d.itens.every(it => e.precoOk[it.n]), false];
     const cab = `<div class="cl-cab"><button class="voltar" type="button" data-fo-volta>‹ Fila</button><div class="cl-nome"><b>${s.p} · ${esc(d.nome || s.cli)}</b><small>${esc(d.rep)} · recebida ${d.recebida} · ${d.itens.length} ${d.itens.length > 1 ? 'itens' : 'item'} · prazo ${esc(d.prazo)} · entrega a ${d.dist || '?'} km</small></div>
       <span class="cl-acoes"><button class="btn2" type="button" data-fo-devolver>Devolver com pergunta</button></span></div>
-      <ol class="pd-etapas fo-passos">${PASSOS_FILA.map((p, i) => `<li class="${feito[i] ? 'feita' : i === e.passo ? 'atual' : ''}" data-fo-passo="${i}"><span>${feito[i] ? '✓' : i + 1}</span>${p}</li>`).join('')}</ol>`;
+      <ol class="pd-etapas fo-passos"><li class="${e.passo < 0 ? 'atual' : 'feita'}" data-fo-passo="-1"><span>${e.passo < 0 ? '0' : '✓'}</span>Solicitação</li>${PASSOS_FILA.map((p, i) => `<li class="${feito[i] ? 'feita' : i === e.passo ? 'atual' : ''}" data-fo-passo="${i}"><span>${feito[i] ? '✓' : i + 1}</span>${p}</li>`).join('')}</ol>`;
     let corpo = '';
+    if (e.passo < 0) corpo = `${verSolicitacaoHTML(d, s.p)}<div class="fo-linha"><span class="cl-txt">É a solicitação como o representante enviou. O sistema já montou cliente, produto e preço.</span><button class="go" type="button" data-fo-passo="0">Começar a conferência ›</button></div>`;
     if (e.passo === 0) {
       if (d.cliId) { const c = cliDe(d.cliId); corpo = `<section class="cl-bloco"><h4>Cliente já cadastrado</h4><p class="cl-txt"><b>${esc(nomeExib(c))}</b> · ${esc(c.razao)} · ${c.cnpj} · ${esc(c.end.cidade)}/${c.end.uf} · representante ${esc(c.rep)}</p>${c.advert.vendas ? `<div class="cl-aviso" style="margin:0">${IAVISO}<span><b>Aviso:</b> ${esc(c.advert.vendas)}</span></div>` : ''}<div><button class="go" type="button" data-fo-cliok>Cliente conferido</button></div></section>`; }
       else {

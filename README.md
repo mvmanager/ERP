@@ -814,6 +814,11 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   Colas e tinta): caixa com C até **1.000 mm** → **30%**; acima → **40%**; **chapado → 95%**
   (padrão inicial definido pelo usuário; depois o sistema aprende o limite com os orçamentos — ver abaixo). A Central vê "padrão (caixa até 1000 mm)" e
   **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
+- **Mesmo layout em todas as etapas (pedido do usuário):** a solicitação enviada aparece **no mesmo layout
+  da Solicitação de orçamento (Ideia A), só leitura**, com o desenho da caixa: na Central de orçamentos é
+  o passo **0 · Solicitação** (abre por ele, botão "Começar a conferência"); no Portal, em Minhas
+  solicitações › "Solicitação enviada". Padrão para consulta; vale também para as próximas etapas e para
+  as solicitações de clichê/amostra quando forem desenhadas.
 - **Limite da tinta aprende sozinho (decisão do usuário):** cada orçamento aprovado na Central guarda o
   C da caixa e a % final. **Uma vez por mês (dia 1)** o sistema lê o mês anterior: média de C das caixas
   que ficaram com 30% e das que ficaram com 40% → novo limite no meio das duas. Só ajusta com o
