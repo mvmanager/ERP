@@ -17,8 +17,12 @@ próximo passo, com estas palavras (pode adaptar levemente):
 >
 > Agora estamos na fase de **construção**: desenhar cada tela por dentro e montar a base do
 > sistema de verdade. Já desenhadas no protótipo: a **ficha de Prospects e clientes**
-> (aprovada), **Pedidos** e **Comissões** (Vendas) e o **Portal do representante** (primeira
-> versão, esperando aprovação). Orçamentos (Vendas/Custos) vem depois do Portal aprovado.
+> (aprovada), **Pedidos** e **Comissões** (Vendas), o **Portal do representante** (com a
+> Solicitação de orçamento no layout do CRM Salute) e a **Fila de solicitações de orçamento**
+> (Custos: uma pessoa confere cliente, produto e preço montados pelo sistema — primeira versão).
+> Próximo: completar os campos que faltam na solicitação (cobertura das cores, faces, contribuinte,
+> CIF/FOB, clichê/faca), Parâmetros do motor por empresa, e clichê/amostra no layout do CRM Salute
+> (aguardando prints).
 > Ver README › Telas desenhadas por dentro.
 > Regra: o sistema atual é só referência de campos; o desenho é do nosso jeito.
 

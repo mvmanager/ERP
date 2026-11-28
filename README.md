@@ -736,6 +736,42 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 - **Agenda** e **Registrar visita ou contato** (vai para Vendas › Follow-up).
 - **Minhas comissões** (mês, por nota, pagamento dia 15, últimos meses) e **Vendas × meta**.
 
+### Processo de orçamento: de seis mãos para uma conferência (decidido em 28/11/2026)
+**Hoje:** representante cria a solicitação → Comercial cadastra o prospect à mão → Desenvolvimento
+cadastra o produto à mão → Custos precifica → Comercial gera o orçamento → representante leva ao
+cliente → aprovado volta ao Comercial virar pedido (senão negociação / follow-up). Muito vai e vem e a
+mesma informação digitada três vezes.
+
+**Novo:** a solicitação do Portal é a **única digitação**. O sistema monta sozinho **pré-cadastro do
+prospect** (solicitação + Receita), **cadastro do produto** (código, descrição, chapa, bobina,
+**roteiro de máquinas**: escolhe a impressora de menor custo entre as que comportam a caixa e a
+colagem) e o **preço por faixa de quantidade** (motor do Novo Comercial). Decisões do usuário:
+- **Uma pessoa** (responsável de orçamentos) faz **as duas conferências**: produto e preço.
+- **Sempre alguém confere**: nenhum orçamento sai direto, mesmo sem aviso.
+- **Prospect novo = pré-cadastro**: a responsável completa o que falta (IE, contribuinte, e-mail
+  de NF-e/cobrança…) e aprova; só então vira prospect em Vendas.
+- **Preço-alvo não aprova desconto**: o sistema mostra se dá para chegar e **o que precisaria
+  mudar** (margem B/C, quantidade, qualidade mais leve, sem impressão, à vista, combinações) para a
+  responsável analisar.
+- **Parâmetros por empresa, nada fixo da Salute**: máquinas (limites, velocidade, custo hora,
+  equipe), papéis/qualidades, tintas, mão de obra, fatores de chapa/bobina, margens, frete, impostos.
+  Outra empresa só troca os parâmetros. Motor e parâmetros no servidor; separados por empresa (RLS).
+- Itens que o motor ainda não calcula (corte e vinco, bandeja, acessórios, grampo) caem como
+  "sem preço automático": preço manual e tarefa automática para a Engenharia de produto.
+- Faltam na solicitação, para o preço sair 100% sozinho: cobertura das cores e nº de faces,
+  contribuinte de ICMS, CIF/FOB, clichê e faca novos ou existentes (a completar no formulário).
+
+**Tela: Controladoria › Custos › Fila de solicitações de orçamento** (primeira versão para
+aprovar). Lista com protocolo, representante, cliente (marca *pré-cadastro* / *outra carteira*),
+itens, recebida, passo e nº de avisos. Ao abrir: 4 passos — **1 Cliente** (pré-cadastro editável,
+campos que faltam destacados; ou "cliente já cadastrado" com avisos) · **2 Produto** (código e
+descrição gerados, medidas, qualidade/onda/gramatura, chapa, bobina e quebra, peso, roteiro com a
+impressora escolhida e a tabela "cabe? por quê? custo da rota"; pode trocar a máquina) · **3 Preço**
+(custo e preço unitário, R$/kg e total por faixa 1.000/2.000/5.000/10.000 + a pedida; margem A/B/C;
+composição do custo; preço do concorrente; análise do preço-alvo) · **4 Enviar** (resumo; "Aprovar e
+enviar orçamento" gera ORC-ano-nº, avisa o representante no sino e por e-mail e cria o follow-up).
+"Devolver com pergunta" em qualquer passo. O representante só vê as solicitações dele.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -777,6 +813,13 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Prazos de pagamento (cadastro) | Portal › Solicitar orçamento | lista para buscar o prazo |
 | Custos (preço pronto) | Portal › Minhas solicitações | preço unitário por quantidade (sem custo/margem) |
 | Portal › "Cliente aceitou" | Vendas › Orçamentos | aprovar e converter em pedido |
+| Portal › Solicitar orçamento | Custos › Fila de solicitações | todos os dados (cliente, itens, prazo, entrega, alvo) — sem redigitar |
+| Custos › Fila (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
+| Custos › Fila (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
+| Custos › Fila (item sem preço automático) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
+| Custos › Parâmetros do motor (por empresa) | Fila de solicitações / Calcular preço | máquinas, papéis, mão de obra, margens, impostos |
+| Engenharia industrial (máquinas) + Custo hora | Parâmetros do motor | limites, velocidade e custo hora das máquinas |
+| Custos › Fila (Aprovar e enviar) | Vendas › Orçamentos + Portal (sino/e-mail) + Vendas › Follow-up | orçamento ORC, aviso ao representante, cobrança em 5 dias |
 | Portal › Pedir amostra / clichê / desenvolvimento | Industrial › Engenharia de produto | solicitação com anexos |
 | Engenharia de produto (andamento) | Portal › Minhas solicitações | etapa da amostra/clichê/desenvolvimento |
 | Ficha do cliente + Pedidos | Portal › Carteira | resumo do cliente, sem custo e sem limite de crédito |
