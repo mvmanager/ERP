@@ -1,3 +1,39 @@
+# ⚠️ ALERTA PARA UM CHAT NOVO (leia primeiro)
+
+**Quando o usuário escrever só "início"** (ou "inicio"), ele está abrindo um chat novo — talvez de
+outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, sem pedir confirmação:
+
+1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
+   seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–94) e, se
+   precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
+   `prototipo/ideias-solicitacao-orcamento.html`.
+3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
+   perguntas que estão esperando resposta** (lista abaixo) — e siga daí.
+4. Ao terminar cada entrega: commit na branch de trabalho **e na `main`** (regra do usuário).
+   O protótipo é publicado com a ferramenta Artifact a partir de `prototipo/tela-inicial-e-comercial.html`
+   (link antigo: https://claude.ai/artifact/KrHFXtBn5s9YtySNMPGRM1 — de outra conta pode não abrir;
+   nesse caso publique de novo e passe o link novo ao usuário).
+
+**Onde paramos (28/11/2026):** o usuário pediu **3 modelos do pedido** (A documento formal · B tela com
+resumo ao lado · C compacto em faixas — `prototipo/ideias-pedido.html`, fotos 92–94) e **ainda não
+escolheu**. Sugestão dada: B na tela + A no PDF/impressão.
+
+**Perguntas esperando resposta do usuário:**
+1. Qual **modelo do pedido** (A, B, C ou B na tela + A no PDF)? Depois de escolher: construir o pedido no
+   protótipo com **validade como parâmetro da empresa** (Parâmetros do motor › Gerais, hoje 3 meses,
+   contando da data em que o pedido é gerado) e **campo de observação em cada etapa** (solicitação do
+   representante, Central de orçamentos, conversão em pedido por Vendas) aparecendo no pedido.
+2. **IPI**: os modelos usaram 15% (Parâmetros do motor); a tela de pedidos atual usa 5%. Qual vale?
+3. **Corte e vinco pela área**: o cliente passa a **área em m²** ou as **medidas da chapa aberta**? Quantas
+   máquinas de corte e vinco (plana/rotativa), velocidade e custo hora?
+4. **Prints do CRM Salute** da solicitação de **clichê** e de **amostra** (para montar no mesmo layout).
+5. Aprovação dos **Parâmetros do motor** (Controladoria › Custos).
+
+**Depois disso:** tela de **Follow-up**, Operações e Consultas de Vendas; revisão geral de integrações.
+
+---
+
 # ERP para indústria de papelão — instruções para o Claude
 
 ## Ao iniciar uma conversa nova neste projeto
