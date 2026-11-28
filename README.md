@@ -814,6 +814,10 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   Colas e tinta): caixa com C até **500 mm** → **30%**; acima → **40%**; **chapado → 95%**
   (o limite de 500 mm é exemplo, a empresa ajusta). A Central vê "padrão (caixa até 500 mm)" e
   **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
+- **Faces impressas (2 ou 4):** 2 faces = os dois lados do comprimento → área impressa **2 × C × A**;
+  4 faces = também as larguras → **2 × (C + L) × A**. (O motor atual do CRM Salute usa C × A × faces,
+  que em 4 faces conta as larguras como se fossem comprimentos — a confirmar com o usuário qual vale.)
+  Opção "1 face" retirada. Pendente: o limite dos 30%/40% usa o C interno (hoje) ou a chapa aberta?
 - **Corte e vinco (a construir):** preço **em cima da área** da caixa informada pelo cliente; na
   solicitação entram a área (ou medidas da chapa aberta) e o desenho/faca; no motor, custo do
   papelão por m² × área + máquina de corte e vinco + faca diluída. Aguardando: área em m² ou
