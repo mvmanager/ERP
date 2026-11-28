@@ -777,8 +777,8 @@ colagem) e o **preço por faixa de quantidade** (motor do Novo Comercial). Decis
 - Faltam na solicitação, para o preço sair 100% sozinho: cobertura das cores e nº de faces,
   contribuinte de ICMS, CIF/FOB, clichê e faca novos ou existentes (a completar no formulário).
 
-**Tela: Controladoria › Custos › Fila de solicitações de orçamento** (primeira versão para
-aprovar). Lista com protocolo, representante, cliente (marca *pré-cadastro* / *outra carteira*),
+**Tela: Comercial › Vendas › Orçamentos › Central de orçamentos** (antes "Fila de solicitações" em
+Custos; mudou em 28/11 — ver abaixo; primeira versão para aprovar). Lista com protocolo, representante, cliente (marca *pré-cadastro* / *outra carteira*),
 itens, recebida, passo e nº de avisos. Ao abrir: 4 passos — **1 Cliente** (pré-cadastro editável,
 campos que faltam destacados; ou "cliente já cadastrado" com avisos) · **2 Produto** (código e
 descrição gerados, medidas, qualidade/onda/gramatura, chapa, bobina e quebra, peso, roteiro com a
@@ -801,6 +801,23 @@ qualidades com **gramatura total calculada**; mão de obra mostra **em que máqu
 **salvar = nova versão** com "vale a partir de" e **motivo obrigatório**; **histórico** com quem,
 quando e o que mudou (auditoria); "Desfazer". Números sem erro de casas (o sistema atual mostra
 ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a nova versão.
+
+**Decisões de 28/11 (tarde) — onde fica e quem faz:**
+- A **Central de orçamentos fica no Comercial › Vendas › Orçamentos**. Com a automação, quase tudo
+  que sobra é comercial (cliente, margem, preço-alvo, frete, envio, negociação, pedido); a parte
+  técnica virou regra. **Uma pessoa** faz tudo.
+- **Engenharia de produto só recebe as exceções**, automaticamente: faca nova / desenho de corte e
+  vinco, clichê novo, amostra.
+- **Custos continua na Controladoria**: custo padrão, custo hora, rateios, pós-cálculo e os
+  **Parâmetros do motor** (define os números; a Central só usa).
+- **Tinta sem passo técnico: % padrão por regra** (parâmetro da empresa, em Parâmetros do motor ›
+  Colas e tinta): caixa com C até **500 mm** → **30%**; acima → **40%**; **chapado → 95%**
+  (o limite de 500 mm é exemplo, a empresa ajusta). A Central vê "padrão (caixa até 500 mm)" e
+  **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
+- **Corte e vinco (a construir):** preço **em cima da área** da caixa informada pelo cliente; na
+  solicitação entram a área (ou medidas da chapa aberta) e o desenho/faca; no motor, custo do
+  papelão por m² × área + máquina de corte e vinco + faca diluída. Aguardando: área em m² ou
+  medidas da chapa? Quantas máquinas de corte e vinco (plana/rotativa)?
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
@@ -832,28 +849,28 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Notas de crédito (desfazer) | Contas a pagar | retira o valor |
 | Acerto / Notas | Portal › Minhas comissões | o que cada representante vê |
 | Devoluções (Faturamento) | Acerto | estorno de comissão |
-| Portal › Solicitar orçamento | Controladoria › Custos (fila) | cliente, produto, medidas, quantidades, anexos |
+| Portal › Solicitar orçamento | Vendas › Central de orçamentos | cliente, produto, medidas, quantidades, anexos |
 | Portal › Solicitar orçamento (cliente novo) | Vendas › Prospects e clientes | dados para cadastrar (CNPJ, contato) |
 | Serviço de CEP (ViaCEP/BrasilAPI, via servidor) | Portal › Solicitar orçamento (e todo campo de CEP) | rua, bairro, cidade, UF |
 | Receita (BrasilAPI/ReceitaWS, via servidor) + Vendas › Prospects e clientes | Portal › Solicitar orçamento | dados do CNPJ; se já é nosso, de qual carteira |
 | Portal › Solicitar orçamento (CNPJ de outra carteira) | Vendas › Supervisão | decide quem atende antes de ir para Custos |
 | Serviço de mapas (via servidor) | Portal › Solicitar orçamento | distância da entrega até a fábrica (frete) |
-| Custos (preço pronto) | Sino de notificações + e-mail do representante | aviso com link para a solicitação |
+| Central de orçamentos (preço pronto) | Sino de notificações + e-mail do representante | aviso com link para a solicitação |
 | Portal › Minhas solicitações | E-mail do comprador (cliente) | PDF do orçamento (só preço) |
 | Vendas › Prazos de pagamento (cadastro) | Portal › Solicitar orçamento | lista para buscar o prazo |
-| Custos (preço pronto) | Portal › Minhas solicitações | preço unitário por quantidade (sem custo/margem) |
+| Central de orçamentos (preço pronto) | Portal › Minhas solicitações | preço unitário por quantidade (sem custo/margem) |
 | Portal › "Cliente aceitou" | Vendas › Orçamentos | aprovar e converter em pedido |
-| Portal › Solicitar orçamento | Custos › Fila de solicitações | todos os dados (cliente, itens, prazo, entrega, alvo; impressão normal/chapado — a % de cobertura é a responsável que define) — sem redigitar |
-| Custos › Fila (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
-| Custos › Fila (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
-| Custos › Fila (item sem preço automático) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
-| Custos › Parâmetros do motor (por empresa) | Fila de solicitações / Calcular preço | máquinas, papéis, mão de obra, margens, impostos |
+| Portal › Solicitar orçamento | Vendas › Central de orçamentos | todos os dados (cliente, itens, prazo, entrega, alvo; impressão normal/chapado — a % de cobertura é a responsável que define) — sem redigitar |
+| Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
+| Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
+| Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
+| Custos › Parâmetros do motor (por empresa) | Central de orçamentos / Calcular preço | máquinas, papéis, mão de obra, margens, impostos |
 | Suprimentos › Compras (última compra de papel) | Parâmetros do motor › Papéis | sugestão de custo (botão "usar") |
 | Suprimentos › Materiais (custo padrão das tintas) | Parâmetros do motor › Tintas | R$/kg das tintas |
 | Custos › Custo hora (mão de obra, máquinas) + RH › Folha | Parâmetros do motor › Mão de obra / Máquinas / Onduladeira | R$/h |
 | Controladoria › Fiscal | Parâmetros do motor › Impostos | ICMS por UF, PIS/COFINS, IPI |
 | Engenharia industrial (máquinas) + Custo hora | Parâmetros do motor | limites, velocidade e custo hora das máquinas |
-| Custos › Fila (Aprovar e enviar) | Vendas › Orçamentos + Portal (sino/e-mail) + Vendas › Follow-up | orçamento ORC, aviso ao representante, cobrança em 5 dias |
+| Central de orçamentos (Aprovar e enviar) | Vendas › Orçamentos + Portal (sino/e-mail) + Vendas › Follow-up | orçamento ORC, aviso ao representante, cobrança em 5 dias |
 | Portal › Pedir amostra / clichê / desenvolvimento | Industrial › Engenharia de produto | solicitação com anexos |
 | Engenharia de produto (andamento) | Portal › Minhas solicitações | etapa da amostra/clichê/desenvolvimento |
 | Ficha do cliente + Pedidos | Portal › Carteira | resumo do cliente, sem custo e sem limite de crédito |
