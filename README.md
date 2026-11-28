@@ -840,7 +840,8 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   de cima/de lado; duplo clique volta; maleta fechada com a linha das abas, corte e vinco como bandeja
   aberta, chapa como placa); botões **"▾ Mostrar item" / "▴ Ocultar item"** no item conferido; botão
   **"⤢ Ver item"** em todo item (formulário, Central e consulta): abre o item na tela inteira, com desenho
-  grande e vistas (3D, Frente, Lado, De cima); fecha no "✕ Fechar" ou Esc.
+  grande e vistas (3D, Frente, Lado, De cima); fecha no "✕ Fechar" ou Esc. No "Ver item" campos, letras,
+  botões e a conferência ficam **maiores** (aproveita o espaço da tela).
 - **Mesmo layout em todas as etapas (pedido do usuário):** a solicitação enviada aparece **no mesmo layout
   da Solicitação de orçamento (Ideia A), só leitura**, com o desenho da caixa: na Central de orçamentos é
   o passo **0 · Solicitação** (abre por ele, botão "Começar a conferência"); no Portal, em Minhas
