@@ -816,7 +816,9 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   **pode alterar** item a item. Máquina: o sistema escolhe pelas regras de cada máquina; pode alterar.
 - **Faces impressas (2 ou 4):** 2 faces = os dois lados do comprimento → área impressa **2 × C × A**;
   4 faces = também as larguras → **2 × (C + L) × A**. (O motor atual do CRM Salute usa C × A × faces,
-  que em 4 faces conta as larguras como se fossem comprimentos — a confirmar com o usuário qual vale.)
+  que em 4 faces conta as larguras como se fossem comprimentos.) **Confirmado pelo usuário (28/11):**
+  área das faces = máximo possível; a **% de cobertura** diz quanto dela recebe tinta (normal ≈ 30–40%,
+  chapado ≈ 95%).
   Opção "1 face" retirada. Pendente: o limite dos 30%/40% usa o C interno (hoje) ou a chapa aberta?
 - **Corte e vinco (a construir):** preço **em cima da área** da caixa informada pelo cliente; na
   solicitação entram a área (ou medidas da chapa aberta) e o desenho/faca; no motor, custo do
