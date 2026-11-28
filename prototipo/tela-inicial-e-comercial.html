@@ -786,6 +786,7 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-enviar .ps-ac-l{flex:0 0 auto!important;width:auto!important}
 .fo-enviar>span:first-child{flex:1 1 300px;min-width:0}
 .fo-enviar{flex-wrap:wrap}
+.pd-cr-info{margin:4px 0 0;font-size:12px}
 .fo-conf.repr{background:var(--bad-soft);border-top-color:var(--bad)}
 .fo-tag.ruim{color:var(--bad)}
 .ps-dec{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
@@ -2495,8 +2496,8 @@ const TOPICOS = {
   /* Comercial › Crédito: 9 itens do sistema atual viraram 6. */
   'comercial/credito': [
     { nome:'Análises', itens:[
-      { ic:'cifrao', t:'Análise de crédito', d:'Analisar e definir o limite de crédito do cliente' },
-      { ic:'check', t:'Liberação de pedidos pelo crédito', d:'Fila única: por data de entrega e os que aguardam a gerência' },
+      { ic:'cifrao', t:'Análise de crédito', d:'Prospects (antes do 1º pedido) e revisões de limite; bloquear/desbloquear cliente' },
+      { ic:'check', t:'Liberação de pedidos pelo crédito', d:'Só o 1º pedido de prospect e clientes bloqueados manualmente (cliente ativo não passa por aqui)' },
       { ic:'doc', t:'Situação da documentação', d:'Conferir os documentos de clientes e grupos (guardados na ficha do cliente)' },
     ]},
     { nome:'Consultas', itens:[
@@ -3793,6 +3794,11 @@ function novoProspect(box){
    Novo pedido puxa do cliente: local de entrega, cobrança, prazo, frete, transportadora,
    produtos que ele já compra e o último preço. Confere o crédito na hora. Dados fictícios. */
 const ETAPAS = ['Lançado','Crédito','PCP','Produção','Expedição','Faturado','Entregue'];
+/* Regra de crédito (decisão do usuário, 28/11): o Crédito só barra o PROSPECT (primeiro pedido: análise
+   de crédito obrigatória) ou o cliente BLOQUEADO manualmente pela área de Crédito. Cliente ativo NÃO é
+   barrado por limite: o pedido segue direto para o PCP; atraso/limite aparecem só como informação
+   discreta e o Crédito/Financeiro acompanha pela própria área. */
+const creditoBarra = (c) => !c || !ehCli(c) || !!c.bloqCredito;
 const PRODUTOS_CLI = {
   1: [
     { cod:'CX-1042', desc:'Caixa congelados 5 kg', med:'400×300×200', onda:'BC', comp:'Kraft 2 camadas', peso:0.62, preco:2.85, tipo:'caixa', faixas:[{ min:1000, preco:3.08 }, { min:2000, preco:2.94 }, { min:5000, preco:2.85 }, { min:10000, preco:2.74 }] },
@@ -3815,9 +3821,9 @@ const PEDIDOS = [
   { n:'4488', cli:1, data:'12/11/2026', oc:'OC-77640', etapa:5, rep:'Matheus', entrega:'CD Sumaré', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-1043', qtd:9900, preco:3.92, ents:[ { data:'25/11/2026', qtd:9900 } ] } ],
     hist:[ ['12/11','Pedido lançado','Matheus'], ['24/11','Faturado · NF 88430','Faturamento'] ] },
-  { n:'4530', cli:2, data:'26/11/2026', oc:'', etapa:1, rep:'Matheus', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
+  { n:'4530', cli:2, data:'26/11/2026', oc:'', etapa:2, rep:'Matheus', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-2205', qtd:4000, preco:2.34, ents:[ { data:'10/12/2026', qtd:4000 } ] } ],
-    hist:[ ['26/11 16:02','Pedido lançado','Matheus'], ['26/11 16:02','Aguardando crédito: limite estourado','Sistema'] ], bloqueio:'Crédito: o pedido passa do limite do cliente.' },
+    hist:[ ['26/11 16:02','Pedido lançado','Matheus'], ['26/11 16:02','Cliente ativo: segue direto para o PCP','Sistema'] ] },
   { n:'4430', cli:1, data:'30/10/2026', oc:'OC-77210', etapa:6, rep:'Matheus', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-1042', qtd:18000, preco:2.79, ents:[ { data:'14/11/2026', qtd:18000 } ] } ],
     hist:[ ['30/10','Pedido lançado','Matheus'], ['13/11','Faturado · NF 88102','Faturamento'], ['14/11','Entregue','Expedição'] ] },
@@ -3961,11 +3967,10 @@ function recalcNovo(box, redesenhar){
     alvo.querySelector('[data-tkg]').textContent = pesoPed(nv.cli, nv.itens) ? brl(v / pesoPed(nv.cli, nv.itens)) : '—';
     alvo.querySelector('[data-tmerc]').textContent = brl(v); alvo.querySelector('[data-tipi]').textContent = brl(v * .05); alvo.querySelector('[data-ttot]').textContent = brl(v * 1.05);
   } else alvo.innerHTML = nv.itens.length ? itensHTML(nv.cli, nv.itens, true) + totaisHTML(nv.cli, nv.itens) : '<p class="cl-txt">Clique num produto acima para incluir.</p>';
-  const c = cliDe(nv.cli), cr = c.credito, v = nv.itens.reduce((a, i) => a + i.qtd * i.preco, 0) * 1.05;
-  const livre = cr.limite - cr.usado, estoura = v > livre;
-  box.querySelector('#pdCredito').innerHTML = nv.itens.length ? `<div class="cl-aviso ${estoura ? 'pd-bloq' : 'pd-ok'}">${IAVISO}<span>${estoura
-    ? `<b>Crédito:</b> este pedido (${brl(v)}) passa do limite livre do cliente (${brl(livre)}). Ao gravar, vai para aprovação do Crédito.`
-    : `<b>Crédito ok:</b> cabe no limite livre do cliente (${brl(livre)}).`}</span></div>` : '';
+  const c = cliDe(nv.cli), barra = creditoBarra(c);
+  box.querySelector('#pdCredito').innerHTML = !nv.itens.length ? '' : barra
+    ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Crédito:</b> ${c.bloqCredito ? 'cliente bloqueado pela área de Crédito' : 'primeiro pedido de prospect'}: ao gravar, vai para análise do Crédito.</span></div>`
+    : c.credito.atraso ? `<p class="cl-txt pd-cr-info">ⓘ Cliente com título em atraso: o Financeiro acompanha. O pedido segue normalmente.</p>` : '';
 }
 function cliquePedidos(box, e){
   const t = (s) => e.target.closest(s);
@@ -3994,12 +3999,12 @@ function cliquePedidos(box, e){
     lerNovo(box);
     const ruim = nv.itens.find(i => i.ents.reduce((a, e) => a + e.qtd, 0) !== i.qtd);
     if (ruim) return toast('A soma das entregas precisa bater com a quantidade de ' + prodDe(nv.cli, ruim.cod).desc);
-    const c = cliDe(nv.cli), v = nv.itens.reduce((a, i) => a + i.qtd * i.preco, 0) * 1.05, estoura = v > c.credito.limite - c.credito.usado;
+    const c = cliDe(nv.cli), estoura = creditoBarra(c);
     const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
     PEDIDOS.push({ n, cli: nv.cli, data:'27/11/2026', oc: box.querySelector('#pdResto input[placeholder^="Número"]').value, etapa: estoura ? 1 : 2, rep: USUARIO.nome,
       entrega: (c.entregas[0] || {}).nome || '—', cobranca: (c.cobrancas[0] || {}).nome || '—', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
-      itens: nv.itens.map(i => ({ ...i, ents: i.ents.map(e => ({ ...e })) })), hist: [ ['agora','Pedido lançado', USUARIO.nome], estoura ? ['agora','Aguardando crédito: passa do limite','Sistema'] : ['agora','Crédito liberado automaticamente','Sistema'] ],
-      bloqueio: estoura ? 'Crédito: o pedido passa do limite do cliente.' : undefined });
+      itens: nv.itens.map(i => ({ ...i, ents: i.ents.map(e => ({ ...e })) })), hist: [ ['agora','Pedido lançado', USUARIO.nome], estoura ? ['agora','Aguardando análise de crédito','Sistema'] : ['agora','Cliente ativo: segue direto para o PCP','Sistema'] ],
+      bloqueio: estoura ? 'Crédito: aguardando análise.' : undefined });
     box._sel = n; box._novo = null; abrirPedido(box);
     return toast(`Pedido ${n} gravado`);
   }
@@ -5188,7 +5193,8 @@ function orcamentoMesmoLayoutHTML(s, box){
 /* ── Vendas › Pedidos › Orçamentos aprovados (converter em pedido) ── */
 function alertasAprov(so){ const d = DADOS_SOL[so.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, a = [], total = so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0);
   if (!c) a.push(['bad','Prospect: completar o cadastro de cliente antes do pedido']);
-  else { if (c.credito.atraso) a.push(['warn','Cliente com título em atraso: o pedido vai passar pelo Crédito']); else if (total * 1.05 > c.credito.limite - c.credito.usado) a.push(['warn','Passa do limite de crédito livre: vai para aprovação do Crédito']); }
+  else if (c.bloqCredito) a.push(['warn','Cliente bloqueado pela área de Crédito: o pedido vai para análise']);
+  else if (c.credito.atraso) a.push(['info','ⓘ Cliente com título em atraso (só informação: o pedido segue normalmente)']);
   (d.itens || []).forEach(it => { if (it.cliche === 'Novo') a.push(['info',`Item ${it.n}: clichê novo, a Engenharia de produto precisa liberar`]); if (it.faca === 'Novo') a.push(['info',`Item ${it.n}: faca nova, a Engenharia de produto precisa liberar`]); });
   return a; }
 TELAS.vendasAprovados = (box) => {
@@ -5226,12 +5232,13 @@ TELAS.vendasAprovados = (box) => {
       so.aceite.itens.forEach(i => { if (!prods.find(p => p.cod === i.cod)) { const it = (d.itens || []).find(x => x.n === i.n) || {}, q2 = QD[it.qual] || { onda:'C' };
         prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: it.tipo === 'CH' ? 'chapa' : 'caixa', faixas:[{ min: i.qtd, preco: i.preco }] }); } });
       const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
-      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa:0, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', obs:`Gerado do ${so.orc} Rev. ${so.aceite.rev} (aceite do cliente anexado)`,
+      const barraCr = creditoBarra(c);
+      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: barraCr ? 1 : 2, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', obs:`Gerado do ${so.orc} Rev. ${so.aceite.rev} (aceite do cliente anexado)`,
         itens: so.aceite.itens.map(i => ({ cod: i.cod, qtd: i.qtd, preco: i.preco, ents:[{ data: box._ent[i.n] || '15/12/2026', qtd: i.qtd }] })),
-        hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ]] });
+        hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ], barraCr ? ['28/11 agora','Aguardando análise de crédito','Sistema'] : ['28/11 agora','Cliente ativo: segue direto para o PCP','Sistema']] });
       so.pedido = n; so.etapa = 4; so.resp = 'Vendas';
       document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
-      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${esc(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Já está em Vendas › Pedidos e segue para o Crédito. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div>`;
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${esc(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Já está em Vendas › Pedidos e ${creditoBarra(cliDe((DADOS_SOL[so.p] || {}).cliId)) ? 'vai para análise do Crédito' : 'segue direto para o PCP (cliente ativo)'}. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div>`;
       box._sel = null; }
   });
   desenha();

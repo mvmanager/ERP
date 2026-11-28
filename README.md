@@ -915,6 +915,15 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - No sistema de verdade: anexos e áudios no armazenamento separado e protegido, sem poder apagar;
   aviso de gravação/LGPD; futuramente o **link de aprovação** para o próprio cliente aprovar.
 
+### Regra de crédito (decisão do usuário, 28/11)
+- O **Crédito só barra o prospect** (primeiro pedido: análise de crédito obrigatória) ou o **cliente
+  bloqueado manualmente** pela área de Crédito.
+- **Cliente ativo não é barrado por limite**: o pedido segue **direto para o PCP**. Atraso ou limite
+  aparecem só como informação discreta ("ⓘ título em atraso: o Financeiro acompanha"); o Crédito e o
+  Financeiro acompanham pela própria área.
+- Comercial › Crédito: "Análise de crédito" (prospects antes do 1º pedido, revisões de limite,
+  bloquear/desbloquear) e "Liberação de pedidos" só com prospects e bloqueados.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
