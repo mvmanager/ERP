@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ideias da solicitação</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--paper:#f3ece1;--surface:#fffaf2;--surface-2:#f8f0e4;--ink:#2a1f16;--muted:#7a6652;--line:#dccbb2;--line-2:#cdb898;--kraft:#a8692e;--kraft-deep:#6b4120;--kraft-soft:#f0dbbd;--info:#3d5f7c;--info-soft:#dfe8ef;--ok:#3d7a4c;--ok-soft:#dcebdc;--warn:#a96d12;--warn-soft:#f5e3bf;--bad:#b0432f;--f-d:"Archivo","Segoe UI",Arial,sans-serif;--f-b:"Inter","Segoe UI",Arial,sans-serif;--f-m:"IBM Plex Mono",Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c1712;--surface:#262019;--surface-2:#2e261e;--ink:#f1e6d6;--muted:#b9a58c;--line:#43382c;--line-2:#54463a;--kraft:#d39a5c;--kraft-deep:#f0c48f;--kraft-soft:#3e2f20;--info-soft:#22313d;--ok-soft:#1f3324;--warn-soft:#3d2f17}}
+:root[data-theme="dark"]{--paper:#1c1712;--surface:#262019;--surface-2:#2e261e;--ink:#f1e6d6;--muted:#b9a58c;--line:#43382c;--line-2:#54463a;--kraft:#d39a5c;--kraft-deep:#f0c48f;--kraft-soft:#3e2f20;--info-soft:#22313d;--ok-soft:#1f3324;--warn-soft:#3d2f17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-b);font-size:13px;line-height:1.4}
+.ideia{max-width:1360px;margin:0 auto 26px;padding:16px}
+.rot{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.rot b{font-family:var(--f-d);font-size:20px;font-weight:800;font-stretch:110%}
+.rot span{color:var(--muted)}
+.tela{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(80,50,20,.35)}
+.tit{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.tit b{font-size:14px}.tit .sp{flex:1}
+.tit .meta{font-size:11.5px;color:var(--muted)}
+.mono{font-family:var(--f-m)}
+.novo{display:inline-block;margin-left:4px;padding:0 5px;border-radius:5px;background:var(--info);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px;text-transform:uppercase}
+.auto{color:var(--ok);font-size:10px;font-weight:700;margin-left:4px}
+.cx{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface)}
+.cx h4{margin:0 0 6px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep);display:flex;align-items:center;gap:6px}
+.cx h4 i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--kraft);color:#fff;display:grid;place-items:center;font-size:10px}
+.g{display:grid;gap:5px 10px}
+.c{display:grid;gap:1px}
+.c>span{font-size:10.5px;font-weight:600;color:var(--muted)}
+.v{border:1px solid var(--line-2);border-radius:7px;padding:4px 7px;min-height:26px;background:var(--surface);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v.ph{color:#b3a088}.v.sel::after{content:" ▾";color:var(--muted)}
+.v.calc{background:var(--surface-2);font-family:var(--f-m);font-size:12px}
+.v.fixo{background:var(--surface-2);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden;font-size:12px}
+.seg span{padding:4px 9px}.seg span.on{background:var(--ink);color:var(--surface);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{border:1px solid var(--line-2);border-radius:99px;padding:2px 8px;font-size:11.5px}
+.chip.on{background:var(--kraft-soft);border-color:var(--kraft);color:var(--kraft-deep);font-weight:600}
+.btn{border:0;border-radius:8px;padding:6px 14px;background:linear-gradient(var(--kraft),var(--kraft-deep));color:#fff;font-weight:700;font-size:12.5px}
+.btn2{border:1px solid var(--line-2);border-radius:8px;padding:5px 11px;background:var(--surface);font-weight:600;font-size:12px;color:var(--ink)}
+.mais{border:1px dashed var(--line-2);border-radius:8px;padding:4px 10px;color:var(--kraft);font-weight:600;font-size:12px;background:transparent}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:700}
+.p-ok{background:var(--ok-soft);color:var(--ok)}.p-warn{background:var(--warn-soft);color:var(--warn)}.p-info{background:var(--info-soft);color:var(--info)}
+.aviso{padding:5px 9px;border-radius:8px;background:var(--warn-soft);font-size:12px}
+.dica{padding:5px 9px;border-radius:8px;background:var(--info-soft);font-size:12px}
+.rodape{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line);background:var(--surface-2)}
+.rodape .sp{flex:1}
+small.m{color:var(--muted)}
+/* Ideia A */
+.a-corpo{padding:10px;display:grid;gap:8px}
+.a-top{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:8px}
+.a-item{border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.a-ih{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--kraft-soft)}
+.a-ih b{font-size:13px}.a-ih .sp{flex:1}
+.a-ib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 210px;gap:8px;padding:8px 10px}
+.a-calc{grid-row:span 2;border-left:1px dashed var(--line-2);padding-left:10px;display:grid;gap:4px;align-content:start}
+.a-calc div{display:flex;justify-content:space-between;font-size:12px}.a-calc div b{font-family:var(--f-m)}
+.sub{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep);font-weight:700;margin-bottom:3px}
+.faixas{display:flex;gap:4px;flex-wrap:wrap}
+/* Ideia B */
+.b-wrap{display:grid;grid-template-columns:minmax(0,1fr) 290px}
+.b-passos{display:flex;gap:0;margin:10px 12px 0}
+.b-passos div{flex:1;border-top:3px solid var(--line);padding:5px 6px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.b-passos div i{font-style:normal;width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:10px;font-weight:700}
+.b-passos .ok{border-top-color:var(--ok);color:var(--ink)}.b-passos .ok i{background:var(--ok);color:#fff;border-color:var(--ok)}
+.b-passos .at{border-top-color:var(--kraft);color:var(--ink);font-weight:700}.b-passos .at i{background:var(--kraft);color:#fff;border-color:var(--kraft)}
+.b-corpo{padding:10px 12px;display:grid;gap:8px}
+.b-tabs{display:flex;gap:4px}
+.b-tabs span{padding:4px 10px;border:1px solid var(--line-2);border-radius:8px 8px 0 0;font-size:12px;border-bottom:0}
+.b-tabs span.on{background:var(--kraft-soft);font-weight:700;color:var(--kraft-deep)}
+.b-lado{border-left:1px solid var(--line);background:var(--surface-2);padding:10px;display:grid;gap:8px;align-content:start}
+.b-lado h5{margin:0;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.b-res div{display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px dotted var(--line)}
+.chk{display:grid;gap:3px;font-size:12px}.chk .f{color:var(--ok)}.chk .n{color:var(--warn)}
+.cxdes{display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px}
+/* Ideia C */
+.c-cab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px 8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.c-cab .span2{grid-column:span 2}.c-cab .span3{grid-column:span 3}
+.c-tab{width:100%;border-collapse:collapse;font-size:12px}
+.c-tab th{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);padding:3px 5px;border-bottom:1px solid var(--line-2);text-align:left;white-space:nowrap}
+.c-tab thead tr.grp th{text-align:center;color:var(--kraft-deep);background:var(--kraft-soft);border-left:2px solid var(--surface)}
+.c-tab td{padding:3px 5px;border-bottom:1px solid var(--line);white-space:nowrap}
+.c-tab td.cc{font-family:var(--f-m);background:var(--surface-2);text-align:right}
+.c-tab td.n{text-align:right}
+.c-tab tr.sel td{background:var(--kraft-soft)}
+.c-tab td .v{min-height:22px;padding:2px 5px;font-size:12px}
+.c-det{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:8px 12px;background:var(--surface-2);border-top:1px solid var(--line)}
+@media (max-width:900px){.a-top,.b-wrap,.c-cab,.c-det{grid-template-columns:1fr}.a-ib{grid-template-columns:1fr 1fr}.a-calc{grid-row:auto;border:0;padding:0}.b-lado{border:0}}
+</style></head><body>
+
+<!-- ═════════════ IDEIA A ═════════════ -->
+<section class="ideia" id="ideiaA">
+  <div class="rot"><b>Ideia A · Ficha única em blocos</b><span>tudo numa página só, como hoje, mas agrupado por assunto; cada item é um cartão com as partes da caixa</span></div>
+  <div class="tela">
+    <div class="tit"><b>Solicitação de orçamento</b><span class="meta">Rep.: <b>Matheus</b> · nº e data saem ao enviar</span><span class="sp"></span><span class="pill p-ok">Rascunho salvo 10:42</span></div>
+    <div class="a-corpo">
+      <div class="a-top">
+        <div class="cx"><h4><i>1</i>Cliente</h4>
+          <div class="g" style="grid-template-columns:1.2fr .8fr">
+            <div class="c"><span>CNPJ <small class="auto">busca na Receita</small></span><div class="v mono">11.222.333/0001-81</div></div>
+            <div class="c"><span>Tipo</span><div class="v fixo">Prospect (novo)</div></div>
+            <div class="c" style="grid-column:span 2"><span>Razão social</span><div class="v">Doces Bela Vista Ltda</div></div>
+            <div class="c" style="grid-column:span 2"><span>Endereço</span><div class="v">Rua das Flores, 120 · Jardim Paulista · Campinas/SP · 13030-000</div></div>
+            <div class="c"><span>Segmento</span><div class="v sel">Alimentos</div></div>
+            <div class="c"><span>Contribuinte ICMS<span class="novo">novo</span></span><div class="v fixo">Sim <small class="auto">pela IE</small></div></div>
+          </div></div>
+        <div class="cx"><h4><i>2</i>Contato</h4>
+          <div class="g">
+            <div class="c"><span>Comprador(a)</span><div class="v">Ana Souza</div></div>
+            <div class="c"><span>E-mail do comprador</span><div class="v">compras@belavista.exemplo</div></div>
+            <div class="g" style="grid-template-columns:1fr 1fr"><div class="c"><span>Telefone</span><div class="v">(19) 3333-4444</div></div><div class="c"><span>Celular</span><div class="v ph">(19) 9 0000-0000</div></div></div>
+            <div class="c"><span>Concorrente atual</span><div class="v">Papelão Sul</div></div>
+          </div></div>
+        <div class="cx"><h4><i>3</i>Entrega e condições</h4>
+          <div class="g" style="grid-template-columns:1fr 1fr">
+            <div class="c" style="grid-column:span 2"><span>Local de entrega</span><div class="v"><b>☑ Mesmo do cliente</b> · Campinas/SP</div></div>
+            <div class="c"><span>Distância <small class="auto">auto</small></span><div class="v calc">12 km</div></div>
+            <div class="c"><span>Frete<span class="novo">novo</span></span><div><span class="seg"><span class="on">CIF</span><span>FOB</span></span></div></div>
+            <div class="c"><span>Prazo de pagamento</span><div class="v">28-42-56 DD</div></div>
+            <div class="c"><span>Embalagem</span><div><span class="seg"><span class="on">Paletizado</span><span>A granel</span></span></div></div>
+            <div class="c" style="grid-column:span 2"><span>Consumo mensal previsto<span class="novo">novo</span></span><div class="v">3.000 caixas / mês</div></div>
+          </div></div>
+      </div>
+
+      <div class="a-item">
+        <div class="a-ih"><b>Item 1 · CX DOCES 2KG</b><span class="seg"><span class="on">Caixa maleta</span><span>Corte e vinco</span><span>Chapa</span><span>Outro</span></span><span class="seg"><span class="on">Único</span><span>Conjunto</span></span><span class="sp"></span><button class="btn2">⧉ Clonar</button><button class="btn2">Buscar produto do cliente</button></div>
+        <div class="a-ib">
+          <div><div class="sub">Medidas internas (mm)</div><div class="g" style="grid-template-columns:repeat(3,1fr)"><div class="c"><span>C</span><div class="v">300</div></div><div class="c"><span>L</span><div class="v">200</div></div><div class="c"><span>A</span><div class="v">150</div></div></div></div>
+          <div><div class="sub">Papelão</div><div class="g" style="grid-template-columns:1fr 1fr"><div class="c"><span>Qualidade</span><div class="v sel">1CR40C</div></div><div class="c"><span>Fechamento</span><div class="v sel">Cola</div></div></div></div>
+          <div><div class="sub">Impressão</div><div class="g" style="grid-template-columns:1fr 1fr"><div class="c"><span>Cores</span><div class="v">Vermelho</div></div><div class="c"><span>Cobertura<span class="novo">novo</span></span><div class="v sel">30%</div></div></div></div>
+          <div><div class="sub">Ferramentas<span class="novo">novo</span></div><div class="g" style="grid-template-columns:1fr 1fr"><div class="c"><span>Clichê</span><div class="v sel">Novo</div></div><div class="c"><span>Faca</span><div class="v sel">Não precisa</div></div></div></div>
+          <div class="a-calc"><div class="sub">Calculado</div><div>Área bruta <b>0,3754 m²</b></div><div>Peso unit. <b>138,5 g</b></div><div>Peso total <b>415,5 kg</b></div><div>Qtde mín. <b>3.610</b></div><div class="aviso" style="margin-top:4px">3.000 abaixo da mínima</div></div>
+          <div><div class="sub">Faces impressas<span class="novo">novo</span></div><span class="seg"><span>1</span><span class="on">2</span><span>4</span></span></div>
+          <div><div class="sub">Quantidades a cotar<span class="novo">novo</span></div><div class="faixas"><span class="chip on">3.000</span><span class="chip on">5.000</span><span class="chip">10.000</span><span class="chip">+ outra</span></div></div>
+          <div><div class="sub">Preços de referência</div><div class="g" style="grid-template-columns:1fr 1fr"><div class="c"><span>Concorrente</span><div class="v">R$ 1,95</div></div><div class="c"><span>Alvo do cliente</span><div class="v">R$ 1,62</div></div></div></div>
+          <div><div class="sub">Obs. do item</div><div class="v ph">Para 12 potes de 150 g…</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px"><button class="mais">+ Adicionar item (1/25)</button><button class="mais">+ Anexo (foto, desenho, arte)</button></div>
+    </div>
+    <div class="rodape"><small class="m">Campos <span class="novo">novo</span> são os que o motor precisa para o preço sair sozinho.</small><span class="sp"></span><b>Peso total 415,5 kg</b><button class="btn">Enviar para Custos</button></div>
+  </div>
+</section>
+
+<!-- ═════════════ IDEIA B ═════════════ -->
+<section class="ideia" id="ideiaB">
+  <div class="rot"><b>Ideia B · Passo a passo com resumo ao lado</b><span>4 etapas curtas; o lado direito mostra o resumo, o desenho da caixa e o que falta</span></div>
+  <div class="tela">
+    <div class="tit"><b>Solicitação de orçamento</b><span class="meta">Doces Bela Vista · Prospect novo</span><span class="sp"></span><span class="pill p-ok">Rascunho salvo 10:42</span></div>
+    <div class="b-wrap">
+      <div>
+        <div class="b-passos"><div class="ok"><i>✓</i>Cliente e contato</div><div class="ok"><i>✓</i>Entrega e condições</div><div class="at"><i>3</i>Itens</div><div><i>4</i>Revisar e enviar</div></div>
+        <div class="b-corpo">
+          <div class="b-tabs"><span class="on">Item 1 · CX DOCES 2KG</span><span>Item 2 · Chapa divisória</span><span>+ Item</span></div>
+          <div class="cx" style="border-top-left-radius:0"><h4>O que é</h4>
+            <div class="g" style="grid-template-columns:1.3fr 1fr 1fr 1fr">
+              <div class="c"><span>Tipo de embalagem</span><span class="seg"><span class="on">Caixa maleta</span><span>Corte e vinco</span><span>Chapa</span><span>Outro</span></span></div>
+              <div class="c"><span>Referência</span><div class="v">CX DOCES 2KG</div></div>
+              <div class="c"><span>Único / conjunto</span><span class="seg"><span class="on">Único</span><span>Conjunto</span></span></div>
+              <div class="c"><span>Produto já existente?</span><div class="v sel ph">Buscar do cliente…</div></div>
+            </div></div>
+          <div class="g" style="grid-template-columns:1fr 1fr">
+            <div class="cx"><h4>Medidas e papelão</h4><div class="g" style="grid-template-columns:repeat(3,1fr)">
+              <div class="c"><span>C (mm)</span><div class="v">300</div></div><div class="c"><span>L (mm)</span><div class="v">200</div></div><div class="c"><span>A (mm)</span><div class="v">150</div></div>
+              <div class="c"><span>Qualidade</span><div class="v sel">1CR40C</div></div><div class="c"><span>Onda</span><div class="v calc">C · 370 g/m²</div></div><div class="c"><span>Fechamento</span><div class="v sel">Cola</div></div></div></div>
+            <div class="cx"><h4>Impressão e ferramentas</h4><div class="g" style="grid-template-columns:1fr 1fr 1fr">
+              <div class="c" style="grid-column:span 2"><span>Cores</span><div class="chips"><span class="chip on">Vermelho</span><span class="chip">Preto</span><span class="chip">Azul</span><span class="chip">+</span></div></div>
+              <div class="c"><span>Faces<span class="novo">novo</span></span><span class="seg"><span>1</span><span class="on">2</span><span>4</span></span></div>
+              <div class="c"><span>Cobertura<span class="novo">novo</span></span><div class="v sel">30%</div></div><div class="c"><span>Clichê<span class="novo">novo</span></span><div class="v sel">Novo</div></div><div class="c"><span>Faca<span class="novo">novo</span></span><div class="v sel">Não precisa</div></div></div></div>
+          </div>
+          <div class="cx"><h4>Quantidade e preço</h4><div class="g" style="grid-template-columns:1.6fr 1fr 1fr 1fr 1.4fr">
+            <div class="c"><span>Quantidades a cotar<span class="novo">novo</span></span><div class="faixas"><span class="chip on">3.000</span><span class="chip on">5.000</span><span class="chip">10.000</span><span class="chip">+</span></div></div>
+            <div class="c"><span>Consumo/mês<span class="novo">novo</span></span><div class="v">3.000</div></div>
+            <div class="c"><span>Preço concorrente</span><div class="v">R$ 1,95</div></div><div class="c"><span>Preço-alvo</span><div class="v">R$ 1,62</div></div>
+            <div class="c"><span>Obs. do item</span><div class="v ph">Para 12 potes de 150 g…</div></div></div></div>
+          <div style="display:flex;gap:6px"><button class="btn2">‹ Voltar</button><span style="flex:1"></span><button class="mais">+ Anexo</button><button class="btn">Próximo: revisar ›</button></div>
+        </div>
+      </div>
+      <aside class="b-lado">
+        <h5>Desenho da caixa</h5>
+        <div class="cxdes"><svg viewBox="0 0 200 110" width="190" height="104" fill="none" stroke="#a8692e" stroke-width="1.4"><path d="M40 35 L100 15 L160 35 L100 55 Z" fill="#f0dbbd"/><path d="M40 35 V85 L100 105 V55"/><path d="M160 35 V85 L100 105" /><text x="62" y="102" font-size="9" fill="#7a6652" stroke="none">300</text><text x="140" y="102" font-size="9" fill="#7a6652" stroke="none">200</text><text x="166" y="64" font-size="9" fill="#7a6652" stroke="none">150</text></svg></div>
+        <h5>Resumo</h5>
+        <div class="b-res"><div><span>Cliente</span><b>Doces Bela Vista</b></div><div><span>Entrega</span><b>Campinas · 12 km · CIF</b></div><div><span>Prazo</span><b>28-42-56 DD</b></div><div><span>Itens</span><b>2</b></div><div><span>Peso total</span><b class="mono">459,9 kg</b></div><div><span>Item 1 · peso unit.</span><b class="mono">138,5 g</b></div><div><span>Item 1 · qtde mín.</span><b class="mono">3.610</b></div></div>
+        <h5>Para enviar</h5>
+        <div class="chk"><span class="f">✓ Cliente e contato</span><span class="f">✓ Entrega e condições</span><span class="n">! Item 1: 3.000 abaixo da mínima</span><span class="n">! Item 2: falta a qualidade</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ IDEIA C ═════════════ -->
+<section class="ideia" id="ideiaC">
+  <div class="rot"><b>Ideia C · Cabeçalho curto + planilha de itens</b><span>dados do cliente em 2 linhas; itens numa tabela com grupos de colunas; o item escolhido abre os detalhes embaixo</span></div>
+  <div class="tela">
+    <div class="tit"><b>Solicitação de orçamento</b><span class="meta">Rep.: <b>Matheus</b></span><span class="sp"></span><span class="pill p-ok">Rascunho salvo 10:42</span></div>
+    <div class="c-cab">
+      <div class="c span2"><span>CNPJ <small class="auto">busca na Receita</small></span><div class="v mono">11.222.333/0001-81</div></div>
+      <div class="c span3"><span>Cliente <span class="pill p-info">prospect novo</span></span><div class="v">Doces Bela Vista Ltda · Campinas/SP</div></div>
+      <div class="c"><span>Segmento</span><div class="v sel">Alimentos</div></div>
+      <div class="c"><span>Contrib. ICMS<span class="novo">novo</span></span><div class="v fixo">Sim</div></div>
+      <div class="c"><span>Concorrente</span><div class="v">Papelão Sul</div></div>
+      <div class="c span2"><span>Comprador · e-mail</span><div class="v">Ana Souza · compras@belavista.exemplo</div></div>
+      <div class="c span2"><span>Entrega</span><div class="v">☑ Mesmo do cliente · 12 km <small class="auto">auto</small></div></div>
+      <div class="c"><span>Frete<span class="novo">novo</span></span><span class="seg"><span class="on">CIF</span><span>FOB</span></span></div>
+      <div class="c"><span>Prazo pagto.</span><div class="v">28-42-56 DD</div></div>
+      <div class="c"><span>Embalagem</span><span class="seg"><span class="on">Palete</span><span>Granel</span></span></div>
+      <div class="c"><span>Consumo/mês<span class="novo">novo</span></span><div class="v">3.000</div></div>
+    </div>
+    <div style="overflow:auto">
+    <table class="c-tab">
+      <thead><tr class="grp"><th colspan="3">Item</th><th colspan="3">Medidas (mm)</th><th colspan="3">Papelão</th><th colspan="3">Impressão</th><th colspan="2">Ferramentas</th><th colspan="2">Quantidade</th><th colspan="3">Calculado</th><th colspan="2">Preço (R$/un.)</th></tr>
+      <tr><th>#</th><th>Referência</th><th>Tipo</th><th>C</th><th>L</th><th>A</th><th>Qualidade</th><th>Onda</th><th>Fech.</th><th>Cores</th><th>Faces<span class="novo">n</span></th><th>Cobert.<span class="novo">n</span></th><th>Clichê<span class="novo">n</span></th><th>Faca<span class="novo">n</span></th><th>Cotar<span class="novo">n</span></th><th>Conj.</th><th>Peso un.</th><th>Peso tot.</th><th>Mín.</th><th>Conc.</th><th>Alvo</th></tr></thead>
+      <tbody>
+        <tr class="sel"><td>1</td><td><div class="v">CX DOCES 2KG</div></td><td><div class="v sel">MN</div></td><td class="n"><div class="v">300</div></td><td class="n"><div class="v">200</div></td><td class="n"><div class="v">150</div></td><td><div class="v sel">1CR40C</div></td><td>C</td><td><div class="v sel">Cola</div></td><td><div class="v">Vermelho</div></td><td><div class="v sel">2</div></td><td><div class="v sel">30%</div></td><td><div class="v sel">Novo</div></td><td><div class="v sel">Não</div></td><td><div class="v">3.000 · 5.000</div></td><td>—</td><td class="cc">138,5 g</td><td class="cc">415,5</td><td class="cc" style="color:var(--warn)">3.610</td><td><div class="v">1,95</div></td><td><div class="v">1,62</div></td></tr>
+        <tr><td>2</td><td><div class="v">CHAPA DIVISÓRIA</div></td><td><div class="v sel">CH</div></td><td class="n"><div class="v">290</div></td><td class="n"><div class="v">190</div></td><td class="n"><div class="v ph">—</div></td><td><div class="v sel">BFS</div></td><td>C</td><td><div class="v sel">S/F</div></td><td><div class="v ph">—</div></td><td><div class="v ph">—</div></td><td><div class="v ph">—</div></td><td><div class="v sel">Não</div></td><td><div class="v sel">Não</div></td><td><div class="v">3.000</div></td><td>—</td><td class="cc">14,8 g</td><td class="cc">44,4</td><td class="cc">33.784</td><td><div class="v ph"></div></td><td><div class="v ph"></div></td></tr>
+        <tr><td colspan="21"><button class="mais">+ Adicionar item (2/25)</button> <button class="mais">⧉ Clonar linha</button> <button class="mais">+ Anexo</button></td></tr>
+      </tbody>
+    </table></div>
+    <div class="c-det">
+      <div class="c"><span>Item 1 · desenho</span><div class="cxdes" style="padding:2px"><svg viewBox="0 0 200 110" width="150" height="80" fill="none" stroke="#a8692e" stroke-width="1.4"><path d="M40 35 L100 15 L160 35 L100 55 Z" fill="#f0dbbd"/><path d="M40 35 V85 L100 105 V55"/><path d="M160 35 V85 L100 105"/></svg></div></div>
+      <div class="c"><span>Componentes do conjunto</span><div class="v ph">Item único</div><span>Produto existente</span><div class="v ph">Buscar do cliente…</div></div>
+      <div class="c" style="grid-column:span 2"><span>Obs. do item</span><div class="v ph" style="min-height:58px;white-space:normal">Para 12 potes de doce de 150 g…</div></div>
+      <div class="c"><span>Avisos</span><div class="aviso">Item 1: 3.000 abaixo da mínima (3.610)</div><div class="dica">Clichê novo: Engenharia de produto recebe a arte</div></div>
+    </div>
+    <div class="rodape"><small class="m">Bom para muitos itens: cada linha é um item, com colunas agrupadas.</small><span class="sp"></span><b>Peso total 459,9 kg</b><button class="btn">Enviar para Custos</button></div>
+  </div>
+</section>
+</body></html>
