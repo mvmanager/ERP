@@ -12,6 +12,9 @@ Caso de **prospect** (cliente novo, Hortifruti Boa Colheita), mais detalhado:
 6. Orçamentos aprovados: aviso de prospect (completar cadastro; 1º pedido passa pelo crédito).
 Narração: ElevenLabs, voz "Beto" (escolhida pelo usuário), ajuste mais natural. Roteiro: `roteiro/roteiro2.json`,
 `roteiro/gravar2.js`, `roteiro/montar2.py` (grava em 1600×900 e amplia para 1920×1080, para a letra ficar legível).
+**Ritmo sincronizado com a fala:** primeiro um ensaio (`node gravar2.js ensaio dur-teste.json`) mede quanto as ações de
+cada cena levam (`tempos2.json`); na gravação, as esperas e a digitação de cada cena são esticadas para ocupar ~90% da
+fala (fator de 1× a 3,2×), assim a tela acompanha o que o narrador diz.
 
 ## demo-orcamento-ate-aprovacao.mp4 (29/11/2026, ~2 min) — primeira versão (cliente já cadastrado)
 Do pedido do representante até a aprovação do cliente, no protótipo:
