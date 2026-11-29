@@ -1081,7 +1081,12 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   5. **Relatórios**: totais (pendentes, valor, prazo final/vencidos, convertido, reprovado, conversão) ·
      **por situação** (cada quadradinho, com % do valor) · **por representante** (pendentes, valor, prazo
      final/vencidos, convertido, reprovado, conversão) · motivos de perda · **Imprimir** (A4 branca).
-  Fotos 124–127.
+  - **Ajuste (usuário, 29/11):** botões **✓ Aprovar / ✗ Reprovar ao lado de cada item pendente**, sempre
+    visíveis (reprovar abre o motivo ali mesmo). Ao marcar, aparece no alto uma barra fina: "N para aprovar ·
+    N para reprovar" + confirmação do cliente (obrigatória se tiver aprovado) + OC + **Confirmar**/Desmarcar.
+    **Dados gerais recolhidos** numa linha (razão, CNPJ, cidade, comprador, e-mail, prazo, frete) com "ver
+    dados completos"; os **itens ficam em evidência**.
+  Fotos 124–128.
 
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,

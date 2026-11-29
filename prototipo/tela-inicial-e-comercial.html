@@ -1299,6 +1299,14 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-tab td.fu-ir{font-size:20px;color:var(--muted);text-align:right}
 .fu-topo .pill{font-size:11.5px}
 .fu-barra{margin:0 0 4px}
+.fu-fixa{position:sticky;top:64px;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.12);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:6px 10px}.fu-fixa>b{margin-right:auto}.fu-fixa>.cl-txt{display:none}.fu-fixa .cl-f{display:flex;align-items:center;gap:6px}.fu-fixa .cl-f input{width:120px}
+.fu-dica{margin:0;font-size:12.5px}
+.fu-dados-res{font:inherit;color:var(--ink);width:100%;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;text-align:left;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);padding:7px 12px;cursor:pointer;font-size:12.5px;margin:4px 0 8px}
+.fu-dados-res span{color:var(--muted)}.fu-dados-res em{margin-left:auto;font-style:normal;color:var(--kraft-deep);font-weight:600}
+.fu-it-faixa .fo-l1{gap:10px;align-items:center}
+.fu-it-faixa.marcado{outline:2px solid var(--kraft);outline-offset:-2px}
+.fu-it-ac.grande{margin-left:auto}.fu-it-ac.grande button{font-size:13.5px;font-weight:600;padding:5px 14px;border-radius:8px}
+.fu-it-faixa select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink)}
 .fu-rel-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.fu-rel-kpis div{border:1px solid var(--line-2);border-radius:10px;padding:6px 10px;background:var(--surface);font-size:12px;color:var(--muted)}.fu-rel-kpis b{display:block;font-family:var(--f-mono);font-size:17px;color:var(--ink)}
 .fu-bar{display:inline-block;width:110px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;vertical-align:middle}.fu-bar i{display:block;height:100%}
 .fu-hoje{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.fu-hoje .mini{margin-left:auto}
@@ -5686,6 +5694,13 @@ function fuDados(o){
     comprador: (o.contatos[0] || [])[2] || 'Comprador', email: c && c.contatos[0] ? c.contatos[0].email : '', segmento: c ? c.segmento : '', prazo:'28-42-56 DD', usarEnd:true, dist:'50', paletizado:true,
     itens: o.itens.map((it, k) => { const [cc, ll, aa] = med(it[0]), ch = /^CHAPA|DIVIS/i.test(it[0]); return { n: k + 1, ref: it[0], qtd: it[1], c: cc, l: ll, a: ch ? 0 : aa, qual: ch ? 'BFS' : '1CR40C', fech: ch ? 'S/ F.' : 'COLA', cores: ch ? [] : ['Preto'], tipo: ch ? 'CH' : 'MN', preco: it[2].toFixed(2).replace('.', ','), cliche: ch ? 'Não precisa' : 'Já existe', faca:'Não precisa', obs:'' }; }) });
 }
+/* Dados gerais (cliente, contato, entrega) recolhidos numa linha de resumo; os ITENS ficam em evidência. */
+function fuRecolherDados(html, d, aberto){
+  const w = document.createElement('div'); w.innerHTML = html; const top = w.querySelector('.sa-top'); if (!top) return html;
+  const res = `<button type="button" class="fu-dados-res" data-fu-dados aria-expanded="${!!aberto}"><span class="fu-chev">›</span><b>${esc(d.nome || '')}</b><span>${esc(d.cnpj || '')}</span><span>${esc(d.cidade || '')}${d.uf ? '/' + esc(d.uf) : ''}</span><span>Comprador: ${esc(d.comprador || '—')}</span><span>${esc(d.email || '')}</span><span>Prazo ${esc(d.prazo || '—')}</span><span>${esc(d.frete || 'CIF')}${d.paletizado ? ' · paletizado' : ''}</span><em>${aberto ? 'esconder dados' : 'ver dados completos'}</em></button>`;
+  top.insertAdjacentHTML('beforebegin', res); if (!aberto) top.remove();
+  return w.innerHTML;
+}
 const fuHora = (o) => { const i = FU.indexOf(o); return String(8 + (i * 3) % 9).padStart(2, '0') + ':' + String((i * 17) % 60).padStart(2, '0'); };
 const fuAberto = (o) => { const h = (FU.indexOf(o) * 5) % 8; return `${o.du} ${o.du === 1 ? 'dia útil' : 'dias úteis'}${h ? ' e ' + h + ' h' : ''}`; };
 TELAS.vendasFollow = (box) => {
@@ -5734,15 +5749,15 @@ TELAS.vendasFollow = (box) => {
   const orcamento = (o) => { const i = FU.indexOf(o), f = fuFaixa(o), m = MODS.find(x => x.k === f), d = fuDados(o), p = fuPend(o), r = st.reg, dc = st.dec;
     const topo = `<div class="fo-conf ps-topo fu-topo"><span class="fo-tag">Follow-up</span><span>Enviado <b>${o.env} ${fuHora(o)}</b></span><span>Em aberto <b>${fuAberto(o)}</b></span><span class="pill" style="background:${m.cor};color:#fff">${ROT[f]}</span><span>Rep. <b>${esc(o.rep)}</b></span><span><b>${p.length}</b> de ${o.itens.length} itens pendentes · <b>${brl(fuValor(o))}</b></span>${o.prox ? `<span>Retorno <b>${o.prox}</b></span>` : ''}</div>`;
     const itemSit = (k) => { const it = o.itens[k]; if (!it) return ''; const x = o.st[k];
-      let sit = !x ? (dc ? `<span class="fu-it-ac"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo…</option>${MOTIVOS_RECUSA.map(mm => `<option${dc.mot[k] === mm ? ' selected' : ''}>${mm}</option>`).join('')}</select>` : ''}` : '<span class="fo-tag">Pendente · sem resposta do cliente</span>')
+      let sit = !x ? `<span class="fo-tag">Pendente</span><span class="fu-it-ac grande"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ Aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ Reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo da reprovação…</option>${MOTIVOS_RECUSA.map(mm => `<option${dc.mot[k] === mm ? ' selected' : ''}>${mm}</option>`).join('')}</select>` : ''}`
         : x.res === 'ap' ? `<span class="fo-tag ok">✓ Aprovado · ${esc(x.por)} · ${x.data} → Orçamentos aprovados</span>` : `<span class="fo-tag ruim">✗ Reprovado · ${esc(x.motivo || '')} · ${esc(x.por)} · ${x.data}</span>`;
-      return `<div class="fo-conf${x ? (x.res === 'ap' ? ' feito' : ' repr') : ''}"><div class="fo-l1"><span class="fo-tag">Preço</span><span>${un(it[1])} un. × ${brl(it[2])} = <b>${brl(it[1] * it[2])}</b></span>${sit}</div></div>`; };
+      return `<div class="fo-conf fu-it-faixa${x ? (x.res === 'ap' ? ' feito' : ' repr') : dc.it[k] ? ' marcado' : ''}"><div class="fo-l1"><span class="fo-tag">Item ${k + 1}</span><span>${un(it[1])} un. × ${brl(it[2])} = <b>${brl(it[1] * it[2])}</b></span>${sit}</div></div>`; };
     return `<div class="fu-cab"><button class="voltar" type="button" data-fu-volta="${f}">‹ Voltar</button><div class="fu-cab-t"><b>${orcN(o.orc)} · ${esc(o.cli)}</b><small>Follow-up › ${m.t}</small></div><span class="sa-sp" style="flex:1"></span>
-        ${dc ? '' : '<button class="go" type="button" data-fu-dec>Aprovar / reprovar itens</button>'}${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</button>'}<button class="btn2" type="button" data-fu-wpp>WhatsApp</button><button class="btn2" type="button" data-fu-mail>E-mail</button></div>
+${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</button>'}<button class="btn2" type="button" data-fu-wpp>WhatsApp</button><button class="btn2" type="button" data-fu-mail>E-mail</button></div>
       <div class="pd-corpo">
-        ${dc ? `<div class="fu-reg fu-barra"><b style="grid-column:1/-1">Aprovar / reprovar: marque em cada item abaixo</b><label class="btn2 ps-file${Object.values(dc.it).includes('ap') && !dc.anexo ? ' fo-falta-b' : ''}">📎 ${dc.anexo ? esc(dc.anexo) : 'Confirmação do cliente' + (Object.values(dc.it).includes('ap') ? ' *' : '')}<input type="file" data-fu-anexo hidden></label>
+        ${Object.values(dc.it).some(Boolean) ? `<div class="fu-reg fu-barra fu-fixa"><b style="grid-column:1/-1">${Object.values(dc.it).filter(v => v === 'ap').length} para aprovar · ${Object.values(dc.it).filter(v => v === 'rp').length} para reprovar · confirme para gravar</b><label class="btn2 ps-file${Object.values(dc.it).includes('ap') && !dc.anexo ? ' fo-falta-b' : ''}">📎 ${dc.anexo ? esc(dc.anexo) : 'Confirmação do cliente' + (Object.values(dc.it).includes('ap') ? ' *' : '')}<input type="file" data-fu-anexo hidden></label>
           <label class="cl-f"><span>Nº da OC (se tiver)</span><input data-fu-oc value="${esc(dc.oc || '')}"></label><span class="cl-txt" style="grid-column:span 2">Aprovado vai para Vendas › Pedidos › Orçamentos aprovados. Reprovado pede motivo. Sem marcar continua pendente.</span>
-          <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-dec-cancel>Cancelar</button><button class="go" type="button" data-fu-dec-ok="${i}">Confirmar</button></span></div>` : ''}
+          <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-dec-cancel>Desmarcar</button><button class="go" type="button" data-fu-dec-ok="${i}">Confirmar</button></span></div>` : `<p class="cl-txt fu-dica">Marque <b>✓ Aprovar</b> ou <b>✗ Reprovar</b> ao lado de cada item que o cliente respondeu. O que ficar sem marcar continua pendente.</p>`}
         ${r ? `<div class="fu-reg fu-barra"><label class="cl-f"><span>Situação *</span><select data-fr="res"><option value="">Escolha…</option>${FU_RESULTADOS.map(x => `<option${r.res === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
           <label class="cl-f"><span>Como</span><select data-fr="como">${['Ligação','WhatsApp','E-mail','Visita','Anotação'].map(x => `<option${r.como === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
           <label class="cl-f"><span>Falou com</span><input data-fr="quem" value="${esc(r.quem)}" placeholder="Comprador"></label><label class="cl-f"><span>Próximo contato</span><input data-fr="prox" value="${esc(r.prox)}" placeholder="dd/mm"></label>
@@ -5750,7 +5765,7 @@ TELAS.vendasFollow = (box) => {
           <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-cancel>Cancelar</button><button class="go" type="button" data-fu-salvar="${i}">Salvar</button></span></div>` : ''}
         ${topo}
         <section class="cl-bloco"><h4>Observações e contatos <small>não fecham o orçamento</small></h4>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[3])} <small>· ${esc(c[1])} com ${esc(c[2])}</small>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt" style="margin:0">Nenhuma observação ainda.</p>'}</section>
-        ${verSolicitacaoHTML(d, o.orc, { aposItem: itemSit })}</div>`; };
+        ${fuRecolherDados(verSolicitacaoHTML(d, o.orc, { aposItem: itemSit }), d, st.dados)}</div>`; };
   const concluidos = () => { const rc = resumoConc();
     return `${cabec('<span class="fu-dot" style="background:#2e7d4f"></span>Concluídos', `${rc.conc.length} orçamentos · convertido ${brl(rc.ganho)} · reprovado ${brl(rc.perd)} · conversão ${rc.taxa}%`, 'home')}
       <div class="pd-corpo"><table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th>Representante</th><th>Concluído</th><th>Desfecho</th><th class="num">Valor</th><th class="num">Peso</th><th>Motivo da perda</th></tr></thead><tbody>${rc.conc.map(o => `<tr><td><b>${esc(o.cli)}</b></td><td class="mono">${orcN(o.orc)}</td><td>${esc(o.rep)}</td><td>${o.fim}</td><td><span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'ganho' : o.res === 'parcial' ? 'ganho parcial' : 'perdido'}</span></td><td class="num">${brl(o.valor)}</td><td class="num">${kg(o.kg)}</td><td>${esc(o.motivo || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada concluído.</td></tr>'}</tbody></table></div>`; };
@@ -5768,6 +5783,7 @@ TELAS.vendasFollow = (box) => {
   const relatorios = () => `${cabec('<span class="fu-dot" style="background:#6b4120"></span>Relatórios do follow-up', 'Novembro/2026 · filtre por representante no alto', 'home')}<div class="pd-corpo"><div style="display:flex;justify-content:flex-end"><button class="btn2" type="button" data-fu-rel-imp>Imprimir relatório</button></div>${relHTML(relDados())}</div>`;
   const desenha = () => {
     if (st.orc !== null && FU[st.orc] && !fuPend(FU[st.orc]).length) st.orc = null;
+    if (st.orc !== null && !st.dec) st.dec = { it:{}, mot:{}, anexo:'', oc:'' };
     const m = MODS.find(x => x.k === st.view);
     box.innerHTML = st.orc !== null ? orcamento(FU[st.orc]) : st.view === 'home' ? home() : st.view === 'concluidos' ? concluidos() : st.view === 'relatorios' ? relatorios() : faixa(m);
     box.scrollTop = 0;
@@ -5787,11 +5803,12 @@ TELAS.vendasFollow = (box) => {
     const ir = q('[data-fu-ir]'); if (ir) { st.view = ir.dataset.fuIr; st.orc = null; return desenha(); }
     const vt = q('[data-fu-volta]'); if (vt) { if (st.orc !== null) { st.orc = null; st.reg = null; st.dec = null; st.view = vt.dataset.fuVolta; } else st.view = 'home'; return desenha(); }
     const rs = q('[data-fu-rsec]'); if (rs) { const k = rs.dataset.fuRsec; st.fechados[k] = !st.fechados[k]; return desenha(); }
-    const oa = q('[data-fu-orc-abre]'); if (oa) { st.orc = +oa.dataset.fuOrcAbre; st.reg = null; st.dec = null; return desenha(); }
-    if (q('[data-fu-reg]')) { st.dec = null; st.reg = { como:'Ligação', quem:'', res:'', prox:'', obs:'' }; return desenha(); }
+    const oa = q('[data-fu-orc-abre]'); if (oa) { st.orc = +oa.dataset.fuOrcAbre; st.reg = null; st.dec = null; st.dados = false; return desenha(); }
+    if (q('[data-fu-dados]')) { st.dados = !st.dados; return desenha(); }
+    if (q('[data-fu-reg]')) { st.reg = { como:'Ligação', quem:'', res:'', prox:'', obs:'' }; return desenha(); }
     if (q('[data-fu-dec]')) { st.reg = null; st.dec = { it:{}, mot:{}, anexo:'', oc:'' }; return desenha(); }
     if (q('[data-fu-cancel]')) { st.reg = null; return desenha(); }
-    if (q('[data-fu-dec-cancel]')) { st.dec = null; return desenha(); }
+    if (q('[data-fu-dec-cancel]')) { st.dec = { it:{}, mot:{}, anexo:'', oc:'' }; return desenha(); }
     const it = q('[data-fu-it]'); if (it && st.dec) { const [k, v] = it.dataset.fuIt.split('|'); st.dec.it[k] = st.dec.it[k] === v ? undefined : v; return desenha(); }
     const ok = q('[data-fu-dec-ok]'); if (ok) { const o = FU[+ok.dataset.fuDecOk], dc = st.dec, ks = Object.keys(dc.it).filter(k => dc.it[k]);
       if (!ks.length) return toast('Marque pelo menos um item como aprovado ou reprovado');
