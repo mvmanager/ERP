@@ -1259,6 +1259,18 @@ tr.fo-esc td{background:var(--ok-soft)}
 .srch svg{width:17px;height:17px;color:var(--muted)}
 .srch input{border:0;outline:0;background:transparent;font:inherit;color:var(--ink);padding:10px 0;width:100%}
 .srch:focus-within{border-color:var(--kraft);box-shadow:0 0 0 3px color-mix(in srgb,var(--kraft) 16%,transparent)}
+.cl-filtros{align-items:flex-end}
+.cl-filtros .cl-busca{flex:1 1 240px;max-width:340px}
+.cl-f{display:grid;gap:2px;font-size:11px;color:var(--muted)}
+.cl-f select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;min-width:130px}
+.cl-f .calc-seg button small{color:inherit;opacity:.65;font-size:11px}
+.cl-mais{margin-left:auto}
+.cl-mais-g{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 10px;padding-top:6px;border-top:1px dashed var(--line)}
+.cl-mais-g select{min-width:0;width:100%}
+.cl-res{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:8px}
+.cl-chip{font:inherit;font-size:12px;border:1px solid var(--line-2);background:var(--surface-2);border-radius:99px;padding:2px 9px;cursor:pointer;color:var(--ink)}
+.cl-tab tr[data-cli]{cursor:pointer}.cl-tab tr[data-cli]:hover td{background:var(--surface-2)}
+.cl-tab td small{display:block;color:var(--muted);font-size:11.5px}
 .flt{border:1px solid var(--line-2);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
 .flt[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
@@ -3628,6 +3640,35 @@ const CLIENTES = [
     pedidos:[], advert:{}, historico:[ { data:'04/03/25', txt:'Último pedido (3880)', quem:'Sandro' } ], docs:[], extras:[],
   },
 ];
+/* Mais clientes FICTÍCIOS só para ver os filtros funcionando no protótipo. */
+(() => {
+  const L = [
+    ['cliente','Ativo','Bebidas Rio Claro S.A.','Rio Claro Bebidas','Bebidas','Sandro Lima','SP Interior','Rio Claro','SP','R$ 1,4 mi','21/11/2026',0,0],
+    ['cliente','Ativo','Frutas do Vale Ltda','Frutas do Vale','Horticultura e Fruticultura','Juliana Rocha','Nordeste','Petrolina','PE','R$ 640 mil','12/11/2026',0,0],
+    ['cliente','Ativo','Cosméticos Aurora Ltda','Aurora','Cosméticos','Matheus','SP Capital','São Paulo','SP','R$ 310 mil','30/09/2026',0,0],
+    ['cliente','Ativo','Ovos Granja Feliz Ltda','Granja Feliz','Avicultura (ovos)','Sandro Lima','MG Sul','Pouso Alegre','MG','R$ 520 mil','25/11/2026',8200,0],
+    ['cliente','Ativo','Higiene Lar Limpo Ltda','Lar Limpo','Higiene e Limpeza','Juliana Rocha','PR/SC','Joinville','SC','R$ 880 mil','05/08/2026',0,1],
+    ['cliente','Ativo','Móveis Serra Gaúcha Ltda','Serra Gaúcha Móveis','Madeira e Mobiliário','Juliana Rocha','RS','Bento Gonçalves','RS','R$ 270 mil','02/06/2026',0,0],
+    ['cliente','Ativo','Farmácia Popular Distribuidora Ltda','Farma Popular','Farmacêuticos','Matheus','SP Interior','Ribeirão Preto','SP','R$ 450 mil','27/11/2026',0,0],
+    ['cliente','Inativo','Doces Tia Nena Ltda','Tia Nena','Alimentos','Matheus','SP Interior','Piracicaba','SP','R$ 0','10/01/2025',0,0],
+    ['cliente','Inativo','Calçados Andarilho Ltda','Andarilho','Calçados','Sandro Lima','SP Interior','Franca','SP','R$ 0','22/07/2024',0,0],
+    ['prospect','Ativo','Sucos Pomar Ltda','Pomar','Bebidas','Sandro Lima','SP Interior','Limeira','SP','','',0,0],
+    ['prospect','Ativo','Pet Feliz Rações Ltda','Pet Feliz','Alimentos','Juliana Rocha','PR/SC','Curitiba','PR','','',0,0],
+    ['prospect','Ativo','Tecidos Fio de Ouro Ltda','Fio de Ouro','Têxtil','','SP Capital','Americana','SP','','',0,0],
+    ['prospect','Inativo','Vinhos Colina Ltda','Colina','Bebidas','Juliana Rocha','RS','Garibaldi','RS','','',0,0],
+  ];
+  L.forEach(([tipo, status, razao, fantasia, segmento, rep, area, cidade, uf, fat12, ultimo, atraso, bloq], i) => {
+    const id = 20 + i, cli = tipo === 'cliente';
+    CLIENTES.push({ id, tipo, status, razao, fantasia, cnpj: `${String(50 + i).padStart(2,'0')}.${100 + i * 7}.${200 + i * 3}/0001-${String(10 + i).padStart(2,'0')}`,
+      nat:'Sociedade limitada', ieInd:'Contribuinte', ie: cli ? '123.456.789.' + String(100 + i) : '', segmento, grupo:'—', rep, sup:'Carla Mendes', area, desde: cli ? '05/2021' : '11/2026', origem:'Representante', codOrig:'', nossoCod:'',
+      end:{ cep:'00000-000', log:'Rua Exemplo', num: String(100 + i), comp:'', bairro:'Centro', cidade, uf },
+      entregas: cli ? [ { nome:'Fábrica ' + cidade, end:'Rua Exemplo, ' + (100 + i) + ' · ' + cidade + '/' + uf, edi:'' } ] : [], cobrancas: cli ? [ { nome:'Financeiro', end: cidade + '/' + uf } ] : [], unidades: cli ? [ 'Matriz ' + cidade ] : [],
+      contatos:[ { nome:'Contato de compras', depto:'Compras', tel:'', cel:'', email:'compras@' + norm(fantasia).replace(/ /g, '') + '.exemplo', aniv:'', usos:[] } ],
+      credito: cli ? { limite:100000, usado: atraso ? 60000 : 20000, aberto:15000, atraso } : undefined, bloqCredito: !!bloq,
+      resumo: cli ? { fat12, ultimo, abertos: 0, margem:'—' } : undefined, interesse: cli ? undefined : 'Caixas de papelão (a levantar).',
+      pedidos:[], advert:{}, historico:[], docs:[], extras:[] });
+  });
+})();
 const ehCli = (c) => c.tipo === 'cliente';
 const nomeExib = (c) => c.fantasia || c.razao;
 
@@ -3801,28 +3842,87 @@ const RENDER_SEC = { resumo:secResumo, dados:secDados, enderecos:secEnderecos, c
 
 TELAS.clientes = (box) => {
   box.classList.add('cl-box');
-  box._filtro = 'todos'; box._busca = ''; box._sel = null; box._sec = 'resumo'; box._edit = false;
+  box._f = CL_F0(); box._busca = ''; box._sel = null; box._sec = 'resumo'; box._edit = false;
   box.addEventListener('click', (e) => cliqueClientes(box, e));
   box.addEventListener('input', (e) => { if (e.target.matches('.cl-busca input')) { box._busca = e.target.value; listaClientes(box, true); } });
+  box.addEventListener('change', (e) => { const k = e.target.dataset.cfs; if (!k) return; box._f[k] = e.target.value; if (k === 'uf') box._f.cidade = ''; listaClientes(box); });
   listaClientes(box);
 };
+/* Prospects e clientes · lista com QUADRO DE FILTROS (pedido do usuário, 29/11): representante (todos,
+   um, sem representante), tipo, situação e, em "Mais filtros", supervisor, área, UF, cidade, segmento,
+   última compra, crédito e ordenação. Filtros ativos viram etiquetas que se tiram com um clique.
+   No sistema de verdade o servidor só devolve o que a pessoa pode ver: o representante enxerga só a carteira dele. */
+const HOJE_CL = new Date(2026, 10, 29);
+const diasDesde = (br) => { if (!br) return null; const [d, m, a] = br.split('/').map(Number); return Math.round((HOJE_CL - new Date(a, m - 1, d)) / 864e5); };
+const fatNum = (c) => { const t = (c.resumo && c.resumo.fat12) || ''; const v = parseFloat(t.replace(/[^\d,]/g, '').replace(',', '.')) || 0; return /mi\b/.test(t) && !/mil/.test(t) ? v * 1e6 : /mil/.test(t) ? v * 1e3 : v; };
+const repDe = (c) => { if (!c.rep) return ''; const r = REPS.find(x => x.nome === c.rep || x.nome.split(' ')[0] === c.rep.split(' ')[0]); return r ? r.nome : c.rep; };
+const CL_F0 = () => ({ rep:'', tipo:'todos', sit:'ativos', sup:'', area:'', uf:'', cidade:'', seg:'', ult:'', cred:'', ord:'nome', mais:false });
+const CL_ULT = [['','Qualquer data'],['30','Comprou nos últimos 30 dias'],['90','Comprou nos últimos 90 dias'],['s90','Sem comprar há mais de 90 dias'],['s180','Sem comprar há mais de 180 dias'],['nunca','Nunca comprou']];
+const CL_CRED = [['','Qualquer situação'],['atraso','Com título em atraso'],['bloq','Bloqueado pelo Crédito'],['limite','Limite quase todo usado (90%+)']];
+const CL_ORD = [['nome','Nome'],['ult','Última compra (mais recente)'],['semcompra','Mais tempo sem comprar'],['fat','Faturamento 12 meses'],['cidade','Cidade']];
+function filtrarClientes(f, busca){
+  const n = norm(busca || '').trim();
+  const l = CLIENTES.filter(c => {
+    if (f.rep === '-' ? c.rep : f.rep && repDe(c) !== f.rep) return false;
+    if (f.tipo !== 'todos' && c.tipo !== f.tipo) return false;
+    if (f.sit === 'ativos' && c.status !== 'Ativo') return false;
+    if (f.sit === 'inativos' && c.status === 'Ativo') return false;
+    if (f.sup && c.sup !== f.sup) return false;
+    if (f.area && c.area !== f.area) return false;
+    if (f.uf && c.end.uf !== f.uf) return false;
+    if (f.cidade && c.end.cidade !== f.cidade) return false;
+    if (f.seg && c.segmento !== f.seg) return false;
+    const d = diasDesde(c.resumo && c.resumo.ultimo);
+    if (f.ult === '30' && !(d !== null && d <= 30)) return false;
+    if (f.ult === '90' && !(d !== null && d <= 90)) return false;
+    if (f.ult === 's90' && !(d !== null && d > 90)) return false;
+    if (f.ult === 's180' && !(d !== null && d > 180)) return false;
+    if (f.ult === 'nunca' && d !== null) return false;
+    if (f.cred === 'atraso' && !(c.credito && c.credito.atraso > 0)) return false;
+    if (f.cred === 'bloq' && !c.bloqCredito) return false;
+    if (f.cred === 'limite' && !(c.credito && c.credito.limite && c.credito.usado / c.credito.limite >= .9)) return false;
+    return !n || norm(c.razao + ' ' + c.fantasia + ' ' + c.cnpj + ' ' + c.end.cidade + ' ' + (c.contatos || []).map(k => k.nome).join(' ')).includes(n);
+  });
+  const dd = (c) => { const x = diasDesde(c.resumo && c.resumo.ultimo); return x === null ? 1e9 : x; };
+  const cmp = { nome: (a, b) => nomeExib(a).localeCompare(nomeExib(b)), ult: (a, b) => dd(a) - dd(b), semcompra: (a, b) => (dd(b) === 1e9 ? -1 : dd(b)) - (dd(a) === 1e9 ? -1 : dd(a)), fat: (a, b) => fatNum(b) - fatNum(a), cidade: (a, b) => a.end.cidade.localeCompare(b.end.cidade) }[f.ord];
+  return l.sort(cmp);
+}
 function listaClientes(box, soLinhas){
-  const n = norm(box._busca).trim(), fl = box._filtro;
-  const l = CLIENTES.filter(c => (fl === 'todos' || (fl === 'inativos' ? c.status !== 'Ativo' : c.tipo === fl && c.status === 'Ativo'))
-    && (!n || norm(c.razao + ' ' + c.fantasia + ' ' + c.cnpj + ' ' + c.end.cidade).includes(n)));
-  const linhas = l.map(c => `<button class="cl-linha" type="button" data-cli="${c.id}">
-      <span class="av">${esc(nomeExib(c)).slice(0,2).toUpperCase()}</span>
-      <span class="tx"><b>${esc(nomeExib(c))}</b><small>${esc(c.razao)} · ${c.cnpj}</small></span>
-      <span class="cid">${esc(c.end.cidade)}/${c.end.uf}<small>${esc(c.rep)}</small></span>
-      <span class="pill ${c.status !== 'Ativo' ? 'p-bad' : ehCli(c) ? 'p-ok' : 'p-info'}">${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente' : 'Prospect'}</span>
-    </button>`).join('') || '<div class="vazio"><b>Nada encontrado</b><span>Busque por nome, CNPJ ou cidade.</span></div>';
-  if (soLinhas) { box.querySelector('.cl-linhas').innerHTML = linhas; return; }
-  const conta = (k) => CLIENTES.filter(c => k === 'todos' || (k === 'inativos' ? c.status !== 'Ativo' : c.tipo === k && c.status === 'Ativo')).length;
-  box.innerHTML = `<div class="cl-topo">
-      <label class="srch cl-busca">${LUPA}<input placeholder="Buscar por nome, CNPJ ou cidade…" value="${esc(box._busca)}"></label>
-      ${[['todos','Todos'],['cliente','Clientes'],['prospect','Prospects'],['inativos','Inativos']].map(([k, t]) => `<button class="flt" type="button" data-flt="${k}" aria-pressed="${fl === k}">${t} · ${conta(k)}</button>`).join('')}
+  const f = box._f || (box._f = CL_F0());
+  const l = filtrarClientes(f, box._busca);
+  const pill = (c) => `<span class="pill ${c.status !== 'Ativo' ? 'p-bad' : ehCli(c) ? 'p-ok' : 'p-info'}">${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente' : 'Prospect'}</span>`;
+  const linhas = l.length ? `<table class="pd-tab cl-tab"><thead><tr><th>Cliente</th><th>Cidade</th><th>Representante</th><th>Segmento</th><th>Última compra</th><th class="num">Fat. 12 meses</th><th>Situação</th></tr></thead><tbody>${l.map(c => { const d = diasDesde(c.resumo && c.resumo.ultimo);
+      return `<tr data-cli="${c.id}"><td><b>${esc(nomeExib(c))}</b><small>${esc(c.razao)} · ${c.cnpj}</small></td><td>${esc(c.end.cidade)}/${c.end.uf}</td><td>${c.rep ? esc(repDe(c)) : '<span class="so-erro">sem representante</span>'}</td><td>${esc(c.segmento || '—')}</td>
+        <td>${d === null ? '<span class="cl-txt">nunca comprou</span>' : `${c.resumo.ultimo}${d > 90 ? ` <span class="pill p-warn">${d} dias</span>` : ''}`}</td><td class="num">${esc((c.resumo && c.resumo.fat12) || '—')}</td>
+        <td>${pill(c)}${c.credito && c.credito.atraso ? ' <span class="pill p-bad" title="Título em atraso">atraso</span>' : ''}${c.bloqCredito ? ' <span class="pill p-bad">bloqueado</span>' : ''}</td></tr>`; }).join('')}</tbody></table>`
+    : '<div class="vazio"><b>Nenhum cadastro com esses filtros</b><span>Tire algum filtro ou clique em Limpar.</span></div>';
+  const opts = (lista, v, todos) => `<option value="">${todos}</option>${lista.map(x => Array.isArray(x) ? `<option value="${esc(x[0])}"${x[0] === v ? ' selected' : ''}>${esc(x[1])}</option>` : `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}`;
+  const uniq = (fn) => [...new Set(CLIENTES.map(fn).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const conta = { tipo: (k) => filtrarClientes({ ...f, tipo: k }, box._busca).length, sit: (k) => filtrarClientes({ ...f, sit: k }, box._busca).length };
+  const seg = (k, ops) => `<span class="calc-seg">${ops.map(([v, t]) => `<button type="button" data-cf="${k}|${v}" aria-pressed="${f[k] === v}">${t} <small>${conta[k](v)}</small></button>`).join('')}</span>`;
+  const NOMES = { rep:'Representante', sup:'Supervisor', area:'Área', uf:'UF', cidade:'Cidade', seg:'Segmento', ult:'Última compra', cred:'Crédito' };
+  const valTxt = (k, v) => k === 'rep' && v === '-' ? 'sem representante' : k === 'ult' ? CL_ULT.find(x => x[0] === v)[1] : k === 'cred' ? CL_CRED.find(x => x[0] === v)[1] : v;
+  const chips = Object.keys(NOMES).filter(k => f[k]).map(k => `<button type="button" class="cl-chip" data-cf-tira="${k}">${NOMES[k]}: <b>${esc(valTxt(k, f[k]))}</b> ✕</button>`).join('');
+  const resumo = `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'cadastro' : 'cadastros'}</span>${chips}${chips || f.tipo !== 'todos' || f.sit !== 'ativos' || box._busca ? '<button type="button" class="mini" data-cf-limpar>Limpar filtros</button>' : ''}<span class="sa-sp" style="flex:1"></span><button type="button" class="mini" data-cf-exp>Exportar lista</button></div>`;
+  if (soLinhas) { box.querySelector('.cl-linhas').innerHTML = resumo + linhas; return; }
+  box.innerHTML = `<div class="cl-topo cl-filtros">
+      <label class="srch cl-busca">${LUPA}<input placeholder="Nome, CNPJ, cidade ou contato…" value="${esc(box._busca)}"></label>
+      <label class="cl-f"><span>Representante</span><select data-cfs="rep"><option value="">Todos</option>${REPS.map(r => `<option${f.rep === r.nome ? ' selected' : ''}>${esc(r.nome)}</option>`).join('')}<option value="-"${f.rep === '-' ? ' selected' : ''}>Sem representante</option></select></label>
+      <label class="cl-f"><span>Tipo</span>${seg('tipo', [['todos','Todos'],['cliente','Clientes'],['prospect','Prospects']])}</label>
+      <label class="cl-f"><span>Situação</span>${seg('sit', [['ativos','Ativos'],['inativos','Inativos'],['todos','Todos']])}</label>
+      <button class="btn2 cl-mais" type="button" data-cf-mais aria-expanded="${f.mais}">${f.mais ? 'Menos filtros ▴' : 'Mais filtros ▾'}</button>
       <button class="go cl-novo" type="button" data-novo-cli>＋ Novo prospect</button>
-    </div><div class="cl-linhas">${linhas}</div>`;
+      ${f.mais ? `<div class="cl-mais-g">
+        <label class="cl-f"><span>Supervisor</span><select data-cfs="sup">${opts(uniq(c => c.sup), f.sup, 'Todos')}</select></label>
+        <label class="cl-f"><span>Área de vendas</span><select data-cfs="area">${opts(uniq(c => c.area), f.area, 'Todas')}</select></label>
+        <label class="cl-f"><span>UF</span><select data-cfs="uf">${opts(uniq(c => c.end.uf), f.uf, 'Todas')}</select></label>
+        <label class="cl-f"><span>Cidade</span><select data-cfs="cidade">${opts(uniq(c => (!f.uf || c.end.uf === f.uf) ? c.end.cidade : ''), f.cidade, 'Todas')}</select></label>
+        <label class="cl-f"><span>Segmento</span><select data-cfs="seg">${opts(uniq(c => c.segmento), f.seg, 'Todos')}</select></label>
+        <label class="cl-f"><span>Última compra</span><select data-cfs="ult">${CL_ULT.map(([v, t]) => `<option value="${v}"${f.ult === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Crédito</span><select data-cfs="cred">${CL_CRED.map(([v, t]) => `<option value="${v}"${f.cred === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Ordenar por</span><select data-cfs="ord">${CL_ORD.map(([v, t]) => `<option value="${v}"${f.ord === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+      </div>` : ''}
+    </div><div class="cl-linhas">${resumo}${linhas}</div>`;
 }
 function fichaCliente(box){
   const c = CLIENTES.find(x => x.id === box._sel);
@@ -3850,7 +3950,11 @@ const IAVISO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function travar(box){ box.querySelectorAll('.cl-sec input, .cl-sec select, .cl-sec textarea').forEach(el => { el.disabled = !box._edit; }); }
 function cliqueClientes(box, e){
   const t = (sel) => e.target.closest(sel);
-  if (t('[data-flt]')) { box._filtro = t('[data-flt]').dataset.flt; return listaClientes(box); }
+  if (t('[data-cf]')) { const [k, v] = t('[data-cf]').dataset.cf.split('|'); box._f[k] = v; return listaClientes(box); }
+  if (t('[data-cf-tira]')) { const k = t('[data-cf-tira]').dataset.cfTira; box._f[k] = ''; if (k === 'uf') box._f.cidade = ''; return listaClientes(box); }
+  if (t('[data-cf-limpar]')) { const mais = box._f.mais; box._f = { ...CL_F0(), mais }; box._busca = ''; return listaClientes(box); }
+  if (t('[data-cf-mais]')) { box._f.mais = !box._f.mais; return listaClientes(box); }
+  if (t('[data-cf-exp]')) return toast('Exportaria esta lista (com os filtros) para Excel');
   if (t('[data-cli]')) { box._sel = +t('[data-cli]').dataset.cli; box._sec = 'resumo'; box._edit = false; return fichaCliente(box); }
   if (t('[data-lista-cli]')) { box._sel = null; box._edit = false; return listaClientes(box); }
   if (t('[data-sec]')) { box._sec = t('[data-sec]').dataset.sec; fichaCliente(box); box.scrollTop = 0; return; }

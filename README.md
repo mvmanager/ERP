@@ -644,6 +644,19 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 - Fotos: `docs/fotos/34-clientes-lista.png` a `37-prospect.png`.
 - Ajuste pendente: no celular, a barra de cima cobre o cabeçalho da ficha ao rolar.
 
+**Lista com quadro de filtros (usuário, 29/11):** em cima da lista, um quadro compacto:
+- Sempre à vista: **busca** (nome, CNPJ, cidade ou contato) · **Representante** (Todos, um específico ou
+  "Sem representante") · **Tipo** (Todos / Clientes / Prospects) · **Situação** (Ativos / Inativos / Todos),
+  cada botão já mostrando quantos tem.
+- **Mais filtros**: Supervisor · Área de vendas · UF · Cidade (só as da UF escolhida) · Segmento · **Última
+  compra** (nos últimos 30/90 dias, sem comprar há mais de 90/180 dias, nunca comprou) · **Crédito** (com
+  atraso, bloqueado, limite 90%+ usado) · **Ordenar por** (nome, última compra, mais tempo sem comprar,
+  faturamento 12 meses, cidade).
+- Filtros ativos viram **etiquetas** que se tiram com um clique; **Limpar filtros**; **Exportar lista**.
+- Lista em **tabela**: cliente (razão e CNPJ), cidade, representante, segmento, última compra (com aviso de
+  dias quando passa de 90), faturamento 12 meses, situação (+ "atraso" / "bloqueado"). Ao abrir a ficha e
+  voltar, os filtros continuam. **Representante logado só enxerga a carteira dele** (servidor). Foto 111.
+
 ### Pedidos (Comercial › Vendas › Pedidos › Pedidos) — primeira versão para aprovar
 - **Lista** compacta em tabela (pedido, cliente, OC, emissão, entrega, valor, etapa), busca por
   número/OC/cliente e filtros: Em aberto · No crédito · Em produção · Faturados · Todos.
@@ -1098,6 +1111,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
 | Custos › Política de preço (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
+| Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
+| Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |
+| Comercial › Crédito / Contas a receber | Prospects e clientes (filtros e lista) | título em atraso, bloqueado, limite usado |
 | Engenharia industrial › Máquinas (velocidade, acerto, limites, faca, equipe) | Política de preço (consulta) → motor de preço | o motor escolhe a máquina e calcula o tempo |
 | Engenharia de produto › Corrugado (qualidades, chapa, bobina) | Política de preço (consulta) → motor de preço | composição, gramatura, acréscimos, refiles |
 | Controladoria › Fiscal › Alíquotas | Política de preço (consulta) → motor de preço | ICMS por UF, PIS/COFINS, IPI |
