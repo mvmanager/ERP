@@ -1,0 +1,12 @@
+[
+ ["s01","Este é o novo sistema da fábrica. Neste vídeo, vamos acompanhar o caminho completo de um orçamento: do pedido do representante até a aprovação do cliente."],
+ ["s02","Tudo começa no Portal do representante. Ele abre Solicitar orçamento e escolhe o cliente da carteira. Os dados de cadastro, contato e entrega já vêm preenchidos sozinhos."],
+ ["s03","Agora ele descreve a caixa: a referência, as medidas, a quantidade, a qualidade do papelão, o fechamento e as cores. Enquanto digita, o sistema já desenha a caixa e calcula o peso."],
+ ["s04","Com tudo preenchido, é só enviar. A solicitação vai direto para a Central de orçamentos, e o representante acompanha tudo em Minhas solicitações."],
+ ["s05","Na Central de orçamentos, uma única pessoa confere tudo dentro da própria solicitação. O sistema já escolheu a máquina, calculou a tinta, o peso e o preço por faixa de quantidade, usando a política de preço da empresa."],
+ ["s06","Ela confere o item e clica em aprovar e enviar. O orçamento ganha um número curto, e o representante é avisado na hora."],
+ ["s07","No mesmo instante, o orçamento entra no Follow-up, em Recém enviados. Se o cliente não responder, ele vai passando para vinte e quatro, quarenta e oito e setenta e duas horas, até o prazo final. Assim, nenhum orçamento fica esquecido."],
+ ["s08","Quando o cliente responde, o representante abre o orçamento e registra o aceite. Ele digita o número do orçamento para confirmar, marca o item aprovado com a quantidade e anexa a confirmação do cliente."],
+ ["s09","Pronto. O orçamento sai do Follow-up e chega em Orçamentos aprovados, com a confirmação do cliente anexada, para a equipe de Vendas gerar o pedido."],
+ ["s10","Do pedido do representante até o aceite do cliente, tudo acontece em um só sistema, sem digitar nada duas vezes."]
+]
