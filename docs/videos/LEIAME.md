@@ -1,6 +1,19 @@
 # Vídeos demonstrativos
 
-## demo-orcamento-ate-aprovacao.mp4 (29/11/2026, ~2 min)
+## demo-prospect-orcamento-ate-aprovacao.mp4 (29/11/2026, ~3 min, Full HD) — versão atual
+Caso de **prospect** (cliente novo, Hortifruti Boa Colheita), mais detalhado:
+1. Portal › Solicitar orçamento: tipo Prospect, CNPJ (Receita preenche razão, endereço, telefone); o representante
+   informa segmento, contribuinte, comprador, e-mail, entrega, prazo e o item (clichê novo) → enviar.
+2. **Minhas solicitações**: onde o representante acompanha todas e a etapa de cada uma.
+3. Central de orçamentos: **pré-cadastro do prospect** (IE, contribuinte, e-mail NF-e) + conferência (chapa, bobina,
+   máquina, tinta, preço por faixa) → Aprovar e enviar (O-922).
+4. Follow-up: entra sozinho em Recém enviados.
+5. Representante **consulta o preço** (preço por quantidade, cobrança, PDF) → Cliente aceitou (nº, item, confirmação).
+6. Orçamentos aprovados: aviso de prospect (completar cadastro; 1º pedido passa pelo crédito).
+Narração: ElevenLabs, voz "Beto" (escolhida pelo usuário), ajuste mais natural. Roteiro: `roteiro/roteiro2.json`,
+`roteiro/gravar2.js`, `roteiro/montar2.py` (grava em 1600×900 e amplia para 1920×1080, para a letra ficar legível).
+
+## demo-orcamento-ate-aprovacao.mp4 (29/11/2026, ~2 min) — primeira versão (cliente já cadastrado)
 Do pedido do representante até a aprovação do cliente, no protótipo:
 1. Portal do representante › Solicitar orçamento (cliente da carteira, item com desenho e peso) → enviar.
 2. Central de orçamentos: conferência (máquina, tinta, preço por faixa) → Aprovar e enviar (nº curto O-922).

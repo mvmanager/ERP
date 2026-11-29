@@ -1,0 +1,17 @@
+[
+ ["p01","Olá! Neste vídeo, você vai ver o caminho completo de um orçamento para um cliente novo: desde o pedido do representante até a aprovação do cliente."],
+ ["p02","O representante entra no módulo Comercial e abre o Portal do representante. No menu Solicitações, ele escolhe Solicitar orçamento."],
+ ["p03","Como é um cliente novo, um prospect, ele marca o tipo Prospect e digita o CNPJ. O sistema busca os dados públicos na Receita e já preenche a razão social, o endereço e o telefone."],
+ ["p04","O restante ele mesmo informa: o segmento do cliente, se é contribuinte de ICMS, o nome e o e-mail do comprador, o local de entrega e o prazo de pagamento."],
+ ["p05","Agora ele descreve a caixa: a referência, as medidas de comprimento, largura e altura, a quantidade, a qualidade do papelão, o fechamento e as cores. Como o cliente é novo, o clichê também é novo. Enquanto ele digita, o sistema desenha a caixa e calcula o peso."],
+ ["p06","Com tudo preenchido, é só enviar. A solicitação ganha um número de protocolo e vai direto para a Central de orçamentos."],
+ ["p07","Para acompanhar, o representante usa Minhas solicitações. Ali ele vê todas as solicitações que fez e em que etapa cada uma está: enviada, em análise, preço pronto, aprovada ou virou pedido."],
+ ["p08","Na empresa, a Central de orçamentos recebe a solicitação. Como é um prospect, a pessoa completa o pré-cadastro: a inscrição estadual, se é contribuinte e o e-mail para a nota fiscal."],
+ ["p09","Embaixo do item, o sistema já montou tudo sozinho: a chapa, a bobina, a máquina mais barata que comporta a caixa, a tinta e o preço por faixa de quantidade, seguindo a política de preço da empresa. A pessoa só confere e marca o item."],
+ ["p10","Ao clicar em aprovar e enviar, o orçamento ganha um número curto, e o representante recebe o aviso no sino e por e-mail."],
+ ["p11","Ao mesmo tempo, o orçamento entra no Follow-up, em Recém enviados. Ali a equipe acompanha cada orçamento até ele ser aprovado ou reprovado, com alertas de vinte e quatro, quarenta e oito e setenta e duas horas, até o prazo final."],
+ ["p12","De volta ao Portal, a solicitação aparece com o preço pronto. O representante abre e vê o preço unitário por quantidade e até quando cobrar o cliente. Ele pode abrir o PDF do orçamento e enviar direto para o comprador."],
+ ["p13","Quando o cliente aprova, o representante registra o aceite: digita o número do orçamento para confirmar, marca o item aprovado com a quantidade e anexa a confirmação do cliente, como o e-mail ou a ordem de compra."],
+ ["p14","Pronto. O orçamento sai do Follow-up e chega em Orçamentos aprovados. Como é um prospect, o sistema avisa que Vendas precisa completar o cadastro de cliente antes de gerar o pedido, e o primeiro pedido passa pela análise de crédito."],
+ ["p15","Do primeiro contato com um cliente novo até o aceite, tudo acontece em um só sistema, sem papel e sem digitar nada duas vezes."]
+]
