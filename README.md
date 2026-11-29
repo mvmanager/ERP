@@ -785,7 +785,7 @@ descrição gerados, medidas, qualidade/onda/gramatura, chapa, bobina e quebra, 
 impressora escolhida e a tabela "cabe? por quê? custo da rota"; pode trocar a máquina) · **3 Preço**
 (custo e preço unitário, R$/kg e total por faixa 1.000/2.000/5.000/10.000 + a pedida; margem A/B/C;
 composição do custo; preço do concorrente; análise do preço-alvo) · **4 Enviar** (resumo; "Aprovar e
-enviar orçamento" gera ORC-ano-nº, avisa o representante no sino e por e-mail e cria o follow-up).
+enviar orçamento" gera o nº do orçamento (O-nº, ex.: O-912), avisa o representante no sino e por e-mail e cria o follow-up).
 "Devolver com pergunta" em qualquer passo. O representante só vê as solicitações dele.
 
 **Tela: Controladoria › Custos › Orçamentos › Parâmetros do motor de preço** (primeira versão; base
@@ -876,7 +876,7 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   se mexer na especificação vira **"alterado · vira produto novo"**. Na Central: **"produto cadastrado:
   confira só o preço"** e **último preço pago × novo (%)**. Pode misturar itens cadastrados e novos.
 - **Revisões de orçamento em aberto:** em Minhas solicitações, o orçamento com preço tem **"Pedir
-  alteração"** → abre o mesmo layout preenchido com a faixa **"Revisão N do ORC-…"**, **motivo
+  alteração"** → abre o mesmo layout preenchido com a faixa **"Revisão N do O-…"**, **motivo
   obrigatório** (cliente pediu desconto · mudou medida/especificação · mudou quantidade · mudou prazo ·
   mudou frete/entrega · concorrente ofereceu menos · incluir/retirar item · outro), contador de
   alterações e **campos alterados destacados**. A revisão vai para a Central marcada "Rev. N · motivo";
@@ -964,13 +964,21 @@ em pedido por Vendas — cada etapa ganha um campo de observação que aparece n
 lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), com os ajustes do usuário:
 - **Sem linha de ICMS**: o preço já tem o ICMS embutido; só **Total** e **Total com IPI** (IPI dos
   Parâmetros; **confirmado: 15%**, vale também na tela de pedidos).
-- **Sem nº de revisão no pedido** (revisão é uso interno); aparece só "Orçamento ORC-…".
+- **Sem nº de revisão no pedido** (revisão é uso interno); aparece só "Orçamento O-…".
 - **Validade** = data do pedido + N meses (parâmetro da empresa, Parâmetros do motor › Gerais; hoje 3).
 - **Observações**: não vai a observação do representante; **um só campo de observação do orçamento**
   (Central e Vendas/compras escrevem nele), **cada linha com a sigla de quem escreveu** (ex.: CAR, MAT).
 - Já no protótipo: Vendas › Pedidos (abrir um pedido) e logo após "Gerar pedido".
-- **Buscar orçamento** (Vendas › Orçamentos): pelo nº (ex.: 0912) ou cliente → mostra **todas as
+- **Buscar orçamento** (Vendas › Orçamentos): pelo nº (ex.: 912 ou O-912) ou cliente → mostra **todas as
   revisões**, qual está **ativa** e qual foi substituída, e a situação (em aberto, aceito, virou pedido).
+
+### Número do orçamento curto (usuário, 29/11)
+- O número do orçamento passa de "ORC-2026-0912" para **"O-912"**: a letra **O** + número seguido, com
+  numeração própria (o pedido continua só o número, ex.: 4509). A letra evita confundir orçamento com
+  pedido quando alguém fala "o 912".
+- Na busca e no aceite do cliente basta digitar **912** (ou O-912). A revisão continua só interna
+  ("O-912 · Rev. 1"); no documento impresso e no pedido aparece só "O-912". A letra O aparece na fonte
+  do texto (redonda) para não ser confundida com zero. Foto 104.
 
 ### Impressão de orçamento e pedido: A4 com fundo branco (usuário, 29/11)
 - **Na tela**, o pedido continua nas cores do sistema (papelão). **Ao imprimir**, orçamento e pedido
