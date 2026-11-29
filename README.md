@@ -1020,6 +1020,28 @@ histórico e "Ver impacto no preço"). O motor só lê. Fotos 109–110.
   (papel, tinta, cola, amido), embalagem (filme, fita, palete), manutenção (peças, facas, clichês), consumo e
   limpeza; cada item tem a marca **"entra no custo do produto?"** — só esses aparecem para Custos e o motor.
 
+### Follow-up (Comercial › Vendas › Follow-up) — primeira versão para aprovar (29/11)
+Feito a partir dos prints do CRM Salute (alertas 24h/48h/72h úteis, prazo final de 7 dias úteis, "aguardando
+conclusão", lista por representante, Registrar contato, Recém enviados/Concluídos, resultados) e melhorado:
+- **Fila única por prioridade** (vencidos → prazo final → 72h → 48h → 24h → recém; dentro, o maior valor
+  primeiro), com opção **"Por representante"** (cabeçalho com quantos, valor e quantos no prazo final).
+  Urgência só no orçamento (fim do "tudo Urgente").
+- **Faixas clicáveis** com quantidade e valor: **Para hoje** · Recém enviados · 24h · 48h · 72h úteis ·
+  **Prazo final** (até o 7º dia útil) · **Vencidos** (decidir: aprovar ou reprovar) · **Agendados**.
+- Cada linha: cliente (+ prospect), representante, nº do orçamento, itens e **pendentes**, **valor e
+  peso**, enviado (dias úteis), **último contato** (quando, como, resultado, o que foi dito), **próximo
+  contato** e situação.
+- **Registrar contato**: como (ligação/WhatsApp/e-mail/visita), falou com, **resultado** (vai analisar,
+  pediu revisão de preço, não atendeu, pediu para retornar depois, aprovou, reprovou), **próximo contato** e
+  o que foi conversado. Com retorno marcado, o orçamento **sai da cobrança até a data** (Agendados); "não
+  atendeu" sugere o próximo dia útil; "aprovou" abre o **Cliente aceitou**; "reprovou" pede o motivo.
+- Clicar na linha abre **itens com desfecho por item** (aprovado/reprovado) e o **histórico de contatos**,
+  com atalhos Abrir orçamento, WhatsApp e E-mail.
+- **Resultados** no topo: convertido no mês (R$ e peso), reprovado e taxa de conversão; aba **Concluídos**
+  com ganho / ganho parcial / perdido e motivo.
+- Regras (24h/48h/72h e prazo final) em **Vendas › Parâmetros de vendas**. Representante vê só os dele
+  (no Portal); interno vê todos. Fotos 115–117.
+
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
   **pelo mesmo motor da Central** (Parâmetros do motor). Não grava nada; para mandar ao cliente, faz a
@@ -1120,6 +1142,11 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
 | Custos › Política de preço (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
+| Central de orçamentos (Aprovar e enviar) | Vendas › Follow-up | orçamento enviado entra na fila (recém enviado) com valor, itens e representante |
+| Vendas › Follow-up (Registrar contato) | Ficha do cliente › Histórico + Portal do representante | contatos, resultado e próximo contato |
+| Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
+| Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |
+| Vendas › Parâmetros de vendas | Vendas › Follow-up | faixas 24h/48h/72h úteis e prazo final |
 | Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
 | Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |
 | Comercial › Crédito / Contas a receber | Prospects e clientes (filtros e lista) | título em atraso, bloqueado, limite usado |
