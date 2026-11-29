@@ -33,6 +33,13 @@ na tela o pedido segue nas cores do sistema.
    **Falta**: o usuário vai passar as **outras máquinas de corte e vinco**.
 4. **Prints do CRM Salute** da solicitação de **clichê** e de **amostra** (para montar no mesmo layout).
 5. Aprovação da **Política de preço** (Controladoria › Custos; antes "Parâmetros do motor").
+6. **Follow-up (em andamento, 29/11):** o usuário vai mandar **prints de como é feito hoje** no sistema atual
+   para desenharmos um melhor. Proposta já apresentada (ainda não aprovada): uma tela só em Vendas › Follow-up
+   (juntando "Atividades dos representantes"), fila Atrasados/Hoje/Próximos, entradas automáticas (orçamento
+   sem resposta, cliente esfriando, prospect parado, pós-venda) + combinados manuais, "Registrar contato" que
+   reagenda, histórico na ficha, resumo do supervisor, prazos em Parâmetros de vendas. Perguntas abertas:
+   juntar as duas telas? quem cobra (representante, interno ou os dois)? quais automáticos? cadência
+   (cobrar a cada quantos dias, quantas tentativas)?
 
 **Depois disso:** tela de **Follow-up**, Operações e Consultas de Vendas; revisão geral de integrações.
 
