@@ -1269,6 +1269,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .cl-mais-g select{min-width:0;width:100%}
 .cl-res{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:8px}
 .cl-chip{font:inherit;font-size:12px;border:1px solid var(--line-2);background:var(--surface-2);border-radius:99px;padding:2px 9px;cursor:pointer;color:var(--ink)}
+.cl-inicio{padding:40px 10px}
 .cl-tab tr[data-cli]{cursor:pointer}.cl-tab tr[data-cli]:hover td{background:var(--surface-2)}
 .cl-tab td small{display:block;color:var(--muted);font-size:11.5px}
 .flt{border:1px solid var(--line-2);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--muted)}
@@ -3300,6 +3301,10 @@ function alternarMax(jan){
    Os chamados chegam em Suporte › Chamados (só o administrador e o TI veem esse módulo).
    No protótipo tudo fica guardado só neste navegador; no sistema real, no banco de dados. */
 const USUARIO = { nome:'Matheus', setor:'Vendedor' };
+/* Permissões do usuário logado (protótipo). No sistema de verdade vêm de Suporte › Usuários e permissões e são
+   conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
+const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true };
+const pode = (k) => !!PERMS[k];
 const ICAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>';
 const ILISTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 const IIMG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
@@ -3842,7 +3847,7 @@ const RENDER_SEC = { resumo:secResumo, dados:secDados, enderecos:secEnderecos, c
 
 TELAS.clientes = (box) => {
   box.classList.add('cl-box');
-  box._f = CL_F0(); box._busca = ''; box._sel = null; box._sec = 'resumo'; box._edit = false;
+  box._f = CL_F0(); box._busca = ''; box._mostrar = false; box._sel = null; box._sec = 'resumo'; box._edit = false;
   box.addEventListener('click', (e) => cliqueClientes(box, e));
   box.addEventListener('input', (e) => { if (e.target.matches('.cl-busca input')) { box._busca = e.target.value; listaClientes(box, true); } });
   box.addEventListener('change', (e) => { const k = e.target.dataset.cfs; if (!k) return; box._f[k] = e.target.value; if (k === 'uf') box._f.cidade = ''; listaClientes(box); });
@@ -3889,9 +3894,11 @@ function filtrarClientes(f, busca){
 }
 function listaClientes(box, soLinhas){
   const f = box._f || (box._f = CL_F0());
-  const l = filtrarClientes(f, box._busca);
+  const mostrar = box._mostrar || !!(box._busca || '').trim();
+  const l = mostrar ? filtrarClientes(f, box._busca) : [];
+  box._lista = l;
   const pill = (c) => `<span class="pill ${c.status !== 'Ativo' ? 'p-bad' : ehCli(c) ? 'p-ok' : 'p-info'}">${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente' : 'Prospect'}</span>`;
-  const linhas = l.length ? `<table class="pd-tab cl-tab"><thead><tr><th>Cliente</th><th>Cidade</th><th>Representante</th><th>Segmento</th><th>Última compra</th><th class="num">Fat. 12 meses</th><th>Situação</th></tr></thead><tbody>${l.map(c => { const d = diasDesde(c.resumo && c.resumo.ultimo);
+  const linhas = !mostrar ? `<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Por exemplo: um representante, só clientes ativos. Ou digite um nome, CNPJ ou cidade na busca.</span></div>` : l.length ? `<table class="pd-tab cl-tab"><thead><tr><th>Cliente</th><th>Cidade</th><th>Representante</th><th>Segmento</th><th>Última compra</th><th class="num">Fat. 12 meses</th><th>Situação</th></tr></thead><tbody>${l.map(c => { const d = diasDesde(c.resumo && c.resumo.ultimo);
       return `<tr data-cli="${c.id}"><td><b>${esc(nomeExib(c))}</b><small>${esc(c.razao)} · ${c.cnpj}</small></td><td>${esc(c.end.cidade)}/${c.end.uf}</td><td>${c.rep ? esc(repDe(c)) : '<span class="so-erro">sem representante</span>'}</td><td>${esc(c.segmento || '—')}</td>
         <td>${d === null ? '<span class="cl-txt">nunca comprou</span>' : `${c.resumo.ultimo}${d > 90 ? ` <span class="pill p-warn">${d} dias</span>` : ''}`}</td><td class="num">${esc((c.resumo && c.resumo.fat12) || '—')}</td>
         <td>${pill(c)}${c.credito && c.credito.atraso ? ' <span class="pill p-bad" title="Título em atraso">atraso</span>' : ''}${c.bloqCredito ? ' <span class="pill p-bad">bloqueado</span>' : ''}</td></tr>`; }).join('')}</tbody></table>`
@@ -3903,7 +3910,8 @@ function listaClientes(box, soLinhas){
   const NOMES = { rep:'Representante', sup:'Supervisor', area:'Área', uf:'UF', cidade:'Cidade', seg:'Segmento', ult:'Última compra', cred:'Crédito' };
   const valTxt = (k, v) => k === 'rep' && v === '-' ? 'sem representante' : k === 'ult' ? CL_ULT.find(x => x[0] === v)[1] : k === 'cred' ? CL_CRED.find(x => x[0] === v)[1] : v;
   const chips = Object.keys(NOMES).filter(k => f[k]).map(k => `<button type="button" class="cl-chip" data-cf-tira="${k}">${NOMES[k]}: <b>${esc(valTxt(k, f[k]))}</b> ✕</button>`).join('');
-  const resumo = `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'cadastro' : 'cadastros'}</span>${chips}${chips || f.tipo !== 'todos' || f.sit !== 'ativos' || box._busca ? '<button type="button" class="mini" data-cf-limpar>Limpar filtros</button>' : ''}<span class="sa-sp" style="flex:1"></span><button type="button" class="mini" data-cf-exp>Exportar lista</button></div>`;
+  const btImp = pode('clientesImprimirLista') ? '<button type="button" class="mini" data-cf-imp>Imprimir lista</button>' : '<button type="button" class="mini" disabled title="Sem permissão para imprimir a lista (Suporte › Usuários e permissões)">🔒 Imprimir lista</button>';
+  const resumo = !mostrar ? '' : `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'cadastro' : 'cadastros'}</span>${chips}<button type="button" class="mini" data-cf-limpar>Limpar filtros</button><span class="sa-sp" style="flex:1"></span>${l.length ? btImp + (pode('clientesImprimirLista') ? '<button type="button" class="mini" data-cf-exp>Exportar</button>' : '') : ''}</div>`;
   if (soLinhas) { box.querySelector('.cl-linhas').innerHTML = resumo + linhas; return; }
   box.innerHTML = `<div class="cl-topo cl-filtros">
       <label class="srch cl-busca">${LUPA}<input placeholder="Nome, CNPJ, cidade ou contato…" value="${esc(box._busca)}"></label>
@@ -3911,6 +3919,7 @@ function listaClientes(box, soLinhas){
       <label class="cl-f"><span>Tipo</span>${seg('tipo', [['todos','Todos'],['cliente','Clientes'],['prospect','Prospects']])}</label>
       <label class="cl-f"><span>Situação</span>${seg('sit', [['ativos','Ativos'],['inativos','Inativos'],['todos','Todos']])}</label>
       <button class="btn2 cl-mais" type="button" data-cf-mais aria-expanded="${f.mais}">${f.mais ? 'Menos filtros ▴' : 'Mais filtros ▾'}</button>
+      <button class="go" type="button" data-cf-ok>Filtrar</button>
       <button class="go cl-novo" type="button" data-novo-cli>＋ Novo prospect</button>
       ${f.mais ? `<div class="cl-mais-g">
         <label class="cl-f"><span>Supervisor</span><select data-cfs="sup">${opts(uniq(c => c.sup), f.sup, 'Todos')}</select></label>
@@ -3923,6 +3932,33 @@ function listaClientes(box, soLinhas){
         <label class="cl-f"><span>Ordenar por</span><select data-cfs="ord">${CL_ORD.map(([v, t]) => `<option value="${v}"${f.ord === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
       </div>` : ''}
     </div><div class="cl-linhas">${resumo}${linhas}</div>`;
+}
+/* Impressão (A4 horizontal, fundo branco) — só com permissão. */
+function listaClientesDocHTML(l, f, busca){
+  const NOMES = { rep:'Representante', sup:'Supervisor', area:'Área', uf:'UF', cidade:'Cidade', seg:'Segmento', ult:'Última compra', cred:'Crédito' };
+  const filtros = [ f.tipo !== 'todos' ? (f.tipo === 'cliente' ? 'Clientes' : 'Prospects') : 'Clientes e prospects', f.sit === 'ativos' ? 'ativos' : f.sit === 'inativos' ? 'inativos' : 'ativos e inativos',
+    ...Object.keys(NOMES).filter(k => f[k]).map(k => NOMES[k] + ': ' + (k === 'rep' && f[k] === '-' ? 'sem representante' : k === 'ult' ? CL_ULT.find(x => x[0] === f[k])[1] : k === 'cred' ? CL_CRED.find(x => x[0] === f[k])[1] : f[k])), busca ? 'busca: "' + busca + '"' : '' ].filter(Boolean).join(' · ');
+  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">LISTA DE CLIENTES</div>
+    <div class="pa-num"><div>Emitida <b>29/11/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div><div><b>${l.length}</b> cadastro(s)</div></div></div>
+    <p class="pa-nota"><b>Filtros:</b> ${esc(filtros)}</p>
+    <table class="pa-tab"><thead><tr><th>Cliente</th><th>Razão social · CNPJ</th><th>Cidade</th><th>Representante</th><th>Segmento</th><th>Última compra</th><th class="num">Fat. 12 meses</th><th>Situação</th></tr></thead><tbody>
+    ${l.map(c => `<tr><td><b>${esc(nomeExib(c))}</b></td><td>${esc(c.razao)} · <span class="mono">${c.cnpj}</span></td><td>${esc(c.end.cidade)}/${c.end.uf}</td><td>${esc(repDe(c) || '—')}</td><td>${esc(c.segmento || '—')}</td><td>${(c.resumo && c.resumo.ultimo) || 'nunca'}</td><td class="num">${esc((c.resumo && c.resumo.fat12) || '—')}</td><td>${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente' : 'Prospect'}${c.credito && c.credito.atraso ? ' · atraso' : ''}${c.bloqCredito ? ' · bloqueado' : ''}</td></tr>`).join('')}</tbody></table>
+    <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 29/11/2026 (fica registrado).</p></div>`;
+}
+function fichaClienteDocHTML(c){
+  const kv = (pares) => `<div class="pa-kv">${pares.filter(p => p[1]).map(([k, v]) => `<span>${k}</span><b>${esc(String(v))}</b>`).join('')}</div>`;
+  const cr = c.credito;
+  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FICHA DO ${ehCli(c) ? 'CLIENTE' : 'PROSPECT'}</div>
+    <div class="pa-num"><div><b>${esc(nomeExib(c))}</b></div><div>Situação <b>${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente ativo' : 'Prospect'}</b></div><div>Impressa <b>29/11/2026</b></div></div></div>
+    <div class="pa-g3">
+      <div class="pa-box"><h4>Dados da empresa</h4>${kv([['Razão', c.razao], ['Fantasia', c.fantasia], ['CNPJ', c.cnpj], ['IE', c.ie || (c.ieInd === 'Contribuinte' ? '—' : c.ieInd)], ['Natureza', c.nat], ['Grupo', c.grupo !== '—' ? c.grupo : ''], ['Segmento', c.segmento]])}</div>
+      <div class="pa-box"><h4>Endereço</h4>${kv([['Endereço', `${c.end.log}, ${c.end.num}${c.end.comp ? ' · ' + c.end.comp : ''}`], ['', `${c.end.bairro} · ${c.end.cidade}/${c.end.uf} · ${c.end.cep}`], ['Entrega', (c.entregas || []).map(e => e.nome).join(', ')], ['Cobrança', (c.cobrancas || []).map(e => e.nome).join(', ')]])}</div>
+      <div class="pa-box"><h4>Comercial</h4>${kv([['Representante', repDe(c) || 'sem representante'], ['Supervisor', c.sup], ['Área', c.area], ['Cliente desde', c.desde], ['Origem', c.origem], ['Última compra', c.resumo && c.resumo.ultimo], ['Fat. 12 meses', c.resumo && c.resumo.fat12]])}</div>
+    </div>
+    <table class="pa-tab"><thead><tr><th>Contato</th><th>Departamento</th><th>Telefone</th><th>Celular</th><th>E-mail</th></tr></thead><tbody>${(c.contatos || []).map(k => `<tr><td><b>${esc(k.nome)}</b></td><td>${esc(k.depto || '—')}</td><td>${esc(k.tel || '—')}</td><td>${esc(k.cel || '—')}</td><td>${esc(k.email || '—')}</td></tr>`).join('') || '<tr><td colspan="5">Sem contatos.</td></tr>'}</tbody></table>
+    <div class="pa-rod"><div><h4>Avisos</h4>${c.advert && c.advert.vendas ? `<div class="pa-obs"><div><i>VEN</i>${esc(c.advert.vendas)}</div></div>` : '<p class="cl-txt">Sem avisos.</p>'}${c.interesse ? `<h4 style="margin-top:6px">Interesse</h4><p class="pa-nota">${esc(c.interesse)}</p>` : ''}</div>
+      ${cr ? `<table class="pa-tot"><tr><td>Limite de crédito</td><td class="num">${brl(cr.limite)}</td></tr><tr><td>Usado</td><td class="num">${brl(cr.usado)}</td></tr><tr><td>Em atraso</td><td class="num">${brl(cr.atraso)}</td></tr></table>` : '<div></div>'}</div>
+    <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 29/11/2026 (fica registrado).</p></div>`;
 }
 function fichaCliente(box){
   const c = CLIENTES.find(x => x.id === box._sel);
@@ -3937,7 +3973,7 @@ function fichaCliente(box){
       <span class="pill ${c.status !== 'Ativo' ? 'p-bad' : ehCli(c) ? 'p-ok' : 'p-info'}">${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente' : 'Prospect'}</span>
       <span class="cl-acoes">${box._edit
         ? '<button class="btn2" type="button" data-cancelar>Cancelar</button><button class="go" type="button" data-salvar>Salvar</button>'
-        : `${!ehCli(c) ? '<button class="btn2" type="button" data-virar>Virar cliente</button>' : '<button class="btn2" type="button" data-pedido>Novo pedido</button>'}<button class="go" type="button" data-editar>Editar</button>`}</span>
+        : `${!ehCli(c) ? '<button class="btn2" type="button" data-virar>Virar cliente</button>' : '<button class="btn2" type="button" data-pedido>Novo pedido</button>'}${pode('clientesImprimirFicha') ? '<button class="btn2" type="button" data-imp-ficha>Imprimir ficha</button>' : '<button class="btn2" type="button" disabled title="Sem permissão para imprimir a ficha">🔒 Imprimir ficha</button>'}<button class="go" type="button" data-editar>Editar</button>`}</span>
     </div>
     ${adv ? `<div class="cl-aviso">${IAVISO}<span><b>Aviso para Vendas:</b> ${esc(adv)}</span></div>` : ''}
     <div class="cl-corpo">
@@ -3952,7 +3988,10 @@ function cliqueClientes(box, e){
   const t = (sel) => e.target.closest(sel);
   if (t('[data-cf]')) { const [k, v] = t('[data-cf]').dataset.cf.split('|'); box._f[k] = v; return listaClientes(box); }
   if (t('[data-cf-tira]')) { const k = t('[data-cf-tira]').dataset.cfTira; box._f[k] = ''; if (k === 'uf') box._f.cidade = ''; return listaClientes(box); }
-  if (t('[data-cf-limpar]')) { const mais = box._f.mais; box._f = { ...CL_F0(), mais }; box._busca = ''; return listaClientes(box); }
+  if (t('[data-cf-limpar]')) { const mais = box._f.mais; box._f = { ...CL_F0(), mais }; box._busca = ''; box._mostrar = false; return listaClientes(box); }
+  if (t('[data-cf-ok]')) { box._mostrar = true; return listaClientes(box); }
+  if (t('[data-cf-imp]')) { if (!pode('clientesImprimirLista')) return toast('Sem permissão para imprimir a lista'); return imprimirDoc(listaClientesDocHTML(box._lista, box._f, box._busca), 'Lista de clientes'); }
+  if (t('[data-imp-ficha]')) { if (!pode('clientesImprimirFicha')) return toast('Sem permissão para imprimir a ficha'); const c = CLIENTES.find(x => x.id === box._sel); return imprimirDoc(fichaClienteDocHTML(c), 'Ficha ' + nomeExib(c)); }
   if (t('[data-cf-mais]')) { box._f.mais = !box._f.mais; return listaClientes(box); }
   if (t('[data-cf-exp]')) return toast('Exportaria esta lista (com os filtros) para Excel');
   if (t('[data-cli]')) { box._sel = +t('[data-cli]').dataset.cli; box._sec = 'resumo'; box._edit = false; return fichaCliente(box); }

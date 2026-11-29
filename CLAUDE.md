@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–111) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–114) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -21,7 +21,7 @@ sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observaç
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
 e **corte e vinco com preço automático** pela área aberta + 30 mm (fotos 97–98); IPI 15%; regras de chapa e
 corte e vinco nas máquinas com faca (fotos 99–100); botão **"Chapa impressa?"** para o caso atípico (foto 101).
-**Impressão (29/11):** orçamento e pedido imprimem em **A4 horizontal com fundo branco** (prévia + Imprimir; fotos 102–103); **nº do orçamento curto: "O-912"** (foto 104); **Calculadora de preço** em Vendas › Orçamentos (preço rápido sem cadastro, mesmo motor; markup parte por parte; fotos 105–106); **busca inteligente** monta o catálogo sozinha pelo menu (foto 107); **Política de preço** (Custos): edita o custo de tudo (insumos, hora máquina, hora homem) e as regras de preço; o que a coisa é fica com a área dona e aparece só para consulta (fotos 108–110; README › "Política de preço: quem cuida de cada coisa"); **Prospects e clientes com quadro de filtros** (representante, tipo, situação, mais filtros; foto 111);
+**Impressão (29/11):** orçamento e pedido imprimem em **A4 horizontal com fundo branco** (prévia + Imprimir; fotos 102–103); **nº do orçamento curto: "O-912"** (foto 104); **Calculadora de preço** em Vendas › Orçamentos (preço rápido sem cadastro, mesmo motor; markup parte por parte; fotos 105–106); **busca inteligente** monta o catálogo sozinha pelo menu (foto 107); **Política de preço** (Custos): edita o custo de tudo (insumos, hora máquina, hora homem) e as regras de preço; o que a coisa é fica com a área dona e aparece só para consulta (fotos 108–110; README › "Política de preço: quem cuida de cada coisa"); **Prospects e clientes com quadro de filtros** (começa vazia, Filtrar; imprimir lista e ficha só com permissão; fotos 111–114);
 na tela o pedido segue nas cores do sistema.
 
 **Perguntas esperando resposta do usuário:**

@@ -656,6 +656,14 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 - Lista em **tabela**: cliente (razão e CNPJ), cidade, representante, segmento, última compra (com aviso de
   dias quando passa de 90), faturamento 12 meses, situação (+ "atraso" / "bloqueado"). Ao abrir a ficha e
   voltar, os filtros continuam. **Representante logado só enxerga a carteira dele** (servidor). Foto 111.
+- **A lista começa vazia** (usuário, 29/11): escolhe os filtros e clica em **Filtrar** (ou digita na busca).
+  **Limpar filtros** volta à tela vazia. Clicar num cliente abre a **ficha**. Foto 112.
+- **Impressão com permissão** (usuário, 29/11): **Imprimir lista** (a lista filtrada, com os filtros
+  escritos no topo) e **Imprimir ficha** (dados da empresa, endereço, comercial, contatos, avisos e crédito),
+  em A4 horizontal branca. Quem não tem a permissão vê o botão com cadeado, travado. As permissões
+  (`imprimir lista de clientes`, `imprimir ficha do cliente`; Exportar segue a da lista) são dadas em
+  **Suporte › Usuários e permissões**, conferidas no servidor, e cada impressão fica registrada (quem,
+  quando, o quê). Fotos 113–114.
 
 ### Pedidos (Comercial › Vendas › Pedidos › Pedidos) — primeira versão para aprovar
 - **Lista** compacta em tabela (pedido, cliente, OC, emissão, entrega, valor, etapa), busca por
