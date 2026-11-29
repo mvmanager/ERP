@@ -25,7 +25,7 @@ corte e vinco nas máquinas com faca (fotos 99–100); botão **"Chapa impressa?
 na tela o pedido segue nas cores do sistema.
 
 **Perguntas esperando resposta do usuário:**
-1. O usuário aprovou o pedido nas cores do sistema; falta **ver a impressão A4 branca** do pedido e do orçamento (e a busca de orçamentos).
+1. (Resolvido 29/11: pedido nas cores do sistema aprovado; impressão A4 horizontal branca e nº curto O-912 aprovados.)
 2. (Resolvido: IPI = 15%.) (Resolvido: corte e vinco = C × L da caixa aberta + 30 mm de refile, preço e peso
    sobre essa área, enquadrado na bobina 850–1.600.) (Resolvido 29/11: corte e vinco
    nas impressoras com faca — Volans/Chinesa 2.150×1.150, Jumbo 2.800×1.400 só sem impressão, Tomasoni não;
