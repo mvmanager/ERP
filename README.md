@@ -659,7 +659,8 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 - **A lista começa vazia** (usuário, 29/11): escolhe os filtros e clica em **Filtrar** (ou digita na busca).
   **Limpar filtros** volta à tela vazia. Clicar num cliente abre a **ficha**. Foto 112.
 - **Impressão com permissão** (usuário, 29/11): **Imprimir lista** (a lista filtrada, com os filtros
-  escritos no topo) e **Imprimir ficha** (dados da empresa, endereço, comercial, contatos, avisos e crédito),
+  escritos no topo) e **Imprimir ficha** = **ficha cadastral** (dados da empresa, endereço, comercial, contatos e avisos; **sem**
+  limite de crédito, última compra nem faturamento — decisão do usuário, não compete a esse relatório),
   em A4 horizontal branca. Quem não tem a permissão vê o botão com cadeado, travado. As permissões
   (`imprimir lista de clientes`, `imprimir ficha do cliente`; Exportar segue a da lista) são dadas em
   **Suporte › Usuários e permissões**, conferidas no servidor, e cada impressão fica registrada (quem,

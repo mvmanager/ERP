@@ -3947,17 +3947,16 @@ function listaClientesDocHTML(l, f, busca){
 }
 function fichaClienteDocHTML(c){
   const kv = (pares) => `<div class="pa-kv">${pares.filter(p => p[1]).map(([k, v]) => `<span>${k}</span><b>${esc(String(v))}</b>`).join('')}</div>`;
-  const cr = c.credito;
-  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FICHA DO ${ehCli(c) ? 'CLIENTE' : 'PROSPECT'}</div>
+  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FICHA CADASTRAL</div>
     <div class="pa-num"><div><b>${esc(nomeExib(c))}</b></div><div>Situação <b>${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente ativo' : 'Prospect'}</b></div><div>Impressa <b>29/11/2026</b></div></div></div>
     <div class="pa-g3">
       <div class="pa-box"><h4>Dados da empresa</h4>${kv([['Razão', c.razao], ['Fantasia', c.fantasia], ['CNPJ', c.cnpj], ['IE', c.ie || (c.ieInd === 'Contribuinte' ? '—' : c.ieInd)], ['Natureza', c.nat], ['Grupo', c.grupo !== '—' ? c.grupo : ''], ['Segmento', c.segmento]])}</div>
       <div class="pa-box"><h4>Endereço</h4>${kv([['Endereço', `${c.end.log}, ${c.end.num}${c.end.comp ? ' · ' + c.end.comp : ''}`], ['', `${c.end.bairro} · ${c.end.cidade}/${c.end.uf} · ${c.end.cep}`], ['Entrega', (c.entregas || []).map(e => e.nome).join(', ')], ['Cobrança', (c.cobrancas || []).map(e => e.nome).join(', ')]])}</div>
-      <div class="pa-box"><h4>Comercial</h4>${kv([['Representante', repDe(c) || 'sem representante'], ['Supervisor', c.sup], ['Área', c.area], ['Cliente desde', c.desde], ['Origem', c.origem], ['Última compra', c.resumo && c.resumo.ultimo], ['Fat. 12 meses', c.resumo && c.resumo.fat12]])}</div>
+      <div class="pa-box"><h4>Comercial</h4>${kv([['Representante', repDe(c) || 'sem representante'], ['Supervisor', c.sup], ['Área', c.area], ['Cliente desde', c.desde], ['Origem', c.origem]])}</div>
     </div>
     <table class="pa-tab"><thead><tr><th>Contato</th><th>Departamento</th><th>Telefone</th><th>Celular</th><th>E-mail</th></tr></thead><tbody>${(c.contatos || []).map(k => `<tr><td><b>${esc(k.nome)}</b></td><td>${esc(k.depto || '—')}</td><td>${esc(k.tel || '—')}</td><td>${esc(k.cel || '—')}</td><td>${esc(k.email || '—')}</td></tr>`).join('') || '<tr><td colspan="5">Sem contatos.</td></tr>'}</tbody></table>
     <div class="pa-rod"><div><h4>Avisos</h4>${c.advert && c.advert.vendas ? `<div class="pa-obs"><div><i>VEN</i>${esc(c.advert.vendas)}</div></div>` : '<p class="cl-txt">Sem avisos.</p>'}${c.interesse ? `<h4 style="margin-top:6px">Interesse</h4><p class="pa-nota">${esc(c.interesse)}</p>` : ''}</div>
-      ${cr ? `<table class="pa-tot"><tr><td>Limite de crédito</td><td class="num">${brl(cr.limite)}</td></tr><tr><td>Usado</td><td class="num">${brl(cr.usado)}</td></tr><tr><td>Em atraso</td><td class="num">${brl(cr.atraso)}</td></tr></table>` : '<div></div>'}</div>
+      <div></div></div>
     <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 29/11/2026 (fica registrado).</p></div>`;
 }
 function fichaCliente(box){
