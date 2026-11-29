@@ -825,6 +825,29 @@ textarea.falta{border-color:var(--bad)!important}
 .a4 .pa-val{background:#fff;border:1px solid #9a9a9a}
 .a4 .pa-tab tr.pa-sep td{border-top:1px solid #9a9a9a}
 .orc-o{font-family:var(--f-body);font-weight:700}
+/* Calculadora de preço (Vendas › Orçamentos) */
+.calc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start}
+.calc-f{display:grid;gap:8px}
+.calc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px 8px}
+.calc-c{display:grid;gap:2px;font-size:11.5px;color:var(--muted)}
+.calc-c input,.calc-c select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;min-width:0}
+.calc-c input:focus,.calc-c select:focus{outline:2px solid var(--kraft);outline-offset:0}
+.calc-seg{display:inline-flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden}
+.calc-seg button{font:inherit;font-size:13px;border:0;background:var(--surface);color:var(--ink);padding:5px 10px;cursor:pointer}
+.calc-seg button+button{border-left:1px solid var(--line-2)}
+.calc-seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.calc-mk{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.calc-res{position:sticky;top:0;display:grid;gap:8px}
+.calc-preco{border:2px solid var(--kraft);border-radius:10px;background:var(--surface);padding:10px 14px;display:grid;gap:2px}
+.calc-preco small{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.calc-preco b{font-family:var(--f-display);font-size:34px;line-height:1.05}
+.calc-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.calc-kpis div{border:1px solid var(--line-2);border-radius:8px;padding:5px 8px;background:var(--surface);font-size:11.5px;color:var(--muted)}
+.calc-kpis b{display:block;font-family:var(--f-mono);font-size:14px;color:var(--ink)}
+.calc-como{font-size:12.5px;color:var(--muted);display:grid;gap:2px}
+.calc-como b{color:var(--ink);font-weight:600}
+.calc-erro{border:1px solid var(--bad,#b3261e);border-radius:8px;padding:8px 10px;font-size:13px}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-res{position:static}}
 .orc-n,.orc-n .orc-o{display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
 .a4 .pa-nota{font-size:11px;color:#555;margin:0}
 .a4 .pa-tab th,.a4 .pa-tab td.num,.a4 .pa-val,.a4 .pa-kv b.mono,.a4 .pa-tot td{white-space:nowrap}
@@ -3016,6 +3039,7 @@ const TOPICOS = {
     { nome:'Orçamentos', itens:[
       { ic:'importar', t:'Central de orçamentos', d:'Solicitações dos representantes: conferir cliente, máquina e preço montados pelo sistema e enviar', tela:'custosFila' },
       { ic:'lupa', t:'Buscar orçamento', d:'Pelo nº do orçamento ou cliente: todas as revisões, qual está ativa', tela:'vendasOrcBusca' },
+      { ic:'cifrao', t:'Calculadora de preço', d:'Preço rápido sem cadastro: medidas, qualidade, impressão, prazo, ICMS e markup', tela:'vendasCalc' },
     ]},
     /* Operações: o antigo "Eventos" (ações que a gente executa). Sem Digitação, Revisão,
        Cancelamento e "Marcar como transformados" de programa, nem Convênios produto × prospect.
@@ -4774,8 +4798,8 @@ function calcMotor(it, o = {}){
   const materiais = tinta + (colaFech ? 6.25 * it.a / 1000 * Q / 1000 * 9.87 : 0);
   const palet = o.paletizado ? Q / 1000 * 21 : 0;
   const custo = custoChapa + materiais + fabric + palet, custoUn = custo / Q;
-  const mk = (o.aj ? o.aj.adm + o.aj.ind + o.aj.com + o.aj.lucro : MOTOR.markups[o.markup || 'A']) - ((o.fob || (o.dist || 0) > MOTOR.freteInclusoKm) ? 3 : 0) + (o.semFin ? 0 : MOTOR.finPor30 * prazoMedioDias(o.prazo) / 30);
-  const ic = MOTOR.icms / 100, pc = MOTOR.pisCofins / 100, preco = custoUn / (1 - mk / 100 - ic - pc * (1 - ic));
+  const mk = (o.mk != null ? +o.mk : o.aj ? o.aj.adm + o.aj.ind + o.aj.com + o.aj.lucro : MOTOR.markups[o.markup || 'A']) - ((o.fob || (o.dist || 0) > MOTOR.freteInclusoKm) ? 3 : 0) + (o.semFin ? 0 : MOTOR.finPor30 * prazoMedioDias(o.prazo) / 30);
+  const ic = (o.icms != null ? +o.icms : MOTOR.icms) / 100, pc = MOTOR.pisCofins / 100, preco = custoUn / (1 - mk / 100 - ic - pc * (1 - ic));
   if ((o.dist || 0) > MOTOR.freteInclusoKm && !o.fob) avisos.push(`Entrega a ${o.dist} km (acima de ${MOTOR.freteInclusoKm} km): incluir o frete cotado.`);
   return { erros, avisos, chapa, bob, pesoUn, viab, imp, col, cvm, custoUn, preco, rkg: preco / pesoUn, resumo: { chapa: custoChapa / Q, materiais: materiais / Q, fabric: fabric / Q, palet: palet / Q }, onda: q.onda, gram: q.gram };
 }
@@ -5339,6 +5363,71 @@ function orcamentoDocHTML(s){
     <div class="pa-ass"><div>Representante · ${esc(d.rep || s.rep || REP_LOGADO)}</div><div>Central de orçamentos</div></div>
   </div>`;
 }
+
+/* ── Vendas › Orçamentos › Calculadora de preço (pedido do usuário, 29/11) ──
+   Preço rápido SEM cadastro: digita medidas, qualidade, quantidade, impressão (cores e % de tinta),
+   paletizado, prazo de pagamento, contribuinte de ICMS (+ UF) e o markup desejado. Usa o MESMO motor da
+   Central (Parâmetros do motor, Controladoria › Custos). Mostra preço, nunca custo. Não grava nada. */
+TELAS.vendasCalc = (box) => {
+  box.classList.add('cl-box');
+  const st = box._calc || (box._calc = { tipo:'MN', c:400, l:300, a:250, qual:'1CR40C', qtd:5000, fech:'COLA', impr:true, cores:1, cob:'', pal:true, prazo:'28-42-56 DD', contrib:'Sim', uf:'SP', mk: n2(MOTOR.markups.A, 2), frete:'CIF', dist:50 });
+  const seg = (k, ops) => `<span class="calc-seg">${ops.map(([v, t]) => `<button type="button" data-cs="${k}|${v}" aria-pressed="${String(st[k]) === String(v)}">${t}</button>`).join('')}</span>`;
+  const cpo = (rot, html) => `<label class="calc-c"><span>${rot}</span>${html}</label>`;
+  const inp = (k, extra = '') => `<input data-ck="${k}" value="${esc(String(st[k]))}" inputmode="decimal" ${extra}>`;
+  const icmsDe = () => (PM.ufs[st.uf] || [MOTOR.icms, MOTOR.icms])[st.contrib === 'Sim' ? 0 : 1];
+  const item = () => ({ tipo: st.tipo, c: +st.c || 0, l: +st.l || 0, a: st.tipo === 'MN' ? (+st.a || 0) : 0, qual: st.qual, qtd: +st.qtd || 0, fech: st.tipo === 'CH' ? 'S/ F.' : st.fech,
+    cores: st.impr ? Array.from({ length: Math.max(1, +st.cores || 1) }, (_, i) => 'Cor ' + (i + 1)) : [], chImpr: st.tipo === 'CH' && st.impr ? '1' : '0', faces: 2 });
+  const opc = () => ({ prazo: st.prazo, paletizado: st.pal, dist: st.frete === 'CIF' ? (+st.dist || 0) : 0, fob: st.frete === 'FOB', mk: parseBR(st.mk), icms: icmsDe(), cob: st.cob === '' ? undefined : parseBR(st.cob) });
+  const resultado = () => {
+    const it = item();
+    if (!it.c || !it.l || (it.tipo === 'MN' && !it.a) || !it.qtd) return '<div class="calc-erro">Preencha as medidas e a quantidade.</div>';
+    const r = calcMotor(it, opc());
+    if (r.erros && r.erros.length) return `<div class="calc-erro">${r.erros.map(esc).join('<br>')}</div>`;
+    const faixas = [...new Set([1000, 2000, 5000, 10000, 20000, it.qtd])].sort((x, y) => x - y).map(q => [q, calcMotor(it, { ...opc(), qtd: q })]).filter(([, x]) => !(x.erros && x.erros.length));
+    const cobUsada = it.cores.length ? (st.cob === '' ? cobPadrao(it) : parseBR(st.cob)) : 0;
+    return `<div class="calc-preco"><small>Preço unitário · ${un(it.qtd)} un.</small><b>${brl4(r.preco)}</b><span class="cl-txt">com ICMS ${n2(icmsDe(), 0)}% (${st.contrib === 'Sim' ? 'contribuinte' : 'não contribuinte'} · ${st.uf}) · IPI ${n2(ipiPct(), 0)}% à parte</span></div>
+      <div class="calc-kpis"><div>Total<b>${brl(r.preco * it.qtd)}</b></div><div>R$/kg<b>${brl(r.rkg)}</b></div><div>Peso un.<b>${n2(r.pesoUn * 1000, 1)} g</b></div><div>Peso total<b>${kg(r.pesoUn * it.qtd)}</b></div><div>Markup<b>${n2(parseBR(st.mk), 2)}%</b></div><div>Total c/ IPI<b>${brl(r.preco * it.qtd * (1 + ipiPct() / 100))}</b></div></div>
+      <table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço un.</th><th class="num">R$/kg</th><th class="num">Total</th></tr></thead><tbody>${faixas.map(([q, x]) => `<tr${q === it.qtd ? ' class="fo-esc"' : ''}><td>${un(q)}${q === it.qtd ? ' <small>(digitada)</small>' : ''}</td><td class="num">${brl4(x.preco)}</td><td class="num">${brl(x.rkg)}</td><td class="num">${brl(q * x.preco)}</td></tr>`).join('')}</tbody></table>
+      <div class="calc-como"><span>Chapa <b>${r.chapa.comp}×${r.chapa.larg} mm</b> · bobina <b>${r.bob.fmt}</b> (${r.bob.n} ch., quebra ${n2(r.bob.quebra, 1)}%) · onda <b>${r.onda}</b> · ${r.gram} g/m²</span>
+        <span>Roteiro: onduladeira${r.imp ? ` › <b>${esc(r.imp.nome)}</b>` : ''}${r.col ? ` › ${esc(r.col.nome)}` : ''}${it.cores.length ? ` · ${it.cores.length} cor(es), tinta ${n2(cobUsada, 0)}%${st.cob === '' ? ' (padrão)' : ''}` : ' · sem impressão'}</span>
+        ${(r.avisos || []).map(a => `<span>ⓘ ${esc(a)}</span>`).join('')}
+        <span>Preço de referência pelos Parâmetros do motor de hoje. Não grava nada; para mandar ao cliente, faça a solicitação de orçamento.</span></div>`;
+  };
+  const desenha = () => {
+    const ehMN = st.tipo === 'MN', ehCH = st.tipo === 'CH';
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt" style="flex:1">Preço rápido, sem cadastro · mesmo cálculo da Central de orçamentos</span><button class="btn2" type="button" data-calc-limpar>Limpar</button></div>
+    <div class="calc"><div class="calc-f">
+      <section class="cl-bloco"><h4>Produto</h4>
+        <div class="calc-mk" style="margin-bottom:6px">${seg('tipo', [['MN','Caixa maleta'],['CV','Corte e vinco'],['CH','Chapa']])}</div>
+        <div class="calc-g">${cpo(ehMN ? 'C (mm)' : 'C aberta (mm)', inp('c'))}${cpo(ehMN ? 'L (mm)' : 'L aberta (mm)', inp('l'))}${ehMN ? cpo('A (mm)', inp('a')) : ''}
+          ${cpo('Qualidade', `<select data-ck="qual">${QUALIDADES.map(([q, o, g]) => `<option${q === st.qual ? ' selected' : ''}>${q}</option>`).join('')}</select>`)}
+          ${cpo('Quantidade (un)', inp('qtd'))}
+          ${ehCH ? '' : cpo('Fechamento', `<select data-ck="fech">${['COLA','S/ F.','GRAMPO'].map(v => `<option value="${v}"${v === st.fech ? ' selected' : ''}>${v === 'S/ F.' ? 'Sem fechamento' : v === 'COLA' ? 'Cola' : 'Grampo'}</option>`).join('')}</select>`)}</div></section>
+      <section class="cl-bloco"><h4>Impressão</h4><div class="calc-g" style="align-items:end">
+        ${cpo(ehCH ? 'Chapa impressa?' : 'Tem impressão?', seg('impr', [['false','Não'],['true','Sim']]))}
+        ${st.impr ? cpo('Nº de cores', `<select data-ck="cores">${[1,2,3,4,5,6].map(n => `<option${n === +st.cores ? ' selected' : ''}>${n}</option>`).join('')}</select>`) + cpo('% de tinta', inp('cob', `placeholder="padrão ${cobPadrao(item())}%"`)) : ''}</div></section>
+      <section class="cl-bloco"><h4>Condições</h4><div class="calc-g" style="align-items:end">
+        ${cpo('Prazo de pagamento', `<select data-ck="prazo">${['À vista', ...PRAZOS_SO].map(v => `<option${v === st.prazo ? ' selected' : ''}>${v}</option>`).join('')}</select>`)}
+        ${cpo('Paletizado?', seg('pal', [['true','Sim'],['false','Não']]))}
+        ${cpo('Contribuinte ICMS?', seg('contrib', [['Sim','Sim'],['Não','Não']]))}
+        ${cpo('UF do cliente', `<select data-ck="uf">${Object.keys(PM.ufs).map(u => `<option${u === st.uf ? ' selected' : ''}>${u}</option>`).join('')}</select>`)}
+        ${cpo('Frete', seg('frete', [['CIF','CIF'],['FOB','FOB']]))}
+        ${st.frete === 'CIF' ? cpo('Distância (km)', inp('dist')) : ''}</div>
+        <div class="calc-g" style="margin-top:6px;align-items:end">${cpo('Markup desejado (%)', inp('mk'))}
+          <span class="calc-c" style="grid-column:span 3"><span>ou use a margem da empresa</span><span class="calc-mk">${['A','B','C'].map(k => `<button class="mini" type="button" data-calc-mg="${k}" title="${n2(MOTOR.markups[k], 2)}%">${k} · ${n2(MOTOR.markups[k], 1)}%</button>`).join('')}</span></span></div></section>
+    </div><div class="calc-res" data-calc-res>${resultado()}</div></div>`;
+  };
+  const atualiza = () => { const r = box.querySelector('[data-calc-res]'); if (r) r.innerHTML = resultado(); };
+  box._redesenha = desenha;
+  box.addEventListener('input', (e) => { const k = e.target.dataset.ck; if (!k) return; st[k] = e.target.value; if (k === 'qual' || k === 'cores' || k === 'prazo' || k === 'uf' || k === 'fech') return desenha(); atualiza(); });
+  box.addEventListener('change', (e) => { const k = e.target.dataset.ck; if (k && e.target.tagName === 'SELECT') { st[k] = e.target.value; desenha(); } });
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cs]'); if (b) { const [k, v] = b.dataset.cs.split('|'); st[k] = v === 'true' ? true : v === 'false' ? false : v; if (k === 'tipo' && v === 'CH') { st.impr = false; } return desenha(); }
+    const m = e.target.closest('[data-calc-mg]'); if (m) { st.mk = n2(MOTOR.markups[m.dataset.calcMg], 2); return desenha(); }
+    if (e.target.closest('[data-calc-limpar]')) { box._calc = null; TELAS.vendasCalc(box); }
+  });
+  desenha();
+};
 
 /* ── Vendas › Orçamentos › Orçamentos: busca por nº (mostra TODAS as revisões, qual está vigente) ── */
 TELAS.vendasOrcBusca = (box) => {

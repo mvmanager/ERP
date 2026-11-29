@@ -972,6 +972,19 @@ lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), co
 - **Buscar orçamento** (Vendas › Orçamentos): pelo nº (ex.: 912 ou O-912) ou cliente → mostra **todas as
   revisões**, qual está **ativa** e qual foi substituída, e a situação (em aberto, aceito, virou pedido).
 
+### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
+- Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
+  **pelo mesmo motor da Central** (Parâmetros do motor). Não grava nada; para mandar ao cliente, faz a
+  solicitação de orçamento normal.
+- Campos: **tipo** (caixa maleta, corte e vinco, chapa) · **C, L, A** (A só na maleta) · **qualidade** ·
+  **quantidade** · **fechamento** · **impressão sim/não**, **nº de cores** e **% de tinta** (vazio = padrão
+  da empresa) · **prazo de pagamento** (inclui à vista) · **paletizado** · **contribuinte de ICMS** + **UF**
+  (a alíquota vem da tabela de ICMS por UF dos Parâmetros) · **frete CIF/FOB** e distância · **markup
+  desejado** (ou botões das margens A/B/C da empresa).
+- Mostra: **preço unitário**, total, **R$/kg**, peso unitário e total, total com IPI, **tabela de preço por
+  quantidade** (1.000 a 20.000 + a digitada) e como chegou (chapa, bobina, máquina, tinta) e avisos
+  (ex.: chapa maior que a onduladeira). **Nunca mostra custo.** Foto 105.
+
 ### Número do orçamento curto (usuário, 29/11)
 - O número do orçamento passa de "ORC-2026-0912" para **"O-912"**: a letra **O** + número seguido, com
   numeração própria (o pedido continua só o número, ex.: 4509). A letra evita confundir orçamento com
@@ -1045,6 +1058,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
 | Custos › Parâmetros do motor (por empresa) | Central de orçamentos / Calcular preço | máquinas, papéis, mão de obra, margens, impostos |
+| Custos › Parâmetros do motor (ICMS por UF, margens, máquinas, papéis, tinta) | Vendas › Orçamentos › Calculadora de preço | preço rápido sem cadastro (só leitura; não grava nada) |
 | Suprimentos › Compras (última compra de papel) | Parâmetros do motor › Papéis | sugestão de custo (botão "usar") |
 | Suprimentos › Materiais (custo padrão das tintas) | Parâmetros do motor › Tintas | R$/kg das tintas |
 | Custos › Custo hora (mão de obra, máquinas) + RH › Folha | Parâmetros do motor › Mão de obra / Máquinas / Onduladeira | R$/h |
