@@ -12,7 +12,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    perguntas que estão esperando resposta** (lista abaixo) — e siga daí.
 4. Ao terminar cada entrega: commit na branch de trabalho **e na `main`** (regra do usuário).
    O protótipo é publicado com a ferramenta Artifact a partir de `prototipo/tela-inicial-e-comercial.html`
-   (link antigo: https://claude.ai/artifact/YZu1cbb9vbSNJtvB58UZgL — de outra conta pode não abrir;
+   (link antigo: https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
 **Onde paramos (29/11/2026):** o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
@@ -45,7 +45,7 @@ próximo passo, com estas palavras (pode adaptar levemente):
 
 > O protótipo da **tela inicial**, das **áreas de cada módulo** e do **Comercial › Vendas** está salvo
 > aqui no repositório (`prototipo/tela-inicial-e-comercial.html`, link para ver:
-> https://claude.ai/artifact/YZu1cbb9vbSNJtvB58UZgL, fotos em
+> https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV, fotos em
 > `docs/fotos/` e todas as decisões no `README.md`).
 >
 > O **mapa de funcionalidades** "no grosso" está fechado por enquanto: 24 das 31 áreas,

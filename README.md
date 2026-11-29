@@ -20,7 +20,7 @@ Fotos das telas estão em `docs/fotos/`. As fotos 03 a 06 são de antes da divis
 áreas (a barra de cima mostrava só "Comercial", sem "› Vendas"); o comportamento das
 janelas continua o mesmo.
 
-Para ver o protótipo sem baixar nada: https://claude.ai/artifact/YZu1cbb9vbSNJtvB58UZgL
+Para ver o protótipo sem baixar nada: https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV
 (link privado do dono da conta).
 
 Os números, clientes e pedidos do protótipo são **exemplos**. A busca do assistente
