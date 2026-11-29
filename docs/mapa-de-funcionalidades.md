@@ -1,7 +1,7 @@
 # Mapa de funcionalidades
 
 Gerado a partir do protótipo em 29/11/2026. Níveis: **Módulo › Área › Tópico › Funcionalidade**.
-Situação: **31 áreas**, **24 com funcionalidades definidas**, **309 funcionalidades** (✓ = tela já desenhada por dentro).
+Situação: **31 áreas**, **24 com funcionalidades definidas**, **307 funcionalidades** (✓ = tela já desenhada por dentro).
 As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ## Comercial
@@ -171,7 +171,7 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ### Custos
 
-- **Parâmetros:** Parâmetros do motor de preço ✓ · Custo hora das máquinas · Custo hora da mão de obra · Rateio de gastos fixos · Centros de custo · Mão de obra e cargos · Parâmetros de custos
+- **Política de preço:** Política de preço ✓ · Rateio de gastos fixos · Centros de custo · Mão de obra e cargos · Parâmetros de custos
 - **Custo padrão:** Custo padrão · Pós-cálculo
 - **Consultas:** Demonstrativo de custos · Margem de contribuição · Custos de venda · Estoque em elaboração · Custos indiretos e consumo · Histórico de orçamentos
 

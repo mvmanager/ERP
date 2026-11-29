@@ -358,6 +358,12 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
   apuração, confirmação, MLC MO, alimenta o motor) · Rateio de gastos fixos (regras C.I.F., gastos fixos não
   automatizados, MLC GF) · Centros de custo (+ aplicação, setores, altera aplicação × CC, delega domínios)
   · Mão de obra e cargos (+ cargos × mão de obra) · Parâmetros de custos. Foto 108.
+- **Atualizado em 29/11 (tarde) — cada coisa no seu dono:** o motor virou **Política de preço**
+  (Custos › Política de preço). Ali se **define e edita o custo de tudo** e as regras de preço; o que a coisa
+  **é** fica com a área dona e aparece na Política **só para consulta** (campos travados + "Ir para lá").
+  Detalhe em "Política de preço: quem cuida de cada coisa" (Telas desenhadas por dentro). Os itens "Custo
+  hora das máquinas" e "Custo hora da mão de obra" foram para dentro da Política (Hora máquina, Hora homem);
+  o Rateio de gastos fixos faz a apuração. "Mão de obra e cargos" vai para RH quando RH for desenhado.
 - **Custo padrão:** Custo padrão (uma tela, por tipo: mão de obra, célula, máquina, serviço de
   terceiros, produto em processo, material, tipo de papel) · Pós-cálculo (alteração + pós-cálculo físico).
 - **Consultas:** Demonstrativo de custos (+ por cliente, custo padrão × última compra) · Margem
@@ -971,6 +977,27 @@ lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), co
 - **Buscar orçamento** (Vendas › Orçamentos): pelo nº (ex.: 912 ou O-912) ou cliente → mostra **todas as
   revisões**, qual está **ativa** e qual foi substituída, e a situação (em aberto, aceito, virou pedido).
 
+### Política de preço: quem cuida de cada coisa (usuário, 29/11)
+Regra: **o que a coisa é** fica com a área dona; **quanto custa** e as **regras de preço** ficam em
+**Controladoria › Custos › Política de preço**, onde se edita tudo (com versão, "vale a partir de", motivo,
+histórico e "Ver impacto no preço"). O motor só lê. Fotos 109–110.
+
+| Na Política de preço | Editável aqui (custo / regra) | Só consulta aqui — dono |
+|---|---|---|
+| Custo dos insumos | Papéis (R$/kg), Tintas (R$/kg), Colas, fitas e filme (R$/kg e R$/m) | Item em Suprimentos › Materiais |
+| Custo hora | **Hora máquina** (onduladeira, impressoras, colagem, paletizadora) e **Hora homem** (R$/h por função) | Equipe de cada máquina: Engenharia industrial · salários: RH › Folha |
+| Regras de preço | Margens/mark-up A/B/C (adm., indireta, comissão, lucro), frete e financeiro, casas decimais, regras de tinta (cobertura e ajuste automático) | — |
+| Qualidades, chapa e bobina | — | Industrial › Engenharia de produto › Corrugado |
+| Pacote e palete | — | Engenharia de produto › Parâmetros |
+| Máquinas e onduladeira (velocidade, acerto, limites, faca, equipe) | — | Industrial › Engenharia industrial › Máquinas |
+| Consumo de cola e tinta (g/m²) | — | Engenharia industrial › Parâmetros |
+| Impostos (ICMS por UF, PIS/COFINS, IPI) | — | Controladoria › Fiscal › Alíquotas e tributações |
+| Gerais (validade, entrega, faixas) | — | Comercial › Vendas › Parâmetros de vendas (crédito: Comercial › Crédito) |
+
+- **Suprimentos › Materiais** guarda todos os itens (do papel ao papel higiênico) por **grupo**: matéria-prima
+  (papel, tinta, cola, amido), embalagem (filme, fita, palete), manutenção (peças, facas, clichês), consumo e
+  limpeza; cada item tem a marca **"entra no custo do produto?"** — só esses aparecem para Custos e o motor.
+
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
   **pelo mesmo motor da Central** (Parâmetros do motor). Não grava nada; para mandar ao cliente, faz a
@@ -1070,8 +1097,12 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
-| Custos › Parâmetros do motor (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
-| Custos › Parâmetros do motor (ICMS por UF, margens, máquinas, papéis, tinta) | Vendas › Orçamentos › Calculadora de preço | preço rápido sem cadastro (só leitura; não grava nada) |
+| Custos › Política de preço (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
+| Engenharia industrial › Máquinas (velocidade, acerto, limites, faca, equipe) | Política de preço (consulta) → motor de preço | o motor escolhe a máquina e calcula o tempo |
+| Engenharia de produto › Corrugado (qualidades, chapa, bobina) | Política de preço (consulta) → motor de preço | composição, gramatura, acréscimos, refiles |
+| Controladoria › Fiscal › Alíquotas | Política de preço (consulta) → motor de preço | ICMS por UF, PIS/COFINS, IPI |
+| Suprimentos › Materiais (itens que "entram no custo") | Política de preço › Custo dos insumos | lista de papéis, tintas, colas, filme, fita (custo editado em Custos) |
+| Custos › Política de preço (margens, papéis, tinta, hora máquina/homem) + Fiscal (ICMS por UF) | Vendas › Orçamentos › Calculadora de preço | preço rápido sem cadastro (só leitura; não grava nada) |
 | Suprimentos › Compras (última compra de papel) | Parâmetros do motor › Papéis | sugestão de custo (botão "usar") |
 | Suprimentos › Materiais (custo padrão das tintas) | Parâmetros do motor › Tintas | R$/kg das tintas |
 | Custos › Custo hora (mão de obra, máquinas) + RH › Folha | Parâmetros do motor › Mão de obra / Máquinas / Onduladeira | R$/h |

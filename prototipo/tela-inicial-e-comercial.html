@@ -603,7 +603,10 @@ textarea.falta{border-color:var(--bad)!important}
 .so-dest select{background:var(--warn-soft)}
 .so-cep{position:relative}
 /* Parâmetros do motor */
-.pm-wrap{display:grid;grid-template-columns:190px minmax(0,1fr);min-height:100%}
+.pm-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100%}
+.pm-cons svg{width:16px;height:16px;flex:none;color:var(--kraft-deep)}
+.pm-cons{display:flex;gap:8px;align-items:center;padding:6px 10px;margin-bottom:8px;border:1px dashed var(--line-2);border-radius:8px;background:var(--surface-2);font-size:13px}.pm-cons>span{flex:1}
+.pm-so-ver input:disabled,.pm-so-ver select:disabled{opacity:.75;cursor:default}.pm-so-ver button:disabled{display:none}
 .pm-nav{border-right:1px solid var(--line);background:var(--surface-2);padding:8px;display:flex;flex-direction:column;gap:1px}
 .pm-grupo{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:8px 6px 2px}
 .pm-grupo:first-child{margin-top:0}
@@ -636,7 +639,7 @@ textarea.falta{border-color:var(--bad)!important}
 .pm-c{display:grid;gap:1px;font-size:10.5px;font-weight:600;color:var(--muted)}
 .pm-c i{font-style:normal;cursor:help;color:var(--kraft)}
 .pm-c>div{display:flex;align-items:center;gap:6px;min-height:28px}
-.pm-c>div .pm-in{flex:1;width:auto;min-width:60px}
+.pm-c>div .pm-in{flex:1 1 0;width:0;min-width:48px}
 .pm-c em{font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
 .pm-calc{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);font-weight:700}
 .pm-sub{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep);font-weight:700;margin-top:4px}
@@ -2555,9 +2558,9 @@ const TOPICOS = {
     ]},
     { nome:'Cadastros', itens:[
       { ic:'etiqueta', t:'Classificação de produtos', d:'Família, grupo, subgrupo, segmento de mercado e grupo FSC' },
-      { ic:'caixa', t:'Corrugado', d:'Ondas, papéis e composições de chapa' },
+      { ic:'caixa', t:'Corrugado', d:'Ondas, qualidades (composições de chapa), acréscimos e refiles da chapa, bobinas e fatores de ondulação (o motor de preço lê daqui)', chaves:'qualidade qualidades composicao onda bobina refile chapa gramatura' },
       { ic:'texto', t:'Textos padrão de advertência', d:'Avisos que acompanham o produto' },
-      { ic:'engrenagem', t:'Parâmetros de engenharia de produto', d:'Inclui motivos e conteúdo padrão da RD' },
+      { ic:'engrenagem', t:'Parâmetros de engenharia de produto', d:'Padrão de pacote e palete, motivos e conteúdo padrão da RD', chaves:'pacote palete paletizacao amarracao' },
     ]},
     { nome:'Consultas', itens:[
       { ic:'tabela', t:'Estrutura e onde é usado', d:'Estrutura por níveis e em quais produtos um componente entra' },
@@ -2571,11 +2574,9 @@ const TOPICOS = {
   'controladoria/custos': [
     /* Reorganizado (usuário, 29/11): Custos = PARÂMETROS (motor de preço, hora máquina, hora homem, rateios).
        A calculadora de preço fica só em Vendas › Orçamentos; o Mark-up (margens A/B/C) entrou no motor. */
-    { nome:'Parâmetros', itens:[
-      { ic:'engrenagem', t:'Parâmetros do motor de preço', d:'O motor que calcula o preço: papéis, qualidades, tintas, máquinas, mão de obra, margens/mark-up A/B/C e impostos, com versões', tela:'custosMotor', chaves:'motor motores precificacao markup mark up margem margens papel tinta qualidade imposto icms' },
-      { ic:'relogio', t:'Custo hora das máquinas', d:'Hora máquina: apurar e confirmar o custo hora de cada máquina (alimenta o motor)', chaves:'hora maquina custo hora maquinas' },
-      { ic:'pessoa', t:'Custo hora da mão de obra', d:'Hora homem: regras de rateio, apurar e confirmar (alimenta o motor)', chaves:'hora homem mao de obra salario equipe' },
-      { ic:'percent', t:'Rateio de gastos fixos', d:'Regras de rateio (CIF), gastos não automatizados e mapa de custos', chaves:'rateio gastos fixos cif despesas indiretas' },
+    { nome:'Política de preço', itens:[
+      { ic:'engrenagem', t:'Política de preço', d:'Onde se define o custo de tudo (papel, tinta, colas, hora máquina, hora homem) e as regras de preço (margens, frete e financeiro, tinta), com versões. O motor de preço usa daqui', tela:'custosMotor', chaves:'motor motores parametros do motor precificacao markup mark up margem margens custo papel tinta cola hora maquina hora homem mao de obra frete financeiro' },
+      { ic:'percent', t:'Rateio de gastos fixos', d:'Regras de rateio (CIF), gastos não automatizados e mapa de custos; apura a hora máquina e a hora homem', chaves:'rateio gastos fixos cif despesas indiretas apuracao custo hora' },
       { ic:'predio', t:'Centros de custo', d:'Centros de custo, setores, aplicações e responsáveis' },
       { ic:'pessoa', t:'Mão de obra e cargos', d:'Tipos de mão de obra e cargos ligados a ela' },
       { ic:'engrenagem', t:'Parâmetros de custos', d:'Configurações gerais de Custos' },
@@ -2758,12 +2759,12 @@ const TOPICOS = {
      Foi dividido entre Engenharia industrial (máquinas e padrões), Manutenção e Reporte. */
   'industrial/engind': [
     { nome:'Cadastros', itens:[
-      { ic:'engrenagem', t:'Máquinas', d:'Unidades operacionais, com tipos e grupos' },
+      { ic:'engrenagem', t:'Máquinas', d:'Unidades operacionais: velocidade, acerto, limites de chapa, faca de corte e vinco e equipe (o motor de preço lê daqui)', chaves:'maquina impressora onduladeira velocidade acerto limite faca equipe' },
       { ic:'relogio', t:'Motivos de parada', d:'Por que uma máquina parou' },
       { ic:'alerta', t:'Motivos de refugo e perda', d:'Por que houve refugo ou perda' },
       { ic:'predio', t:'Operações e células', d:'Etapas de fabricação e células de trabalho' },
       { ic:'troca', t:'Roteiros de produção', d:'Por quais máquinas cada produto passa' },
-      { ic:'engrenagem', t:'Parâmetros de engenharia industrial', d:'Configurações gerais da área' },
+      { ic:'engrenagem', t:'Parâmetros de engenharia industrial', d:'Consumo padrão de cola e tinta (g/m²) e configurações gerais da área', chaves:'consumo cola tinta gramas' },
     ]},
     { nome:'Capacidade', itens:[
       { ic:'grafico', t:'Previsão de utilização das máquinas', d:'Quanto cada máquina vai ser usada, com detalhe' },
@@ -2862,7 +2863,7 @@ const TOPICOS = {
       { ic:'etiqueta', t:'Emissão de etiquetas', d:'Etiquetas de bobinas e materiais' },
     ]},
     { nome:'Materiais', itens:[
-      { ic:'caixa', t:'Materiais', d:'Ficha completa: classificação, qualificações, tipo de papel, embalagens, FSC' },
+      { ic:'caixa', t:'Materiais', d:'Ficha completa por grupo (matéria-prima, embalagem, manutenção, consumo e limpeza), com a marca "entra no custo do produto?"; tipo de papel, embalagens, FSC', chaves:'papel tinta cola filme fita palete almoxarifado item insumo' },
     ]},
     { nome:'Estoque de segurança', itens:[
       { ic:'grafico', t:'Previsão de consumo e estoque de segurança', d:'Quanto manter de cada material; política por subgrupo' },
@@ -5005,11 +5006,26 @@ const PM_BASE = {
   impostos: { pisCofins:9.25, ipi:15, ipiNaBase:true },
   gerais: { validade:3, entrega:7, faixas:'1000, 2000, 5000, 10000', credito:45, casas:3 },
 };
+/* Política de preço (decisão do usuário, 29/11): aqui se DEFINE e EDITA o custo de tudo (insumos, hora
+   máquina, hora homem) e as regras de preço (margens, frete e financeiro, tinta). O que a coisa É (composição,
+   limites e velocidade das máquinas, chapa e bobina, palete, impostos, gerais de vendas) fica com a área dona
+   e aparece aqui SÓ PARA CONSULTA, com o botão para ir até lá. */
 const PM_SECOES = [
-  ['Materiais', [['papeis','Papéis'],['qualidades','Qualidades'],['tintas','Tintas'],['colas','Colas e tinta']]],
-  ['Produção', [['maquinas','Máquinas'],['ond','Onduladeira'],['mo','Mão de obra'],['chapa','Chapa e bobina'],['emb','Pacote e palete']]],
-  ['Comercial', [['margens','Margens'],['impostos','Impostos'],['frete','Frete e financeiro'],['gerais','Gerais']]],
+  ['Custo dos insumos', [['papeis','Papéis'],['tintas','Tintas'],['insumos','Colas, fitas e filme']]],
+  ['Custo hora', [['hora','Hora máquina'],['mo','Hora homem']]],
+  ['Regras de preço', [['margens','Margens (mark-up)'],['frete','Frete e financeiro'],['tinta','Regras de tinta']]],
+  ['Vem de outras áreas · consulta', [['qualidades','Qualidades'],['maquinas','Máquinas'],['ond','Onduladeira'],['colas','Consumo de cola e tinta'],['chapa','Chapa e bobina'],['emb','Pacote e palete'],['impostos','Impostos'],['gerais','Gerais de vendas']]],
 ];
+const PM_CONSULTA = {
+  qualidades: ['Industrial › Engenharia de produto', { ctx:'industrial/engprod', tp:'Cadastros', t:'Corrugado' }],
+  chapa: ['Industrial › Engenharia de produto', { ctx:'industrial/engprod', tp:'Cadastros', t:'Corrugado' }],
+  emb: ['Industrial › Engenharia de produto', { ctx:'industrial/engprod', tp:'Cadastros', t:'Parâmetros de engenharia de produto' }],
+  maquinas: ['Industrial › Engenharia industrial', { ctx:'industrial/engind', tp:'Cadastros', t:'Máquinas' }],
+  ond: ['Industrial › Engenharia industrial', { ctx:'industrial/engind', tp:'Cadastros', t:'Máquinas' }],
+  colas: ['Industrial › Engenharia industrial', { ctx:'industrial/engind', tp:'Cadastros', t:'Parâmetros de engenharia industrial' }],
+  impostos: ['Controladoria › Fiscal', { ctx:'controladoria/fiscal', tp:'Cadastros', t:'Alíquotas e tributações' }],
+  gerais: ['Comercial › Vendas (e Crédito)', { ctx:'comercial/vendas', tp:'Cadastros', t:'Parâmetros de vendas' }],
+};
 const PM_VERSOES = [ { v:12, quando:'20/11/2026 09:14', quem:'Carla (Custos)', vale:'21/11/2026', oque:'Papéis', motivo:'Reajuste do papel MSZ e MC' }, { v:11, quando:'03/11/2026 16:40', quem:'Carla (Custos)', vale:'04/11/2026', oque:'Mão de obra', motivo:'Dissídio: novo custo hora' }, { v:10, quando:'30/10/2026 11:02', quem:'Matheus (adm.)', vale:'30/10/2026', oque:'Tintas', motivo:'Custo padrão das tintas do relatório de 30/10' } ];
 let PM = JSON.parse(JSON.stringify(PM_BASE)); PM.qualidades = PM_QUALIDADES.map(q => JSON.parse(JSON.stringify(q))); PM.tintas = PM_TINTAS.map(t => t.slice()); PM.mo = PM_MO.map(m => m.slice()); PM.ufs = JSON.parse(JSON.stringify(PM_UFS));
 const moHora = (cfg, eq) => eq.reduce((a, [f, n]) => a + ((cfg.mo.find(m => m[0] === f) || [0, 0])[1]) * n, 0);
@@ -5067,10 +5083,14 @@ function pmSecao(sec, box){
       return `<p class="pm-desc">Custo padrão por kg. "A DEFINIR" usa o valor de Colas e tinta. ${fonte('Suprimentos › Materiais (custo padrão)')}</p>
       <div class="pm-barra">${busca('Buscar tinta ou código…')}<span class="cl-txt">${l.length} de ${PM.tintas.length}</span><button type="button" class="pd-mais" data-pm-add="tintas">+ Tinta</button></div>
       <div class="pm-rola"><table class="pd-tab pm-tab"><thead><tr><th>Código</th><th>Tinta</th><th class="num">R$/kg</th></tr></thead><tbody>${l.slice(0, 80).map(([x, i]) => `<tr><td class="mono">${x[0]}</td><td>${esc(x[1])}</td><td class="num">${pmIn(`tintas.${i}.2`, x[2], 3)}</td></tr>`).join('')}</tbody></table></div>`; }
-    case 'colas': return `<p class="pm-desc">Consumo e custo de cola e tinta.</p><div class="pm-grade">
-      ${pmCampo('Cola onduladeira (simples)', 'colas.ondS', PM.colas.ondS, 'g/m²')}${pmCampo('Cola onduladeira (dupla)', 'colas.ondD', PM.colas.ondD, 'g/m²')}${pmCampo('Cola onduladeira', 'colas.ondRs', PM.colas.ondRs, 'R$/kg')}
-      ${pmCampo('Cola da aba', 'colas.abaG', PM.colas.abaG, 'g por m de altura', 4, 'Fórmula: (A × 0,025) × 0,00025 kg')}${pmCampo('Cola da aba (PVA)', 'colas.abaRs', PM.colas.abaRs, 'R$/kg')}${pmCampo('Colagem só manual a partir de C', 'colas.manualC', PM.colas.manualC, 'mm', 0, 'Caixa com C maior ou igual a isto não cola na máquina')}
-      ${pmCampo('Tinta com 100% de cobertura', 'colas.tinta100', PM.colas.tinta100, 'g/m² impresso', 4, '2 faces: área 2 × C × A · 4 faces: área 2 × (C + L) × A')}${pmCampo('Tinta "A DEFINIR"', 'colas.aDefinir', PM.colas.aDefinir, 'R$/kg')}</div>
+    case 'colas': return `<p class="pm-desc">Consumo técnico de cola e tinta (o custo por kg fica em Colas, fitas e filme).</p><div class="pm-grade">
+      ${pmCampo('Cola onduladeira (simples)', 'colas.ondS', PM.colas.ondS, 'g/m²')}${pmCampo('Cola onduladeira (dupla)', 'colas.ondD', PM.colas.ondD, 'g/m²')}
+      ${pmCampo('Cola da aba', 'colas.abaG', PM.colas.abaG, 'g por m de altura', 4, 'Fórmula: (A × 0,025) × 0,00025 kg')}${pmCampo('Colagem só manual a partir de C', 'colas.manualC', PM.colas.manualC, 'mm', 0)}
+      ${pmCampo('Tinta com 100% de cobertura', 'colas.tinta100', PM.colas.tinta100, 'g/m² impresso', 4, '2 faces: área 2 × C × A · 4 faces: área 2 × (C + L) × A')}</div>`;
+    case 'insumos': return `<p class="pm-desc">Custo dos insumos que entram no preço, além de papel e tinta. ${fonte('sugestão: custo médio em Suprimentos › Materiais')}</p>
+      <div class="pm-grade">${pmCampo('Cola da onduladeira (amido)', 'colas.ondRs', PM.colas.ondRs, 'R$/kg')}${pmCampo('Cola da aba (PVA)', 'colas.abaRs', PM.colas.abaRs, 'R$/kg')}${pmCampo('Tinta "A DEFINIR"', 'colas.aDefinir', PM.colas.aDefinir, 'R$/kg')}
+      ${pmCampo('Fita de amarração', 'emb.fitaRs', PM.emb.fitaRs, 'R$/m')}${pmCampo('Filme stretch', 'emb.filmeRs', PM.emb.filmeRs, 'R$/kg')}${pmCampo('Fita de arquear', 'emb.arqRs', PM.emb.arqRs, 'R$/m')}</div>`;
+    case 'tinta': return `<p class="pm-desc">Regras de tinta do orçamento: cobertura padrão por tamanho e ajuste automático do limite.</p>
       <div class="pm-sub">Cobertura padrão da tinta</div><p class="cl-txt">O representante só marca Normal ou Chapado. A Central de orçamentos recebe a % por esta regra e pode alterar item a item.</p>
       <div class="pm-grade">${pmCampo('Caixa até (comprimento C)', 'colas.cobLimiteC', PM.colas.cobLimiteC, 'mm', 0)}${pmCampo('Cobertura até esse C', 'colas.cobPadrao', PM.colas.cobPadrao, '%', 0)}${pmCampo('Cobertura acima desse C', 'colas.cobGrande', PM.colas.cobGrande, '%', 0)}${pmCampo('Cobertura chapado', 'colas.cobChapado', PM.colas.cobChapado, '%', 0)}</div>
       ${(() => { const A = APREND_TINTA, prev = calcAprendizado(A.casosMes, PM.colas); return `<section class="pm-apr">
@@ -5079,20 +5099,24 @@ function pmSecao(sec, box){
           <div class="pm-apr-prev"><span>Próximo ajuste · 01/12/2026</span>${prev.ok ? `limite iria de <b>${pmN(PM.colas.cobLimiteC, 0)}</b> para <b>${pmN(prev.novo, 0)} mm</b>` : `ainda sem o mínimo de casos: mantém <b>${pmN(PM.colas.cobLimiteC, 0)} mm</b>`}</div>
           <button type="button" class="btn2" data-pm-aprsim>Simular o ajuste agora</button></div>
         <table class="pd-tab pm-tab"><thead><tr><th>Mês lido</th><th class="num">Caixas 30%</th><th class="num">Média C</th><th class="num">Caixas 40%</th><th class="num">Média C</th><th>Limite</th></tr></thead><tbody>${A.historico.map(h => `<tr><td>${h.mes}</td><td class="num">${h.n30}</td><td class="num">${pmN(h.m30, 0)} mm</td><td class="num">${h.n40}</td><td class="num">${pmN(h.m40, 0)} mm</td><td>${h.semMin ? `mantido em ${pmN(h.de, 0)} mm <span class="cl-txt">(menos de ${A.minCasos} casos)</span>` : `${pmN(h.de, 0)} → <b>${pmN(h.para, 0)} mm</b>`}</td></tr>`).join('')}</tbody></table></section>`; })()}`;
-    case 'maquinas': return `<p class="pm-desc">Impressoras e colagem: custo da máquina por hora, velocidade, acerto, limites e equipe. O <b>custo total/h</b> soma a máquina e a equipe. ${fonte('limites e velocidade: Engenharia industrial · custo hora: Custos › Custo hora das máquinas')}</p>
+    case 'hora': { const lin = (nome, path, uo, eq, obs) => `<tr><td><b>${esc(nome)}</b>${obs ? ` <small class="cl-txt">${obs}</small>` : ''}</td><td class="num">${pmIn(path, uo, 2)}</td><td class="num">${pmN(moHora(PM, eq))}</td><td class="num"><b>${pmN(uo + moHora(PM, eq))}</b></td><td class="cl-txt">${eq.map(([f, n]) => n + '× ' + f.toLowerCase()).join(', ')}</td></tr>`;
+      return `<p class="pm-desc">Hora máquina: custo da máquina por hora (energia, manutenção, depreciação, rateio). A equipe de cada máquina vem da Engenharia industrial e o custo dela, da Hora homem. ${fonte('apuração: Rateio de gastos fixos')}</p>
+      <table class="pd-tab pm-tab"><thead><tr><th>Máquina</th><th class="num">Máquina R$/h</th><th class="num">Equipe R$/h</th><th class="num">Total R$/h</th><th>Equipe (Engenharia industrial)</th></tr></thead><tbody>
+      ${lin('Onduladeira', 'ond.uo', PM.ond.uo, PM.ond.equipe)}${PM.maquinas.map((m, i) => lin(m.nome, `maquinas.${i}.uo`, m.uo, m.equipe, m.ativa ? '' : '(inativa)')).join('')}${lin('Paletizadora', 'emb.palUo', PM.emb.palUo, PM.emb.palEquipe)}</tbody></table>`; }
+    case 'maquinas': return `<p class="pm-desc">Impressoras e colagem: velocidade, acerto, limites, corte e vinco e equipe. O custo por hora fica em Hora máquina.</p>
       ${PM.maquinas.map((m, i) => `<section class="pm-maq${m.ativa ? '' : ' off'}"><div class="pm-mcab"><span class="mono">${m.id}</span><input class="pm-nome" data-pm-txt="maquinas.${i}.nome" value="${esc(m.nome)}"><span class="pill ${m.tipo === 'Impressora' ? 'p-info' : 'p-warn'}">${m.tipo}</span><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.ativa"${m.ativa ? ' checked' : ''}> ativa</label><span class="sa-sp"></span><span class="pm-tot">Custo total <b>R$ ${pmN(m.uo + moHora(PM, m.equipe))}/h</b></span></div>
-        <div class="pm-grade pm-g6">${pmCampo('Máquina', `maquinas.${i}.uo`, m.uo, 'R$/h')}${pmCampo('Velocidade', `maquinas.${i}.cxh`, m.cxh, 'cx/h', 0)}${pmCampo('Acerto', `maquinas.${i}.acerto`, m.acerto, 'min', 0)}
+        <div class="pm-grade pm-g6">${pmCampo('Velocidade', `maquinas.${i}.cxh`, m.cxh, 'cx/h', 0)}${pmCampo('Acerto', `maquinas.${i}.acerto`, m.acerto, 'min', 0)}
         ${m.tipo === 'Impressora' ? `${pmCampo('Comp. máx. chapa', `maquinas.${i}.compMax`, m.compMax, 'mm', 0)}${pmCampo('Larg. mín. chapa', `maquinas.${i}.largMin`, m.largMin, 'mm', 0)}${pmCampo('Eslote máx.', `maquinas.${i}.esloteMax`, m.esloteMax, 'mm', 0)}
         <label class="pm-c"><span>Cola</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.colaNaMaq"${m.colaNaMaq ? ' checked' : ''}> na própria máquina</label></div></label>
         <label class="pm-c"><span>Colagem depois</span><div><select data-pm-sel="maquinas.${i}.depois">${['—','Automática ou manual','Sempre manual'].map(o => `<option${m.depois === o ? ' selected' : ''}>${o}</option>`).join('')}</select></div></label>
         <label class="pm-c"><span>Corte e vinco</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.faca"${m.faca ? ' checked' : ''}> aceita faca</label></div></label>
         ${m.faca ? `${pmCampo('C. e vinco: comp. máx.', `maquinas.${i}.cvCompMax`, m.cvCompMax, 'mm', 0)}${pmCampo('C. e vinco: larg. máx.', `maquinas.${i}.cvLargMax`, m.cvLargMax, 'mm', 0)}<label class="pm-c"><span>C. e vinco</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.cvSoSemImpr"${m.cvSoSemImpr ? ' checked' : ''}> só sem impressão</label></div></label>` : ''}` : ''}</div>
         <div class="pm-eqrot">Equipe · R$ ${pmN(moHora(PM, m.equipe))}/h</div>${equipe(`maquinas.${i}.equipe`, m.equipe)}</section>`).join('')}<button type="button" class="pd-mais" data-pm-add="maquinas">+ Máquina</button>`;
-    case 'ond': return `<p class="pm-desc">Custo, velocidade e equipe da onduladeira. ${fonte('Custos › Custo hora das máquinas')}</p>
-      <div class="pm-grade">${pmCampo('Custo da onduladeira', 'ond.uo', PM.ond.uo, 'R$/h')}${pmCampo('Velocidade', 'ond.mmin', PM.ond.mmin, 'm/min', 0)}<div class="pm-c"><span>Custo total</span><div class="pm-calc">R$ ${pmN(PM.ond.uo + moHora(PM, PM.ond.equipe))}/h</div></div></div>
+    case 'ond': return `<p class="pm-desc">Velocidade e equipe da onduladeira. O custo por hora fica em Hora máquina.</p>
+      <div class="pm-grade">${pmCampo('Velocidade', 'ond.mmin', PM.ond.mmin, 'm/min', 0)}</div>
       <div class="pm-eqrot">Equipe · R$ ${pmN(moHora(PM, PM.ond.equipe))}/h</div>${equipe('ond.equipe', PM.ond.equipe)}`;
     case 'mo': { const l = PM.mo.map((x, i) => [x, i]).filter(([x]) => !q || norm(x[0]).includes(q));
-      return `<p class="pm-desc">Custo por hora de cada função (com encargos). ${fonte('Custos › Custo hora da mão de obra (que vem da Folha de pagamento)')}</p>
+      return `<p class="pm-desc">Custo por hora de cada função (com encargos). ${fonte('salários e encargos: Recursos Humanos › Folha de pagamento')}</p>
       <div class="pm-barra">${busca('Buscar função…')}<span class="cl-txt">${l.length} de ${PM.mo.length}</span><button type="button" class="pd-mais" data-pm-add="mo">+ Função</button></div>
       <div class="pm-rola"><table class="pd-tab pm-tab"><thead><tr><th>Função</th><th class="num">R$/h</th><th>Usada em</th></tr></thead><tbody>${l.map(([x, i]) => { const usos = PM.maquinas.filter(m => m.equipe.some(e => e[0] === x[0])).map(m => m.nome.replace('Impressora ', 'Imp. ')).concat(PM.ond.equipe.some(e => e[0] === x[0]) ? ['Onduladeira'] : []).concat(PM.emb.palEquipe.some(e => e[0] === x[0]) ? ['Paletizadora'] : []);
         return `<tr><td>${esc(x[0])}</td><td class="num">${pmIn(`mo.${i}.1`, x[1], 2)}</td><td class="cl-txt">${usos.length ? esc(usos.join(', ')) : '—'}</td></tr>`; }).join('')}</tbody></table></div>`; }
@@ -5106,12 +5130,12 @@ function pmSecao(sec, box){
       ${pmCampo('Máx. chapas por bobina', 'chapa.maxChapas', PM.chapa.maxChapas, '', 0)}${pmCampo('Fator miolo B', 'chapa.mioloB', PM.chapa.mioloB, '×')}${pmCampo('Fator miolo C', 'chapa.mioloC', PM.chapa.mioloC, '×')}</div>`;
     case 'emb': return `<p class="pm-desc">Amarração em pacotes e paletização.</p>
       <div class="pm-sub">Pacote</div><div class="pm-grade">${pmCampo('Caixas por pacote (simples)', 'emb.pctS', PM.emb.pctS, '', 0)}${pmCampo('Caixas por pacote (dupla)', 'emb.pctD', PM.emb.pctD, '', 0)}${pmCampo('Voltas de fita por pacote', 'emb.voltas', PM.emb.voltas, '', 0)}
-      ${pmCampo('Fita de amarração', 'emb.fitaRs', PM.emb.fitaRs, 'R$/m')}${pmCampo('Espessura caixa fechada B', 'emb.espB', PM.emb.espB, 'mm')}${pmCampo('Espessura caixa fechada C', 'emb.espC', PM.emb.espC, 'mm')}${pmCampo('Espessura caixa fechada BC', 'emb.espBC', PM.emb.espBC, 'mm')}</div>
-      <div class="pm-sub">Palete</div><div class="pm-grade">${pmCampo('Caixas por palete (proporcional)', 'emb.cxPalete', PM.emb.cxPalete, '', 0)}${pmCampo('Filme stretch por palete', 'emb.filmeKg', PM.emb.filmeKg, 'kg')}${pmCampo('Filme stretch', 'emb.filmeRs', PM.emb.filmeRs, 'R$/kg')}
-      ${pmCampo('Fita de arquear por palete', 'emb.arqM', PM.emb.arqM, 'm')}${pmCampo('Fita de arquear', 'emb.arqRs', PM.emb.arqRs, 'R$/m')}${pmCampo('Paletizadora por palete', 'emb.palMin', PM.emb.palMin, 'min')}${pmCampo('Paletizadora', 'emb.palUo', PM.emb.palUo, 'R$/h')}</div>
+      ${pmCampo('Espessura caixa fechada B', 'emb.espB', PM.emb.espB, 'mm')}${pmCampo('Espessura caixa fechada C', 'emb.espC', PM.emb.espC, 'mm')}${pmCampo('Espessura caixa fechada BC', 'emb.espBC', PM.emb.espBC, 'mm')}</div>
+      <div class="pm-sub">Palete</div><div class="pm-grade">${pmCampo('Caixas por palete (proporcional)', 'emb.cxPalete', PM.emb.cxPalete, '', 0)}${pmCampo('Filme stretch por palete', 'emb.filmeKg', PM.emb.filmeKg, 'kg')}
+      ${pmCampo('Fita de arquear por palete', 'emb.arqM', PM.emb.arqM, 'm')}${pmCampo('Paletizadora por palete', 'emb.palMin', PM.emb.palMin, 'min')}</div>
       <div class="pm-eqrot">Equipe da paletizadora · R$ ${pmN(moHora(PM, PM.emb.palEquipe))}/h</div>${equipe('emb.palEquipe', PM.emb.palEquipe)}`;
     case 'margens': return `<p class="pm-desc">Percentuais que formam o preço em cada margem. A <b>A</b> é a normal; B e C aparecem como opção na Fila e na análise do preço-alvo.</p>
-      <table class="pd-tab pm-tab"><thead><tr><th>Margem</th><th class="num">Administrativa %</th><th class="num">Indireta %</th><th class="num">Comercial %</th><th class="num">Lucro %</th><th class="num">Total %</th><th>Uso</th></tr></thead><tbody>
+      <table class="pd-tab pm-tab"><thead><tr><th>Margem</th><th class="num">Administrativa %</th><th class="num">Indireta %</th><th class="num">Comissão %</th><th class="num">Lucro %</th><th class="num">Total %</th><th>Uso</th></tr></thead><tbody>
       ${['A','B','C'].map(m => `<tr><td><b>${m}</b></td>${['adm','ind','com','lucro'].map(k => `<td class="num">${pmIn(`margens.${m}.${k}`, PM.margens[m][k], 2)}</td>`).join('')}<td class="num"><b>${pmN(somaMg(PM.margens[m]))}</b></td><td class="cl-txt">${m === 'A' ? 'normal' : m === 'B' ? 'negociação' : 'mínima'}</td></tr>`).join('')}</tbody></table>
       <p class="cl-txt">Mais o custo financeiro do prazo (Frete e financeiro). Alteração de margem fica registrada no histórico com quem alterou.</p>`;
     case 'impostos': return `<p class="pm-desc">PIS/COFINS, IPI e ICMS por estado. ${fonte('a validar com o contador · Controladoria › Fiscal')}</p>
@@ -5120,11 +5144,11 @@ function pmSecao(sec, box){
       <div class="pm-ufs">${Object.keys(PM.ufs).map(uf => `<div><b>${uf}</b>${pmIn(`ufs.${uf}.0`, PM.ufs[uf][0], 2, ' pm-xs')}${pmIn(`ufs.${uf}.1`, PM.ufs[uf][1], 2, ' pm-xs')}</div>`).join('')}</div><p class="cl-txt">Em cada estado: 1º contribuinte %, 2º não contribuinte %.</p>`;
     case 'frete': return `<p class="pm-desc">Frete embutido, ferramental e custo financeiro do prazo.</p><div class="pm-grade">
       ${pmCampo('Frete incluso até', 'frete.inclusoKm', PM.frete.inclusoKm, 'km', 0, 'Acima disso (ou FOB) o frete cotado entra à parte')}${pmCampo('Redução da indireta acima da distância ou FOB', 'frete.reducao', PM.frete.reducao, 'pontos %')}
-      ${pmCampo('Acréscimo sobre clichê/faca', 'frete.ferramental', PM.frete.ferramental, '%', 2, 'Imposto antes de diluir no preço')}${pmCampo('Custo financeiro a cada 30 dias', 'frete.finMes', PM.frete.finMes, '%')}</div>`;
+      ${pmCampo('Acréscimo sobre clichê/faca', 'frete.ferramental', PM.frete.ferramental, '%', 2, 'Imposto antes de diluir no preço')}${pmCampo('Custo financeiro a cada 30 dias', 'frete.finMes', PM.frete.finMes, '%')}${pmCampo('Casas decimais do preço (arredonda p/ cima)', 'gerais.casas', PM.gerais.casas, '', 0)}</div>`;
     case 'gerais': return `<p class="pm-desc">Validade, prazo de entrega, faixas de quantidade e arredondamento.</p><div class="pm-grade">
       ${pmCampo('Validade do preço', 'gerais.validade', PM.gerais.validade, 'meses', 0)}${pmCampo('Prazo de entrega padrão', 'gerais.entrega', PM.gerais.entrega, 'dias úteis', 0)}
       <label class="pm-c"><span>Faixas de quantidade do orçamento</span><div><input class="pm-in pm-larga" data-pm-txt="gerais.faixas" value="${esc(PM.gerais.faixas)}"><em>caixas</em></div></label>
-      ${pmCampo('Atalho de crédito recente', 'gerais.credito', PM.gerais.credito, 'dias', 0)}${pmCampo('Casas decimais do preço (arredonda p/ cima)', 'gerais.casas', PM.gerais.casas, '', 0)}</div>`;
+      ${pmCampo('Atalho de crédito recente (Crédito)', 'gerais.credito', PM.gerais.credito, 'dias', 0)}</div>`;
   }
   return '';
 }
@@ -5140,11 +5164,13 @@ TELAS.custosMotor = (box) => {
       <div class="pm-corpo">
         <div class="pm-cab"><div><b>${nomeSec()}</b><small>Versão em uso: <b>v${PM_VERSOES[0].v}</b> · vale desde ${PM_VERSOES[0].vale} · ${esc(PM_VERSOES[0].quem)}</small></div><span class="sa-sp"></span>${mudou() ? '<span class="pill p-warn">alterações não salvas</span>' : ''}<button type="button" class="btn2" data-pm-hist>Histórico</button><button type="button" class="btn2" data-pm-desfazer${mudou() ? '' : ' disabled'}>Desfazer</button></div>
         ${box._hist ? `<section class="cl-bloco"><h4>Histórico de versões <small>cada gravação fica registrada: quem, quando, a partir de quando vale e por quê</small></h4><table class="pd-tab"><thead><tr><th>Versão</th><th>Salva em</th><th>Por</th><th>Vale a partir de</th><th>O que mudou</th><th>Motivo</th></tr></thead><tbody>${PM_VERSOES.map(v => `<tr><td><b>v${v.v}</b></td><td>${v.quando}</td><td>${esc(v.quem)}</td><td>${v.vale}</td><td>${esc(v.oque)}</td><td>${esc(v.motivo)}</td></tr>`).join('')}</tbody></table></section>` : ''}
-        <div class="pm-sec">${pmSecao(box._sec, box)}</div>
+        ${PM_CONSULTA[box._sec] ? `<div class="pm-cons">${IAVISO}<span><b>Só consulta.</b> Quem define isto é <b>${PM_CONSULTA[box._sec][0]}</b>; o motor de preço só lê. Para mudar, altere lá.</span><button type="button" class="btn2" data-pm-ir="${box._sec}">Ir para lá</button></div>` : ''}
+        <div class="pm-sec${PM_CONSULTA[box._sec] ? ' pm-so-ver' : ''}">${pmSecao(box._sec, box)}</div>
         ${imp ? `<section class="cl-bloco pm-imp"><h4>Impacto no preço antes de salvar <small>produtos de exemplo · margem A · 28-42-56 DD</small></h4><table class="pd-tab"><thead><tr><th>Produto</th><th class="num">Qtde</th><th class="num">Preço hoje</th><th class="num">Com as alterações</th><th class="num">Variação</th></tr></thead><tbody>${imp.map(r => `<tr><td>${esc(descProduto(r.it))}</td><td class="num">${un(r.it.qtd)}</td><td class="num">${brl4(r.de)}</td><td class="num"><b>${brl4(r.para)}</b></td><td class="num ${r.pct > 0.005 ? 'pm-sobe' : r.pct < -0.005 ? 'pm-desce' : ''}">${r.pct > 0 ? '+' : ''}${n2(r.pct)}%</td></tr>`).join('')}</tbody></table></section>` : ''}
         <div class="pm-rodape"><label class="pm-c"><span>Vale a partir de</span><div><input type="date" data-pm-vale value="${box._vale || '2026-11-29'}"></div></label><label class="pm-c pm-mot"><span>Motivo da alteração *</span><div><input data-pm-motivo placeholder="Ex.: reajuste do papel KL" value="${esc(box._motivo || '')}"></div></label>
           <button type="button" class="btn2" data-pm-impacto>${box._impacto ? 'Esconder impacto' : 'Ver impacto no preço'}</button><button type="button" class="go" data-pm-salvar${mudou() ? '' : ' disabled'}>Salvar nova versão</button></div>
       </div></div>`;
+    box.querySelectorAll('.pm-so-ver input:not([data-pm-busca]), .pm-so-ver select, .pm-so-ver button').forEach(el => el.disabled = true);
   };
   box.addEventListener('input', (e) => { const t = e.target;
     if (t.dataset.pmAprmin !== undefined) { APREND_TINTA.minCasos = Math.max(1, parseBR(t.value) || 1); return; }
@@ -5162,6 +5188,7 @@ TELAS.custosMotor = (box) => {
     if (t.dataset.pmQp) { const [i, k] = t.dataset.pmQp.split('.'); PM.qualidades[+i][+k][0] = t.value; return desenha(); } });
   box.addEventListener('click', (e) => { const q = (s) => e.target.closest(s);
     const sc = q('[data-pm-sec]'); if (sc) { box._sec = sc.dataset.pmSec; box._q = ''; return desenha(); }
+    const ir = q('[data-pm-ir]'); if (ir) return irPara(PM_CONSULTA[ir.dataset.pmIr][1]);
     if (q('[data-pm-aprsim]')) { const r = calcAprendizado(APREND_TINTA.casosMes, PM.colas);
       if (!APREND_TINTA.ligado) return toast('Ajuste automático desligado');
       APREND_TINTA.historico.unshift({ mes:'Novembro/2026', de: PM.colas.cobLimiteC, para: r.novo, n30: r.n30, n40: r.n40, m30: r.m30, m40: r.m40, semMin: !r.ok });
@@ -5421,7 +5448,7 @@ TELAS.vendasCalc = (box) => {
       <div class="calc-como"><span>Chapa <b>${r.chapa.comp}×${r.chapa.larg} mm</b> · bobina <b>${r.bob.fmt}</b> (${r.bob.n} ch., quebra ${n2(r.bob.quebra, 1)}%) · onda <b>${r.onda}</b> · ${r.gram} g/m²</span>
         <span>Roteiro: onduladeira${r.imp ? ` › <b>${esc(r.imp.nome)}</b>` : ''}${r.col ? ` › ${esc(r.col.nome)}` : ''}${it.cores.length ? ` · ${it.cores.length} cor(es), tinta ${n2(cobUsada, 0)}%${st.cob === '' ? ' (padrão)' : ''}` : ' · sem impressão'}</span>
         ${(r.avisos || []).map(a => `<span>ⓘ ${esc(a)}</span>`).join('')}
-        <span>Preço de referência pelos Parâmetros do motor de hoje. Não grava nada; para mandar ao cliente, faça a solicitação de orçamento.</span></div>`;
+        <span>Preço de referência pela Política de preço de hoje (Custos). Não grava nada; para mandar ao cliente, faça a solicitação de orçamento.</span></div>`;
   };
   const desenha = () => {
     const ehMN = st.tipo === 'MN', ehCH = st.tipo === 'CH';
