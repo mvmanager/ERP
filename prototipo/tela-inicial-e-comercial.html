@@ -4438,9 +4438,9 @@ function desenharSO(box){
       <div class="sa-campos">
         <div class="sa-lin">${cpo(it.tipo === 'CV' ? ob('C aberta') : it.tipo === 'CH' ? ob('C chapa') : ob('C'), inp(k('c'), it.c || '', '0', 'class="num" title="' + (it.tipo === 'CV' ? 'Comprimento da caixa ABERTA (chapa inteira)' : 'Comprimento interno') + '"'), 'sa-w1')}${cpo(it.tipo === 'CV' ? ob('L aberta') : it.tipo === 'CH' ? ob('L chapa') : ob('L'), inp(k('l'), it.l || '', '0', 'class="num"'), 'sa-w1')}${it.tipo === 'CH' || it.tipo === 'CV' ? '' : cpo(ob('A'), inp(k('a'), it.a || '', '0', 'class="num"'), 'sa-w1')}${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'), 'sa-w2')}
           ${cpo(ob('Qualidade') + ` <small class="sa-onda" data-calc="${i}.onda">${r.onda ? `onda ${r.onda} · ${QD[it.qual].gram} g/m²` : ''}</small>`, sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'), 'sa-w4')}${it.tipo === 'CH' ? cpo('Fechamento', '<div class="sa-fixo">Sem fechamento</div>', 'sa-w3') : cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]), 'sa-w3')}
-          ${it.tipo === 'CH' ? cpo('Cores', '<div class="sa-fixo">Sem impressão (chapa)</div>', 'sa-w5') : cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`, 'sa-w5')}
+          ${it.tipo === 'CH' ? cpo('Chapa impressa? <i title="Caso atípico: a chapa passa pela impressora">?</i>', segSO(k('chImpr'), it.chImpr === '1' ? '1' : '0', [['0','Não'],['1','Sim']])) : ''}${it.tipo === 'CH' && it.chImpr !== '1' ? '' : cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`, 'sa-w5')}
           ${cpo('Obs. do item', `<input data-so="${k('obs')}" value="${esc(it.obs || '')}" placeholder="O que vai dentro, restrições…">`, 'sa-w4')}</div>
-        <div class="sa-lin">${it.tipo === 'CH' ? '' : cpo('Faces' + NOVO, `<span title="2 faces: os dois lados do comprimento · 4 faces: também as larguras">${segSO(k('faces'), it.faces, [['2','2 (compr.)'],['4','4 (+ larg.)']])}</span>`)}${it.tipo === 'CH' ? '' : cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado'])) + cpo('Clichê <i title="obrigatório quando tem impressão">*</i>' + NOVO, sel(k('cliche'), it.cliche, FERRAM_SO), 'sa-w3')}${it.tipo === 'CH' ? '' : cpo((it.tipo === 'CV' ? ob('Faca') : 'Faca') + NOVO, sel(k('faca'), it.faca, FERRAM_SO), 'sa-w3')}
+        <div class="sa-lin">${it.tipo === 'CH' ? '' : cpo('Faces' + NOVO, `<span title="2 faces: os dois lados do comprimento · 4 faces: também as larguras">${segSO(k('faces'), it.faces, [['2','2 (compr.)'],['4','4 (+ larg.)']])}</span>`)}${it.tipo === 'CH' && it.chImpr !== '1' ? '' : cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado'])) + cpo('Clichê <i title="obrigatório quando tem impressão">*</i>' + NOVO, sel(k('cliche'), it.cliche, FERRAM_SO), 'sa-w3')}${it.tipo === 'CH' ? '' : cpo((it.tipo === 'CV' ? ob('Faca') : 'Faca') + NOVO, sel(k('faca'), it.faca, FERRAM_SO), 'sa-w3')}
           ${cpo('Concor. R$/un.', inp(k('preco'), it.preco, '0,00', 'class="num"'), 'sa-w2')}${cpo('Alvo R$/un.', inp(k('alvo'), it.alvo, '0,00', 'class="num"'), 'sa-w2')}
           ${cpo('Também cotar (opcional)' + NOVO, `<div class="sa-chips">${COTAR_SO.map(q => `<button type="button" data-so-cotar="${i}|${q}" aria-pressed="${it.cotar.includes(q)}">${un(q)}</button>`).join('')}</div>`)}</div>
       </div>
@@ -4528,7 +4528,8 @@ function cliqueSO(box, e){
   const sv = t('[data-so-set]');
   if (sv) { const [k, v] = sv.dataset.soSet.split('|'), m = k.match(/^it(\d+)\.(\w+)$/);
     if (m) { const it = st.itens[+m[1]]; if (it.existente && ESPEC_ITEM.includes(m[2])) it.existente.alterado = true;
-      if (m[2] === 'tipo') { if (v === 'CH' || v === 'CV') it.a = 0; if (v === 'CH') { it.fech = 'S/ F.'; it.cores = []; it.cliche = 'Não precisa'; it.faca = 'Não precisa'; } }
+      if (m[2] === 'chImpr' && v === '0') { it.cores = []; it.cliche = 'Não precisa'; } if (m[2] === 'chImpr' && v === '1' && it.cliche === 'Não precisa') it.cliche = '';
+      if (m[2] === 'tipo') { if (v === 'CH' || v === 'CV') it.a = 0; if (v === 'CH') { it.fech = 'S/ F.'; it.cores = []; it.cliche = 'Não precisa'; it.faca = 'Não precisa'; it.chImpr = '0'; } }
       if (m[2] === 'conj') { it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Divisória', ref:'', qtd:0, c:0, l:0, a:0, qual:'' }); } else it[m[2]] = v; }
     else if (k === 'emb') { st.granel = v === 'granel'; st.paletizado = !st.granel; } else st[k] = v;
     return desenharSO(box); }
@@ -4719,11 +4720,11 @@ function calcMotor(it, o = {}){
   const pesoUn = areaUn * q.gram / 1000, papel = pesoUn * Q * MOTOR.papelRsKg, cola = area * MOTOR.colaOndGm2[dupla ? 'd' : 's'] / 1000 * MOTOR.colaOndRsKg;
   const avancos = Math.max(1, Math.floor(MOTOR.ond.metrosMin / ((chapa.comp + b.refileComp) / 1000))), tOnd = Q / (bob.n * avancos);
   const baseCh = papel + cola + tOnd * MOTOR.ond.rsMin, custoChapa = baseCh * (1 + bob.quebra / 100);
-  const eslote = it.l / 2 + (dupla ? 4 : 2) + it.a, temImpr = it.tipo === 'MN' || (it.cores || []).length;
+  const chImpr = it.tipo === 'CH' && it.chImpr === '1' && (it.cores || []).length > 0, eslote = it.l / 2 + (dupla ? 4 : 2) + it.a, temImpr = it.tipo === 'MN' || (it.tipo !== 'CH' && (it.cores || []).length) || chImpr;
   /* Chapa: só onduladeira (sem cartonagem). Corte e vinco: só impressoras que aceitam faca, nos limites de
      corte e vinco delas (Jumbo só sem impressão). Maleta: impressoras pelos limites normais. */
   const cabeCV = (m) => { const a = Math.max(chapa.comp, chapa.larg), b2 = Math.min(chapa.comp, chapa.larg); return a <= Math.max(m.cvCompMax, m.cvLargMax) && b2 <= Math.min(m.cvCompMax, m.cvLargMax); };
-  const viab = it.tipo === 'CH' ? [] : MOTOR.maquinas.map(m => { const mot = [];
+  const viab = it.tipo === 'CH' && !chImpr ? [] : MOTOR.maquinas.map(m => { const mot = [];
     if (cv) { if (!m.faca) mot.push('não aceita faca de corte e vinco'); else { if (!cabeCV(m)) mot.push(`chapa ${chapa.comp}×${chapa.larg} passa do limite de corte e vinco (${m.cvCompMax}×${m.cvLargMax} mm)`); if (m.cvSoSemImpr && temImpr) mot.push('corte e vinco só sem impressão'); } }
     else { if (chapa.comp > m.compMax) mot.push(`comprimento ${chapa.comp} > ${m.compMax} mm`); if (chapa.larg < m.largMin) mot.push(`largura ${chapa.larg} < ${m.largMin} mm`); if (it.tipo === 'MN' && eslote > m.esloteMax) mot.push(`eslote ${Math.round(eslote)} > ${m.esloteMax} mm`); }
     return { m, ok: !mot.length, mot }; });
@@ -4742,9 +4743,9 @@ function calcMotor(it, o = {}){
   const col = imp ? colagemDe(imp) : null, cvm = null;
   if (cv && it.fech === 'COLA') avisos.push('Corte e vinco com colagem: conferir a colagem à mão.');
   const fabric = imp ? rota(imp) : 0;
-  const nCores = it.tipo === 'CH' ? 0 : (it.cores || []).length, cob = o.cob === 'chapado' ? MOTOR.cob.chapado : (+o.cob || cobPadrao(it)), faces = +it.faces || MOTOR.faces;
+  const nCores = it.tipo === 'CH' && !chImpr ? 0 : (it.cores || []).length, cob = o.cob === 'chapado' ? MOTOR.cob.chapado : (+o.cob || cobPadrao(it)), faces = +it.faces || MOTOR.faces;
   /* Área impressa: 2 faces = os dois lados do comprimento (2 × C × A); 4 faces = também as larguras (2 × (C + L) × A). */
-  const areaImpr = cv ? it.c * it.l / 1e6 : (faces >= 4 ? 2 * (it.c + it.l) : 2 * it.c) * Math.max(it.a, 1) / 1e6;
+  const areaImpr = cv || it.tipo === 'CH' ? it.c * it.l / 1e6 : (faces >= 4 ? 2 * (it.c + it.l) : 2 * it.c) * Math.max(it.a, 1) / 1e6;
   const tinta = nCores * areaImpr * MOTOR.tintaGm2 * (cob / 100) / 1000 * Q * MOTOR.tintaRsKg;
   const materiais = tinta + (colaFech ? 6.25 * it.a / 1000 * Q / 1000 * 9.87 : 0);
   const palet = o.paletizado ? Q / 1000 * 21 : 0;

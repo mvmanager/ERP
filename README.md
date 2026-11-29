@@ -934,6 +934,9 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   Campo de altura some na solicitação.
 - **Fechamento**: corte e vinco pode ter cola, grampo ou sem fechamento; **chapa só sem fechamento**.
 - **Chapa não tem cartonagem**: só onduladeira — sem impressão, faces, clichê ou faca.
+- **Chapa impressa (caso atípico)**: botão **"Chapa impressa? Não/Sim"** no item. Com "Sim", aparecem cores,
+  impressão (normal/chapado) e clichê, e a chapa passa pela impressora (sistema escolhe a mais barata que
+  comporta); tinta sobre a área da chapa. Com "Não" (padrão), só onduladeira.
 - **Limite da onduladeira (chapa e corte e vinco)**: largura até **1.580 mm** e comprimento até
   **3.000 mm** (gira a chapa se couber no outro sentido); passou disso, o sistema avisa que não dá.
 - **Corte e vinco é feito nas impressoras que aceitam faca** (parâmetro por máquina):
