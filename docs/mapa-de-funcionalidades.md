@@ -1,29 +1,29 @@
 # Mapa de funcionalidades
 
-Gerado a partir do protótipo em 27/11/2026. Níveis: **Módulo › Área › Tópico › Funcionalidade**.
-Situação: **31 áreas**, **24 com funcionalidades definidas**, **308 funcionalidades**.
+Gerado a partir do protótipo em 29/11/2026. Níveis: **Módulo › Área › Tópico › Funcionalidade**.
+Situação: **31 áreas**, **24 com funcionalidades definidas**, **309 funcionalidades** (✓ = tela já desenhada por dentro).
 As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ## Comercial
 
 ### Vendas
 
-- **Cadastros:** Prospects e clientes · Áreas de vendas · Representantes · Supervisores de vendas · Metas de vendas · Prazos de pagamento · Parâmetros de vendas
-- **Orçamentos:** Orçamentos
-- **Operações:** *Preços:* Negociação de preço · Tabela de preços · Preço por intervalo de m² — *Programas do cliente:* Importação de pedidos por EDI · Analisador de programas do cliente — *Bloqueios:* Bloqueio de entrega de produto · Bloqueio em item de pedido
-- **Pedidos:** Pedidos · Alterar pedido · Liberação de pedidos · Cancelar item ou entrega
+- **Cadastros:** Prospects e clientes ✓ · Áreas de vendas · Representantes · Supervisores de vendas · Metas de vendas · Prazos de pagamento · Parâmetros de vendas
+- **Orçamentos:** Central de orçamentos ✓ · Buscar orçamento ✓ · Calculadora de preço ✓
+- **Operações:** Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido
+- **Pedidos:** Orçamentos aprovados ✓ · Pedidos ✓ · Alterar pedido · Liberação de pedidos · Cancelar item ou entrega
 - **Follow-up:** Follow-up · Atividades dos representantes
-- **Comissões:** Regras de comissão · Notas de crédito de comissão · Acerto de comissões · Relatório de comissões
+- **Comissões:** Regras de comissão ✓ · Notas de crédito de comissão ✓ · Acerto de comissões ✓ · Relatório de comissões ✓
 - **Consultas:** Entregas · Atendimentos (SAC) · Ocorrências e alterações
 - **Relatórios:** Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF
 
 ### Portal do representante
 
-- **Solicitações:** Solicitar orçamento · Pedir amostra · Pedir clichê · Pedir desenvolvimento de produto · Minhas solicitações
-- **Meus clientes:** Carteira de clientes
-- **Meus pedidos:** Acompanhar pedidos
-- **Agenda:** Agenda · Registrar visita ou contato
-- **Meus números:** Minhas comissões · Minhas vendas × meta
+- **Solicitações:** Solicitar orçamento ✓ · Pedir amostra ✓ · Pedir clichê ✓ · Pedir desenvolvimento de produto ✓ · Minhas solicitações ✓
+- **Meus clientes:** Carteira de clientes ✓
+- **Meus pedidos:** Acompanhar pedidos ✓
+- **Agenda:** Agenda ✓ · Registrar visita ou contato ✓
+- **Meus números:** Minhas comissões ✓ · Minhas vendas × meta ✓
 
 ### Crédito
 
@@ -34,17 +34,17 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 ### Faturamento
 
 - **Cadastros:** Transações de nota fiscal · Grupos de faturamento · Mensagens padronizadas · Parâmetros de faturamento
-- **Operações:** *Faturamento:* Composição de faturas · Notas fiscais · Desconto no item da nota — *Embarque:* Aviso de embarque · Informe de material retornado · Declaração de exportação
+- **Operações:** Composição de faturas · Notas fiscais · Desconto no item da nota · Aviso de embarque · Informe de material retornado · Declaração de exportação
 
 ### NFe
 
-- **Operações:** *Notas:* Gerenciar notas · Lotes de envio · Inutilizar número de nota — *Distribuição:* Distribuição das notas · Exportar XML
+- **Operações:** Gerenciar notas · Lotes de envio · Inutilizar número de nota · Distribuição das notas · Exportar XML
 - **Configurações:** Forma de emissão · Parâmetros de NFe
 
 ### Expedição
 
 - **Cadastros:** Armazéns e localizações · Embalagens · Etiquetas e volumes · Transporte de cargas · Parâmetros de expedição
-- **Operações:** *Estoque:* Movimentar estoque não embalado · Embalar produto · Manutenção de volumes · Transformação de produtos · Transferir de localização · Reparo e reprocessamento — *Entregas:* Planejar entregas · Confirmar previsão de embarque · Embarques · Conferência de fretes — *Terceiros:* Embalagens de terceiros
+- **Operações:** Movimentar estoque não embalado · Embalar produto · Manutenção de volumes · Transformação de produtos · Transferir de localização · Reparo e reprocessamento · Planejar entregas · Confirmar previsão de embarque · Embarques · Conferência de fretes · Embalagens de terceiros
 - **Inventário:** Inventário · Coletor e leituras
 - **Consultas:** Movimentação e saldos · Volumes · Embalagens de terceiros · Embarques e entregas · Inventário de produtos
 
@@ -171,10 +171,8 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ### Custos
 
-- **Orçamentos:** Fila de solicitações de orçamento · Calcular preço
-- **Custo padrão:** Custo padrão
-- **Custo hora e rateios:** Rateio de gastos fixos · Custo hora das máquinas · Custo hora da mão de obra · Pós-cálculo
-- **Cadastros:** Centros de custo · Mão de obra e cargos · Mark-up · Parâmetros de custos
+- **Parâmetros:** Parâmetros do motor de preço ✓ · Custo hora das máquinas · Custo hora da mão de obra · Rateio de gastos fixos · Centros de custo · Mão de obra e cargos · Parâmetros de custos
+- **Custo padrão:** Custo padrão · Pós-cálculo
 - **Consultas:** Demonstrativo de custos · Margem de contribuição · Custos de venda · Estoque em elaboração · Custos indiretos e consumo · Histórico de orçamentos
 
 ### Ativo imobilizado
@@ -194,7 +192,7 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ### Chamados
 
-- **Chamados:** Fila de chamados
+- **Chamados:** Fila de chamados ✓
 
 ### Usuários e permissões — *a definir*
 

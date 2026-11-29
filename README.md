@@ -350,17 +350,16 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 ### Controladoria › Custos (a partir do sistema atual: ~45 itens → 17)
 - **Área que vai mudar bastante** (aviso do usuário): aqui entram o motor de precificação e a
   calculadora de caixa do sistema atual.
-- **Orçamentos:** Fila de solicitações de orçamento · Calcular preço (inclui simulação de preço
-  de venda/orçamento, individual e em lote). Alterar, imprimir, enviar e detalhes do orçamento
-  ficam na tela de **Orçamentos de Vendas**.
+- **Reorganizado em 29/11 (usuário): Custos é a área dos PARÂMETROS** — o motor de preço, hora máquina,
+  hora homem e rateios. A **calculadora de preço fica só em Vendas › Orçamentos** (saiu "Calcular preço"
+  daqui) e o **Mark-up** (margens A/B/C e percentuais) **entrou nos Parâmetros do motor** › Margens.
+- **Parâmetros:** Parâmetros do motor de preço (desenhado) · Custo hora das máquinas (hora máquina:
+  apuração + confirmação, alimenta o motor) · Custo hora da mão de obra (hora homem: regras de rateio M.O.,
+  apuração, confirmação, MLC MO, alimenta o motor) · Rateio de gastos fixos (regras C.I.F., gastos fixos não
+  automatizados, MLC GF) · Centros de custo (+ aplicação, setores, altera aplicação × CC, delega domínios)
+  · Mão de obra e cargos (+ cargos × mão de obra) · Parâmetros de custos. Foto 108.
 - **Custo padrão:** Custo padrão (uma tela, por tipo: mão de obra, célula, máquina, serviço de
-  terceiros, produto em processo, material, tipo de papel).
-- **Custo hora e rateios:** Rateio de gastos fixos (regras C.I.F., gastos fixos não
-  automatizados, MLC GF) · Custo hora das máquinas (apuração + confirmação) · Custo hora da
-  mão de obra (regras de rateio M.O., apuração, confirmação, MLC MO) · Pós-cálculo (alteração +
-  pós-cálculo físico).
-- **Cadastros:** Centros de custo (+ aplicação, setores, altera aplicação × CC, delega domínios)
-  · Mão de obra e cargos (+ cargos × mão de obra) · Mark-up (+ percentuais) · Parâmetros.
+  terceiros, produto em processo, material, tipo de papel) · Pós-cálculo (alteração + pós-cálculo físico).
 - **Consultas:** Demonstrativo de custos (+ por cliente, custo padrão × última compra) · Margem
   de contribuição (+ cálculo de preço por cliente) · Custos de venda e Estoque em elaboração
   (vieram do Fiscal) · Custos indiretos e consumo · Histórico de orçamentos (por
@@ -1071,7 +1070,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
-| Custos › Parâmetros do motor (por empresa) | Central de orçamentos / Calcular preço | máquinas, papéis, mão de obra, margens, impostos |
+| Custos › Parâmetros do motor (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
 | Custos › Parâmetros do motor (ICMS por UF, margens, máquinas, papéis, tinta) | Vendas › Orçamentos › Calculadora de preço | preço rápido sem cadastro (só leitura; não grava nada) |
 | Suprimentos › Compras (última compra de papel) | Parâmetros do motor › Papéis | sugestão de custo (botão "usar") |
 | Suprimentos › Materiais (custo padrão das tintas) | Parâmetros do motor › Tintas | R$/kg das tintas |
