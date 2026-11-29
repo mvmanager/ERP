@@ -813,6 +813,28 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-obsorc{border:1px solid var(--line-2);border-radius:8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:end;margin:6px 0}
 .ob-lista{display:grid;gap:8px;padding:8px 12px}
 @media (max-width:900px){.pa-cab,.pa-g3,.pa-rod{grid-template-columns:1fr}}
+/* Impressão (pedido do usuário, 29/11): na tela o documento fica nas cores do sistema; ao imprimir,
+   orçamento e pedido saem em folha A4 de fundo BRANCO, texto preto/cinza. Prévia antes de imprimir. */
+.a4-fundo{position:fixed;inset:0;z-index:9000;background:rgba(20,14,8,.62);display:flex;flex-direction:column;align-items:center;overflow:auto;padding:12px 16px 30px}
+.a4-barra{position:sticky;top:0;z-index:1;display:flex;gap:8px;align-items:center;width:100%;max-width:210mm;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;padding:6px 10px;margin-bottom:10px;box-sizing:border-box}
+.a4-barra span{flex:1;font-size:12.5px;color:var(--muted)}
+.a4{--paper:#fff;--paper-2:#fff;--surface:#fff;--surface-2:#f3f3f3;--ink:#111;--muted:#555;--line:#d6d6d6;--line-2:#9a9a9a;--kraft:#666;--kraft-deep:#222;--warn-soft:#fff;
+  flex:none;width:210mm;min-height:297mm;box-sizing:border-box;padding:12mm;background:#fff;color:#111;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+.a4 .pa-folha{border:0;border-radius:0;padding:0;background:#fff}
+.a4 .pa-cab{grid-template-columns:1.2fr 2fr 1.3fr}.a4 .pa-g3{grid-template-columns:repeat(3,1fr)}.a4 .pa-rod{grid-template-columns:1.4fr 1fr}
+.a4 .pa-val{background:#fff;border:1px solid #9a9a9a}
+.a4 .pa-tab tr.pa-sep td{border-top:1px solid #9a9a9a}
+.a4 .pa-nota{font-size:11px;color:#555;margin:0}
+.a4 .pa-tab th,.a4 .pa-tab td.num,.a4 .pa-val,.a4 .pa-kv b.mono,.a4 .pa-tot td{white-space:nowrap}
+.a4 .pa-box,.a4 .pa-tab{font-size:11.5px}.a4 .pa-num{justify-items:start}
+@page{size:A4;margin:12mm}
+@media print{
+  html,body{background:#fff!important}
+  body.imprimindo > *:not(.a4-fundo){display:none!important}
+  .a4-fundo{position:static;display:block;background:#fff;padding:0;overflow:visible}
+  .a4-barra{display:none}
+  .a4{width:auto;min-height:0;padding:0;box-shadow:none}
+}
 .fo-conf.repr{background:var(--bad-soft);border-top-color:var(--bad)}
 .fo-tag.ruim{color:var(--bad)}
 .ps-dec{display:inline-flex;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
@@ -4030,7 +4052,7 @@ function cliquePedidos(box, e){
     return toast(`Pedido ${n} gravado`);
   }
   if (t('[data-alterar]')) return toast('Abriria "Alterar pedido" com este pedido (cada um altera só o que tiver permissão)');
-  if (t('[data-imprimir]')) return toast('Geraria o PDF do pedido');
+  if (t('[data-imprimir]')) { const p = PEDIDOS.find(x => x.n === box._sel); return imprimirDoc(pedidoDocHTML(p), 'Pedido ' + p.n); }
   if (t('[data-enviar-cli]')) return toast('Enviaria o pedido por e-mail ao contato de compras do cliente');
 }
 
@@ -4639,7 +4661,7 @@ TELAS.portalSolicitacoes = (box) => {
     const r = e.target.closest('[data-ps]'); if (r) { box._sel = r.dataset.ps; return desenha(); }
     if (e.target.closest('[data-ps-volta]')) { box._sel = null; return desenha(); }
     if (e.target.closest('[data-ps-alt]')) { const p = box._sel; return abrirTelaPortal('portalOrcamento', (n) => { n._revDe = p; }); }
-    if (e.target.closest('[data-ps-ver]')) return toast('Abriria o PDF do orçamento com a cara da empresa (só preço, sem custo)');
+    if (e.target.closest('[data-ps-ver]')) { const so = SOLICITACOES.find(x => x.p === box._sel); return imprimirDoc(orcamentoDocHTML(so), 'Orçamento ' + so.orc); }
     if (e.target.closest('[data-ps-pdf]')) { const s = SOLICITACOES.find(x => x.p === box._sel), em = box.querySelector('[data-ps-email]').value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return toast('Informe um e-mail válido');
       s.pdfEnviado = em; desenha(); return toast('PDF enviado para ' + em); }
@@ -5272,6 +5294,48 @@ function pedidoDocHTML(p){
   </div>`;
 }
 
+/* ── Impressão em A4 branca: prévia + Imprimir (o navegador também deixa "Salvar como PDF") ── */
+function imprimirDoc(html, titulo){
+  document.querySelectorAll('.a4-fundo').forEach(x => x.remove());
+  const f = document.createElement('div'); f.className = 'a4-fundo';
+  f.innerHTML = `<div class="a4-barra"><b>${esc(titulo)}</b><span>Prévia da impressão · folha A4, fundo branco</span><button class="go" type="button" data-a4-imp>Imprimir</button><button class="btn2" type="button" data-a4-fechar>Fechar</button></div><div class="a4">${html}</div>`;
+  document.body.appendChild(f);
+  const fechar = () => { f.remove(); document.body.classList.remove('imprimindo'); };
+  f.addEventListener('click', (e) => {
+    if (e.target === f || e.target.closest('[data-a4-fechar]')) return fechar();
+    if (e.target.closest('[data-a4-imp]')) { const t = document.title; document.title = titulo; document.body.classList.add('imprimindo');
+      try { window.print(); } finally { document.title = t; document.body.classList.remove('imprimindo'); } }
+  });
+}
+/* Orçamento no mesmo formato do pedido (Modelo A): cliente, entrega, comprador, representante, condições,
+   itens com o preço unitário por quantidade, validade de 30 dias. Só preço, nunca custo. Sem nº de revisão. */
+function orcamentoDocHTML(s){
+  const d = DADOS_SOL[s.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, k = c ? (c.contatos[0] || {}) : {};
+  const revs = s.revs || [], dt = ((revs[revs.length - 1] || {}).data || s.data) + '/2026';
+  const val = (() => { const [dd, mm, aa] = dt.split('/').map(Number), x = new Date(aa, mm - 1, dd + 30); return x.toLocaleDateString('pt-BR'); })();
+  const end = c ? `${esc(c.end.log)}, ${esc(c.end.num)}${c.end.comp ? ' · ' + esc(c.end.comp) : ''}` : `${esc(d.end || '—')}${d.num ? ', ' + esc(d.num) : ''}`;
+  const end2 = c ? `${esc(c.end.bairro)} · ${esc(c.end.cidade)}/${c.end.uf} · ${c.end.cep}` : `${esc(d.bairro || '')}${d.bairro ? ' · ' : ''}${esc(d.cidade || '')}/${esc(d.uf || '')}${d.cep ? ' · ' + d.cep : ''}`;
+  const its = itensOrcDe(s), obs = s.obsLista || [];
+  const linhas = its.map((it, n) => { const di = (d.itens || []).find(x => x.n === it.n) || {}, med = di.c ? [di.c, di.l, di.a].filter(Boolean).join('×') : '—';
+    return it.faixas.map(([q, v], j) => `<tr${j === 0 && n ? ' class="pa-sep"' : ''}>${j === 0 ? `<td rowspan="${it.faixas.length}">${n + 1}</td><td rowspan="${it.faixas.length}" class="mono">${esc(it.cod && it.cod !== '—' ? it.cod : '—')}</td><td rowspan="${it.faixas.length}"><b>${esc(it.ref)}</b>${it.desc && it.desc !== it.ref ? `<br><span class="cl-txt">${esc(it.desc)}</span>` : ''}</td><td rowspan="${it.faixas.length}">${med}${di.qual ? `<br><span class="cl-txt">${esc(di.qual)}</span>` : ''}</td>` : ''}<td class="num">${q === it.qtd ? '<b>' + un(q) + '</b>' : un(q)}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join(''); }).join('');
+  return `<div class="pa-folha">
+    <div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
+      <div class="pa-tit">ORÇAMENTO</div>
+      <div class="pa-num"><div>Nº <b>${esc(s.orc)}</b></div><div>Emitido <b>${dt}</b></div><div><span class="pa-val">Validade até ${val} <small>(30 dias)</small></span></div></div></div>
+    <div class="pa-g3">
+      <div class="pa-box"><h4>Cliente</h4><div class="pa-kv"><span>Razão</span><b>${esc(c ? c.razao : d.nome || s.cli)}</b><span>CNPJ</span><b class="mono">${esc(c ? c.cnpj : d.cnpj || '—')}</b><span>Endereço</span><b>${end}</b><span></span><b>${end2}</b></div></div>
+      <div class="pa-box"><h4>Entrega</h4><div class="pa-kv"><span>Local</span><b>${esc(c ? ((c.entregas[0] || {}).nome || '—') : d.usarEnd ? 'mesmo endereço' : '—')}</b><span>Frete</span><b>${esc(d.frete || 'CIF')}</b><span>Paletizado</span><b>${d.paletizado ? 'Sim' : 'Não'}</b></div></div>
+      <div class="pa-box"><h4>Comprador · Representante · Condições</h4><div class="pa-kv"><span>Comprador</span><b>${esc(d.comprador || k.nome || '—')}</b><span>E-mail</span><b>${esc(s.email || d.email || k.email || '—')}</b><span>Representante</span><b>${esc(d.rep || s.rep || REP_LOGADO)}</b><span>Prazo pgto.</span><b>${esc(d.prazo || '—')}</b></div></div>
+    </div>
+    <table class="pa-tab"><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Quantidade</th><th class="num">Preço un.</th><th class="num">Total</th></tr></thead><tbody>${linhas}</tbody></table>
+    <div class="pa-rod">
+      <div><h4>Observações</h4>${obs.length ? `<div class="pa-obs">${obs.map(o => `<div><i>${esc(o.sigla)}</i>${esc(o.txt)}</div>`).join('')}</div>` : '<p class="cl-txt">Sem observações.</p>'}</div>
+      <div><p class="pa-nota">Preço unitário por quantidade, com ICMS incluso. IPI de ${n2(ipiPct(), 0)}% não incluso (destacado na nota fiscal). Em negrito, a quantidade solicitada. Sujeito à análise de crédito.</p></div>
+    </div>
+    <div class="pa-ass"><div>Representante · ${esc(d.rep || s.rep || REP_LOGADO)}</div><div>Central de orçamentos</div></div>
+  </div>`;
+}
+
 /* ── Vendas › Orçamentos › Orçamentos: busca por nº (mostra TODAS as revisões, qual está vigente) ── */
 TELAS.vendasOrcBusca = (box) => {
   box.classList.add('cl-box'); box.dataset.poLista = ''; box._q = box._q || '';
@@ -5281,7 +5345,7 @@ TELAS.vendasOrcBusca = (box) => {
     const l = SOLICITACOES.filter(s => s.orc).filter(s => { const d = DADOS_SOL[s.p] || {}; return !q || (qd && digitos(s.orc).includes(qd)) || norm((d.nome || s.cli) + ' ' + s.p).includes(q); });
     box.innerHTML = `<div class="cl-topo"><label class="srch pc-srch" style="margin-left:0;flex:1 1 360px">${LUPA}<input data-ob-busca placeholder="Nº do orçamento (ex.: 0912), cliente ou solicitação…" value="${esc(box._q)}" autocomplete="off"></label><span class="cl-txt"><b>${l.length}</b> orçamento(s) · as revisões são de uso interno</span></div>
       <div class="pd-linhas ob-lista">${l.map(s => { const d = DADOS_SOL[s.p] || {}, revs = (s.revs || []).slice().reverse();
-        return `<section class="cl-bloco"><h4><span class="mono">${esc(s.orc)}</span> · ${esc(d.nome || s.cli)} <small>rep. ${esc(d.rep || s.rep || REP_LOGADO)} · solicitação ${s.p}</small> ${status(s)}</h4>
+        return `<section class="cl-bloco"><h4><span class="mono">${esc(s.orc)}</span> · ${esc(d.nome || s.cli)} <small>rep. ${esc(d.rep || s.rep || REP_LOGADO)} · solicitação ${s.p}</small> ${status(s)}${itensOrcDe(s).length ? ` <button class="mini" type="button" data-ob-impr="${s.p}">Imprimir</button>` : ''}</h4>
           <table class="pd-tab"><thead><tr><th>Revisão</th><th>Data</th><th>Motivo</th><th>Situação</th></tr></thead><tbody>
           ${s.revPend ? `<tr><td><b>Rev. ${s.revPend.n}</b></td><td>—</td><td>${esc(s.revPend.motivo)}</td><td><span class="pill p-info">em análise na Central</span></td></tr>` : ''}
           ${revs.map((r, i) => `<tr class="${i === 0 && !s.revPend ? 'fo-esc' : ''}"><td><b>Rev. ${r.n}</b></td><td>${r.data}</td><td>${esc(r.motivo)}</td><td>${i === 0 && !s.revPend ? '<span class="pill p-ok">✓ ativa</span>' : i === 0 ? '<span class="pill p-ok">ativa até aprovar a nova</span>' : '<span class="cl-txt">substituída</span>'}</td></tr>`).join('')}</tbody></table></section>`; }).join('') || '<p class="cl-txt">Nenhum orçamento encontrado.</p>'}</div>`;
@@ -5289,6 +5353,7 @@ TELAS.vendasOrcBusca = (box) => {
   };
   box._redesenha = desenha;
   box.addEventListener('input', (e) => { if (e.target.matches('[data-ob-busca]')) { box._q = e.target.value; desenha(); } });
+  box.addEventListener('click', (e) => { const b = e.target.closest('[data-ob-impr]'); if (b) { const so = SOLICITACOES.find(x => x.p === b.dataset.obImpr); imprimirDoc(orcamentoDocHTML(so), 'Orçamento ' + so.orc); } });
   desenha();
 };
 

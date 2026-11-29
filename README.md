@@ -972,6 +972,18 @@ lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), co
 - **Buscar orçamento** (Vendas › Orçamentos): pelo nº (ex.: 0912) ou cliente → mostra **todas as
   revisões**, qual está **ativa** e qual foi substituída, e a situação (em aberto, aceito, virou pedido).
 
+### Impressão de orçamento e pedido: A4 com fundo branco (usuário, 29/11)
+- **Na tela**, o pedido continua nas cores do sistema (papelão). **Ao imprimir**, orçamento e pedido
+  saem em **folha A4 com fundo branco**, texto preto/cinza, sem as cores do sistema.
+- Botão **Imprimir** abre uma **prévia da folha A4** com "Imprimir" e "Fechar"; o navegador também
+  deixa salvar como PDF (é o mesmo PDF que vai ao comprador).
+- Onde imprimir: **Pedido** (Vendas › Pedidos › abrir pedido › Imprimir); **Orçamento** (Portal do
+  representante › Minhas solicitações › Ver PDF, e Vendas › Orçamentos › Buscar orçamento › Imprimir).
+- O **orçamento impresso** segue o formato do pedido (Modelo A): cliente, entrega, comprador,
+  representante, prazo, itens com **preço unitário por quantidade** (a pedida em negrito), validade de
+  30 dias, observações com sigla, nota "ICMS incluso, IPI 15% não incluso". Sem nº de revisão e sem custo.
+  Fotos 102 (pedido) e 103 (orçamento).
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
