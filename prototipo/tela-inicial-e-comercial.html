@@ -2288,7 +2288,9 @@ function catalogo(){
     (tps || []).forEach(tp => (tp.itens || []).forEach(it => { if (it.sep || !it.t) return;
       const rel = /relat/i.test(tp.nome) || /^relat/i.test(it.t);
       lista.push({ tipo: rel ? 'Relatório' : 'Tela', nome: it.t, modulo: m.nome + (a ? ' › ' + a.nome : '') + ' › ' + tp.nome, ic: it.ic || m.k,
-        chaves: [it.d, it.chaves, tp.nome, a && a.nome, m.nome].filter(Boolean).join(' '), ir: { ctx, tp: tp.nome, t: it.t }, pronta: !!it.tela }); }));
+        chaves: [it.d, it.chaves, tp.nome, a && a.nome, m.nome].filter(Boolean).join(' '), ir: { ctx, tp: tp.nome, t: it.t }, pronta: !!it.tela });
+      (it.subs || []).forEach((sb, si) => lista.push({ tipo: /relat/i.test(sb.t) ? 'Relatório' : 'Tela', nome: sb.t, modulo: m.nome + (a ? ' › ' + a.nome : '') + ' › ' + it.t, ic: it.ic || m.k,
+        chaves: [sb.d, sb.chaves, it.t, tp.nome, a && a.nome].filter(Boolean).join(' '), ir: { ctx, tp: tp.nome, t: it.t, sub: si }, pronta: true })); }));
   });
   const nomes = new Set(lista.map(c => norm(c.nome).trim()));
   CATALOGO.forEach(c => { if (!nomes.has(norm(c.nome).trim())) lista.push(c); });
@@ -2296,7 +2298,10 @@ function catalogo(){
   return (CAT_AUTO = lista);
 }
 function irPara(ir){
-  const abrir = () => { const tp = (TOPICOS[ir.ctx] || []).find(x => x.nome === ir.tp), it = tp && tp.itens.find(x => x.t === ir.t); if (tp && it) abrirJanela(tp, it); };
+  const abrir = () => { const tp = (TOPICOS[ir.ctx] || []).find(x => x.nome === ir.tp), it = tp && tp.itens.find(x => x.t === ir.t); if (!tp || !it) return;
+    abrirJanela(tp, it);
+    if (ir.sub != null && it.subs && it.subs[ir.sub]) { const j = JANELAS.find(x => x.chave === atual.ctx + '›' + tp.nome + '›' + it.t), b = j && j.el.querySelector('.jan-corpo');
+      if (b) { it.subs[ir.sub].prep(b); if (b._redesenha) b._redesenha(); } } };
   ans.innerHTML = ''; if (q) q.value = '';
   if (!atual || atual.ctx !== ir.ctx) { location.hash = ir.ctx; setTimeout(abrir, 80); } else abrir();
 }
@@ -2651,7 +2656,7 @@ const TOPICOS = {
     /* Reorganizado (usuário, 29/11): Custos = PARÂMETROS (motor de preço, hora máquina, hora homem, rateios).
        A calculadora de preço fica só em Vendas › Orçamentos; o Mark-up (margens A/B/C) entrou no motor. */
     { nome:'Política de preço', itens:[
-      { ic:'engrenagem', t:'Política de preço', d:'Onde se define o custo de tudo (papel, tinta, colas, hora máquina, hora homem) e as regras de preço (margens, frete e financeiro, tinta), com versões. O motor de preço usa daqui', tela:'custosMotor', chaves:'motor motores parametros do motor precificacao markup mark up margem margens custo papel tinta cola hora maquina hora homem mao de obra frete financeiro' },
+      { ic:'engrenagem', t:'Política de preço', d:'Onde se define o custo de tudo (papel, tinta, colas, hora máquina, hora homem) e as regras de preço (margens, frete e financeiro, tinta), com versões. O motor de preço usa daqui', tela:'custosMotor', chaves:'motor motores parametros do motor precificacao markup mark up margem margens custo papel tinta cola hora maquina hora homem mao de obra frete financeiro' , get subs(){ return PM_SECOES.flatMap(([g, l]) => l.map(([k, t]) => ({ t, d: (g.startsWith('Vem') ? 'Só consulta na Política de preço · ' : 'Política de preço · ') + g, chaves: k === 'hora' ? 'custo hora maquina' : k === 'mo' ? 'custo hora homem mao de obra salario' : k === 'margens' ? 'markup mark up margem' : '', prep: (b) => { b._sec = k; } }))); } },
       { ic:'percent', t:'Rateio de gastos fixos', d:'Regras de rateio (CIF), gastos não automatizados e mapa de custos; apura a hora máquina e a hora homem', chaves:'rateio gastos fixos cif despesas indiretas apuracao custo hora' },
       { ic:'predio', t:'Centros de custo', d:'Centros de custo, setores, aplicações e responsáveis' },
       { ic:'pessoa', t:'Mão de obra e cargos', d:'Tipos de mão de obra e cargos ligados a ela' },
@@ -3126,7 +3131,9 @@ const TOPICOS = {
        Motivos de alteração de data de entrega — esses viram campos dentro do cadastro de
        prospect e cliente. */
     { nome:'Cadastros', itens:[
-      { ic:'pessoa', t:'Prospects e clientes', d:'Cadastrar e consultar prospects e clientes', tela:'clientes' },
+      { ic:'pessoa', t:'Prospects e clientes', d:'Cadastrar e consultar prospects e clientes: filtros por representante, situação, última compra e crédito; imprimir lista e ficha cadastral', tela:'clientes', chaves:'cliente clientes prospect cadastro filtro representante carteira ativos inativos imprimir lista ficha cadastral exportar',
+        subs: [ ['Clientes sem comprar há mais de 90 dias', { tipo:'cliente', ult:'s90', ord:'semcompra' }, 'esfriando parado sem compra inativo recuperar'], ['Clientes com título em atraso', { cred:'atraso' }, 'atraso inadimplente devendo vencido'], ['Clientes bloqueados pelo Crédito', { cred:'bloq' }, 'bloqueado credito'], ['Prospects ativos', { tipo:'prospect' }, 'prospeccao novos potenciais'], ['Clientes inativos', { sit:'inativos' }, 'inativo parado'], ['Cadastros sem representante', { rep:'-' }, 'sem dono carteira'] ]
+          .map(([t, f, ch]) => ({ t, d: 'Prospects e clientes · lista já filtrada', chaves: ch + ' cliente clientes lista', prep: (b) => { b._f = { ...CL_F0(), ...f }; b._busca = ''; b._mostrar = true; b._sel = null; } })) },
       { ic:'mapa', t:'Áreas de vendas', d:'Regiões atendidas pela equipe' },
       { ic:'maleta', t:'Representantes', d:'Cadastro dos representantes' },
       { ic:'estrela', t:'Supervisores de vendas', d:'Quem supervisiona cada equipe' },
@@ -3174,7 +3181,7 @@ const TOPICOS = {
     /* Follow-up: funcionalidade própria (será criada do zero), junto com as atividades
        dos representantes, que têm a ver com acompanhamento. */
     { nome:'Follow-up', itens:[
-      { ic:'agenda', t:'Follow-up', d:'Orçamentos enviados esperando resposta do cliente: fila por prioridade, registrar contato, próximo contato e desfecho por item', tela:'vendasFollow', chaves:'follow up followup cobrar cobranca retorno resposta cliente orcamento enviado prospeccao contato prazo final 24h 48h 72h' },
+      { ic:'agenda', t:'Follow-up', d:'Orçamentos enviados esperando resposta do cliente: fila por prioridade, registrar contato, próximo contato e desfecho por item', tela:'vendasFollow', chaves:'follow up followup cobrar cobranca retorno resposta cliente orcamento enviado prospeccao contato prazo final 24h 48h 72h' , subs: [ ['recem','Orçamentos recém enviados','menos de 1 dia útil','novos enviados hoje'], ['24','Orçamentos 24h úteis em aberto','primeira cobrança','24 horas'], ['48','Orçamentos 48h úteis em aberto','segunda cobrança','48 horas'], ['72','Orçamentos 72h úteis em aberto','terceira cobrança','72 horas'], ['prazo','Orçamentos no prazo final','até o 7º dia útil','prazo final urgente'], ['venc','Orçamentos vencidos','passou do prazo: aprove ou reprove','vencido atrasado sem resposta'], ['agend','Orçamentos agendados','retorno combinado com o cliente','retorno agendado proximo contato'], ['concluidos','Orçamentos concluídos','ganhos, parciais e perdidos','ganho perdido fechado'], ['relatorios','Relatórios do follow-up','por situação, por representante e total','relatorio conversao taxa motivos de perda'] ].map(([k, t, d, ch]) => ({ t, d: 'Follow-up · ' + d, chaves: ch + ' orcamento follow up', prep: (b) => { Object.assign(b._fu || (b._fu = {}), { view:k, orc:null, reg:null, dec:null }); } })) },
       { ic:'maleta', t:'Atividades dos representantes', d:'Visitas, contatos e tarefas de cada representante' },
     ]},
     /* Comissões: 7 itens do sistema atual viraram 4. Fica em Vendas (pessoal interno),
@@ -3914,6 +3921,7 @@ TELAS.clientes = (box) => {
   box.addEventListener('click', (e) => cliqueClientes(box, e));
   box.addEventListener('input', (e) => { if (e.target.matches('.cl-busca input')) { box._busca = e.target.value; listaClientes(box, true); } });
   box.addEventListener('change', (e) => { const k = e.target.dataset.cfs; if (!k) return; box._f[k] = e.target.value; if (k === 'uf') box._f.cidade = ''; listaClientes(box); });
+  box._redesenha = () => box._sel ? fichaCliente(box) : listaClientes(box);
   listaClientes(box);
 };
 /* Prospects e clientes · lista com QUADRO DE FILTROS (pedido do usuário, 29/11): representante (todos,
@@ -5418,6 +5426,7 @@ TELAS.custosMotor = (box) => {
       document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
       toast(`Versão v${PM_VERSOES[0].v} salva · a Fila de orçamentos já calcula com ela`); return desenha(); }
   });
+  box._redesenha = desenha;
   desenha();
 };
 

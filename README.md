@@ -1113,6 +1113,14 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - Procura pelo nome, pela descrição, pelo tópico/área/módulo e por **sinônimos** (campo "chaves" do item;
   ex.: calculadora = calcular, simular, cotação, quanto custa, markup). Foto 107.
 - **Regra**: ao criar uma funcionalidade nova, dar boa descrição e sinônimos para a busca achar.
+- **Também acha o que fica DENTRO das telas (29/11)** — "subtelas" (campo `subs` do item do menu), com o
+  **Abrir** levando direto para lá: os quadradinhos do Follow-up (orçamentos recém enviados, 24h, 48h, 72h,
+  prazo final, vencidos, agendados, concluídos, relatórios do follow-up), as partes da Política de preço
+  (papéis, tintas, hora máquina, hora homem, margens, frete e financeiro, regras de tinta e as consultas) e
+  **listas prontas de clientes** (sem comprar há 90+ dias, com atraso, bloqueados, prospects ativos, inativos,
+  sem representante — já abrem filtradas). Hoje são 351 itens. Foto 129.
+- **Regra (pedido do usuário, 29/11): sempre que fizermos algo, atualizar a busca** — item novo no menu com
+  descrição e sinônimos; tela com partes internas ganha `subs` para cada parte.
 
 
 ### Número do orçamento curto (usuário, 29/11)
