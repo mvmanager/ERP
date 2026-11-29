@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–100) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–101) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -15,11 +15,12 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    (link antigo: https://claude.ai/artifact/KrHFXtBn5s9YtySNMPGRM1 — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
-**Onde paramos (28/11/2026):** o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
+**Onde paramos (29/11/2026):** o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
 no protótipo (Vendas › Pedidos; fotos 96): sem linha de ICMS (preço já com ICMS), Total + Total com IPI,
 sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observação única do orçamento com
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
-e **corte e vinco com preço automático** pela área aberta + 30 mm (fotos 97–98); IPI 15%.
+e **corte e vinco com preço automático** pela área aberta + 30 mm (fotos 97–98); IPI 15%; regras de chapa e
+corte e vinco nas máquinas com faca (fotos 99–100); botão **"Chapa impressa?"** para o caso atípico (foto 101).
 
 **Perguntas esperando resposta do usuário:**
 1. O usuário precisa **ver e aprovar o pedido no Modelo A** já montado (e a busca de orçamentos).
