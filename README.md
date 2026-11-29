@@ -1055,6 +1055,16 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Observação** (antes "Registrar contato"): situação (em análise, cliente vai retornar, pediu revisão de
   preço, não atendeu, em negociação), falou com, observação e próximo contato. **Não fecha o orçamento**;
   com próximo contato marcado ele sai da cobrança até a data. Fotos 118–120.
+- **Layout em camadas (usuário, 29/11: "mais limpo, coisas ocultas, clica para expandir"):**
+  1. Ao abrir, só as **faixas fechadas** — Vencidos · Prazo final · 72h · 48h · 24h úteis · Recém enviados ·
+     Agendados — cada uma com **quantos orçamentos, valor pendente e dias do mais antigo**, e a cor da faixa.
+  2. Clica na faixa → aparecem os **orçamentos** numa linha limpa (cliente e representante, nº e itens,
+     valor pendente e dias úteis, última observação, retorno marcado).
+  3. Clica no orçamento → abre **itens com a situação**, **observações** e as ações (**Aprovar / reprovar
+     itens**, **+ Observação**, abrir orçamento, WhatsApp, e-mail).
+  - "Por representante": as faixas viram os representantes (com aviso de quantos no prazo final/vencidos).
+  - Linha do topo: quantos para cobrar hoje e o valor; **Fechar tudo**. A busca abre as faixas sozinha.
+  Fotos 121–123 (substituem o layout em tabela das fotos 115–117).
 
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,

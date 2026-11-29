@@ -1288,6 +1288,27 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 8px;align-items:end;border:1px solid var(--kraft);border-radius:9px;background:var(--surface);padding:8px 10px;margin-top:8px}
 .fu-reg .cl-f select,.fu-reg .cl-f input{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;min-width:0;width:100%;box-sizing:border-box}
 .fu-reg .fu-obs{grid-column:1/-1}
+.fu-corpo{display:grid;gap:8px}
+.fu-hoje{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}.fu-hoje .mini{margin-left:auto}
+.fu-s{border:1px solid var(--line-2);border-radius:12px;background:var(--surface);overflow:hidden}
+.fu-s-cab,.fu-o-cab{font:inherit;color:var(--ink);width:100%;border:0;background:none;cursor:pointer;text-align:left;display:grid;align-items:center;gap:12px}
+.fu-s-cab{grid-template-columns:16px minmax(0,1fr) 110px 140px 150px;padding:10px 14px;border-left:6px solid var(--line-2)}
+.fu-s-cab:hover,.fu-o-cab:hover{background:var(--surface-2)}
+.fu-chev{display:inline-block;font-size:18px;line-height:1;color:var(--muted);transition:transform .15s}
+[aria-expanded="true"]>.fu-chev{transform:rotate(90deg)}
+.fu-s-t b{font-size:15px}.fu-s-t small{display:block;font-size:12px;color:var(--muted)}
+.fu-s-n,.fu-s-v,.fu-s-d{font-family:var(--f-mono);font-size:15px;font-weight:600;text-align:right}.fu-s-n small,.fu-s-v small,.fu-s-d small{display:block;font-family:var(--f-body);font-size:11px;font-weight:400;color:var(--muted)}
+.fu-s-corpo{border-top:1px solid var(--line);padding:6px 8px 8px;display:grid;gap:6px;background:var(--surface-2)}
+.fu-o{border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.fu-o.on{border-color:var(--kraft);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.fu-o-cab{grid-template-columns:14px minmax(0,1.6fr) minmax(0,.8fr) 120px minmax(0,1.4fr) 70px;padding:7px 12px;border-left:4px solid transparent;border-radius:9px}
+.fu-o-cab small{display:block;font-size:11.5px;color:var(--muted);font-family:var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fu-o-cli,.fu-o-u{min-width:0}.fu-o-cli b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%;vertical-align:bottom}
+.fu-o-v{text-align:right;font-family:var(--f-mono)}.fu-o-p{text-align:right}.fu-o-p b{font-family:var(--f-mono)}
+.fu-s-cab.fx-venc,.fu-o-cab.fx-venc{border-left-color:#5a1410}.fu-s-cab.fx-prazo,.fu-o-cab.fx-prazo{border-left-color:#b3261e}.fu-s-cab.fx-72,.fu-o-cab.fx-72{border-left-color:#c75c2a}.fu-s-cab.fx-48,.fu-o-cab.fx-48{border-left-color:#d9822b}.fu-s-cab.fx-24,.fu-o-cab.fx-24{border-left-color:#c9a227}.fu-s-cab.fx-recem,.fu-o-cab.fx-recem{border-left-color:#6b8f71}.fu-s-cab.fx-agend,.fu-o-cab.fx-agend{border-left-color:#5b7aa6}.fu-s-cab.fx-rep{border-left-color:var(--kraft)}
+.fu-od{border-top:1px dashed var(--line);padding:8px 12px 10px;display:grid;gap:8px}
+.fu-od-acoes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+@media (max-width:900px){.fu-s-cab{grid-template-columns:16px minmax(0,1fr) 70px 100px}.fu-s-d{display:none}.fu-o-cab{grid-template-columns:14px minmax(0,1fr) 100px}.fu-o-n,.fu-o-u,.fu-o-p{display:none}}
 .fu-acoes{white-space:nowrap}.fu-acoes button{margin-left:4px}.fu-det select{font:inherit;font-size:12px;padding:1px 4px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink)}
 .fu-it-ac{display:inline-flex;gap:4px}.fu-it-ac button{font:inherit;font-size:11.5px;border:1px solid var(--line-2);background:var(--surface);border-radius:6px;padding:1px 7px;cursor:pointer}
 .fu-it-ac button[aria-pressed="true"].ap{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.fu-it-ac button[aria-pressed="true"].rp{background:#b3261e;color:#fff;border-color:#b3261e}
@@ -5643,72 +5664,74 @@ function fuConcluidos(){
   return daqui.concat(FU_CONCL);
 }
 TELAS.vendasFollow = (box) => {
+  /* Layout em camadas (pedido do usuário, 29/11): 1) faixas fechadas (tempo em aberto ou representante) com
+     quantidade e valor → 2) clica e aparecem os orçamentos, numa linha limpa → 3) clica no orçamento e abre
+     itens, observações e as ações. Nada fica aberto sem a pessoa pedir. */
   box.classList.add('cl-box'); box.dataset.poLista = '';
-  const st = box._fu || (box._fu = { fx:'hoje', rep:'', q:'', grp:false, ver:'abertos', abre:null, reg:null, dec:null });
+  const st = box._fu || (box._fu = { rep:'', q:'', grp:'tempo', ver:'abertos', secs:{}, abre:null, reg:null, dec:null });
   const lista = () => FU.filter(o => fuPend(o).length && (!st.rep || o.rep === st.rep) && (!st.q || norm(o.cli + ' ' + o.orc).includes(norm(st.q))));
+  const SEC = [ ['venc','Vencidos','passou do prazo final: aprove ou reprove'], ['prazo','Prazo final','até o ' + FU_REGRAS.prazo + 'º dia útil'], ['72','72h úteis em aberto',''], ['48','48h úteis em aberto',''], ['24','24h úteis em aberto',''], ['recem','Recém enviados','menos de 1 dia útil'], ['agend','Agendados','retorno combinado com o cliente'] ];
+  const ROT = { recem:'recém enviado', '24':'24h úteis', '48':'48h úteis', '72':'72h úteis', prazo:'prazo final', venc:'vencido', agend:'agendado' };
   const desenha = () => {
     const base = lista(), reps = [...new Set(FU.map(o => o.rep).concat(FU_CONCL.map(o => o.rep)))].sort();
-    const daFaixa = (k) => base.filter(o => k === 'hoje' ? fuHoje(o) : fuFaixa(o) === k);
     const conc = fuConcluidos().filter(o => !st.rep || o.rep === st.rep);
     const ganho = conc.filter(o => o.res !== 'perdido').reduce((a, o) => a + o.valor, 0), kgG = conc.filter(o => o.res !== 'perdido').reduce((a, o) => a + o.kg, 0), perd = conc.filter(o => o.res === 'perdido').reduce((a, o) => a + o.valor, 0);
     const taxa = conc.length ? Math.round(conc.filter(o => o.res !== 'perdido').length / conc.length * 100) : 0;
-    const faixas = FU_FX.map(([k, t]) => { const l = daFaixa(k); return `<button type="button" class="fu-fx fx-${k}" data-fu-fx="${k}" aria-pressed="${st.ver === 'abertos' && st.fx === k}"><span>${t}</span><b>${l.length}</b><small>${brl(l.reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')}</small></button>`; }).join('');
-    let corpo = '';
-    if (st.ver === 'concluidos') {
-      corpo = `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th>Representante</th><th>Concluído</th><th>Desfecho</th><th class="num">Valor</th><th class="num">Peso</th><th>Motivo da perda</th></tr></thead><tbody>${conc.map(o => `<tr><td><b>${esc(o.cli)}</b></td><td class="mono">${orcN(o.orc)}</td><td>${esc(o.rep)}</td><td>${o.fim}</td><td><span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'ganho' : o.res === 'parcial' ? 'ganho parcial' : 'perdido'}</span></td><td class="num">${brl(o.valor)}</td><td class="num">${kg(o.kg)}</td><td>${esc(o.motivo || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada concluído.</td></tr>'}</tbody></table>`;
-    } else {
-      const l = daFaixa(st.fx).sort((a, b) => FU_ORDEM[fuFaixa(a)] - FU_ORDEM[fuFaixa(b)] || fuValor(b) - fuValor(a));
-      const ROT = { recem:'recém enviado', '24':'24h úteis', '48':'48h úteis', '72':'72h úteis', prazo:'prazo final', venc:'vencido · decidir', agend:'agendado' };
-      const linha = (o) => { const f = fuFaixa(o), u = o.contatos[o.contatos.length - 1], i = FU.indexOf(o), aberto = st.abre === i, pend = fuPend(o), feitos = o.itens.length - pend.length;
-        let h = `<tr class="fu-l fx-${f}" data-fu-abre="${i}"><td><b>${esc(o.cli)}</b>${o.prospect ? ' <span class="pill p-info">prospect</span>' : ''}<small>${esc(o.rep)}</small></td>
-          <td class="mono">${orcN(o.orc)}<small>${pend.length} de ${o.itens.length} ${o.itens.length === 1 ? 'item pendente' : 'itens pendentes'}${feitos ? ` · ${feitos} já tratado${feitos > 1 ? 's' : ''}` : ''}</small></td>
-          <td class="num"><b>${brl(fuValor(o))}</b><small>${kg(pesoFu(o))}${feitos ? ' · pendente' : ''}</small></td>
-          <td>${o.env}<small>${o.du} ${o.du === 1 ? 'dia útil' : 'dias úteis'}</small></td>
-          <td>${u ? `${u[0]} · ${esc(u[3])}<small>${u[4] ? esc(u[4]) : esc(u[1]) + ' com ' + esc(u[2])}</small>` : '<span class="so-erro">sem observação</span>'}</td>
-          <td>${o.prox ? `<b>${o.prox}</b>${ddmm(o.prox) <= ddmm(FU_HOJE) ? '<small class="so-erro">vencido</small>' : ''}` : '<span class="cl-txt">—</span>'}</td>
-          <td><span class="pill ${f === 'venc' || f === 'prazo' ? 'p-bad' : f === 'agend' ? 'p-info' : f === 'recem' ? 'p-ok' : 'p-warn'}">${ROT[f]}</span></td>
-          <td class="fu-acoes"><button class="go" type="button" data-fu-dec="${i}">Aprovar / reprovar</button><button class="btn2" type="button" data-fu-reg="${i}">Observação</button></td></tr>`;
-        if (aberto) { const r = st.reg && st.reg.i === i ? st.reg : null, dc = st.dec && st.dec.i === i ? st.dec : null;
-          const sit = (k) => { const x = o.st[k]; if (!x) return dc ? `<span class="fu-it-ac"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo…</option>${MOTIVOS_RECUSA.map(m => `<option${dc.mot[k] === m ? ' selected' : ''}>${m}</option>`).join('')}</select>` : ''}` : '<span class="pill p-warn">pendente</span>';
-            return x.res === 'ap' ? `<span class="pill p-ok">aprovado</span> <small class="cl-txt">por ${esc(x.por)} · ${x.data} → Vendas › Orçamentos aprovados</small>` : `<span class="pill p-bad">reprovado</span> <small class="cl-txt">${esc(x.motivo || '')} · por ${esc(x.por)} · ${x.data}</small>`; };
-          h += `<tr class="fu-det"><td colspan="8"><div class="fu-det-g"><div><b>Itens</b> <small class="cl-txt">aprovado ou reprovado sai do Follow-up; o que não teve resposta continua aqui</small>
-            <table class="pd-tab"><thead><tr><th>Item</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total</th><th>Situação</th></tr></thead><tbody>${o.itens.map((it, k) => `<tr><td>${esc(it[0])}</td><td class="num">${un(it[1])}</td><td class="num">${brl(it[2])}</td><td class="num">${brl(it[1] * it[2])}</td><td>${sit(k)}</td></tr>`).join('')}</tbody></table>
-            ${dc ? `<div class="fu-reg"><label class="btn2 ps-file${Object.values(dc.it).includes('ap') && !dc.anexo ? ' fo-falta-b' : ''}">📎 ${dc.anexo ? esc(dc.anexo) : 'Confirmação do cliente' + (Object.values(dc.it).includes('ap') ? ' *' : '')}<input type="file" data-fu-anexo hidden></label>
-              <label class="cl-f"><span>Nº da OC (se tiver)</span><input data-fu-oc value="${esc(dc.oc || '')}"></label>
-              <span class="cl-txt" style="grid-column:1/-1">Aprovado vai para <b>Vendas › Pedidos › Orçamentos aprovados</b> (com a confirmação do cliente anexada, igual ao aceite do representante). Reprovado pede o motivo. Item sem marcar continua pendente.</span>
-              <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-dec-cancel>Cancelar</button><button class="go" type="button" data-fu-dec-ok="${i}">Confirmar</button></span></div>` : ''}</div>
-            <div><b>Observações e contatos</b>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[1])} com ${esc(c[2])} · <b>${esc(c[3])}</b>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt">Nenhuma observação ainda.</p>'}
-              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="mini" type="button" data-fu-orc="${o.orc}">Abrir orçamento</button><button class="mini" type="button" data-fu-wpp>WhatsApp</button><button class="mini" type="button" data-fu-mail>E-mail</button></div></div></div>
-            ${r ? `<div class="fu-reg"><label class="cl-f"><span>Como</span><select data-fr="como">${['Ligação','WhatsApp','E-mail','Visita','Anotação'].map(x => `<option${r.como === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
-              <label class="cl-f"><span>Falou com</span><input data-fr="quem" value="${esc(r.quem)}" placeholder="Nome do comprador"></label>
-              <label class="cl-f"><span>Situação *</span><select data-fr="res"><option value="">Escolha…</option>${FU_RESULTADOS.map(x => `<option${r.res === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+    const detalhe = (o, i) => { const r = st.reg && st.reg.i === i ? st.reg : null, dc = st.dec && st.dec.i === i ? st.dec : null;
+      const sit = (k) => { const x = o.st[k]; if (!x) return dc ? `<span class="fu-it-ac"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo…</option>${MOTIVOS_RECUSA.map(m => `<option${dc.mot[k] === m ? ' selected' : ''}>${m}</option>`).join('')}</select>` : ''}` : '<span class="pill p-warn">pendente</span>';
+        return x.res === 'ap' ? `<span class="pill p-ok">aprovado</span> <small class="cl-txt">${esc(x.por)} · ${x.data}</small>` : `<span class="pill p-bad">reprovado</span> <small class="cl-txt">${esc(x.motivo || '')} · ${esc(x.por)} · ${x.data}</small>`; };
+      return `<div class="fu-od">
+        <div class="fu-od-acoes">${!dc ? `<button class="go" type="button" data-fu-dec="${i}">Aprovar / reprovar itens</button>` : ''}${!r ? `<button class="btn2" type="button" data-fu-reg="${i}">＋ Observação</button>` : ''}<span class="sa-sp" style="flex:1"></span><button class="mini" type="button" data-fu-orc="${o.orc}">Abrir orçamento</button><button class="mini" type="button" data-fu-wpp>WhatsApp</button><button class="mini" type="button" data-fu-mail>E-mail</button></div>
+        <div class="fu-det-g"><div><table class="pd-tab"><thead><tr><th>Item</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total</th><th>Situação</th></tr></thead><tbody>${o.itens.map((it, k) => `<tr><td>${esc(it[0])}</td><td class="num">${un(it[1])}</td><td class="num">${brl(it[2])}</td><td class="num">${brl(it[1] * it[2])}</td><td>${sit(k)}</td></tr>`).join('')}</tbody></table>
+          ${dc ? `<div class="fu-reg"><label class="btn2 ps-file${Object.values(dc.it).includes('ap') && !dc.anexo ? ' fo-falta-b' : ''}">📎 ${dc.anexo ? esc(dc.anexo) : 'Confirmação do cliente' + (Object.values(dc.it).includes('ap') ? ' *' : '')}<input type="file" data-fu-anexo hidden></label>
+            <label class="cl-f"><span>Nº da OC (se tiver)</span><input data-fu-oc value="${esc(dc.oc || '')}"></label>
+            <span class="cl-txt" style="grid-column:1/-1">Aprovado vai para Vendas › Pedidos › Orçamentos aprovados. Reprovado pede o motivo. Item sem marcar continua pendente.</span>
+            <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-dec-cancel>Cancelar</button><button class="go" type="button" data-fu-dec-ok="${i}">Confirmar</button></span></div>` : ''}</div>
+          <div>${r ? `<div class="fu-reg" style="margin-top:0"><label class="cl-f"><span>Situação *</span><select data-fr="res"><option value="">Escolha…</option>${FU_RESULTADOS.map(x => `<option${r.res === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+              <label class="cl-f"><span>Como</span><select data-fr="como">${['Ligação','WhatsApp','E-mail','Visita','Anotação'].map(x => `<option${r.como === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+              <label class="cl-f"><span>Falou com</span><input data-fr="quem" value="${esc(r.quem)}" placeholder="Comprador"></label>
               <label class="cl-f"><span>Próximo contato</span><input data-fr="prox" value="${esc(r.prox)}" placeholder="dd/mm"></label>
               <label class="cl-f fu-obs"><span>Observação</span><input data-fr="obs" value="${esc(r.obs)}" placeholder="Ex.: em análise, cliente vai retornar na quinta"></label>
-              <span class="cl-txt" style="grid-column:1/-1">A observação não fecha o orçamento: ele continua pendente. Com próximo contato marcado, sai da cobrança até a data (Agendados).</span>
-              <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-cancel>Cancelar</button><button class="go" type="button" data-fu-salvar="${i}">Salvar</button></span></div>` : ''}</td></tr>`; }
-        return h; };
-      let linhas = '';
-      if (st.grp) { const g = {}; l.forEach(o => (g[o.rep] = g[o.rep] || []).push(o));
-        linhas = Object.keys(g).sort().map(r => `<tr class="fu-grp"><td colspan="8">${esc(r)} · ${g[r].length} ${g[r].length === 1 ? 'orçamento' : 'orçamentos'} · ${brl(g[r].reduce((a, o) => a + fuValor(o), 0))}${g[r].some(o => ['venc','prazo'].includes(fuFaixa(o))) ? ' · <span class="so-erro">' + g[r].filter(o => ['venc','prazo'].includes(fuFaixa(o))).length + ' no prazo final/vencidos</span>' : ''}</td></tr>` + g[r].map(linha).join('')).join(''); }
-      else linhas = l.map(linha).join('');
-      corpo = l.length ? `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th class="num">Pendente · peso</th><th>Enviado</th><th>Última observação</th><th>Próximo</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table>`
-        : '<div class="vazio"><b>Nada aqui</b><span>Nenhum orçamento pendente nesta faixa com os filtros escolhidos.</span></div>';
+              <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-cancel>Cancelar</button><button class="go" type="button" data-fu-salvar="${i}">Salvar</button></span></div>` : ''}
+            ${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[3])} <small>· ${esc(c[1])} com ${esc(c[2])}</small>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : (r ? '' : '<p class="cl-txt" style="margin:0">Nenhuma observação ainda.</p>')}</div></div></div>`; };
+    const linhaOrc = (o) => { const i = FU.indexOf(o), f = fuFaixa(o), u = o.contatos[o.contatos.length - 1], pend = fuPend(o), aberto = st.abre === i;
+      return `<div class="fu-o${aberto ? ' on' : ''}"><button type="button" class="fu-o-cab fx-${f}" data-fu-abre="${i}" aria-expanded="${aberto}">
+          <span class="fu-chev">›</span>
+          <span class="fu-o-cli"><b>${esc(o.cli)}</b>${o.prospect ? ' <span class="pill p-info">prospect</span>' : ''}<small>${st.grp === 'rep' ? ROT[f] : esc(o.rep)}</small></span>
+          <span class="fu-o-n mono">${orcN(o.orc)}<small>${pend.length < o.itens.length ? `${pend.length} de ${o.itens.length} pendentes` : `${o.itens.length} ${o.itens.length === 1 ? 'item' : 'itens'}`}</small></span>
+          <span class="fu-o-v"><b>${brl(fuValor(o)).replace(',00', '')}</b><small>${o.du} ${o.du === 1 ? 'dia útil' : 'dias úteis'}</small></span>
+          <span class="fu-o-u">${u ? `${esc(u[3])}<small>${u[0]}${u[4] ? ' · ' + esc(u[4]) : ''}</small>` : '<small class="so-erro">sem observação</small>'}</span>
+          <span class="fu-o-p">${o.prox ? `<small>retorno</small><b>${o.prox}</b>` : ''}</span>
+        </button>${aberto ? detalhe(o, i) : ''}</div>`; };
+    const secao = (k, titulo, sub, l, cor) => { const aberta = !!st.secs[k], v = l.reduce((a, o) => a + fuValor(o), 0), velho = Math.max(0, ...l.map(o => o.du));
+      return `<section class="fu-s${aberta ? ' on' : ''}"><button type="button" class="fu-s-cab fx-${cor}" data-fu-sec="${k}" aria-expanded="${aberta}"><span class="fu-chev">›</span><span class="fu-s-t"><b>${titulo}</b>${sub ? `<small>${sub}</small>` : ''}</span>
+        <span class="fu-s-n">${l.length}<small>${l.length === 1 ? 'orçamento' : 'orçamentos'}</small></span><span class="fu-s-v">${brl(v).replace(',00', '')}<small>pendente</small></span><span class="fu-s-d">${l.length ? velho + '<small>dias úteis (mais antigo)</small>' : ''}</span></button>
+        ${aberta ? `<div class="fu-s-corpo">${l.length ? l.map(linhaOrc).join('') : '<p class="cl-txt" style="margin:6px 4px">Nenhum orçamento aqui.</p>'}</div>` : ''}</section>`; };
+    let corpo;
+    if (st.ver === 'concluidos') {
+      corpo = `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th>Representante</th><th>Concluído</th><th>Desfecho</th><th class="num">Valor</th><th class="num">Peso</th><th>Motivo da perda</th></tr></thead><tbody>${conc.map(o => `<tr><td><b>${esc(o.cli)}</b></td><td class="mono">${orcN(o.orc)}</td><td>${esc(o.rep)}</td><td>${o.fim}</td><td><span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'ganho' : o.res === 'parcial' ? 'ganho parcial' : 'perdido'}</span></td><td class="num">${brl(o.valor)}</td><td class="num">${kg(o.kg)}</td><td>${esc(o.motivo || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada concluído.</td></tr>'}</tbody></table>`;
+    } else if (st.grp === 'rep') {
+      const g = {}; base.forEach(o => (g[o.rep] = g[o.rep] || []).push(o));
+      corpo = Object.keys(g).sort().map(r => { const l = g[r].sort((a, b) => FU_ORDEM[fuFaixa(a)] - FU_ORDEM[fuFaixa(b)] || fuValor(b) - fuValor(a)), urg = l.filter(o => ['venc','prazo'].includes(fuFaixa(o))).length;
+        return secao('r:' + r, esc(r), urg ? `<span class="so-erro">${urg} no prazo final ou vencido${urg > 1 ? 's' : ''}</span>` : '', l, urg ? 'prazo' : 'rep'); }).join('') || '<div class="vazio"><b>Nenhum orçamento pendente</b></div>';
+    } else {
+      corpo = SEC.map(([k, t, sub]) => secao(k, t, sub, base.filter(o => fuFaixa(o) === k).sort((a, b) => fuValor(b) - fuValor(a)), k)).join('');
     }
+    const hoje = base.filter(fuHoje);
     box.innerHTML = `<div class="cl-topo cl-filtros">
         <label class="srch cl-busca">${LUPA}<input data-fu-q placeholder="Cliente ou nº do orçamento…" value="${esc(st.q)}"></label>
         <label class="cl-f"><span>Representante</span><select data-fu-rep><option value="">Todos</option>${reps.map(r => `<option${st.rep === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>
-        <label class="cl-f"><span>Ver</span><span class="calc-seg"><button type="button" data-fu-ver="abertos" aria-pressed="${st.ver === 'abertos'}">Pendentes <small>${base.length}</small></button><button type="button" data-fu-ver="concluidos" aria-pressed="${st.ver === 'concluidos'}">Concluídos <small>${conc.length}</small></button></span></label>
-        ${st.ver === 'abertos' ? `<label class="cl-f"><span>Mostrar</span><span class="calc-seg"><button type="button" data-fu-grp="0" aria-pressed="${!st.grp}">Por prioridade</button><button type="button" data-fu-grp="1" aria-pressed="${st.grp}">Por representante</button></span></label>` : ''}
-        <div class="fu-res"><div>Convertido no mês<b>${brl(ganho).replace(',00', '')}</b></div><div>Peso convertido<b>${kg(kgG)}</b></div><div>Reprovado<b>${brl(perd).replace(',00', '')}</b></div><div>Conversão<b>${taxa}%</b></div></div>
+        <span class="calc-seg"><button type="button" data-fu-ver="abertos" aria-pressed="${st.ver === 'abertos'}">Pendentes <small>${base.length}</small></button><button type="button" data-fu-ver="concluidos" aria-pressed="${st.ver === 'concluidos'}">Concluídos <small>${conc.length}</small></button></span>
+        ${st.ver === 'abertos' ? `<span class="calc-seg"><button type="button" data-fu-grp="tempo" aria-pressed="${st.grp === 'tempo'}">Por tempo em aberto</button><button type="button" data-fu-grp="rep" aria-pressed="${st.grp === 'rep'}">Por representante</button></span>` : ''}
+        <div class="fu-res"><div>Convertido no mês<b>${brl(ganho).replace(',00', '')}</b></div><div>Peso<b>${kg(kgG)}</b></div><div>Reprovado<b>${brl(perd).replace(',00', '')}</b></div><div>Conversão<b>${taxa}%</b></div></div>
       </div>
-      <div class="pd-corpo">${st.ver === 'abertos' ? `<div class="fu-faixas">${faixas}</div>` : ''}
-        <p class="cl-txt" style="margin:2px 0 0"><b>Todo orçamento enviado precisa terminar aprovado ou reprovado, item por item.</b> Aqui ficam os que ainda têm itens sem resposta, pelo tempo em aberto (dias úteis desde o envio; prazo final no ${FU_REGRAS.prazo}º dia útil). Aprovado ou reprovado — aqui ou pelo representante no Portal — sai da lista.</p>
+      <div class="pd-corpo fu-corpo">${st.ver === 'abertos' ? `<div class="fu-hoje"><b>${hoje.length}</b> para cobrar hoje · <b>${brl(hoje.reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')}</b> pendente <span class="cl-txt">· todo orçamento enviado precisa terminar aprovado ou reprovado, item por item. Clique numa faixa para abrir.</span>${Object.values(st.secs).some(Boolean) ? '<button type="button" class="mini" data-fu-fechar>Fechar tudo</button>' : ''}</div>` : ''}
         ${corpo}</div>`;
   };
   box._redesenha = desenha;
   const avisar = () => document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
   box.addEventListener('input', (e) => { const t = e.target;
-    if (t.matches('[data-fu-q]')) { st.q = t.value; const pos = t.selectionStart; desenha(); const n = box.querySelector('[data-fu-q]'); n.focus(); n.setSelectionRange(pos, pos); }
+    if (t.matches('[data-fu-q]')) { st.q = t.value; if (t.value) SEC.forEach(([k]) => st.secs[k] = true); const pos = t.selectionStart; desenha(); const n = box.querySelector('[data-fu-q]'); n.focus(); n.setSelectionRange(pos, pos); }
     if (t.dataset.fr && st.reg) st.reg[t.dataset.fr] = t.value;
     if (t.matches('[data-fu-oc]') && st.dec) st.dec.oc = t.value; });
   box.addEventListener('change', (e) => { const t = e.target;
@@ -5717,11 +5740,13 @@ TELAS.vendasFollow = (box) => {
     if (t.dataset.fuMot !== undefined && st.dec) st.dec.mot[t.dataset.fuMot] = t.value;
     if (t.matches('[data-fu-anexo]') && st.dec && t.files[0]) { st.dec.anexo = t.files[0].name; desenha(); } });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
-    const fx = q('[data-fu-fx]'); if (fx) { st.fx = fx.dataset.fuFx; st.abre = null; return desenha(); }
+    const sc = q('[data-fu-sec]'); if (sc) { const k = sc.dataset.fuSec; st.secs[k] = !st.secs[k]; return desenha(); }
+    if (q('[data-fu-fechar]')) { st.secs = {}; st.abre = null; return desenha(); }
     const vr = q('[data-fu-ver]'); if (vr) { st.ver = vr.dataset.fuVer; return desenha(); }
-    const gp = q('[data-fu-grp]'); if (gp) { st.grp = gp.dataset.fuGrp === '1'; return desenha(); }
-    const rg = q('[data-fu-reg]'); if (rg) { const i = +rg.dataset.fuReg; st.abre = i; st.dec = null; st.reg = { i, como:'Ligação', quem:'', res:'', prox:'', obs:'' }; return desenha(); }
-    const dg = q('[data-fu-dec]'); if (dg) { const i = +dg.dataset.fuDec; st.abre = i; st.reg = null; st.dec = { i, it:{}, mot:{}, anexo:'', oc:'' }; return desenha(); }
+    const gp = q('[data-fu-grp]'); if (gp) { st.grp = gp.dataset.fuGrp; st.secs = {}; st.abre = null; return desenha(); }
+    const ab = q('[data-fu-abre]'); if (ab) { const i = +ab.dataset.fuAbre; st.abre = st.abre === i ? null : i; st.reg = null; st.dec = null; return desenha(); }
+    const rg = q('[data-fu-reg]'); if (rg) { const i = +rg.dataset.fuReg; st.dec = null; st.reg = { i, como:'Ligação', quem:'', res:'', prox:'', obs:'' }; return desenha(); }
+    const dg = q('[data-fu-dec]'); if (dg) { const i = +dg.dataset.fuDec; st.reg = null; st.dec = { i, it:{}, mot:{}, anexo:'', oc:'' }; return desenha(); }
     if (q('[data-fu-cancel]')) { st.reg = null; return desenha(); }
     if (q('[data-fu-dec-cancel]')) { st.dec = null; return desenha(); }
     const it = q('[data-fu-it]'); if (it && st.dec) { const [k, v] = it.dataset.fuIt.split('|'); st.dec.it[k] = st.dec.it[k] === v ? undefined : v; return desenha(); }
@@ -5734,8 +5759,8 @@ TELAS.vendasFollow = (box) => {
         ks.forEach(k => { const n = +k + 1, it2 = its.find(x => x.n === n) || {}; if (dc.it[k] === 'ap') { if (!ac.itens.some(a => a.n === n)) ac.itens.push({ n, ref: it2.ref || o.itens[k][0], cod: it2.cod, desc: it2.desc, qtd: o.itens[k][1], preco: o.itens[k][2] }); }
           else if (!ac.reprovados.some(r => r.n === n)) ac.reprovados.push({ n, ref: it2.ref || o.itens[k][0], motivo: dc.mot[k] }); });
         if (dc.anexo) ac.anexos.push(dc.anexo); if (dc.oc) ac.oc = dc.oc; if (ac.itens.length) { so.etapa = 3; so.resp = 'Vendas › Pedidos'; } }
-      const nap = ks.filter(k => dc.it[k] === 'ap').length, nrp = ks.length - nap, resta = fuPend(o).length; st.dec = null; desenha(); avisar();
-      return toast(`${nap ? nap + ' aprovado(s) → Vendas › Orçamentos aprovados. ' : ''}${nrp ? nrp + ' reprovado(s). ' : ''}${resta ? resta + ' item(ns) seguem pendentes no Follow-up.' : 'Orçamento concluído: saiu do Follow-up.'}`); }
+      const nap = ks.filter(k => dc.it[k] === 'ap').length, nrp = ks.length - nap, resta = fuPend(o).length; st.dec = null; if (!resta) st.abre = null; desenha(); avisar();
+      return toast(`${nap ? nap + ' aprovado(s) → Vendas › Orçamentos aprovados. ' : ''}${nrp ? nrp + ' reprovado(s). ' : ''}${resta ? resta + ' item(ns) seguem pendentes.' : 'Orçamento concluído: saiu do Follow-up.'}`); }
     const sv = q('[data-fu-salvar]'); if (sv) { const o = FU[+sv.dataset.fuSalvar], r = st.reg;
       if (!r.res) return toast('Escolha a situação');
       o.contatos.push([FU_HOJE, r.como, r.quem || 'comprador', r.res, r.obs]); o.prox = r.prox || null; st.reg = null; desenha();
@@ -5743,7 +5768,6 @@ TELAS.vendasFollow = (box) => {
     if (q('[data-fu-orc]')) return toast('Abriria o orçamento ' + q('[data-fu-orc]').dataset.fuOrc);
     if (q('[data-fu-wpp]')) return toast('Abriria o WhatsApp do comprador (o contato fica registrado)');
     if (q('[data-fu-mail]')) return toast('Abriria um e-mail para o comprador com o PDF do orçamento');
-    const ab = q('[data-fu-abre]'); if (ab && !q('button')) { const i = +ab.dataset.fuAbre; st.abre = st.abre === i ? null : i; if (st.reg && st.reg.i !== i) st.reg = null; if (st.dec && st.dec.i !== i) st.dec = null; return desenha(); }
   });
   desenha();
 };
