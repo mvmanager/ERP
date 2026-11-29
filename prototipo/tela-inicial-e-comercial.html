@@ -1288,6 +1288,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-reg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 8px;align-items:end;border:1px solid var(--kraft);border-radius:9px;background:var(--surface);padding:8px 10px;margin-top:8px}
 .fu-reg .cl-f select,.fu-reg .cl-f input{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;min-width:0;width:100%;box-sizing:border-box}
 .fu-reg .fu-obs{grid-column:1/-1}
+.fu-acoes{white-space:nowrap}.fu-acoes button{margin-left:4px}.fu-det select{font:inherit;font-size:12px;padding:1px 4px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);color:var(--ink)}
 .fu-it-ac{display:inline-flex;gap:4px}.fu-it-ac button{font:inherit;font-size:11.5px;border:1px solid var(--line-2);background:var(--surface);border-radius:6px;padding:1px 7px;cursor:pointer}
 .fu-it-ac button[aria-pressed="true"].ap{background:#2e7d4f;color:#fff;border-color:#2e7d4f}.fu-it-ac button[aria-pressed="true"].rp{background:#b3261e;color:#fff;border-color:#b3261e}
 @media (max-width:900px){.fu-det-g{grid-template-columns:1fr}.fu-res{margin-left:0}}
@@ -5445,9 +5446,8 @@ function eventosAceite(box){
       return; }
     if (q('[data-ac-confirmar]')) { const ac = box._ac, its = itensOrcDe(so), falta = [];
       if (!numeroConfere(so, ac.num)) falta.push('nº do orçamento');
-      if (its.some(it => !ac.dec[it.n])) falta.push('aprovar ou reprovar todos os itens');
-      else if (!its.some(it => ac.dec[it.n] === 'ap')) falta.push('nenhum item aprovado: se o cliente não quer nada, use "Cliente recusou"');
-      if (!ac.anexos.length) falta.push('anexar a confirmação do cliente');
+      if (!its.some(it => ac.dec[it.n])) falta.push('aprovar ou reprovar pelo menos um item (os sem resposta seguem no Follow-up)');
+      if (its.some(it => ac.dec[it.n] === 'ap') && !ac.anexos.length) falta.push('anexar a confirmação do cliente');
       if (falta.length) { const f = box.querySelector('[data-ac-falta]'); if (f) f.textContent = 'Falta: ' + falta.join(' · '); return toast('Falta: ' + falta.join(', ')); }
       so.aceite = { data:'28/11', reprovados: its.filter(it => ac.dec[it.n] === 'rp').map(it => ({ n: it.n, ref: it.ref, motivo: ac.mot[it.n] || '' })), itens: its.filter(it => ac.dec[it.n] === 'ap').map(it => { const k = ac.qtd[it.n] ?? Math.max(0, it.faixas.findIndex(f => f[0] === it.qtd)), [qq, vv] = it.faixas[k] || it.faixas[0]; return { n: it.n, ref: it.ref, cod: it.cod, desc: it.desc, qtd: qq, preco: vv }; }),
         oc: ac.oc, anexos: ac.anexos, audioUrl: ac.audioUrl || null, rev: so.rev || 0 };
@@ -5477,6 +5477,7 @@ function psItemHTML(s, d, i, box){
     <tr><td>Total</td>${it.faixas.map(([q, v], k) => `<td class="${(ace ? q === ace.qtd : ac ? k === sel : q === it.qtd) ? 'ped' : ''}">${brl(q * v)}</td>`).join('')}</tr></table>`;
   let extra = '';
   const repr = s.aceite && (s.aceite.reprovados || []).find(x => x.n === it.n), dec = ac ? ac.dec[it.n] : null;
+  if (s.aceite && !ace && !repr && !ac) extra = '<span class="fo-tag">Sem resposta ainda · segue no Follow-up</span>';
   if (ace) extra = `<span class="fo-tag ok">✓ Aprovado pelo cliente: ${un(ace.qtd)} un. × ${brl(ace.preco)} = ${brl(ace.qtd * ace.preco)}</span>`;
   else if (repr) extra = `<span class="fo-tag ruim">✗ Reprovado pelo cliente${repr.motivo ? ' · ' + esc(repr.motivo) : ''}: fica fora do pedido</span>`;
   else if (ac) extra = `<span class="ps-dec"><button type="button" data-ac-dec="${it.n}|ap" aria-pressed="${dec === 'ap'}">✓ Aprovado</button><button type="button" data-ac-dec="${it.n}|rp" aria-pressed="${dec === 'rp'}">✗ Reprovado</button></span>
@@ -5601,7 +5602,7 @@ const FU = [
   { orc:'O-1181', cli:'Frutas do Vale', rep:'Juliana Rocha', du:3, env:'24/11', itens:[ ['CX UVA 5KG', 20000, 1.42] ], contatos:[ ['26/11','Ligação','Marcos','Não atendeu',''] ] },
   { orc:'O-1176', cli:'Cosméticos Aurora', rep:'Matheus', du:5, env:'20/11', itens:[ ['CX 24 FRASCOS', 3000, 3.35], ['CX DISPLAY', 1500, 2.20] ], contatos:[ ['24/11','E-mail','Paula','Pediu revisão de preço','Quer 5% a menos no display'] ], prox:'27/11' },
   { orc:'O-1170', cli:'Farma Popular', rep:'Matheus', du:6, env:'19/11', itens:[ ['CX 400×300×250 1CR40C', 6000, 3.10] ], contatos:[ ['21/11','Ligação','Sr. Antônio','Vai analisar',''] , ['26/11','Ligação','Sr. Antônio','Não atendeu',''] ] },
-  { orc:'O-912', cli:'Embalagens Horizonte Ltda', rep:'Matheus', du:6, env:'21/11', itens:[ ['CX CONG 8KG', 5000, 3.78], ['CX-1042 · Caixa congelados 5 kg', 10000, 2.80], ['CH-0210 · Chapa divisória', 12000, 0.62] ], contatos:[ ['24/11','Visita','Renata Lopes','Vai analisar','Decide na reunião de compras de 03/12'] ], prox:'03/12' },
+  { orc:'O-912', so:'SO-2026-0112', cli:'Embalagens Horizonte Ltda', rep:'Matheus', du:6, env:'21/11', itens:[ ['CX CONG 8KG', 5000, 3.78], ['CX-1042 · Caixa congelados 5 kg', 10000, 2.80], ['CH-0210 · Chapa divisória', 12000, 0.62] ], contatos:[ ['24/11','Visita','Renata Lopes','Vai analisar','Decide na reunião de compras de 03/12'] ], prox:'03/12' },
   { orc:'O-1085', cli:'Ideal Cestas de Alimentos Ltda', rep:'Kaiki Salute', du:13, env:'10/11', itens:[ ['CX CESTA BÁSICA', 8000, 3.90] ], contatos:[ ['13/11','Ligação','Juliana','Vai analisar',''], ['19/11','Ligação','Juliana','Não atendeu',''] ] },
   { orc:'O-1088', cli:'IBAR Artigos Refratários Ltda', rep:'Kaiki Salute', du:13, env:'10/11', itens:[ ['CX REFRATÁRIO 25KG', 1500, 7.40] ], contatos:[] },
   { orc:'O-1101', cli:'Lar Limpo', rep:'Juliana Rocha', du:9, env:'14/11', itens:[ ['CX 12 LITROS', 9000, 2.25] ], contatos:[ ['18/11','WhatsApp','Bruno','Vai analisar',''] ] },
@@ -5612,100 +5613,137 @@ const FU_CONCL = [
   { orc:'O-1138', cli:'Horizonte', rep:'Matheus', fim:'22/11', res:'parcial', valor:31000, kg:15200, motivo:'1 item reprovado: Prazo de entrega' },
   { orc:'O-1131', cli:'Tia Nena', rep:'Matheus', fim:'20/11', res:'perdido', valor:7800, kg:3100, motivo:'Cliente desistiu / sem demanda' },
 ];
-const FU_RESULTADOS = ['Vai analisar','Pediu revisão de preço','Não atendeu','Pediu para retornar depois','Aprovou (registrar aceite)','Reprovou'];
+const FU_RESULTADOS = ['Em análise / vai analisar','Cliente vai retornar','Pediu revisão de preço','Não atendeu','Em negociação'];
 const FU_HOJE = '29/11';
 const ddmm = (t) => { const [d, m] = t.split('/').map(Number); return m * 100 + d; };
-const fuValor = (o) => o.itens.reduce((a, i) => a + i[1] * i[2], 0);
+/* Situação de cada item: { res:'ap'|'rp', por, data, motivo }. Item sem situação = PENDENTE (fica no Follow-up).
+   Orçamento ligado ao Portal (o.so): o aceite/recusa registrados pelo representante valem aqui na hora. */
+function fuSync(o){
+  o.st = o.st || {};
+  if (!o.so) return;
+  const so = SOLICITACOES.find(x => x.p === o.so); if (!so) return;
+  if (so.recusa) o.itens.forEach((_, k) => { if (!o.st[k]) o.st[k] = { res:'rp', por:'Representante', data: so.recusa.data, motivo: so.recusa.motivo }; });
+  if (so.aceite) { (so.aceite.itens || []).forEach(a => { o.st[a.n - 1] = { res:'ap', por:'Representante', data: so.aceite.data }; });
+    (so.aceite.reprovados || []).forEach(r => { o.st[r.n - 1] = { res:'rp', por:'Representante', data: so.aceite.data, motivo: r.motivo }; }); }
+}
+const fuPend = (o) => { fuSync(o); return o.itens.map((_, k) => k).filter(k => !o.st[k]); };
+const fuValor = (o) => fuPend(o).reduce((a, k) => a + o.itens[k][1] * o.itens[k][2], 0);
+const fuValorTot = (o) => o.itens.reduce((a, i) => a + i[1] * i[2], 0);
+const pesoFu = (o) => fuPend(o).reduce((a, k) => a + o.itens[k][1] * 0.4, 0);
 const fuFaixa = (o) => { if (o.prox && ddmm(o.prox) > ddmm(FU_HOJE)) return 'agend';
   const r = FU_REGRAS; return o.du > r.prazo ? 'venc' : o.du >= r.prazo - 2 ? 'prazo' : o.du >= r.h72 ? '72' : o.du >= r.h48 ? '48' : o.du >= r.h24 ? '24' : 'recem'; };
 const fuHoje = (o) => { const f = fuFaixa(o); return f !== 'agend' && f !== 'recem'; };
 const FU_FX = [ ['hoje','Para hoje','cobrar agora'], ['recem','Recém enviados','menos de 1 dia útil'], ['24','24h úteis','em aberto'], ['48','48h úteis','em aberto'], ['72','72h úteis','em aberto'], ['prazo','Prazo final','até o 7º dia útil'], ['venc','Vencidos','decidir: aprove ou reprove'], ['agend','Agendados','retorno combinado'] ];
 const FU_ORDEM = { venc:0, prazo:1, '72':2, '48':3, '24':4, recem:5, agend:6 };
-const pesoFu = (o) => o.itens.reduce((a, i) => a + i[1] * 0.4, 0);
+function fuConcluidos(){
+  const daqui = FU.filter(o => !fuPend(o).length).map(o => { const ap = o.itens.filter((_, k) => o.st[k].res === 'ap'), rp = o.itens.filter((_, k) => o.st[k].res === 'rp');
+    return { orc:o.orc, cli:o.cli, rep:o.rep, fim: Object.values(o.st).map(x => x.data).sort((a, b) => ddmm(b) - ddmm(a))[0], res: !rp.length ? 'ganho' : !ap.length ? 'perdido' : 'parcial',
+      valor: ap.reduce((a, i) => a + i[1] * i[2], 0) || rp.reduce((a, i) => a + i[1] * i[2], 0), kg: (ap.length ? ap : rp).reduce((a, i) => a + i[1] * 0.4, 0),
+      motivo: rp.length ? [...new Set(o.itens.map((_, k) => o.st[k]).filter(x => x.res === 'rp').map(x => x.motivo || '—'))].join(', ') : '' }; });
+  return daqui.concat(FU_CONCL);
+}
 TELAS.vendasFollow = (box) => {
-  box.classList.add('cl-box');
-  const st = box._fu || (box._fu = { fx:'hoje', rep:'', q:'', grp:false, ver:'abertos', abre:null, reg:null, desf:{} });
-  const lista = () => FU.filter(o => (!st.rep || o.rep === st.rep) && (!st.q || norm(o.cli + ' ' + o.orc).includes(norm(st.q))));
+  box.classList.add('cl-box'); box.dataset.poLista = '';
+  const st = box._fu || (box._fu = { fx:'hoje', rep:'', q:'', grp:false, ver:'abertos', abre:null, reg:null, dec:null });
+  const lista = () => FU.filter(o => fuPend(o).length && (!st.rep || o.rep === st.rep) && (!st.q || norm(o.cli + ' ' + o.orc).includes(norm(st.q))));
   const desenha = () => {
     const base = lista(), reps = [...new Set(FU.map(o => o.rep).concat(FU_CONCL.map(o => o.rep)))].sort();
     const daFaixa = (k) => base.filter(o => k === 'hoje' ? fuHoje(o) : fuFaixa(o) === k);
-    const conc = FU_CONCL.filter(o => !st.rep || o.rep === st.rep);
+    const conc = fuConcluidos().filter(o => !st.rep || o.rep === st.rep);
     const ganho = conc.filter(o => o.res !== 'perdido').reduce((a, o) => a + o.valor, 0), kgG = conc.filter(o => o.res !== 'perdido').reduce((a, o) => a + o.kg, 0), perd = conc.filter(o => o.res === 'perdido').reduce((a, o) => a + o.valor, 0);
     const taxa = conc.length ? Math.round(conc.filter(o => o.res !== 'perdido').length / conc.length * 100) : 0;
-    const faixas = FU_FX.map(([k, t, sub]) => { const l = daFaixa(k); return `<button type="button" class="fu-fx fx-${k}" data-fu-fx="${k}" aria-pressed="${st.ver === 'abertos' && st.fx === k}"><span>${t}</span><b>${l.length}</b><small>${brl(l.reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')}</small></button>`; }).join('');
+    const faixas = FU_FX.map(([k, t]) => { const l = daFaixa(k); return `<button type="button" class="fu-fx fx-${k}" data-fu-fx="${k}" aria-pressed="${st.ver === 'abertos' && st.fx === k}"><span>${t}</span><b>${l.length}</b><small>${brl(l.reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')}</small></button>`; }).join('');
     let corpo = '';
     if (st.ver === 'concluidos') {
-      corpo = `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th>Representante</th><th>Concluído</th><th>Desfecho</th><th class="num">Valor</th><th class="num">Peso</th><th>Motivo</th></tr></thead><tbody>${conc.map(o => `<tr><td><b>${esc(o.cli)}</b></td><td class="mono">${orcN(o.orc)}</td><td>${esc(o.rep)}</td><td>${o.fim}</td><td><span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'ganho' : o.res === 'parcial' ? 'ganho parcial' : 'perdido'}</span></td><td class="num">${brl(o.valor)}</td><td class="num">${kg(o.kg)}</td><td>${esc(o.motivo || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada concluído.</td></tr>'}</tbody></table>`;
+      corpo = `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th>Representante</th><th>Concluído</th><th>Desfecho</th><th class="num">Valor</th><th class="num">Peso</th><th>Motivo da perda</th></tr></thead><tbody>${conc.map(o => `<tr><td><b>${esc(o.cli)}</b></td><td class="mono">${orcN(o.orc)}</td><td>${esc(o.rep)}</td><td>${o.fim}</td><td><span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'ganho' : o.res === 'parcial' ? 'ganho parcial' : 'perdido'}</span></td><td class="num">${brl(o.valor)}</td><td class="num">${kg(o.kg)}</td><td>${esc(o.motivo || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada concluído.</td></tr>'}</tbody></table>`;
     } else {
       const l = daFaixa(st.fx).sort((a, b) => FU_ORDEM[fuFaixa(a)] - FU_ORDEM[fuFaixa(b)] || fuValor(b) - fuValor(a));
       const ROT = { recem:'recém enviado', '24':'24h úteis', '48':'48h úteis', '72':'72h úteis', prazo:'prazo final', venc:'vencido · decidir', agend:'agendado' };
-      const linha = (o) => { const f = fuFaixa(o), u = o.contatos[o.contatos.length - 1], i = FU.indexOf(o), aberto = st.abre === i, pend = o.itens.filter((_, k) => !(st.desf[o.orc] || {})[k]).length;
+      const linha = (o) => { const f = fuFaixa(o), u = o.contatos[o.contatos.length - 1], i = FU.indexOf(o), aberto = st.abre === i, pend = fuPend(o), feitos = o.itens.length - pend.length;
         let h = `<tr class="fu-l fx-${f}" data-fu-abre="${i}"><td><b>${esc(o.cli)}</b>${o.prospect ? ' <span class="pill p-info">prospect</span>' : ''}<small>${esc(o.rep)}</small></td>
-          <td class="mono">${orcN(o.orc)}<small>${o.itens.length} ${o.itens.length === 1 ? 'item' : 'itens'} · ${pend} pendente${pend === 1 ? '' : 's'}</small></td>
-          <td class="num"><b>${brl(fuValor(o))}</b><small>${kg(pesoFu(o))}</small></td>
+          <td class="mono">${orcN(o.orc)}<small>${pend.length} de ${o.itens.length} ${o.itens.length === 1 ? 'item pendente' : 'itens pendentes'}${feitos ? ` · ${feitos} já tratado${feitos > 1 ? 's' : ''}` : ''}</small></td>
+          <td class="num"><b>${brl(fuValor(o))}</b><small>${kg(pesoFu(o))}${feitos ? ' · pendente' : ''}</small></td>
           <td>${o.env}<small>${o.du} ${o.du === 1 ? 'dia útil' : 'dias úteis'}</small></td>
-          <td>${u ? `${u[0]} · ${esc(u[1])}<small>${esc(u[3])}${u[4] ? ' · ' + esc(u[4]) : ''}</small>` : '<span class="so-erro">nenhum contato</span>'}</td>
+          <td>${u ? `${u[0]} · ${esc(u[3])}<small>${u[4] ? esc(u[4]) : esc(u[1]) + ' com ' + esc(u[2])}</small>` : '<span class="so-erro">sem observação</span>'}</td>
           <td>${o.prox ? `<b>${o.prox}</b>${ddmm(o.prox) <= ddmm(FU_HOJE) ? '<small class="so-erro">vencido</small>' : ''}` : '<span class="cl-txt">—</span>'}</td>
           <td><span class="pill ${f === 'venc' || f === 'prazo' ? 'p-bad' : f === 'agend' ? 'p-info' : f === 'recem' ? 'p-ok' : 'p-warn'}">${ROT[f]}</span></td>
-          <td><button class="btn2" type="button" data-fu-reg="${i}">Registrar contato</button></td></tr>`;
-        if (aberto) { const d = st.desf[o.orc] || (st.desf[o.orc] = {}), r = st.reg && st.reg.i === i ? st.reg : null;
-          h += `<tr class="fu-det"><td colspan="8"><div class="fu-det-g"><div><b>Itens · desfecho por item</b>
-            <table class="pd-tab"><thead><tr><th>Item</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total</th><th>Desfecho</th></tr></thead><tbody>${o.itens.map((it, k) => `<tr><td>${esc(it[0])}</td><td class="num">${un(it[1])}</td><td class="num">${brl(it[2])}</td><td class="num">${brl(it[1] * it[2])}</td>
-              <td><span class="fu-it-ac"><button type="button" class="ap" data-fu-desf="${i}|${k}|ap" aria-pressed="${d[k] === 'ap'}">✓ aprovado</button><button type="button" class="rp" data-fu-desf="${i}|${k}|rp" aria-pressed="${d[k] === 'rp'}">✗ reprovado</button></span></td></tr>`).join('')}</tbody></table>
-            <p class="cl-txt" style="margin:4px 0 0">Aprovado leva ao "Cliente aceitou" (nº do orçamento + confirmação do cliente). Reprovado pede o motivo (relatório de ganhos e perdas).</p></div>
-            <div><b>Contatos</b>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[1])} com ${esc(c[2])} · <b>${esc(c[3])}</b>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt">Nenhum contato ainda.</p>'}
-              <div style="margin-top:6px;display:flex;gap:6px"><button class="mini" type="button" data-fu-orc="${o.orc}">Abrir orçamento</button><button class="mini" type="button" data-fu-wpp>WhatsApp</button><button class="mini" type="button" data-fu-mail>E-mail</button></div></div></div>
-            ${r ? `<div class="fu-reg"><label class="cl-f"><span>Como</span><select data-fr="como">${['Ligação','WhatsApp','E-mail','Visita'].map(x => `<option${r.como === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+          <td class="fu-acoes"><button class="go" type="button" data-fu-dec="${i}">Aprovar / reprovar</button><button class="btn2" type="button" data-fu-reg="${i}">Observação</button></td></tr>`;
+        if (aberto) { const r = st.reg && st.reg.i === i ? st.reg : null, dc = st.dec && st.dec.i === i ? st.dec : null;
+          const sit = (k) => { const x = o.st[k]; if (!x) return dc ? `<span class="fu-it-ac"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo…</option>${MOTIVOS_RECUSA.map(m => `<option${dc.mot[k] === m ? ' selected' : ''}>${m}</option>`).join('')}</select>` : ''}` : '<span class="pill p-warn">pendente</span>';
+            return x.res === 'ap' ? `<span class="pill p-ok">aprovado</span> <small class="cl-txt">por ${esc(x.por)} · ${x.data} → Vendas › Orçamentos aprovados</small>` : `<span class="pill p-bad">reprovado</span> <small class="cl-txt">${esc(x.motivo || '')} · por ${esc(x.por)} · ${x.data}</small>`; };
+          h += `<tr class="fu-det"><td colspan="8"><div class="fu-det-g"><div><b>Itens</b> <small class="cl-txt">aprovado ou reprovado sai do Follow-up; o que não teve resposta continua aqui</small>
+            <table class="pd-tab"><thead><tr><th>Item</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total</th><th>Situação</th></tr></thead><tbody>${o.itens.map((it, k) => `<tr><td>${esc(it[0])}</td><td class="num">${un(it[1])}</td><td class="num">${brl(it[2])}</td><td class="num">${brl(it[1] * it[2])}</td><td>${sit(k)}</td></tr>`).join('')}</tbody></table>
+            ${dc ? `<div class="fu-reg"><label class="btn2 ps-file${Object.values(dc.it).includes('ap') && !dc.anexo ? ' fo-falta-b' : ''}">📎 ${dc.anexo ? esc(dc.anexo) : 'Confirmação do cliente' + (Object.values(dc.it).includes('ap') ? ' *' : '')}<input type="file" data-fu-anexo hidden></label>
+              <label class="cl-f"><span>Nº da OC (se tiver)</span><input data-fu-oc value="${esc(dc.oc || '')}"></label>
+              <span class="cl-txt" style="grid-column:1/-1">Aprovado vai para <b>Vendas › Pedidos › Orçamentos aprovados</b> (com a confirmação do cliente anexada, igual ao aceite do representante). Reprovado pede o motivo. Item sem marcar continua pendente.</span>
+              <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-dec-cancel>Cancelar</button><button class="go" type="button" data-fu-dec-ok="${i}">Confirmar</button></span></div>` : ''}</div>
+            <div><b>Observações e contatos</b>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[1])} com ${esc(c[2])} · <b>${esc(c[3])}</b>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt">Nenhuma observação ainda.</p>'}
+              <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><button class="mini" type="button" data-fu-orc="${o.orc}">Abrir orçamento</button><button class="mini" type="button" data-fu-wpp>WhatsApp</button><button class="mini" type="button" data-fu-mail>E-mail</button></div></div></div>
+            ${r ? `<div class="fu-reg"><label class="cl-f"><span>Como</span><select data-fr="como">${['Ligação','WhatsApp','E-mail','Visita','Anotação'].map(x => `<option${r.como === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
               <label class="cl-f"><span>Falou com</span><input data-fr="quem" value="${esc(r.quem)}" placeholder="Nome do comprador"></label>
-              <label class="cl-f"><span>Resultado *</span><select data-fr="res"><option value="">Escolha…</option>${FU_RESULTADOS.map(x => `<option${r.res === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+              <label class="cl-f"><span>Situação *</span><select data-fr="res"><option value="">Escolha…</option>${FU_RESULTADOS.map(x => `<option${r.res === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
               <label class="cl-f"><span>Próximo contato</span><input data-fr="prox" value="${esc(r.prox)}" placeholder="dd/mm"></label>
-              <label class="cl-f fu-obs"><span>O que foi conversado</span><input data-fr="obs" value="${esc(r.obs)}" placeholder="Ex.: decide na reunião de compras de quinta"></label>
-              <span class="cl-txt" style="grid-column:1/-1">Com próximo contato marcado, o orçamento sai da cobrança até essa data (vai para Agendados). "Não atendeu" sugere tentar de novo no próximo dia útil.</span>
-              <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-cancel>Cancelar</button><button class="go" type="button" data-fu-salvar="${i}">Salvar contato</button></span></div>` : ''}</td></tr>`; }
+              <label class="cl-f fu-obs"><span>Observação</span><input data-fr="obs" value="${esc(r.obs)}" placeholder="Ex.: em análise, cliente vai retornar na quinta"></label>
+              <span class="cl-txt" style="grid-column:1/-1">A observação não fecha o orçamento: ele continua pendente. Com próximo contato marcado, sai da cobrança até a data (Agendados).</span>
+              <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-cancel>Cancelar</button><button class="go" type="button" data-fu-salvar="${i}">Salvar</button></span></div>` : ''}</td></tr>`; }
         return h; };
       let linhas = '';
       if (st.grp) { const g = {}; l.forEach(o => (g[o.rep] = g[o.rep] || []).push(o));
         linhas = Object.keys(g).sort().map(r => `<tr class="fu-grp"><td colspan="8">${esc(r)} · ${g[r].length} ${g[r].length === 1 ? 'orçamento' : 'orçamentos'} · ${brl(g[r].reduce((a, o) => a + fuValor(o), 0))}${g[r].some(o => ['venc','prazo'].includes(fuFaixa(o))) ? ' · <span class="so-erro">' + g[r].filter(o => ['venc','prazo'].includes(fuFaixa(o))).length + ' no prazo final/vencidos</span>' : ''}</td></tr>` + g[r].map(linha).join('')).join(''); }
       else linhas = l.map(linha).join('');
-      corpo = l.length ? `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th class="num">Valor · peso</th><th>Enviado</th><th>Último contato</th><th>Próximo</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table>`
-        : '<div class="vazio"><b>Nada aqui</b><span>Nenhum orçamento nesta faixa com os filtros escolhidos.</span></div>';
+      corpo = l.length ? `<table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th class="num">Pendente · peso</th><th>Enviado</th><th>Última observação</th><th>Próximo</th><th>Situação</th><th></th></tr></thead><tbody>${linhas}</tbody></table>`
+        : '<div class="vazio"><b>Nada aqui</b><span>Nenhum orçamento pendente nesta faixa com os filtros escolhidos.</span></div>';
     }
     box.innerHTML = `<div class="cl-topo cl-filtros">
         <label class="srch cl-busca">${LUPA}<input data-fu-q placeholder="Cliente ou nº do orçamento…" value="${esc(st.q)}"></label>
         <label class="cl-f"><span>Representante</span><select data-fu-rep><option value="">Todos</option>${reps.map(r => `<option${st.rep === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>
-        <label class="cl-f"><span>Ver</span><span class="calc-seg"><button type="button" data-fu-ver="abertos" aria-pressed="${st.ver === 'abertos'}">Em aberto <small>${base.length}</small></button><button type="button" data-fu-ver="concluidos" aria-pressed="${st.ver === 'concluidos'}">Concluídos <small>${conc.length}</small></button></span></label>
+        <label class="cl-f"><span>Ver</span><span class="calc-seg"><button type="button" data-fu-ver="abertos" aria-pressed="${st.ver === 'abertos'}">Pendentes <small>${base.length}</small></button><button type="button" data-fu-ver="concluidos" aria-pressed="${st.ver === 'concluidos'}">Concluídos <small>${conc.length}</small></button></span></label>
         ${st.ver === 'abertos' ? `<label class="cl-f"><span>Mostrar</span><span class="calc-seg"><button type="button" data-fu-grp="0" aria-pressed="${!st.grp}">Por prioridade</button><button type="button" data-fu-grp="1" aria-pressed="${st.grp}">Por representante</button></span></label>` : ''}
         <div class="fu-res"><div>Convertido no mês<b>${brl(ganho).replace(',00', '')}</b></div><div>Peso convertido<b>${kg(kgG)}</b></div><div>Reprovado<b>${brl(perd).replace(',00', '')}</b></div><div>Conversão<b>${taxa}%</b></div></div>
       </div>
       <div class="pd-corpo">${st.ver === 'abertos' ? `<div class="fu-faixas">${faixas}</div>` : ''}
-        <p class="cl-txt" style="margin:2px 0 0">Tempo em aberto em dias úteis desde o envio · prazo final no ${FU_REGRAS.prazo}º dia útil (regras em Vendas › Parâmetros de vendas) · clique numa linha para ver itens e contatos.</p>
+        <p class="cl-txt" style="margin:2px 0 0"><b>Todo orçamento enviado precisa terminar aprovado ou reprovado, item por item.</b> Aqui ficam os que ainda têm itens sem resposta, pelo tempo em aberto (dias úteis desde o envio; prazo final no ${FU_REGRAS.prazo}º dia útil). Aprovado ou reprovado — aqui ou pelo representante no Portal — sai da lista.</p>
         ${corpo}</div>`;
   };
   box._redesenha = desenha;
+  const avisar = () => document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
   box.addEventListener('input', (e) => { const t = e.target;
     if (t.matches('[data-fu-q]')) { st.q = t.value; const pos = t.selectionStart; desenha(); const n = box.querySelector('[data-fu-q]'); n.focus(); n.setSelectionRange(pos, pos); }
-    if (t.dataset.fr && st.reg) st.reg[t.dataset.fr] = t.value; });
+    if (t.dataset.fr && st.reg) st.reg[t.dataset.fr] = t.value;
+    if (t.matches('[data-fu-oc]') && st.dec) st.dec.oc = t.value; });
   box.addEventListener('change', (e) => { const t = e.target;
     if (t.matches('[data-fu-rep]')) { st.rep = t.value; st.abre = null; desenha(); }
-    if (t.dataset.fr === 'res' && st.reg) { st.reg.res = t.value; if (t.value === 'Não atendeu' && !st.reg.prox) { st.reg.prox = '30/11'; desenha(); } } });
+    if (t.dataset.fr === 'res' && st.reg) { st.reg.res = t.value; if (t.value === 'Não atendeu' && !st.reg.prox) { st.reg.prox = '30/11'; desenha(); } }
+    if (t.dataset.fuMot !== undefined && st.dec) st.dec.mot[t.dataset.fuMot] = t.value;
+    if (t.matches('[data-fu-anexo]') && st.dec && t.files[0]) { st.dec.anexo = t.files[0].name; desenha(); } });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
     const fx = q('[data-fu-fx]'); if (fx) { st.fx = fx.dataset.fuFx; st.abre = null; return desenha(); }
     const vr = q('[data-fu-ver]'); if (vr) { st.ver = vr.dataset.fuVer; return desenha(); }
     const gp = q('[data-fu-grp]'); if (gp) { st.grp = gp.dataset.fuGrp === '1'; return desenha(); }
-    const rg = q('[data-fu-reg]'); if (rg) { const i = +rg.dataset.fuReg; st.abre = i; st.reg = { i, como:'Ligação', quem:'', res:'', prox:'', obs:'' }; return desenha(); }
+    const rg = q('[data-fu-reg]'); if (rg) { const i = +rg.dataset.fuReg; st.abre = i; st.dec = null; st.reg = { i, como:'Ligação', quem:'', res:'', prox:'', obs:'' }; return desenha(); }
+    const dg = q('[data-fu-dec]'); if (dg) { const i = +dg.dataset.fuDec; st.abre = i; st.reg = null; st.dec = { i, it:{}, mot:{}, anexo:'', oc:'' }; return desenha(); }
     if (q('[data-fu-cancel]')) { st.reg = null; return desenha(); }
+    if (q('[data-fu-dec-cancel]')) { st.dec = null; return desenha(); }
+    const it = q('[data-fu-it]'); if (it && st.dec) { const [k, v] = it.dataset.fuIt.split('|'); st.dec.it[k] = st.dec.it[k] === v ? undefined : v; return desenha(); }
+    const ok = q('[data-fu-dec-ok]'); if (ok) { const o = FU[+ok.dataset.fuDecOk], dc = st.dec, ks = Object.keys(dc.it).filter(k => dc.it[k]);
+      if (!ks.length) return toast('Marque pelo menos um item como aprovado ou reprovado');
+      if (ks.some(k => dc.it[k] === 'ap') && !dc.anexo) return toast('Anexe a confirmação do cliente para aprovar');
+      if (ks.some(k => dc.it[k] === 'rp' && !dc.mot[k])) return toast('Escolha o motivo de cada item reprovado');
+      ks.forEach(k => { o.st[k] = { res: dc.it[k], por:'Vendas (Follow-up)', data: FU_HOJE, motivo: dc.mot[k] || '' }; });
+      if (o.so) { const so = SOLICITACOES.find(x => x.p === o.so), its = itensOrcDe(so), ac = so.aceite || (so.aceite = { data: FU_HOJE, itens:[], reprovados:[], oc: dc.oc, anexos:[], rev: so.rev || 0 });
+        ks.forEach(k => { const n = +k + 1, it2 = its.find(x => x.n === n) || {}; if (dc.it[k] === 'ap') { if (!ac.itens.some(a => a.n === n)) ac.itens.push({ n, ref: it2.ref || o.itens[k][0], cod: it2.cod, desc: it2.desc, qtd: o.itens[k][1], preco: o.itens[k][2] }); }
+          else if (!ac.reprovados.some(r => r.n === n)) ac.reprovados.push({ n, ref: it2.ref || o.itens[k][0], motivo: dc.mot[k] }); });
+        if (dc.anexo) ac.anexos.push(dc.anexo); if (dc.oc) ac.oc = dc.oc; if (ac.itens.length) { so.etapa = 3; so.resp = 'Vendas › Pedidos'; } }
+      const nap = ks.filter(k => dc.it[k] === 'ap').length, nrp = ks.length - nap, resta = fuPend(o).length; st.dec = null; desenha(); avisar();
+      return toast(`${nap ? nap + ' aprovado(s) → Vendas › Orçamentos aprovados. ' : ''}${nrp ? nrp + ' reprovado(s). ' : ''}${resta ? resta + ' item(ns) seguem pendentes no Follow-up.' : 'Orçamento concluído: saiu do Follow-up.'}`); }
     const sv = q('[data-fu-salvar]'); if (sv) { const o = FU[+sv.dataset.fuSalvar], r = st.reg;
-      if (!r.res) return toast('Escolha o resultado do contato');
-      if (r.res.startsWith('Aprovou')) { st.reg = null; desenha(); return toast('Abriria o "Cliente aceitou" deste orçamento (nº + confirmação do cliente)'); }
-      if (r.res === 'Reprovou') { st.reg = null; desenha(); return toast('Abriria "Cliente recusou" com o motivo'); }
+      if (!r.res) return toast('Escolha a situação');
       o.contatos.push([FU_HOJE, r.como, r.quem || 'comprador', r.res, r.obs]); o.prox = r.prox || null; st.reg = null; desenha();
-      return toast(o.prox && ddmm(o.prox) > ddmm(FU_HOJE) ? `Contato salvo · volta para a fila em ${o.prox}` : 'Contato salvo'); }
-    const df = q('[data-fu-desf]'); if (df) { const [i, k, v] = df.dataset.fuDesf.split('|'), d = st.desf[FU[+i].orc] || (st.desf[FU[+i].orc] = {}); d[k] = d[k] === v ? undefined : v; desenha();
-      return toast(v === 'ap' ? 'Item aprovado: no fim, segue para o "Cliente aceitou"' : 'Item reprovado: vai pedir o motivo'); }
+      return toast(o.prox && ddmm(o.prox) > ddmm(FU_HOJE) ? `Observação salva · volta para a cobrança em ${o.prox}` : 'Observação salva · continua pendente'); }
     if (q('[data-fu-orc]')) return toast('Abriria o orçamento ' + q('[data-fu-orc]').dataset.fuOrc);
     if (q('[data-fu-wpp]')) return toast('Abriria o WhatsApp do comprador (o contato fica registrado)');
     if (q('[data-fu-mail]')) return toast('Abriria um e-mail para o comprador com o PDF do orçamento');
-    const ab = q('[data-fu-abre]'); if (ab && !q('button')) { const i = +ab.dataset.fuAbre; st.abre = st.abre === i ? null : i; if (st.reg && st.reg.i !== i) st.reg = null; return desenha(); }
+    const ab = q('[data-fu-abre]'); if (ab && !q('button')) { const i = +ab.dataset.fuAbre; st.abre = st.abre === i ? null : i; if (st.reg && st.reg.i !== i) st.reg = null; if (st.dec && st.dec.i !== i) st.dec = null; return desenha(); }
   });
   desenha();
 };
@@ -5819,7 +5857,7 @@ function alertasAprov(so){ const d = DADOS_SOL[so.p] || {}, c = d.cliId ? cliDe(
   return a; }
 TELAS.vendasAprovados = (box) => {
   box.classList.add('cl-box'); box.dataset.poLista = ''; box._sel = null;
-  const lista = () => SOLICITACOES.filter(s => s.aceite && !s.pedido);
+  const lista = () => SOLICITACOES.filter(s => s.aceite && s.aceite.itens.length && !s.pedido);
   const desenha = () => {
     if (!box._sel) { const l = lista();
       box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> orçamentos aceitos pelo cliente esperando virar pedido · confira a confirmação do cliente e converta</span></div>
@@ -5832,7 +5870,7 @@ TELAS.vendasAprovados = (box) => {
     box._ent = box._ent || {};
     const topo = `<div class="fo-conf ps-topo"><span class="fo-tag">Confirmação do cliente</span>${ac.oc ? `<span>OC <b>${esc(ac.oc)}</b></span>` : '<span class="cl-txt">sem OC</span>'}${ac.anexos.map(a => `<button type="button" class="pd-ent" data-ap-anx>📎 ${esc(a)}</button>`).join('')}${ac.audioUrl ? `<span>🎙 recado: <audio controls src="${ac.audioUrl}"></audio></span>` : ''}<span class="cl-txt">aceite ${ac.data} · confira antes de converter</span></div>`
       + al.map(([t, txt]) => `<div class="fo-conf ${t === 'bad' ? 'fo-revp' : ''}"><span class="fo-av">${IAVISO} ${esc(txt)}</span></div>`).join('');
-    const itemPed = (i) => { const ai = ac.itens.find(x => x.n === d.itens[i].n); if (!ai) { const rp = (ac.reprovados || []).find(x => x.n === d.itens[i].n); return `<div class="fo-conf repr"><span class="fo-tag ruim">✗ Reprovado pelo cliente${rp && rp.motivo ? ' · ' + esc(rp.motivo) : ''}</span><span class="cl-txt">não entra no pedido</span></div>`; }
+    const itemPed = (i) => { const ai = ac.itens.find(x => x.n === d.itens[i].n); if (!ai) { if (!(ac.reprovados || []).some(x => x.n === d.itens[i].n)) return `<div class="fo-conf"><span class="fo-tag">Sem resposta ainda</span><span class="cl-txt">não entra neste pedido · segue no Follow-up até o cliente responder</span></div>`; const rp = (ac.reprovados || []).find(x => x.n === d.itens[i].n); return `<div class="fo-conf repr"><span class="fo-tag ruim">✗ Reprovado pelo cliente${rp && rp.motivo ? ' · ' + esc(rp.motivo) : ''}</span><span class="cl-txt">não entra no pedido</span></div>`; }
       return `<div class="fo-conf feito"><div class="fo-l1"><span class="fo-tag ok">✓ Aprovado → pedido</span><span class="mono">${esc(ai.cod || '—')}</span><span>${un(ai.qtd)} un. × ${brl(ai.preco)} = <b>${brl(ai.qtd * ai.preco)}</b></span><label class="fo-mini"><span>1ª entrega</span><input class="ap-data" data-ap-ent="${ai.n}" value="${esc(box._ent[ai.n] || '15/12/2026')}"></label></div></div>`; };
     box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-ap-volta>‹ Lista</button><div class="cl-nome"><b>${orcN(so.orc)} · Rev. ${ac.rev} → novo pedido</b><small>${esc(d.nome || so.cli)} · rep. ${esc(d.rep || REP_LOGADO)} · aceite ${ac.data}</small></div>
       <span class="cl-acoes"><button class="btn2" type="button" data-ap-devolver>Devolver ao representante</button></span></div>

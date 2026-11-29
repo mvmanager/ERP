@@ -1041,6 +1041,20 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   com ganho / ganho parcial / perdido e motivo.
 - Regras (24h/48h/72h e prazo final) em **Vendas › Parâmetros de vendas**. Representante vê só os dele
   (no Portal); interno vê todos. Fotos 115–117.
+- **A ideia, nas palavras do usuário (29/11):** todo orçamento enviado entra no Follow-up e fica esperando
+  **aprovação ou reprovação de cada item**; vai passando por 24h → 48h → 72h → prazo final → vencido para
+  **alertar** que precisa de desfecho. O Follow-up serve para **ficar em cima do orçamento até ele ser fechado**.
+- **Integrado ao representante:** o que o representante aprova ou reprova no Portal ("Cliente aceitou" /
+  "Cliente recusou") **sai do Follow-up na hora**. Aceite **parcial**: itens aprovados vão para Vendas ›
+  Pedidos › Orçamentos aprovados, reprovados fecham com motivo, e os **sem resposta continuam pendentes** no
+  Follow-up (no Portal e em Orçamentos aprovados aparecem como "Sem resposta ainda · segue no Follow-up").
+- **Aprovar / reprovar direto no card** (sem entrar no orçamento): marca item por item; aprovado exige a
+  **confirmação do cliente anexada** (mesma regra do aceite do representante) e vai para Orçamentos aprovados;
+  reprovado pede o motivo; o que não for marcado segue pendente. Quando não sobra item pendente, o orçamento
+  vai para **Concluídos** (ganho / ganho parcial / perdido).
+- **Observação** (antes "Registrar contato"): situação (em análise, cliente vai retornar, pediu revisão de
+  preço, não atendeu, em negociação), falou com, observação e próximo contato. **Não fecha o orçamento**;
+  com próximo contato marcado ele sai da cobrança até a data. Fotos 118–120.
 
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
