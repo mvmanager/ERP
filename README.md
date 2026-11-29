@@ -1065,6 +1065,23 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   - "Por representante": as faixas viram os representantes (com aviso de quantos no prazo final/vencidos).
   - Linha do topo: quantos para cobrar hoje e o valor; **Fechar tudo**. A busca abre as faixas sozinha.
   Fotos 121–123 (substituem o layout em tabela das fotos 115–117).
+- **Versão atual — Follow-up como "tela inicial" própria (usuário, 29/11):**
+  1. **Quadradinhos no formato dos módulos** da tela inicial: Recém enviados · 24h · 48h · 72h úteis em aberto ·
+     Prazo final · Vencidos · Agendados · **Concluídos** · **Relatórios**. Cada um com ícone e cor, quantidade
+     (selo), valor pendente e o mais antigo. Linha de resumo no alto (para cobrar hoje, pendente, convertido,
+     reprovado, conversão). Busca e filtro de representante valem em todas as telas.
+  2. Entra no quadradinho → **lista completa da faixa separada por representante** (abre/fecha): cliente,
+     nº e itens, **enviado em (data e hora)**, **tempo em aberto** ("6 dias úteis e 5 h"), valor pendente e
+     peso, última observação, retorno.
+  3. Clica no orçamento → abre **no mesmo layout do orçamento original** (cliente, contato, entrega, itens com
+     desenho da caixa), com a faixa **Follow-up** no alto (enviado, em aberto, situação, representante,
+     pendentes, retorno), as observações, e em cada item o preço e a situação (pendente / aprovado /
+     reprovado). Botões **Aprovar / reprovar itens**, **+ Observação**, WhatsApp, E-mail.
+  4. **‹ Voltar** sempre no alto (orçamento → faixa → quadradinhos).
+  5. **Relatórios**: totais (pendentes, valor, prazo final/vencidos, convertido, reprovado, conversão) ·
+     **por situação** (cada quadradinho, com % do valor) · **por representante** (pendentes, valor, prazo
+     final/vencidos, convertido, reprovado, conversão) · motivos de perda · **Imprimir** (A4 branca).
+  Fotos 124–127.
 
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,

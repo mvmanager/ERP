@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–123) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–127) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -33,7 +33,7 @@ na tela o pedido segue nas cores do sistema.
    **Falta**: o usuário vai passar as **outras máquinas de corte e vinco**.
 4. **Prints do CRM Salute** da solicitação de **clichê** e de **amostra** (para montar no mesmo layout).
 5. Aprovação da **Política de preço** (Controladoria › Custos; antes "Parâmetros do motor").
-6. **Follow-up desenhado (29/11, fotos 115–123, layout em camadas nas 121–123; README › "Follow-up")**: todo orçamento enviado espera
+6. **Follow-up desenhado (29/11; versão atual = quadradinhos como módulos → faixa por representante → orçamento no layout original + Relatórios, fotos 124–127; README › "Follow-up")**: todo orçamento enviado espera
    aprovação/reprovação POR ITEM; integrado ao aceite do Portal (parcial: sem resposta segue pendente);
    aprovar/reprovar direto no card (aprovado exige confirmação do cliente → Orçamentos aprovados);
    Observação não fecha. **O usuário precisa ver e aprovar.** Proposta original: uma tela só em Vendas › Follow-up
