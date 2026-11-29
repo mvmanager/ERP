@@ -846,8 +846,11 @@ textarea.falta{border-color:var(--bad)!important}
 .calc-kpis b{display:block;font-family:var(--f-mono);font-size:14px;color:var(--ink)}
 .calc-como{font-size:12.5px;color:var(--muted);display:grid;gap:2px}
 .calc-como b{color:var(--ink);font-weight:600}
+.calc-tot{font-family:var(--f-mono);font-size:18px;color:var(--ink);padding:4px 0}
+.calc-mkg{grid-template-columns:repeat(6,minmax(0,1fr))}
+.calc-mk .mini[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .calc-erro{border:1px solid var(--bad,#b3261e);border-radius:8px;padding:8px 10px;font-size:13px}
-@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-res{position:static}}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-res{position:static}.calc-mkg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .orc-n,.orc-n .orc-o{display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
 .a4 .pa-nota{font-size:11px;color:#555;margin:0}
 .a4 .pa-tab th,.a4 .pa-tab td.num,.a4 .pa-val,.a4 .pa-kv b.mono,.a4 .pa-tot td{white-space:nowrap}
@@ -2193,9 +2196,34 @@ const raiz = (w) => w.length > 4 ? w.replace(/(oes|aes|ais|eis|s)$/,'') : w;
 const tokens = (s) => norm(s).split(/\s+/).filter(w => w && !PARADAS.has(w)).map(raiz);
 CATALOGO.forEach(c => { c._n = tokens(c.nome); c._k = new Set(tokens(c.chaves).concat(c._n)); });
 
+/* Busca inteligente (pedido do usuário, 29/11): o catálogo é montado SOZINHO a partir do menu de todos os
+   módulos (TOPICOS): toda funcionalidade nova que entrar no menu já aparece na busca, com o caminho e um
+   botão que abre a tela. Sinônimos extras: campo "chaves" no item do menu. */
+let CAT_AUTO = null;
+function catalogo(){
+  if (CAT_AUTO) return CAT_AUTO;
+  const lista = [];
+  Object.entries(TOPICOS).forEach(([ctx, tps]) => {
+    const [ms, as] = ctx.split('/'), m = MODULOS.find(x => x.slug === ms); if (!m) return;
+    const a = as && m.areas ? m.areas.find(x => x.k === as) : null;
+    (tps || []).forEach(tp => (tp.itens || []).forEach(it => { if (it.sep || !it.t) return;
+      const rel = /relat/i.test(tp.nome) || /^relat/i.test(it.t);
+      lista.push({ tipo: rel ? 'Relatório' : 'Tela', nome: it.t, modulo: m.nome + (a ? ' › ' + a.nome : '') + ' › ' + tp.nome, ic: it.ic || m.k,
+        chaves: [it.d, it.chaves, tp.nome, a && a.nome, m.nome].filter(Boolean).join(' '), ir: { ctx, tp: tp.nome, t: it.t }, pronta: !!it.tela }); }));
+  });
+  const nomes = new Set(lista.map(c => norm(c.nome).trim()));
+  CATALOGO.forEach(c => { if (!nomes.has(norm(c.nome).trim())) lista.push(c); });
+  lista.forEach(c => { c._n = tokens(c.nome); c._k = new Set(tokens(c.chaves).concat(c._n)); });
+  return (CAT_AUTO = lista);
+}
+function irPara(ir){
+  const abrir = () => { const tp = (TOPICOS[ir.ctx] || []).find(x => x.nome === ir.tp), it = tp && tp.itens.find(x => x.t === ir.t); if (tp && it) abrirJanela(tp, it); };
+  ans.innerHTML = ''; if (q) q.value = '';
+  if (!atual || atual.ctx !== ir.ctx) { location.hash = ir.ctx; setTimeout(abrir, 80); } else abrir();
+}
 function buscar(q){
   const qt = tokens(q); if (!qt.length) return [];
-  return CATALOGO.map(c => {
+  return catalogo().map(c => {
     let s = 0; const bateu = [];
     for (const w of qt) {
       if (c._n.includes(w)) { s += 1; bateu.push(w); }
@@ -2228,7 +2256,7 @@ q.addEventListener('keydown', (e) => {
 });
 sugg.addEventListener('click', (e) => {
   const b = e.target.closest('.sitem'); if (!b) return;
-  const x = ultimas[+b.dataset.i]; sugg.hidden = true; responderEncontrado(q.value, x);
+  const x = ultimas[+b.dataset.i]; sugg.hidden = true; if (x.c.ir) return irPara(x.c.ir); responderEncontrado(q.value, x);
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('#ask')) sugg.hidden = true; });
 document.addEventListener('keydown', (e) => {
@@ -2255,13 +2283,16 @@ function perguntar(texto){
   if (perto.length) return responderPerto(texto, perto);
   responderNada(texto);
 }
+const ACHADOS = [];
 function cardFound(x){
+  const i = ACHADOS.push(x.c) - 1;
   return `<div class="found"><span class="ic">${svg(x.c.ic)}</span>
-    <span><span class="tag ${tagCls(x.c.tipo)}">${x.c.tipo}</span> <b>${x.c.nome}</b><br><span class="why">Em ${x.c.modulo}${x.bateu.length ? ' · combina com: ' + esc(x.bateu.join(', ')) : ''}</span></span>
-    <button class="btn2" type="button" data-open="${x.c.tipo} ${x.c.nome}">${x.c.tipo === 'Ação' ? 'Fazer' : 'Abrir'}</button></div>`;
+    <span><span class="tag ${tagCls(x.c.tipo)}">${x.c.tipo}</span> <b>${x.c.nome}</b><br><span class="why">Em ${x.c.modulo}${x.c.ir && !x.c.pronta ? ' · tela ainda em desenho' : ''}${x.bateu.length ? ' · combina com: ' + esc(x.bateu.join(', ')) : ''}</span></span>
+    ${x.c.ir ? `<button class="btn2" type="button" data-ir="${i}">Abrir</button>` : `<button class="btn2" type="button" data-open="${x.c.tipo} ${x.c.nome}">${x.c.tipo === 'Ação' ? 'Fazer' : 'Abrir'}</button>`}</div>`;
 }
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b && ACHADOS[+b.dataset.ir]) { e.stopPropagation(); irPara(ACHADOS[+b.dataset.ir].ir); } }, true);
 function responderEncontrado(texto, x){
-  ans.innerHTML = `<div class="answer">${cab}<h3>Encontrei o que você procura</h3>${cardFound(x)}<p class="proto-note">Ao clicar, o sistema levaria você direto para lá, já com seus filtros.</p></div>`;
+  ans.innerHTML = `<div class="answer">${cab}<h3>Encontrei o que você procura</h3>${cardFound(x)}${x.c.ir ? '' : '<p class="proto-note">Ao clicar, o sistema levaria você direto para lá, já com seus filtros.</p>'}</div>`;
 }
 function responderPerto(texto, lista){
   ans.innerHTML = `<div class="answer">${cab}<h3>Não existe exatamente isso, mas temos algo próximo</h3>
@@ -2295,7 +2326,7 @@ function responderNada(texto, vemDePerto){
 }
 
 /* placeholder com exemplos alternando */
-const exemplos = ['Ex.: existe relatório de refile por máquina?','Ex.: onde vejo o saldo de bobinas?','Ex.: quero a margem por vendedor','Ex.: quero a margem por cliente'];
+const exemplos = ['Ex.: calcular um preço rápido','Ex.: buscar orçamento','Ex.: existe relatório de refile por máquina?','Ex.: onde vejo o saldo de bobinas?','Ex.: quero a margem por vendedor','Ex.: quero a margem por cliente'];
 let ei = 0; setInterval(() => { if (document.activeElement !== q && !q.value) { ei = (ei+1) % exemplos.length; q.placeholder = exemplos[ei]; } }, 3500);
 
 /* ════ Navegação ════
@@ -3039,7 +3070,7 @@ const TOPICOS = {
     { nome:'Orçamentos', itens:[
       { ic:'importar', t:'Central de orçamentos', d:'Solicitações dos representantes: conferir cliente, máquina e preço montados pelo sistema e enviar', tela:'custosFila' },
       { ic:'lupa', t:'Buscar orçamento', d:'Pelo nº do orçamento ou cliente: todas as revisões, qual está ativa', tela:'vendasOrcBusca' },
-      { ic:'cifrao', t:'Calculadora de preço', d:'Preço rápido sem cadastro: medidas, qualidade, impressão, prazo, ICMS e markup', tela:'vendasCalc' },
+      { ic:'cifrao', t:'Calculadora de preço', d:'Preço rápido sem cadastro: medidas, qualidade, impressão, prazo, ICMS e markup', tela:'vendasCalc', chaves:'calcular simular simulacao cotacao cotar quanto custa preco rapido markup margem' },
     ]},
     /* Operações: o antigo "Eventos" (ações que a gente executa). Sem Digitação, Revisão,
        Cancelamento e "Marcar como transformados" de programa, nem Convênios produto × prospect.
@@ -5368,16 +5399,19 @@ function orcamentoDocHTML(s){
    Preço rápido SEM cadastro: digita medidas, qualidade, quantidade, impressão (cores e % de tinta),
    paletizado, prazo de pagamento, contribuinte de ICMS (+ UF) e o markup desejado. Usa o MESMO motor da
    Central (Parâmetros do motor, Controladoria › Custos). Mostra preço, nunca custo. Não grava nada. */
+const mgDe = (k) => { const g = MOTOR.margens[k]; return { adm: n2(g.adm, 2), ind: n2(g.ind, 2), com: n2(g.com, 2), lucro: n2(g.lucro, 2) }; };
+const finDe = (prazo) => MOTOR.finPor30 * prazoMedioDias(prazo) / 30;
 TELAS.vendasCalc = (box) => {
   box.classList.add('cl-box');
-  const st = box._calc || (box._calc = { tipo:'MN', c:400, l:300, a:250, qual:'1CR40C', qtd:5000, fech:'COLA', impr:true, cores:1, cob:'', pal:true, prazo:'28-42-56 DD', contrib:'Sim', uf:'SP', mk: n2(MOTOR.markups.A, 2), frete:'CIF', dist:50 });
+  const st = box._calc || (box._calc = { tipo:'MN', c:400, l:300, a:250, qual:'1CR40C', qtd:5000, fech:'COLA', impr:true, cores:1, cob:'', pal:true, prazo:'28-42-56 DD', contrib:'Sim', uf:'SP', frete:'CIF', dist:50, mg:'A', ...mgDe('A'), fin: n2(finDe('28-42-56 DD'), 2), finManual:false });
+  const totMk = () => ['adm','ind','fin','com','lucro'].reduce((x, k) => x + parseBR(st[k]), 0);
   const seg = (k, ops) => `<span class="calc-seg">${ops.map(([v, t]) => `<button type="button" data-cs="${k}|${v}" aria-pressed="${String(st[k]) === String(v)}">${t}</button>`).join('')}</span>`;
   const cpo = (rot, html) => `<label class="calc-c"><span>${rot}</span>${html}</label>`;
   const inp = (k, extra = '') => `<input data-ck="${k}" value="${esc(String(st[k]))}" inputmode="decimal" ${extra}>`;
   const icmsDe = () => (PM.ufs[st.uf] || [MOTOR.icms, MOTOR.icms])[st.contrib === 'Sim' ? 0 : 1];
   const item = () => ({ tipo: st.tipo, c: +st.c || 0, l: +st.l || 0, a: st.tipo === 'MN' ? (+st.a || 0) : 0, qual: st.qual, qtd: +st.qtd || 0, fech: st.tipo === 'CH' ? 'S/ F.' : st.fech,
     cores: st.impr ? Array.from({ length: Math.max(1, +st.cores || 1) }, (_, i) => 'Cor ' + (i + 1)) : [], chImpr: st.tipo === 'CH' && st.impr ? '1' : '0', faces: 2 });
-  const opc = () => ({ prazo: st.prazo, paletizado: st.pal, dist: st.frete === 'CIF' ? (+st.dist || 0) : 0, fob: st.frete === 'FOB', mk: parseBR(st.mk), icms: icmsDe(), cob: st.cob === '' ? undefined : parseBR(st.cob) });
+  const opc = () => ({ prazo: st.prazo, paletizado: st.pal, dist: st.frete === 'CIF' ? (+st.dist || 0) : 0, fob: st.frete === 'FOB', mk: totMk(), semFin: true, icms: icmsDe(), cob: st.cob === '' ? undefined : parseBR(st.cob) });
   const resultado = () => {
     const it = item();
     if (!it.c || !it.l || (it.tipo === 'MN' && !it.a) || !it.qtd) return '<div class="calc-erro">Preencha as medidas e a quantidade.</div>';
@@ -5386,7 +5420,7 @@ TELAS.vendasCalc = (box) => {
     const faixas = [...new Set([1000, 2000, 5000, 10000, 20000, it.qtd])].sort((x, y) => x - y).map(q => [q, calcMotor(it, { ...opc(), qtd: q })]).filter(([, x]) => !(x.erros && x.erros.length));
     const cobUsada = it.cores.length ? (st.cob === '' ? cobPadrao(it) : parseBR(st.cob)) : 0;
     return `<div class="calc-preco"><small>Preço unitário · ${un(it.qtd)} un.</small><b>${brl4(r.preco)}</b><span class="cl-txt">com ICMS ${n2(icmsDe(), 0)}% (${st.contrib === 'Sim' ? 'contribuinte' : 'não contribuinte'} · ${st.uf}) · IPI ${n2(ipiPct(), 0)}% à parte</span></div>
-      <div class="calc-kpis"><div>Total<b>${brl(r.preco * it.qtd)}</b></div><div>R$/kg<b>${brl(r.rkg)}</b></div><div>Peso un.<b>${n2(r.pesoUn * 1000, 1)} g</b></div><div>Peso total<b>${kg(r.pesoUn * it.qtd)}</b></div><div>Markup<b>${n2(parseBR(st.mk), 2)}%</b></div><div>Total c/ IPI<b>${brl(r.preco * it.qtd * (1 + ipiPct() / 100))}</b></div></div>
+      <div class="calc-kpis"><div>Total<b>${brl(r.preco * it.qtd)}</b></div><div>R$/kg<b>${brl(r.rkg)}</b></div><div>Peso un.<b>${n2(r.pesoUn * 1000, 1)} g</b></div><div>Peso total<b>${kg(r.pesoUn * it.qtd)}</b></div><div>Markup<b>${n2(totMk(), 2)}%</b></div><div>Total c/ IPI<b>${brl(r.preco * it.qtd * (1 + ipiPct() / 100))}</b></div></div>
       <table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço un.</th><th class="num">R$/kg</th><th class="num">Total</th></tr></thead><tbody>${faixas.map(([q, x]) => `<tr${q === it.qtd ? ' class="fo-esc"' : ''}><td>${un(q)}${q === it.qtd ? ' <small>(digitada)</small>' : ''}</td><td class="num">${brl4(x.preco)}</td><td class="num">${brl(x.rkg)}</td><td class="num">${brl(q * x.preco)}</td></tr>`).join('')}</tbody></table>
       <div class="calc-como"><span>Chapa <b>${r.chapa.comp}×${r.chapa.larg} mm</b> · bobina <b>${r.bob.fmt}</b> (${r.bob.n} ch., quebra ${n2(r.bob.quebra, 1)}%) · onda <b>${r.onda}</b> · ${r.gram} g/m²</span>
         <span>Roteiro: onduladeira${r.imp ? ` › <b>${esc(r.imp.nome)}</b>` : ''}${r.col ? ` › ${esc(r.col.nome)}` : ''}${it.cores.length ? ` · ${it.cores.length} cor(es), tinta ${n2(cobUsada, 0)}%${st.cob === '' ? ' (padrão)' : ''}` : ' · sem impressão'}</span>
@@ -5413,17 +5447,28 @@ TELAS.vendasCalc = (box) => {
         ${cpo('UF do cliente', `<select data-ck="uf">${Object.keys(PM.ufs).map(u => `<option${u === st.uf ? ' selected' : ''}>${u}</option>`).join('')}</select>`)}
         ${cpo('Frete', seg('frete', [['CIF','CIF'],['FOB','FOB']]))}
         ${st.frete === 'CIF' ? cpo('Distância (km)', inp('dist')) : ''}</div>
-        <div class="calc-g" style="margin-top:6px;align-items:end">${cpo('Markup desejado (%)', inp('mk'))}
-          <span class="calc-c" style="grid-column:span 3"><span>ou use a margem da empresa</span><span class="calc-mk">${['A','B','C'].map(k => `<button class="mini" type="button" data-calc-mg="${k}" title="${n2(MOTOR.markups[k], 2)}%">${k} · ${n2(MOTOR.markups[k], 1)}%</button>`).join('')}</span></span></div></section>
+</section>
+      <section class="cl-bloco"><h4>Markup <small>parte por parte · use a margem da empresa ou ajuste para um caso específico</small></h4>
+        <div class="calc-mk" style="margin-bottom:6px">${['A','B','C'].map(k => `<button class="mini" type="button" data-calc-mg="${k}" aria-pressed="${st.mg === k}">Margem ${k} · ${n2(MOTOR.markups[k], 2)}%</button>`).join('')}${st.mg === 'pers' ? '<span class="pill p-warn">personalizado</span>' : ''}</div>
+        <div class="calc-g calc-mkg">${cpo('Desp. administrativa %', inp('adm'))}${cpo('Desp. indireta %', inp('ind'))}${cpo(`Financeira % <small>${st.finManual ? 'digitada' : 'pelo prazo'}</small>`, inp('fin'))}${cpo('Comissão %', inp('com'))}${cpo('Lucro %', inp('lucro'))}
+          <span class="calc-c"><span>Markup total</span><b class="calc-tot" data-calc-tot>${n2(totMk(), 2)}%</b></span></div>
+        ${st.frete === 'FOB' || (+st.dist || 0) > MOTOR.freteInclusoKm ? `<p class="cl-txt" style="margin:4px 0 0">ⓘ ${st.frete === 'FOB' ? 'FOB' : 'Entrega acima de ' + MOTOR.freteInclusoKm + ' km'}: a regra da empresa tira ${n2(3, 0)} pontos do markup.</p>` : ''}</section>
     </div><div class="calc-res" data-calc-res>${resultado()}</div></div>`;
   };
   const atualiza = () => { const r = box.querySelector('[data-calc-res]'); if (r) r.innerHTML = resultado(); };
   box._redesenha = desenha;
-  box.addEventListener('input', (e) => { const k = e.target.dataset.ck; if (!k) return; st[k] = e.target.value; if (k === 'qual' || k === 'cores' || k === 'prazo' || k === 'uf' || k === 'fech') return desenha(); atualiza(); });
-  box.addEventListener('change', (e) => { const k = e.target.dataset.ck; if (k && e.target.tagName === 'SELECT') { st[k] = e.target.value; desenha(); } });
+  const MKS = ['adm','ind','fin','com','lucro'];
+  box.addEventListener('input', (e) => { const k = e.target.dataset.ck; if (!k || e.target.tagName === 'SELECT') return; st[k] = e.target.value;
+    if (MKS.includes(k)) {
+      if (k === 'fin') { st.finManual = true; const sm = e.target.closest('.calc-c').querySelector('small'); if (sm) sm.textContent = 'digitada'; }
+      else if (st.mg !== 'pers') { st.mg = 'pers'; box.querySelectorAll('[data-calc-mg]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        const lin = box.querySelector('[data-calc-mg]').parentNode; if (!lin.querySelector('.p-warn')) lin.insertAdjacentHTML('beforeend', '<span class="pill p-warn">personalizado</span>'); }
+      const t = box.querySelector('[data-calc-tot]'); if (t) t.textContent = n2(totMk(), 2) + '%'; }
+    atualiza(); });
+  box.addEventListener('change', (e) => { const k = e.target.dataset.ck; if (k && e.target.tagName === 'SELECT') { st[k] = e.target.value; if (k === 'prazo' && !st.finManual) st.fin = n2(finDe(st.prazo), 2); desenha(); } });
   box.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cs]'); if (b) { const [k, v] = b.dataset.cs.split('|'); st[k] = v === 'true' ? true : v === 'false' ? false : v; if (k === 'tipo' && v === 'CH') { st.impr = false; } return desenha(); }
-    const m = e.target.closest('[data-calc-mg]'); if (m) { st.mk = n2(MOTOR.markups[m.dataset.calcMg], 2); return desenha(); }
+    const m = e.target.closest('[data-calc-mg]'); if (m) { Object.assign(st, mgDe(m.dataset.calcMg)); st.mg = m.dataset.calcMg; return desenha(); }
     if (e.target.closest('[data-calc-limpar]')) { box._calc = null; TELAS.vendasCalc(box); }
   });
   desenha();

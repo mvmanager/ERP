@@ -984,6 +984,20 @@ lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), co
 - Mostra: **preço unitário**, total, **R$/kg**, peso unitário e total, total com IPI, **tabela de preço por
   quantidade** (1.000 a 20.000 + a digitada) e como chegou (chapa, bobina, máquina, tinta) e avisos
   (ex.: chapa maior que a onduladeira). **Nunca mostra custo.** Foto 105.
+- **Markup parte por parte** (usuário, 29/11): despesa **administrativa**, **indireta**, **financeira**,
+  **comissão** e **lucro**, cada uma editável; o markup total é a soma. Botões **Margem A/B/C** preenchem
+  com as margens da empresa; mexeu em qualquer parte, aparece "personalizado". A **financeira** vem do
+  prazo de pagamento (1% a cada 30 dias de prazo médio, parâmetro) e se recalcula ao trocar o prazo, até a
+  pessoa digitar um valor. FOB ou entrega acima de 100 km: a regra da empresa tira 3 pontos. Foto 106.
+
+### Busca inteligente sempre atualizada (usuário, 29/11)
+- A busca da tela inicial **monta o catálogo sozinha** a partir do menu de todos os módulos: **toda
+  funcionalidade que entra no menu já aparece na busca** (hoje 324), com o caminho (Módulo › Área › Tópico)
+  e o botão **Abrir**, que leva direto à tela. Se a tela ainda não foi desenhada, avisa "tela ainda em desenho".
+- Procura pelo nome, pela descrição, pelo tópico/área/módulo e por **sinônimos** (campo "chaves" do item;
+  ex.: calculadora = calcular, simular, cotação, quanto custa, markup). Foto 107.
+- **Regra**: ao criar uma funcionalidade nova, dar boa descrição e sinônimos para a busca achar.
+
 
 ### Número do orçamento curto (usuário, 29/11)
 - O número do orçamento passa de "ORC-2026-0912" para **"O-912"**: a letra **O** + número seguido, com

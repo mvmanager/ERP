@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–105) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–107) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -21,7 +21,7 @@ sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observaç
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
 e **corte e vinco com preço automático** pela área aberta + 30 mm (fotos 97–98); IPI 15%; regras de chapa e
 corte e vinco nas máquinas com faca (fotos 99–100); botão **"Chapa impressa?"** para o caso atípico (foto 101).
-**Impressão (29/11):** orçamento e pedido imprimem em **A4 horizontal com fundo branco** (prévia + Imprimir; fotos 102–103); **nº do orçamento curto: "O-912"** (foto 104); **Calculadora de preço** em Vendas › Orçamentos (preço rápido sem cadastro, mesmo motor; foto 105);
+**Impressão (29/11):** orçamento e pedido imprimem em **A4 horizontal com fundo branco** (prévia + Imprimir; fotos 102–103); **nº do orçamento curto: "O-912"** (foto 104); **Calculadora de preço** em Vendas › Orçamentos (preço rápido sem cadastro, mesmo motor; markup parte por parte; fotos 105–106); **busca inteligente** monta o catálogo sozinha pelo menu (foto 107);
 na tela o pedido segue nas cores do sistema.
 
 **Perguntas esperando resposta do usuário:**
@@ -92,6 +92,9 @@ esta seção para a conversa seguinte saber de onde continuar.
   algo parecer fora do lugar.
 - **Regra de desenho: telas compactas, sem espaço ocioso** (quadros e campos juntos, rótulos
   curtos, vários campos por linha). Vale para tudo.
+- **Regra: busca inteligente sempre atualizada** (pedido do usuário, 29/11). A busca da tela inicial lê o
+  menu (TOPICOS) sozinha; ao criar funcionalidade nova, dê descrição clara e sinônimos no campo `chaves`
+  do item para a busca encontrar.
 - **Regra: mapear integrações no ato.** Ao desenhar ou construir qualquer tela, anotar na
   mesma hora, na tabela "Integrações entre módulos" do README, o que ela recebe e entrega para
   outras áreas (de onde vem cada dado e para onde vai). Não deixar para depois.
