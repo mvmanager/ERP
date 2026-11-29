@@ -1196,7 +1196,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
 | Central de orçamentos (exceções: faca, corte e vinco) | Engenharia de produto | tarefa: faca/projeto/corte e vinco |
 | Custos › Política de preço (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
-| Central de orçamentos (Aprovar e enviar) | Vendas › Follow-up | orçamento enviado entra na fila (recém enviado) com valor, itens e representante |
+| Central de orçamentos (Aprovar e enviar) | Vendas › Follow-up | orçamento enviado entra na fila sozinho (recém enviado) com valor, itens e representante; numa revisão, a contagem recomeça (já funciona no protótipo, 29/11) |
 | Vendas › Follow-up (Registrar contato) | Ficha do cliente › Histórico + Portal do representante | contatos, resultado e próximo contato |
 | Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
 | Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |

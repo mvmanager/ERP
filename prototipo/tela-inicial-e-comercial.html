@@ -5183,6 +5183,9 @@ ${exp}${chk}</div>
       so.etapa = 2; so.resp = 'Representante'; so.visto = false; so.email = so.email || d.email; if (!d.cliId) { so.novo = false; so.cli = d.nome; }
       const orc = so.orc || 'O-' + (800 + (+so.p.slice(-3))), revN = so.revPend ? so.revPend.n : 0;
       so.orc = orc; so.rev = revN; so.revs = (so.revs || []).concat({ n: revN, data: '28/11', motivo: so.revPend ? so.revPend.motivo : 'Orçamento original' }); so.revPend = null; delete FILA_ESTADO[so.p];
+      /* Integração: orçamento enviado entra (ou recomeça, na revisão) no Follow-up como "recém enviado". */
+      if (typeof FU !== 'undefined') { const itensFu = so.itensOrc.map(x => { const fx = x.faixas.find(f => f[0] === x.qtd) || x.faixas[0]; return [x.ref || x.desc, fx[0], fx[1]]; }), ja = FU.find(o => o.so === so.p);
+        if (ja) Object.assign(ja, { du:0, env: FU_HOJE, itens: itensFu, st:{}, prox:null, _d:null }); else FU.unshift({ orc, so: so.p, cli: d.nome || so.cli, rep: d.rep || REP_LOGADO, du:0, env: FU_HOJE, prospect: !d.cliId, itens: itensFu, contatos:[] }); }
       box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Orçamento <b class="proto">${orc}${revN ? ' · Rev. ' + revN : ''}</b> ${revN ? 'revisado (a revisão anterior ficou substituída) e enviado' : 'gerado e enviado'} para <b>${esc(d.rep)}</b>.${!d.cliId ? '<br>O prospect foi cadastrado em Vendas › Prospects e clientes.' : ''}<br>Ele já recebeu o aviso no sino e por e-mail. Entrou no follow-up (cobrar resposta em 5 dias).</span></div><div><button class="btn2" type="button" data-fo-volta>Voltar à fila</button></div></div>`;
       box._sel = null; document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha()); if (typeof marcarNotif === 'function') marcarNotif();
     }
