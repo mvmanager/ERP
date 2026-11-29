@@ -21,7 +21,7 @@ sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observaç
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
 e **corte e vinco com preço automático** pela área aberta + 30 mm (fotos 97–98); IPI 15%; regras de chapa e
 corte e vinco nas máquinas com faca (fotos 99–100); botão **"Chapa impressa?"** para o caso atípico (foto 101).
-**Impressão (29/11):** orçamento e pedido imprimem em **A4 com fundo branco** (prévia + Imprimir; fotos 102–103);
+**Impressão (29/11):** orçamento e pedido imprimem em **A4 horizontal com fundo branco** (prévia + Imprimir; fotos 102–103);
 na tela o pedido segue nas cores do sistema.
 
 **Perguntas esperando resposta do usuário:**

@@ -974,7 +974,7 @@ lado · **C** compacto em faixas. **Escolhido: Modelo A** (documento formal), co
 
 ### Impressão de orçamento e pedido: A4 com fundo branco (usuário, 29/11)
 - **Na tela**, o pedido continua nas cores do sistema (papelão). **Ao imprimir**, orçamento e pedido
-  saem em **folha A4 com fundo branco**, texto preto/cinza, sem as cores do sistema.
+  saem em **folha A4 deitada (horizontal) com fundo branco**, texto preto/cinza, sem as cores do sistema.
 - Botão **Imprimir** abre uma **prévia da folha A4** com "Imprimir" e "Fechar"; o navegador também
   deixa salvar como PDF (é o mesmo PDF que vai ao comprador).
 - Onde imprimir: **Pedido** (Vendas › Pedidos › abrir pedido › Imprimir); **Orçamento** (Portal do
