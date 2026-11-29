@@ -4436,12 +4436,11 @@ function desenharSO(box){
       <button type="button" class="btn2 sa-ver" data-so-cheio="${ck}" title="Abrir o item na tela inteira">${SA_CHEIO === ck ? '✕ Fechar' : '⤢ Ver item'}</button><button type="button" class="btn2" data-so-prod="${i}">Buscar produto do cliente</button>${nItens > 1 ? `<button type="button" class="pd-x" data-so-rm="${i}" title="Remover item">×</button>` : ''}</div>
     <div class="sa-ib">
       <div class="sa-campos">
-        <div class="sa-lin">${cpo(it.tipo === 'CV' ? ob('C aberta') : ob('C'), inp(k('c'), it.c || '', '0', 'class="num" title="' + (it.tipo === 'CV' ? 'Comprimento da caixa ABERTA (chapa inteira)' : 'Comprimento interno') + '"'), 'sa-w1')}${cpo(it.tipo === 'CV' ? ob('L aberta') : ob('L'), inp(k('l'), it.l || '', '0', 'class="num"'), 'sa-w1')}${cpo(it.tipo === 'CH' ? 'A' : it.tipo === 'CV' ? 'A (desenho)' : ob('A'), inp(k('a'), it.a || '', it.tipo === 'CH' ? '—' : it.tipo === 'CV' ? 'opc.' : '0', 'class="num"'), 'sa-w1')}${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'), 'sa-w2')}
-          ${cpo(ob('Qualidade') + ` <small class="sa-onda" data-calc="${i}.onda">${r.onda ? `onda ${r.onda} · ${QD[it.qual].gram} g/m²` : ''}</small>`, sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'), 'sa-w4')}${cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]), 'sa-w3')}
-          ${cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`, 'sa-w5')}
+        <div class="sa-lin">${cpo(it.tipo === 'CV' ? ob('C aberta') : it.tipo === 'CH' ? ob('C chapa') : ob('C'), inp(k('c'), it.c || '', '0', 'class="num" title="' + (it.tipo === 'CV' ? 'Comprimento da caixa ABERTA (chapa inteira)' : 'Comprimento interno') + '"'), 'sa-w1')}${cpo(it.tipo === 'CV' ? ob('L aberta') : it.tipo === 'CH' ? ob('L chapa') : ob('L'), inp(k('l'), it.l || '', '0', 'class="num"'), 'sa-w1')}${it.tipo === 'CH' || it.tipo === 'CV' ? '' : cpo(ob('A'), inp(k('a'), it.a || '', '0', 'class="num"'), 'sa-w1')}${cpo(ob('Quantidade'), inp(k('qtd'), it.qtd ? un(it.qtd) : '', '0', 'class="num"'), 'sa-w2')}
+          ${cpo(ob('Qualidade') + ` <small class="sa-onda" data-calc="${i}.onda">${r.onda ? `onda ${r.onda} · ${QD[it.qual].gram} g/m²` : ''}</small>`, sel(k('qual'), it.qual, QUALIDADES.map(q => q[0]), 'class="so-forte"'), 'sa-w4')}${it.tipo === 'CH' ? cpo('Fechamento', '<div class="sa-fixo">Sem fechamento</div>', 'sa-w3') : cpo(ob('Fechamento'), sel(k('fech'), it.fech, [['COLA','Cola'],['GRAMPO','Grampo'],['S/ F.','Sem fechamento']]), 'sa-w3')}
+          ${it.tipo === 'CH' ? cpo('Cores', '<div class="sa-fixo">Sem impressão (chapa)</div>', 'sa-w5') : cpo('Cores', `<details class="so-cores"><summary>${it.cores.length ? esc(it.cores.join(', ')) : 'Sem impressão'}</summary><div>${CORES_SO.map(c => `<label><input type="checkbox" data-so-cor="${i}" value="${c}"${it.cores.includes(c) ? ' checked' : ''}> ${c}</label>`).join('')}</div></details>`, 'sa-w5')}
           ${cpo('Obs. do item', `<input data-so="${k('obs')}" value="${esc(it.obs || '')}" placeholder="O que vai dentro, restrições…">`, 'sa-w4')}</div>
-        <div class="sa-lin">${cpo('Faces' + NOVO, `<span title="2 faces: os dois lados do comprimento · 4 faces: também as larguras">${segSO(k('faces'), it.faces, [['2','2 (compr.)'],['4','4 (+ larg.)']])}</span>`)}${cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado']))}
-          ${cpo('Clichê <i title="obrigatório quando tem impressão">*</i>' + NOVO, sel(k('cliche'), it.cliche, FERRAM_SO), 'sa-w3')}${cpo((it.tipo === 'CV' ? ob('Faca') : 'Faca') + NOVO, sel(k('faca'), it.faca, FERRAM_SO), 'sa-w3')}
+        <div class="sa-lin">${it.tipo === 'CH' ? '' : cpo('Faces' + NOVO, `<span title="2 faces: os dois lados do comprimento · 4 faces: também as larguras">${segSO(k('faces'), it.faces, [['2','2 (compr.)'],['4','4 (+ larg.)']])}</span>`)}${it.tipo === 'CH' ? '' : cpo('Impressão' + NOVO, segSO(k('impTipo'), it.impTipo, ['Normal','Chapado'])) + cpo('Clichê <i title="obrigatório quando tem impressão">*</i>' + NOVO, sel(k('cliche'), it.cliche, FERRAM_SO), 'sa-w3')}${it.tipo === 'CH' ? '' : cpo((it.tipo === 'CV' ? ob('Faca') : 'Faca') + NOVO, sel(k('faca'), it.faca, FERRAM_SO), 'sa-w3')}
           ${cpo('Concor. R$/un.', inp(k('preco'), it.preco, '0,00', 'class="num"'), 'sa-w2')}${cpo('Alvo R$/un.', inp(k('alvo'), it.alvo, '0,00', 'class="num"'), 'sa-w2')}
           ${cpo('Também cotar (opcional)' + NOVO, `<div class="sa-chips">${COTAR_SO.map(q => `<button type="button" data-so-cotar="${i}|${q}" aria-pressed="${it.cotar.includes(q)}">${un(q)}</button>`).join('')}</div>`)}</div>
       </div>
@@ -4528,7 +4527,9 @@ function cliqueSO(box, e){
   box.querySelectorAll('details.so-cores[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
   const sv = t('[data-so-set]');
   if (sv) { const [k, v] = sv.dataset.soSet.split('|'), m = k.match(/^it(\d+)\.(\w+)$/);
-    if (m) { const it = st.itens[+m[1]]; if (it.existente && ESPEC_ITEM.includes(m[2])) it.existente.alterado = true; if (m[2] === 'conj') { it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Divisória', ref:'', qtd:0, c:0, l:0, a:0, qual:'' }); } else it[m[2]] = v; }
+    if (m) { const it = st.itens[+m[1]]; if (it.existente && ESPEC_ITEM.includes(m[2])) it.existente.alterado = true;
+      if (m[2] === 'tipo') { if (v === 'CH' || v === 'CV') it.a = 0; if (v === 'CH') { it.fech = 'S/ F.'; it.cores = []; it.cliche = 'Não precisa'; it.faca = 'Não precisa'; } }
+      if (m[2] === 'conj') { it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Divisória', ref:'', qtd:0, c:0, l:0, a:0, qual:'' }); } else it[m[2]] = v; }
     else if (k === 'emb') { st.granel = v === 'granel'; st.paletizado = !st.granel; } else st[k] = v;
     return desenharSO(box); }
   const cq = t('[data-so-cotar]');
@@ -4563,7 +4564,7 @@ function enviarSO(box, forcar){
   if (!st.entrega && !st.usarEnd) falta.push('Local de entrega'); if (!st.prazo) falta.push('Prazo de pagamento');
   st.itens.forEach(it => { const f = []; if (!it.ref) f.push('Referência'); if (!it.qtd) f.push('Qtde'); if (!it.c) f.push('C'); if (!it.l) f.push('L');
     if (it.tipo === 'MN' && !it.a) f.push('A (altura: obrigatória em caixa maleta)');
-    if (it.cores.length && !it.cliche) f.push('Clichê (novo ou já existe)'); if (it.tipo === 'CV' && !it.faca) f.push('Faca (corte e vinco)'); if (!it.qual) f.push('Cód. qualidade'); if (!it.fech) f.push('Fechamento'); if (!it.tipo) f.push('Tipo caixa');
+    if (it.cores.length && !it.cliche) f.push('Clichê (novo ou já existe)'); if (it.tipo === 'CV' && !it.faca) f.push('Faca (corte e vinco)'); if (!it.qual) f.push('Cód. qualidade'); if (!it.fech && it.tipo !== 'CH') f.push('Fechamento'); if (!it.tipo) f.push('Tipo caixa');
     if (f.length) falta.push(`Item ${it.n}: ${f.join(', ')}`);
     const r = calcSO(it); if (it.qtd && r.min && it.qtd < r.min) avisos.push(`Item ${it.n}: quantidade ${un(it.qtd)} está abaixo da mínima de produção (${un(r.min)} un.). O preço tende a sair alto.`);
     if (it.conj && !it.comps.some(cp => cp.qtd && cp.c && cp.l)) avisos.push(`Item ${it.n}: marcado como conjunto, mas os componentes estão sem medida ou quantidade.`); });
@@ -4660,15 +4661,17 @@ const MOTOR = {
   bob: { min:850, max:1600, passo:50, maxChapas:4, refileLarg:20, refileComp:10 },
   acresc: { compS:40, compD:50, largS:11, largD:19 },
   maquinas: [
-    { id:'932', nome:'Impressora 1 Tomasoni', cxh:6000, acerto:30, rsH:37.84 + 152.8, colaNaMaq:true, compMax:2500, largMin:340, esloteMax:1290 },
-    { id:'933', nome:'Impressora 2 Volans', cxh:6000, acerto:30, rsH:37.84 + 152.8, colaNaMaq:true, compMax:2600, largMin:350, esloteMax:1290 },
-    { id:'982', nome:'Impressora 3 Chinesa', cxh:6000, acerto:30, rsH:37.84 + 121.1, colaDepois:'auto', compMax:2300, largMin:270, esloteMax:1290 },
-    { id:'1037', nome:'Impressora 6 Jumbo', cxh:2000, acerto:60, rsH:37.84 + 121.1, colaDepois:'manual', compMax:3100, largMin:600, esloteMax:1500 },
+    { id:'932', nome:'Impressora 1 Tomasoni', cxh:6000, acerto:30, rsH:37.84 + 152.8, colaNaMaq:true, compMax:2500, largMin:340, esloteMax:1290, faca:false },
+    { id:'933', nome:'Impressora 2 Volans', cxh:6000, acerto:30, rsH:37.84 + 152.8, colaNaMaq:true, compMax:2600, largMin:350, esloteMax:1290, faca:true, cvCompMax:2150, cvLargMax:1150 },
+    { id:'982', nome:'Impressora 3 Chinesa', cxh:6000, acerto:30, rsH:37.84 + 121.1, colaDepois:'auto', compMax:2300, largMin:270, esloteMax:1290, faca:true, cvCompMax:2150, cvLargMax:1150 },
+    { id:'1037', nome:'Impressora 6 Jumbo', cxh:2000, acerto:60, rsH:37.84 + 121.1, colaDepois:'manual', compMax:3100, largMin:600, esloteMax:1500, faca:true, cvCompMax:2800, cvLargMax:1400, cvSoSemImpr:true },
   ],
   coladeira: { nome:'Coladeira automática', cxh:5000, acerto:30, rsH:27.69 + 68.8 },
   /* Corte e vinco: o cliente informa C × L da CHAPA ABERTA; soma-se o refile (30 mm em cada lado) e
      o preço/peso saem dessa área. Máquina com valores de EXEMPLO até o usuário passar os reais. */
-  cv: { refile:30, maq:{ id:'CV1', nome:'Corte e vinco (plana)', cxh:1500, acerto:45, rsH:35 + 32.88 + 37.11, compMax:1600, largMin:300 } },
+  cv: { refile:30 },
+  /* Onduladeira: maior chapa que ela faz (chapa e corte e vinco). */
+  ond2: { largMax:1580, compMax:3000 },
   manual: { nome:'Colagem manual (mesa)', cxh:300, acerto:30, rsH:9.85 + 185.5 },
   manualAPartirC: 800, tintaRsKg: 30, tintaGm2: 17, faces: 2,
   cob: { padrao:30, grande:40, limiteC:1000, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
@@ -4705,17 +4708,24 @@ function calcMotor(it, o = {}){
   const dupla = q.onda === 'BC', b = MOTOR.bob, cv = it.tipo === 'CV';
   const acharBob = (larg) => { let r = null; for (let n = 1; n <= b.maxChapas; n++) { const nec = n * larg + b.refileLarg; if (nec > b.max) break; const fmt = Math.max(b.min, Math.ceil(nec / b.passo) * b.passo), quebra = Math.round((fmt - n * larg) / fmt * 10000) / 100;
     if (!r || quebra < r.quebra || (quebra === r.quebra && n > r.n)) r = { n, fmt, quebra }; } return r; };
+  const plana = it.tipo === 'CH' || cv, L2 = MOTOR.ond2;
   let chapa = it.tipo === 'CH' ? { comp: it.c, larg: it.l } : cv ? { comp: it.c + MOTOR.cv.refile, larg: it.l + MOTOR.cv.refile } : { comp: 2 * (it.c + it.l) + (dupla ? MOTOR.acresc.compD : MOTOR.acresc.compS), larg: it.l + it.a + (dupla ? MOTOR.acresc.largD : MOTOR.acresc.largS) };
-  let bob = acharBob(chapa.larg);
-  if (cv) { const girada = acharBob(chapa.comp); if (girada && (!bob || girada.quebra < bob.quebra)) { chapa = { comp: chapa.larg, larg: chapa.comp, girada: true }; bob = girada; } }
+  const cabeOnd = (ch) => ch.larg <= L2.largMax && ch.comp <= L2.compMax;
+  let bob = cabeOnd(chapa) ? acharBob(chapa.larg) : null;
+  if (plana) { const g = { comp: chapa.larg, larg: chapa.comp, girada: true }, bg = cabeOnd(g) ? acharBob(g.larg) : null; if (bg && (!bob || bg.quebra < bob.quebra)) { chapa = g; bob = bg; } }
+  if (plana && !bob && !cabeOnd(chapa) && !cabeOnd({ comp: chapa.larg, larg: chapa.comp })) return { erros:[`Chapa ${chapa.comp}×${chapa.larg} mm passa do limite da onduladeira (${L2.largMax} de largura × ${L2.compMax} de comprimento).`] };
   if (!bob) return { erros:[`Largura da chapa ${chapa.larg} mm passa da maior bobina: não dá para produzir.`] };
   const areaUn = (chapa.comp + b.refileComp) / 1000 * chapa.larg / 1000, area = areaUn * Q;
   const pesoUn = areaUn * q.gram / 1000, papel = pesoUn * Q * MOTOR.papelRsKg, cola = area * MOTOR.colaOndGm2[dupla ? 'd' : 's'] / 1000 * MOTOR.colaOndRsKg;
   const avancos = Math.max(1, Math.floor(MOTOR.ond.metrosMin / ((chapa.comp + b.refileComp) / 1000))), tOnd = Q / (bob.n * avancos);
   const baseCh = papel + cola + tOnd * MOTOR.ond.rsMin, custoChapa = baseCh * (1 + bob.quebra / 100);
   const eslote = it.l / 2 + (dupla ? 4 : 2) + it.a, temImpr = it.tipo === 'MN' || (it.cores || []).length;
-  const viab = (it.tipo === 'CH' || cv) && !temImpr ? [] : MOTOR.maquinas.map(m => { const mot = [];
-    if (chapa.comp > m.compMax) mot.push(`comprimento ${chapa.comp} > ${m.compMax} mm`); if (chapa.larg < m.largMin) mot.push(`largura ${chapa.larg} < ${m.largMin} mm`); if (it.tipo === 'MN' && eslote > m.esloteMax) mot.push(`eslote ${Math.round(eslote)} > ${m.esloteMax} mm`);
+  /* Chapa: só onduladeira (sem cartonagem). Corte e vinco: só impressoras que aceitam faca, nos limites de
+     corte e vinco delas (Jumbo só sem impressão). Maleta: impressoras pelos limites normais. */
+  const cabeCV = (m) => { const a = Math.max(chapa.comp, chapa.larg), b2 = Math.min(chapa.comp, chapa.larg); return a <= Math.max(m.cvCompMax, m.cvLargMax) && b2 <= Math.min(m.cvCompMax, m.cvLargMax); };
+  const viab = it.tipo === 'CH' ? [] : MOTOR.maquinas.map(m => { const mot = [];
+    if (cv) { if (!m.faca) mot.push('não aceita faca de corte e vinco'); else { if (!cabeCV(m)) mot.push(`chapa ${chapa.comp}×${chapa.larg} passa do limite de corte e vinco (${m.cvCompMax}×${m.cvLargMax} mm)`); if (m.cvSoSemImpr && temImpr) mot.push('corte e vinco só sem impressão'); } }
+    else { if (chapa.comp > m.compMax) mot.push(`comprimento ${chapa.comp} > ${m.compMax} mm`); if (chapa.larg < m.largMin) mot.push(`largura ${chapa.larg} < ${m.largMin} mm`); if (it.tipo === 'MN' && eslote > m.esloteMax) mot.push(`eslote ${Math.round(eslote)} > ${m.esloteMax} mm`); }
     return { m, ok: !mot.length, mot }; });
   const colaFech = it.tipo === 'MN' && it.fech !== 'S/ F.', soManual = colaFech && it.c >= MOTOR.manualAPartirC;
   if (soManual) avisos.push(`C ${it.c} mm (a partir de ${MOTOR.manualAPartirC} mm): colagem manual na mesa.`);
@@ -4728,12 +4738,11 @@ function calcMotor(it, o = {}){
   if (viab.length) { const ok = viab.filter(v => v.ok);
     if (o.impId) { imp = (viab.find(v => v.m.id === o.impId) || {}).m || null; const v = viab.find(x => x.m.id === o.impId); if (v && !v.ok) avisos.push(`${v.m.nome} não comporta: ${v.mot.join('; ')}.`); }
     else if (ok.length) imp = ok.sort((a, c) => a.custo - c.custo)[0].m;
-    if (!imp) erros.push('Nenhuma impressora comporta esta caixa (ver medidas ou meia caixa).'); }
-  const col = imp ? colagemDe(imp) : null, cvm = cv ? MOTOR.cv.maq : null;
-  if (cvm && (chapa.comp > cvm.compMax || chapa.larg < cvm.largMin)) avisos.push(`Chapa ${chapa.comp}×${chapa.larg} fora dos limites da ${cvm.nome}: conferir.`);
+    if (!imp) erros.push(cv ? 'Nenhuma máquina com faca comporta este corte e vinco (ver medidas, impressão).' : 'Nenhuma impressora comporta esta caixa (ver medidas ou meia caixa).'); }
+  const col = imp ? colagemDe(imp) : null, cvm = null;
   if (cv && it.fech === 'COLA') avisos.push('Corte e vinco com colagem: conferir a colagem à mão.');
-  const fabric = (imp ? rota(imp) : 0) + (cvm ? cm(cvm) : 0);
-  const nCores = (it.cores || []).length, cob = o.cob === 'chapado' ? MOTOR.cob.chapado : (+o.cob || cobPadrao(it)), faces = +it.faces || MOTOR.faces;
+  const fabric = imp ? rota(imp) : 0;
+  const nCores = it.tipo === 'CH' ? 0 : (it.cores || []).length, cob = o.cob === 'chapado' ? MOTOR.cob.chapado : (+o.cob || cobPadrao(it)), faces = +it.faces || MOTOR.faces;
   /* Área impressa: 2 faces = os dois lados do comprimento (2 × C × A); 4 faces = também as larguras (2 × (C + L) × A). */
   const areaImpr = cv ? it.c * it.l / 1e6 : (faces >= 4 ? 2 * (it.c + it.l) : 2 * it.c) * Math.max(it.a, 1) / 1e6;
   const tinta = nCores * areaImpr * MOTOR.tintaGm2 * (cob / 100) / 1000 * Q * MOTOR.tintaRsKg;
@@ -4904,16 +4913,15 @@ const PM_UFS = { SP:[18,18], MG:[12,18], PR:[12,19.5], RJ:[12,22], RS:[12,17], S
 const PM_BASE = {
   papeis: [ ['KL','Kraft',5.80,5.74933,'5,95 · 12/11'],['TL','Semi Kraft',4.60,3.97207,'4,60 · 18/11'],['MSZ','Miolo Size',4.41,3.80827,'4,52 · 21/11'],['MC','Miolo comum',3.90,3.38239,'3,90 · 21/11'],['CR','Capa reciclado',3.90,3.38239,'3,95 · 14/11'],['BR','Branco',6.70,5.733,'6,70 · 02/10'] ],
   maquinas: [
-    { id:'932', nome:'Impressora 1 Tomasoni', tipo:'Impressora', ativa:true, uo:37.84, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2500, largMin:340, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'933', nome:'Impressora 2 Volans', tipo:'Impressora', ativa:true, uo:37.84, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2600, largMin:350, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'982', nome:'Impressora 3 Chinesa', tipo:'Impressora', ativa:true, uo:37.84, cxh:6000, acerto:30, colaNaMaq:false, depois:'Automática ou manual', compMax:2300, largMin:270, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'1037', nome:'Impressora 6 Jumbo', tipo:'Impressora', ativa:true, uo:37.84, cxh:2000, acerto:60, colaNaMaq:false, depois:'Sempre manual', compMax:3100, largMin:600, esloteMax:1500, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'932', nome:'Impressora 1 Tomasoni', tipo:'Impressora', ativa:true, faca:false, uo:37.84, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2500, largMin:340, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'933', nome:'Impressora 2 Volans', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2150, cvLargMax:1150, uo:37.84, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2600, largMin:350, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'982', nome:'Impressora 3 Chinesa', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2150, cvLargMax:1150, uo:37.84, cxh:6000, acerto:30, colaNaMaq:false, depois:'Automática ou manual', compMax:2300, largMin:270, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'1037', nome:'Impressora 6 Jumbo', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2800, cvLargMax:1400, cvSoSemImpr:true, uo:37.84, cxh:2000, acerto:60, colaNaMaq:false, depois:'Sempre manual', compMax:3100, largMin:600, esloteMax:1500, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
     { id:'3345', nome:'Coladeira automática', tipo:'Colagem', ativa:true, uo:27.69, cxh:5000, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'CV1', nome:'Corte e vinco (plana) · valores de exemplo', tipo:'Corte e vinco', ativa:true, uo:35, cxh:1500, acerto:45, colaNaMaq:false, depois:'—', compMax:1600, largMin:300, equipe:[['OPERADOR DE CORTE E VINCO',1],['AUXILIAR DE PRODUÇÃO',1]] },
     { id:'9875', nome:'Colagem manual (mesa)', tipo:'Colagem', ativa:true, uo:9.85, cxh:300, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE MÁQUINA',1],['AUXILIAR DE PRODUÇÃO',4]] },
   ],
   ond: { uo:256.14, mmin:110, equipe:[['AUXILIAR DE PRODUÇÃO',3],['FORMATEIRO DE ONDULADEIRA',1],['OPERADOR DE FORRADEIRA',1],['OPERADOR DE ONDA',2],['LIDER DE ONDULADEIRA',1]] },
-  chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, cvRefile:30, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
+  chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, cvRefile:30, ondLargMax:1580, ondCompMax:3000, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
   colas: { ondS:13, ondD:26, ondRs:0.5593, abaG:6.25, abaRs:9.8674, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
   emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.0347, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.2375, arqM:12, arqRs:0.0934, palMin:5, palUo:27.69, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
   margens: { A:{ adm:4.19, ind:12.71, com:5, lucro:10 }, B:{ adm:4.10, ind:9.28, com:4.19, lucro:8.38 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
@@ -4933,10 +4941,10 @@ const somaMg = (m) => m.adm + m.ind + m.com + m.lucro;
 /* Aplica os parâmetros no motor usado pela Fila (protótipo). */
 function aplicarMotor(cfg){
   const imp = cfg.maquinas.filter(m => m.tipo === 'Impressora' && m.ativa);
-  MOTOR.maquinas = imp.map(m => ({ id:m.id, nome:m.nome, cxh:m.cxh, acerto:m.acerto, rsH: m.uo + moHora(cfg, m.equipe), colaNaMaq:m.colaNaMaq, colaDepois: m.depois === 'Sempre manual' ? 'manual' : m.depois === '—' ? undefined : 'auto', compMax:m.compMax, largMin:m.largMin, esloteMax:m.esloteMax }));
+  MOTOR.maquinas = imp.map(m => ({ id:m.id, nome:m.nome, cxh:m.cxh, acerto:m.acerto, rsH: m.uo + moHora(cfg, m.equipe), colaNaMaq:m.colaNaMaq, colaDepois: m.depois === 'Sempre manual' ? 'manual' : m.depois === '—' ? undefined : 'auto', compMax:m.compMax, largMin:m.largMin, esloteMax:m.esloteMax, faca:!!m.faca, cvCompMax:m.cvCompMax, cvLargMax:m.cvLargMax, cvSoSemImpr:!!m.cvSoSemImpr }));
   const col = cfg.maquinas.find(m => m.id === '3345'), man = cfg.maquinas.find(m => m.id === '9875');
   if (col) MOTOR.coladeira = { nome:col.nome, cxh:col.cxh, acerto:col.acerto, rsH: col.uo + moHora(cfg, col.equipe) };
-  const cvq = cfg.maquinas.find(m => m.tipo === 'Corte e vinco' && m.ativa); if (cvq) MOTOR.cv.maq = { id:cvq.id, nome:cvq.nome.replace(' · valores de exemplo', ''), cxh:cvq.cxh, acerto:cvq.acerto, rsH: cvq.uo + moHora(cfg, cvq.equipe), compMax:cvq.compMax, largMin:cvq.largMin };
+  MOTOR.ond2 = { largMax: cfg.chapa.ondLargMax, compMax: cfg.chapa.ondCompMax };
   MOTOR.cv.refile = cfg.chapa.cvRefile;
   if (man) MOTOR.manual = { nome:man.nome, cxh:man.cxh, acerto:man.acerto, rsH: man.uo + moHora(cfg, man.equipe) };
   MOTOR.ond = { rsMin: (cfg.ond.uo + moHora(cfg, cfg.ond.equipe)) / 60, metrosMin: cfg.ond.mmin };
@@ -4998,10 +5006,11 @@ function pmSecao(sec, box){
     case 'maquinas': return `<p class="pm-desc">Impressoras e colagem: custo da máquina por hora, velocidade, acerto, limites e equipe. O <b>custo total/h</b> soma a máquina e a equipe. ${fonte('limites e velocidade: Engenharia industrial · custo hora: Custos › Custo hora das máquinas')}</p>
       ${PM.maquinas.map((m, i) => `<section class="pm-maq${m.ativa ? '' : ' off'}"><div class="pm-mcab"><span class="mono">${m.id}</span><input class="pm-nome" data-pm-txt="maquinas.${i}.nome" value="${esc(m.nome)}"><span class="pill ${m.tipo === 'Impressora' ? 'p-info' : 'p-warn'}">${m.tipo}</span><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.ativa"${m.ativa ? ' checked' : ''}> ativa</label><span class="sa-sp"></span><span class="pm-tot">Custo total <b>R$ ${pmN(m.uo + moHora(PM, m.equipe))}/h</b></span></div>
         <div class="pm-grade pm-g6">${pmCampo('Máquina', `maquinas.${i}.uo`, m.uo, 'R$/h')}${pmCampo('Velocidade', `maquinas.${i}.cxh`, m.cxh, 'cx/h', 0)}${pmCampo('Acerto', `maquinas.${i}.acerto`, m.acerto, 'min', 0)}
-        ${m.tipo === 'Corte e vinco' ? `${pmCampo('Comp. máx. chapa', `maquinas.${i}.compMax`, m.compMax, 'mm', 0)}${pmCampo('Larg. mín. chapa', `maquinas.${i}.largMin`, m.largMin, 'mm', 0)}` : ''}
         ${m.tipo === 'Impressora' ? `${pmCampo('Comp. máx. chapa', `maquinas.${i}.compMax`, m.compMax, 'mm', 0)}${pmCampo('Larg. mín. chapa', `maquinas.${i}.largMin`, m.largMin, 'mm', 0)}${pmCampo('Eslote máx.', `maquinas.${i}.esloteMax`, m.esloteMax, 'mm', 0)}
         <label class="pm-c"><span>Cola</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.colaNaMaq"${m.colaNaMaq ? ' checked' : ''}> na própria máquina</label></div></label>
-        <label class="pm-c"><span>Colagem depois</span><div><select data-pm-sel="maquinas.${i}.depois">${['—','Automática ou manual','Sempre manual'].map(o => `<option${m.depois === o ? ' selected' : ''}>${o}</option>`).join('')}</select></div></label>` : ''}</div>
+        <label class="pm-c"><span>Colagem depois</span><div><select data-pm-sel="maquinas.${i}.depois">${['—','Automática ou manual','Sempre manual'].map(o => `<option${m.depois === o ? ' selected' : ''}>${o}</option>`).join('')}</select></div></label>
+        <label class="pm-c"><span>Corte e vinco</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.faca"${m.faca ? ' checked' : ''}> aceita faca</label></div></label>
+        ${m.faca ? `${pmCampo('C. e vinco: comp. máx.', `maquinas.${i}.cvCompMax`, m.cvCompMax, 'mm', 0)}${pmCampo('C. e vinco: larg. máx.', `maquinas.${i}.cvLargMax`, m.cvLargMax, 'mm', 0)}<label class="pm-c"><span>C. e vinco</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="maquinas.${i}.cvSoSemImpr"${m.cvSoSemImpr ? ' checked' : ''}> só sem impressão</label></div></label>` : ''}` : ''}</div>
         <div class="pm-eqrot">Equipe · R$ ${pmN(moHora(PM, m.equipe))}/h</div>${equipe(`maquinas.${i}.equipe`, m.equipe)}</section>`).join('')}<button type="button" class="pd-mais" data-pm-add="maquinas">+ Máquina</button>`;
     case 'ond': return `<p class="pm-desc">Custo, velocidade e equipe da onduladeira. ${fonte('Custos › Custo hora das máquinas')}</p>
       <div class="pm-grade">${pmCampo('Custo da onduladeira', 'ond.uo', PM.ond.uo, 'R$/h')}${pmCampo('Velocidade', 'ond.mmin', PM.ond.mmin, 'm/min', 0)}<div class="pm-c"><span>Custo total</span><div class="pm-calc">R$ ${pmN(PM.ond.uo + moHora(PM, PM.ond.equipe))}/h</div></div></div>
@@ -5014,8 +5023,9 @@ function pmSecao(sec, box){
     case 'chapa': return `<p class="pm-desc">Como o motor monta a chapa e escolhe a bobina (caixa maleta).</p>
       <div class="pm-sub">Chapa</div><div class="pm-grade">${pmCampo('Comprimento: acréscimo onda simples', 'chapa.compS', PM.chapa.compS, 'mm', 0)}${pmCampo('Comprimento: acréscimo onda dupla', 'chapa.compD', PM.chapa.compD, 'mm', 0)}${pmCampo('Refile no comprimento', 'chapa.refComp', PM.chapa.refComp, 'mm', 0)}
       ${pmCampo('Largura: acréscimo onda simples', 'chapa.largS', PM.chapa.largS, 'mm', 0)}${pmCampo('Largura: acréscimo onda dupla', 'chapa.largD', PM.chapa.largD, 'mm', 0)}${pmCampo('Refile na largura (por bobina)', 'chapa.refLarg', PM.chapa.refLarg, 'mm', 0)}</div>
-      <div class="pm-sub">Corte e vinco</div><p class="cl-txt">O cliente informa C × L da caixa ABERTA (chapa inteira). Soma-se este refile em cada lado e o preço e o peso saem dessa área; o sistema enquadra na bobina (850 a 1.600 mm) girando a chapa se der menos perda.</p>
-      <div class="pm-grade">${pmCampo('Refile do corte e vinco (C e L)', 'chapa.cvRefile', PM.chapa.cvRefile, 'mm', 0)}</div>
+      <div class="pm-sub">Corte e vinco</div><p class="cl-txt">O cliente informa C × L da caixa ABERTA (chapa inteira). Soma-se este refile em cada lado e o preço e o peso saem dessa área; o sistema enquadra na bobina (850 a 1.600 mm) girando a chapa se der menos perda. Chapa e corte e vinco não têm altura.</p>
+      <div class="pm-grade">${pmCampo('Refile do corte e vinco (C e L)', 'chapa.cvRefile', PM.chapa.cvRefile, 'mm', 0)}${pmCampo('Onduladeira: largura máx. da chapa', 'chapa.ondLargMax', PM.chapa.ondLargMax, 'mm', 0)}${pmCampo('Onduladeira: comprimento máx. da chapa', 'chapa.ondCompMax', PM.chapa.ondCompMax, 'mm', 0)}</div>
+      <p class="cl-txt">O corte e vinco é feito nas impressoras que aceitam faca (veja em Máquinas: Volans e Chinesa até 2.150 × 1.150 mm; Jumbo até 2.800 × 1.400 mm só sem impressão; Tomasoni não aceita faca). Chapa não passa por cartonagem: só onduladeira.</p>
       <div class="pm-sub">Bobina e ondulação</div><div class="pm-grade">${pmCampo('Bobina mínima', 'chapa.bobMin', PM.chapa.bobMin, 'mm', 0)}${pmCampo('Bobina máxima', 'chapa.bobMax', PM.chapa.bobMax, 'mm', 0)}${pmCampo('Passo entre bobinas', 'chapa.bobPasso', PM.chapa.bobPasso, 'mm', 0)}
       ${pmCampo('Máx. chapas por bobina', 'chapa.maxChapas', PM.chapa.maxChapas, '', 0)}${pmCampo('Fator miolo B', 'chapa.mioloB', PM.chapa.mioloB, '×')}${pmCampo('Fator miolo C', 'chapa.mioloC', PM.chapa.mioloC, '×')}</div>`;
     case 'emb': return `<p class="pm-desc">Amarração em pacotes e paletização.</p>

@@ -929,6 +929,18 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - Na Central aparece "chapa 390×490 (aberta 460×360 + 30 mm de refile, girada para enquadrar) · bobina
   1500 (3 ch., quebra 2%) · onduladeira › Corte e vinco" — o corte e vinco agora tem preço automático.
 
+### Chapa e corte e vinco: regras e máquinas (usuário, 29/11)
+- **Chapa e corte e vinco não têm altura**: só C × L (corte e vinco = caixa aberta; chapa = a chapa).
+  Campo de altura some na solicitação.
+- **Fechamento**: corte e vinco pode ter cola, grampo ou sem fechamento; **chapa só sem fechamento**.
+- **Chapa não tem cartonagem**: só onduladeira — sem impressão, faces, clichê ou faca.
+- **Limite da onduladeira (chapa e corte e vinco)**: largura até **1.580 mm** e comprimento até
+  **3.000 mm** (gira a chapa se couber no outro sentido); passou disso, o sistema avisa que não dá.
+- **Corte e vinco é feito nas impressoras que aceitam faca** (parâmetro por máquina):
+  **Volans** e **Chinesa** até **2.150 × 1.150 mm** (com ou sem impressão); **Jumbo** até
+  **2.800 × 1.400 mm**, **só sem impressão**; **Tomasoni não aceita faca**. O sistema escolhe a mais
+  barata entre as que comportam. Outras máquinas de corte e vinco: o usuário vai passar depois.
+
 ### Regra de crédito (decisão do usuário, 28/11)
 - O **Crédito só barra o prospect** (primeiro pedido: análise de crédito obrigatória) ou o **cliente
   bloqueado manualmente** pela área de Crédito.

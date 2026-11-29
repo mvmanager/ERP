@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–98) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–100) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -24,8 +24,10 @@ e **corte e vinco com preço automático** pela área aberta + 30 mm (fotos 97�
 **Perguntas esperando resposta do usuário:**
 1. O usuário precisa **ver e aprovar o pedido no Modelo A** já montado (e a busca de orçamentos).
 2. (Resolvido: IPI = 15%.) (Resolvido: corte e vinco = C × L da caixa aberta + 30 mm de refile, preço e peso
-   sobre essa área, enquadrado na bobina 850–1.600.) **Falta**: quantas máquinas de corte e vinco
-   (plana/rotativa), velocidade, acerto, custo hora e limites — hoje há uma máquina com valores de exemplo.
+   sobre essa área, enquadrado na bobina 850–1.600.) (Resolvido 29/11: corte e vinco
+   nas impressoras com faca — Volans/Chinesa 2.150×1.150, Jumbo 2.800×1.400 só sem impressão, Tomasoni não;
+   chapa/corte e vinco sem altura; chapa só sem fechamento e só onduladeira, limite 1.580×3.000.)
+   **Falta**: o usuário vai passar as **outras máquinas de corte e vinco**.
 4. **Prints do CRM Salute** da solicitação de **clichê** e de **amostra** (para montar no mesmo layout).
 5. Aprovação dos **Parâmetros do motor** (Controladoria › Custos).
 
