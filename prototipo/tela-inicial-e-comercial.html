@@ -1272,6 +1272,8 @@ tr.fo-esc td{background:var(--ok-soft)}
 .cl-inicio{padding:40px 10px}
 .au-tab{table-layout:fixed;width:100%}.au-tab th:nth-child(1){width:128px}.au-tab th:nth-child(2){width:150px}.au-tab th:nth-child(3){width:120px}.au-tab th:nth-child(4){width:22%}.au-tab th:nth-child(5){width:90px}.au-tab td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
 .au-tab tr[data-au-abre]{cursor:pointer}.au-tab tr[data-au-abre]:hover td{background:var(--surface-2)}
+.pr-cod{font-family:var(--f-mono);font-size:13px!important}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;align-items:start}.pr-grid .pr-hist{grid-column:1/-1}
 .cl-carimbo{font-size:11.5px!important;color:var(--muted)}
 .au-sig{display:inline-block;min-width:34px;margin-right:6px;padding:1px 5px;border-radius:6px;background:var(--kraft-soft);color:var(--kraft-deep);font:700 11px var(--f-mono);text-align:center}
 /* Follow-up */
@@ -2634,7 +2636,10 @@ const TOPICOS = {
       { ic:'caixa', t:'Amostras', d:'Fazer e acompanhar amostras até a aprovação do cliente' },
     ]},
     { nome:'Produtos', itens:[
-      { ic:'doc', t:'Produtos', d:'Ficha técnica completa: medidas, composição, estrutura e atributos' },
+      { ic:'doc', t:'Produtos', d:'Todos os produtos do sistema com código próprio (CX, CV, CH, AC + número): ficha técnica, cliente, situação, preço, onde é usado e quem criou/alterou', tela:'produtos',
+        chaves:'produto produtos catalogo cadastro codigo numeracao ficha tecnica caixa chapa corte vinco acessorio sku item',
+        subs: [ ['Produtos · caixas maleta (CX)', { tipo:'CX' }, 'caixa maleta'], ['Produtos · corte e vinco (CV)', { tipo:'CV' }, 'corte vinco faca'], ['Produtos · chapas (CH)', { tipo:'CH' }, 'chapa'], ['Produtos · acessórios (AC)', { tipo:'AC' }, 'acessorio divisoria'], ['Produtos em desenvolvimento', { sit:'Em desenvolvimento' }, 'novo desenvolvimento liberar'], ['Produtos inativos', { sit:'Inativo' }, 'inativo parado'] ]
+          .map(([t, f, ch]) => ({ t, d: 'Engenharia de produto › Produtos · lista filtrada', chaves: ch + ' produtos', prep: (b) => { b._pr = { q:'', tipo:'', cli:'', sit:'', onda:'', sel:null, ...f }; } })) },
     ]},
     { nome:'Ferramental', itens:[
       { ic:'regua', t:'Facas', d:'Facas de corte, com imagem e tipos de lâmina' },
@@ -3390,14 +3395,14 @@ const AUDIT = [
   ['30/11/2026 08:40','Rafael','Orçamento','O-931','Criou',[['Cliente','','Cosméticos Aurora'],['Itens','','2 · R$ 13.350,00']],'Comercial › Vendas › Central de orçamentos'],
   ['30/11/2026 09:05','Camila Duarte','Prospect','Pet Feliz Rações Ltda','Criou',[['CNPJ','','60.170.230/0001-20'],['Representante','','Camila Duarte']],'Comercial › Portal do representante'],
   ['30/11/2026 09:31','Fernanda Alves','Cliente','Lar Limpo','Alterou',[['Situação de crédito','liberado','bloqueado'],['Motivo','','título vencido há 30 dias']],'Comercial › Crédito'],
-  ['30/11/2026 09:50','Lucas Moreira','Produto','PRD-05330 · CX RAÇÃO 15KG','Criou',[['Medidas','','400×300×250'],['Qualidade','','C-05'],['Cliente','','Pet Feliz']],'Industrial › Engenharia de produto'],
+  ['30/11/2026 09:50','Lucas Moreira','Produto','CX-01047 · CX RAÇÃO 15KG','Criou',[['Medidas','','400×300×250'],['Qualidade','','C-05'],['Cliente','','Pet Feliz']],'Industrial › Engenharia de produto'],
   ['30/11/2026 10:15','Paulo Reis','Material','TIN-004 · AZUL ROYAL','Alterou',[['Custo (R$/kg)','14,80','15,60']],'Suprimentos › Materiais'],
   ['30/11/2026 10:20','Eduardo Nunes','Orçamento','O-1150','Alterou',[['Item 1','pendente','aprovado pelo cliente'],['Confirmação','','oc-4471.pdf']],'Comercial › Portal do representante'],
   ['30/11/2026 10:48','Ana Martins','Pedido','Pedido 4512','Criou',[['Origem','','O-1150'],['Cliente','','Bebidas Rio Claro']],'Comercial › Vendas › Pedidos'],
   ['29/11/2026 15:42','Beatriz Lima','Orçamento','O-1142','Alterou',[['Item 1','pendente','reprovado · Preço']],'Comercial › Vendas › Follow-up'],
   ['29/11/2026 14:05','Carlos Prado','Permissão','Camila Duarte','Alterou',[['Imprimir lista de clientes','não','sim']],'Suporte › Usuários e permissões'],
   ['29/11/2026 11:30','Rafael','Cliente','Cosméticos Aurora','Alterou',[['E-mail do comprador','paula@aurora.exemplo','compras@aurora.exemplo']],'Comercial › Vendas › Prospects e clientes'],
-  ['28/11/2026 16:20','Lucas Moreira','Produto','CX-1042 · Caixa congelados 5 kg','Alterou',[['Qualidade','BC-01','BC-02']],'Industrial › Engenharia de produto'],
+  ['28/11/2026 16:20','Lucas Moreira','Produto','CX-01042 · Caixa congelados 5 kg','Alterou',[['Qualidade','BC-01','BC-02']],'Industrial › Engenharia de produto'],
 ].map(([quando, quem, tipo, registro, evento, campos, onde]) => ({ quando, quem, tipo, registro, evento, campos, onde }));
 const TIPOS_REG = ['Cliente','Prospect','Produto','Material','Solicitação','Orçamento','Pedido','Política de preço','Permissão'];
 function registrar(tipo, registro, evento, campos, onde){
@@ -4171,34 +4176,64 @@ const ETAPAS = ['Lançado','Crédito','PCP','Produção','Expedição','Faturado
 const creditoBarra = (c) => !c || !ehCli(c) || !!c.bloqCredito;
 const PRODUTOS_CLI = {
   1: [
-    { cod:'CX-1042', desc:'Caixa congelados 5 kg', med:'400×300×200', onda:'BC', comp:'Kraft 2 camadas', peso:0.62, preco:2.85, tipo:'caixa', faixas:[{ min:1000, preco:3.08 }, { min:2000, preco:2.94 }, { min:5000, preco:2.85 }, { min:10000, preco:2.74 }] },
-    { cod:'CX-1043', desc:'Caixa congelados 10 kg', med:'500×350×250', onda:'BC', comp:'Kraft 2 camadas', peso:0.95, preco:3.92, tipo:'caixa', faixas:[{ min:1000, preco:4.23 }, { min:2000, preco:4.04 }, { min:5000, preco:3.92 }, { min:10000, preco:3.76 }] },
-    { cod:'CH-0210', desc:'Chapa divisória', med:'380×280', onda:'B', comp:'Miolo reciclado', peso:0.11, preco:0.61, tipo:'chapa', faixas:[{ min:1000, preco:0.66 }, { min:2000, preco:0.63 }, { min:5000, preco:0.61 }, { min:10000, preco:0.59 }] },
+    { cod:'CX-01042', desc:'Caixa congelados 5 kg', med:'400×300×200', onda:'BC', comp:'Kraft 2 camadas', peso:0.62, preco:2.85, tipo:'caixa', faixas:[{ min:1000, preco:3.08 }, { min:2000, preco:2.94 }, { min:5000, preco:2.85 }, { min:10000, preco:2.74 }] },
+    { cod:'CX-01043', desc:'Caixa congelados 10 kg', med:'500×350×250', onda:'BC', comp:'Kraft 2 camadas', peso:0.95, preco:3.92, tipo:'caixa', faixas:[{ min:1000, preco:4.23 }, { min:2000, preco:4.04 }, { min:5000, preco:3.92 }, { min:10000, preco:3.76 }] },
+    { cod:'CH-00210', desc:'Chapa divisória', med:'380×280', onda:'B', comp:'Miolo reciclado', peso:0.11, preco:0.61, tipo:'chapa', faixas:[{ min:1000, preco:0.66 }, { min:2000, preco:0.63 }, { min:5000, preco:0.61 }, { min:10000, preco:0.59 }] },
   ],
   2: [
-    { cod:'CX-2201', desc:'Caixa cortes bovinos 20 kg', med:'600×400×180', onda:'BC', comp:'Kraft resistente à umidade', peso:1.20, preco:4.71, tipo:'caixa', faixas:[{ min:1000, preco:5.09 }, { min:2000, preco:4.85 }, { min:5000, preco:4.71 }, { min:10000, preco:4.52 }] },
-    { cod:'CX-2205', desc:'Caixa embutidos 6 kg', med:'420×300×150', onda:'C', comp:'Kraft', peso:0.48, preco:2.34, tipo:'caixa', faixas:[{ min:1000, preco:2.53 }, { min:2000, preco:2.41 }, { min:5000, preco:2.34 }, { min:10000, preco:2.25 }] },
+    { cod:'CX-01040', desc:'Caixa cortes bovinos 20 kg', med:'600×400×180', onda:'BC', comp:'Kraft resistente à umidade', peso:1.20, preco:4.71, tipo:'caixa', faixas:[{ min:1000, preco:5.09 }, { min:2000, preco:4.85 }, { min:5000, preco:4.71 }, { min:10000, preco:4.52 }] },
+    { cod:'CX-01041', desc:'Caixa embutidos 6 kg', med:'420×300×150', onda:'C', comp:'Kraft', peso:0.48, preco:2.34, tipo:'caixa', faixas:[{ min:1000, preco:2.53 }, { min:2000, preco:2.41 }, { min:5000, preco:2.34 }, { min:10000, preco:2.25 }] },
   ],
   3: [], 4: [],
 };
 const PEDIDOS = [
   { n:'4521', cli:1, data:'21/11/2026', oc:'OC-77812', etapa:3, rep:'Rafael', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
-    itens:[ { cod:'CX-1042', qtd:15000, preco:2.85, ents:[ { data:'05/12/2026', qtd:10000 }, { data:'19/12/2026', qtd:5000 } ] }, { cod:'CH-0210', qtd:12000, preco:0.61, ents:[ { data:'05/12/2026', qtd:12000 } ] } ],
+    itens:[ { cod:'CX-01042', qtd:15000, preco:2.85, ents:[ { data:'05/12/2026', qtd:10000 }, { data:'19/12/2026', qtd:5000 } ] }, { cod:'CH-00210', qtd:12000, preco:0.61, ents:[ { data:'05/12/2026', qtd:12000 } ] } ],
     hist:[ ['21/11 09:12','Pedido lançado','Rafael'], ['21/11 10:40','Crédito liberado','Crédito'], ['22/11 08:05','Programado na onduladeira (OF 9921)','PCP'], ['26/11 14:20','Em produção','Produção'] ] },
   { n:'4509', cli:2, data:'18/11/2026', oc:'PC 3310', orc:'O-897', obsLista:[ { sigla:'BEA', txt:'Preço com margem B por volume anual.' }, { sigla:'RAF', txt:'Câmara fria: entregar em paletes filmados.' } ], etapa:2, rep:'Rafael', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'Câmara fria: entregar em paletes filmados.',
-    itens:[ { cod:'CX-2201', qtd:5000, preco:4.71, ents:[ { data:'02/12/2026', qtd:5000 } ] }, { cod:'CX-2205', qtd:1500, preco:2.34, ents:[ { data:'02/12/2026', qtd:1500 } ] } ],
+    itens:[ { cod:'CX-01040', qtd:5000, preco:4.71, ents:[ { data:'02/12/2026', qtd:5000 } ] }, { cod:'CX-01041', qtd:1500, preco:2.34, ents:[ { data:'02/12/2026', qtd:1500 } ] } ],
     hist:[ ['18/11 15:30','Pedido lançado','Rafael'], ['19/11 09:00','Crédito liberado pela gerência (limite em 95%)','Crédito'] ] },
   { n:'4488', cli:1, data:'12/11/2026', oc:'OC-77640', etapa:5, rep:'Rafael', entrega:'CD Sumaré', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
-    itens:[ { cod:'CX-1043', qtd:9900, preco:3.92, ents:[ { data:'25/11/2026', qtd:9900 } ] } ],
+    itens:[ { cod:'CX-01043', qtd:9900, preco:3.92, ents:[ { data:'25/11/2026', qtd:9900 } ] } ],
     hist:[ ['12/11','Pedido lançado','Rafael'], ['24/11','Faturado · NF 88430','Faturamento'] ] },
   { n:'4530', cli:2, data:'26/11/2026', oc:'', etapa:2, rep:'Rafael', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
-    itens:[ { cod:'CX-2205', qtd:4000, preco:2.34, ents:[ { data:'10/12/2026', qtd:4000 } ] } ],
+    itens:[ { cod:'CX-01041', qtd:4000, preco:2.34, ents:[ { data:'10/12/2026', qtd:4000 } ] } ],
     hist:[ ['26/11 16:02','Pedido lançado','Rafael'], ['26/11 16:02','Cliente ativo: segue direto para o PCP','Sistema'] ] },
   { n:'4430', cli:1, data:'30/10/2026', oc:'OC-77210', etapa:6, rep:'Rafael', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
-    itens:[ { cod:'CX-1042', qtd:18000, preco:2.79, ents:[ { data:'14/11/2026', qtd:18000 } ] } ],
+    itens:[ { cod:'CX-01042', qtd:18000, preco:2.79, ents:[ { data:'14/11/2026', qtd:18000 } ] } ],
     hist:[ ['30/10','Pedido lançado','Rafael'], ['13/11','Faturado · NF 88102','Faturamento'], ['14/11','Entregue','Expedição'] ] },
 ];
 const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 });
+/* ── Produtos: numeração (decisão do usuário, 30/11) = TIPO + NÚMERO seguido dentro do tipo, gerado sozinho ao criar:
+   CX caixa maleta · CV corte e vinco · CH chapa · AC acessório/divisória/outro. Ex.: CX-01042. O código nunca muda
+   nem é reaproveitado (produto inativo guarda o número). ── */
+const TIPO_PROD = { MN:['CX','Caixa maleta'], CV:['CV','Corte e vinco'], CH:['CH','Chapa'], O:['AC','Acessório / outro'] };
+const PREF_PROD = { CX:'Caixa maleta', CV:'Corte e vinco', CH:'Chapa', AC:'Acessório / outro' };
+const CODS_RESERVADOS = {};
+function todosProdutos(){ return Object.entries(PRODUTOS_CLI).flatMap(([cli, l]) => l.map(p => ({ ...p, cli: +cli }))); }
+function proximoCod(pref){ const usados = todosProdutos().map(p => p.cod).concat(Object.values(CODS_RESERVADOS)).filter(c => c.startsWith(pref + '-')).map(c => +c.split('-')[1]);
+  return pref + '-' + String((usados.length ? Math.max(...usados) : 0) + 1).padStart(5, '0'); }
+/* código reservado por solicitação/item: o mesmo produto novo recebe sempre o mesmo número até virar cadastro */
+function codProduto(tipoItem, chave){ if (CODS_RESERVADOS[chave]) return CODS_RESERVADOS[chave]; const pref = (TIPO_PROD[tipoItem] || TIPO_PROD.O)[0]; return (CODS_RESERVADOS[chave] = proximoCod(pref)); }
+(() => { const extra = { cria:['Lucas Moreira','03/2019'], sit:'Ativo', qual:'BC-02', faca:'—', cliche:'CL-0042' };
+  Object.values(PRODUTOS_CLI).flat().forEach(p => Object.assign(p, { ...extra, qual: ({ B:'B-03', C:'C-04', BC:'BC-02' })[p.onda] || 'C-04', cliche: p.tipo === 'chapa' ? '—' : extra.cliche, ...p }));
+  const mk = (cli, cod, desc, med, onda, qual, tipo, peso, preco, sit, cria, faca, cliche) => { (PRODUTOS_CLI[cli] = PRODUTOS_CLI[cli] || []).push({ cod, desc, med, onda, qual, comp: qual, peso, preco, tipo, sit, cria, faca: faca || '—', cliche: cliche || '—',
+    faixas:[{ min:1000, preco: +(preco * 1.08).toFixed(2) }, { min:2000, preco: +(preco * 1.03).toFixed(2) }, { min:5000, preco }, { min:10000, preco: +(preco * 0.96).toFixed(2) }] }); };
+  mk(20,'CX-01044','Caixa 12 garrafas 600 ml','320×240×230','C','C-05','caixa',0.42,2.95,'Ativo',['Lucas Moreira','05/2021'],'—','CL-0051');
+  mk(20,'CX-01045','Caixa 6 garrafas 2 L','330×225×310','BC','BC-02','caixa',0.66,3.40,'Ativo',['Lucas Moreira','05/2021'],'—','CL-0052');
+  mk(21,'CX-01048','Caixa uva 5 kg','400×300×110','B','B-04','caixa',0.31,1.42,'Ativo',['Lucas Moreira','08/2022'],'—','CL-0060');
+  mk(22,'CX-01049','Caixa 24 frascos','360×240×180','C','C-04','caixa',0.35,3.35,'Ativo',['Patrícia Gomes','02/2023'],'—','CL-0071');
+  mk(22,'CV-00317','Display de balcão','620×480 (aberta)','B','B-04','corte e vinco',0.24,2.20,'Ativo',['Patrícia Gomes','02/2023'],'FC-0118','CL-0072');
+  mk(23,'CX-01050','Caixa 30 dúzias de ovos','620×310×300','C','C-05','caixa',0.88,2.10,'Ativo',['Lucas Moreira','11/2021'],'—','CL-0080');
+  mk(23,'AC-00045','Divisória 30 dúzias','600×290','B','B-03','acessório',0.09,0.38,'Ativo',['Lucas Moreira','11/2021'],'FC-0121','—');
+  mk(24,'CX-01051','Caixa 12 litros','400×270×280','BC','BC-02','caixa',0.71,2.25,'Ativo',['Patrícia Gomes','06/2022'],'—','CL-0090');
+  mk(25,'CV-00318','Bandeja móveis','1450×820 (aberta)','BC','BC-03','corte e vinco',1.10,4.90,'Inativo',['Lucas Moreira','04/2020'],'FC-0099','—');
+  mk(26,'CX-01052','Caixa medicamentos','300×200×150','B','B-03','caixa',0.21,3.10,'Ativo',['Patrícia Gomes','09/2024'],'—','CL-0101');
+  mk(27,'CH-00211','Chapa intercalar','1000×800','C','C-01','chapa',0.21,0.85,'Ativo',['Lucas Moreira','01/2025'],'—','—');
+  mk(28,'CX-01053','Caixa sapato masculino','330×210×120','B','B-03','caixa',0.19,1.30,'Inativo',['Lucas Moreira','03/2018'],'—','CL-0033');
+  mk(29,'CX-01054','Caixa suco 12 un.','310×230×250','C','C-05','caixa',0.40,2.95,'Em desenvolvimento',['Patrícia Gomes','11/2026'],'—','CL-0110');
+  mk(30,'CX-01055','Caixa ração 15 kg','500×300×500','BC','BC-03','caixa',0.98,5.70,'Em desenvolvimento',['Lucas Moreira','11/2026'],'—','CL-0111');
+})();
 const prodDe = (cli, cod) => (PRODUTOS_CLI[cli] || []).find(p => p.cod === cod) || { desc:cod, med:'', onda:'', comp:'', peso:0, preco:0 };
 const un = (v) => Math.round(v).toLocaleString('pt-BR');
 const kg = (v) => v >= 1000 ? (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits:2 }) + ' t' : Math.round(v).toLocaleString('pt-BR') + ' kg';
@@ -4504,9 +4539,9 @@ const REP_LOGADO = 'Rafael';
 const SOLICITACOES = [
   { p:'SO-2026-0121', tipo:'Orçamento', cli:'Serra Azul', prod:'CX EMB 12KG, BANDEJA 30', data:'27/11', etapa:0, resp:'Central de orçamentos', rep:'Eduardo Nunes' },
   { p:'SO-2026-0118', tipo:'Orçamento', cli:'Doces Bela Vista', novo:true, prod:'CX DOCES 2KG, CHAPA DIVISÓRIA', data:'26/11', etapa:1, resp:'Central de orçamentos' },
-  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'CX CONG 8KG, CX-1042, CH-0210', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'fernanda@horizonte.exemplo', orc:'O-912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'PRD-05313', desc:'CX MALETA 400×300×250 BC-02 COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
-      { n:2, ref:'CX-1042 · Caixa congelados 5 kg', cod:'CX-1042', desc:'Caixa congelados 5 kg', qtd:10000, pesoUn:0.62, faixas:[ [5000, 2.91], [10000, 2.80], [20000, 2.72] ] },
-      { n:3, ref:'CH-0210 · Chapa divisória', cod:'CH-0210', desc:'Chapa divisória', qtd:12000, pesoUn:0.11, faixas:[ [5000, 0.64], [12000, 0.62], [20000, 0.60] ] } ],
+  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'CX CONG 8KG, CX-01042, CH-00210', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'fernanda@horizonte.exemplo', orc:'O-912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'CX-01046', desc:'CX MALETA 400×300×250 BC-02 COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
+      { n:2, ref:'CX-01042 · Caixa congelados 5 kg', cod:'CX-01042', desc:'Caixa congelados 5 kg', qtd:10000, pesoUn:0.62, faixas:[ [5000, 2.91], [10000, 2.80], [20000, 2.72] ] },
+      { n:3, ref:'CH-00210 · Chapa divisória', cod:'CH-00210', desc:'Chapa divisória', qtd:12000, pesoUn:0.11, faixas:[ [5000, 0.64], [12000, 0.62], [20000, 0.60] ] } ],
     faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
   { p:'SO-2026-0109', tipo:'Amostra', cli:'Horizonte', prod:'Caixa congelados 8 kg', data:'18/11', etapa:1, resp:'Engenharia de produto' },
   { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509', orc:'O-897', rev:2, revs:[ { n:0, data:'05/11', motivo:'Orçamento original' }, { n:1, data:'08/11', motivo:'Cliente pediu desconto' }, { n:2, data:'12/11', motivo:'Mudou quantidade' } ] },
@@ -4806,7 +4841,7 @@ function desenharSO(box){
 /* ── Produtos que o cliente já compra → item da solicitação (pedido do usuário, 28/11) ──
    O item vem do cadastro (medidas, qualidade, cores, clichê/faca existentes, último preço). Se o
    representante mexer na especificação, o item deixa de ser "cadastrado" e vira produto novo. */
-const PROD_EXTRA = { 'CX-1042':{ cores:['Azul'], custume:10000 }, 'CX-1043':{ cores:['Azul','Preto'], custume:5000 }, 'CH-0210':{ cores:[], custume:12000 }, 'CX-2201':{ cores:['Vermelho'], custume:8000 }, 'CX-2205':{ cores:['Preto'], custume:6000 } };
+const PROD_EXTRA = { 'CX-01042':{ cores:['Azul'], custume:10000 }, 'CX-01043':{ cores:['Azul','Preto'], custume:5000 }, 'CH-00210':{ cores:[], custume:12000 }, 'CX-01040':{ cores:['Vermelho'], custume:8000 }, 'CX-01041':{ cores:['Preto'], custume:6000 } };
 function ultimaCompra(cod){
   for (const p of PEDIDOS) { const it = (p.itens || []).find(x => x.cod === cod); if (it) return { data: p.data.slice(0, 5), qtd: it.qtd, preco: it.preco }; }
   return null;
@@ -5124,8 +5159,8 @@ const DADOS_SOL = {
             { n:2, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'C-01', fech:'S/ F.', cores:[], tipo:'CH', preco:'', alvo:'', obs:'' } ] },
   'SO-2026-0112': { rep:'Rafael', recebida:'20/11 10:40', cliId:1, tipo:'Cliente', nome:'Embalagens Horizonte Ltda', cidade:'Campinas', uf:'SP', comprador:'Fernanda Alves', email:'fernanda@horizonte.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true,
     itens:[ { n:1, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'BC-02', fech:'COLA', cores:['Azul','Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
-            { n:2, ref:'CX-1042 · Caixa congelados 5 kg', qtd:10000, c:400, l:300, a:200, qual:'BC-02', fech:'COLA', cores:['Azul'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
-            { n:3, ref:'CH-0210 · Chapa divisória', qtd:12000, c:380, l:280, a:0, qual:'B-03', fech:'S/ F.', cores:[], cliche:'Não precisa', faca:'Não precisa', tipo:'CH', preco:'', alvo:'', obs:'' } ] },
+            { n:2, ref:'CX-01042 · Caixa congelados 5 kg', qtd:10000, c:400, l:300, a:200, qual:'BC-02', fech:'COLA', cores:['Azul'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
+            { n:3, ref:'CH-00210 · Chapa divisória', qtd:12000, c:380, l:280, a:0, qual:'B-03', fech:'S/ F.', cores:[], cliche:'Não precisa', faca:'Não precisa', tipo:'CH', preco:'', alvo:'', obs:'' } ] },
   'SO-2026-0121': { rep:'Eduardo Nunes', recebida:'27/11 17:05', cliId:2, tipo:'Cliente', nome:'Frigorífico Serra Azul S.A.', cidade:'Araraquara', uf:'SP', comprador:'Marcos Teixeira', email:'compras@serraazul.exemplo', segmento:'Proteínas (abates e processados)', prazo:'30-60 DD', usarEnd:true, dist:'190', paletizado:true,
     itens:[ { n:1, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'BC-04', fech:'COLA', cores:['Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'9,60', alvo:'9,40', obs:'Câmara fria.' },
             { n:2, ref:'BANDEJA 30', qtd:4000, c:460, l:360, a:0, qual:'B-03', fech:'S/ F.', cores:[], tipo:'CV', preco:'', alvo:'', obs:'Faca nova.' } ] },
@@ -5174,7 +5209,7 @@ TELAS.custosFila = (box) => {
       if (r.erros && r.erros.length && !r.chapa) return `<div class="fo-conf${ok ? ' feito' : ''}"><div class="fo-l1"><span class="fo-tag ruim">Sem preço automático</span><span class="cl-txt">${esc(r.erros.join(' '))} A Engenharia de produto já recebeu a tarefa (faca / desenho).</span>
         <label class="fo-mini"><span>Preço manual R$/un.</span><input data-fo-manual="${it.n}" value="${esc(e.ajuste[it.n] || '')}" placeholder="0,00"></label>${exp}${chk}</div></div>`;
       const faixas = faixasDe(it), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
-      const cod = it.existente && !it.existente.alterado ? it.existente.cod : 'PRD-' + String(5200 + it.n + (+s.p.slice(-3))).padStart(5, '0'), cadastrado = it.existente && !it.existente.alterado;
+      const cod = it.existente && !it.existente.alterado ? it.existente.cod : codProduto(it.tipo, s.p + '|' + it.n), cadastrado = it.existente && !it.existente.alterado;
       return `<div class="fo-conf${ok ? ' feito' : ''}">
         <div class="fo-l1"><span class="fo-tag">Conferência</span>${cadastrado ? '<span class="pill p-ok">produto cadastrado: confira só o preço</span>' : ''}<label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg}${it.tipo === 'CV' ? ` <small>(aberta ${it.c}×${it.l} + ${MOTOR.cv.refile} mm de refile${r.chapa.girada ? ', girada para enquadrar' : ''})</small>` : ''} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
           ${r.viab.length ? `<label class="fo-mini"><span>Máquina${e.imp[it.n] ? ' (sua escolha)' : ' (sistema)'}</span><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${r.imp && v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? ' · R$ ' + pmN(v.custo, 0) : ' (não cabe)'}</option>`).join('')}</select></label>
@@ -5233,7 +5268,7 @@ ${exp}${chk}</div>
       const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p], it = s.qtd[d.itens[0].n] ? { ...d.itens[0], qtd: s.qtd[d.itens[0].n] } : d.itens[0], op = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[it.n] || 'A', impId: s.imp[it.n], cob: +s.cob[it.n] || cobPadrao(it) }, r = calcMotor(it, op);
       so.faixas = r.erros && r.erros.length ? [[it.qtd, parseBR(s.ajuste[it.n])]] : faixasDe(it).map(qq => [qq, Math.round(calcMotor(it, { ...op, qtd: qq }).preco * 100) / 100]);
       so.itensOrc = d.itens.map(x => { const xi = s.qtd[x.n] ? { ...x, qtd: s.qtd[x.n] } : x, opx = { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado, markup: s.markup[x.n] || 'A', impId: s.imp[x.n], cob: +s.cob[x.n] || cobPadrao(xi), aj: s.ajMk[x.n] || null }, rx = calcMotor(xi, opx), manual = !!(rx.erros && rx.erros.length && !rx.chapa);
-        return { n: x.n, ref: x.ref, cod: x.existente && !x.existente.alterado ? x.existente.cod : 'PRD-' + String(5200 + x.n + (+so.p.slice(-3))).padStart(5, '0'), desc: manual ? x.ref : descProduto(xi), qtd: xi.qtd, pesoUn: rx.pesoUn || 0,
+        return { n: x.n, ref: x.ref, cod: x.existente && !x.existente.alterado ? x.existente.cod : codProduto(x.tipo, so.p + '|' + x.n), desc: manual ? x.ref : descProduto(xi), qtd: xi.qtd, pesoUn: rx.pesoUn || 0,
           faixas: manual ? [[xi.qtd, parseBR(s.ajuste[x.n])]] : faixasDe(xi).map(q2 => [q2, Math.round(calcMotor(xi, { ...opx, qtd: q2 }).preco * 100) / 100]) }; });
       so.aceite = null; so.recusa = null; so.follow = { cobrarEm: '03/12', rev: so.revPend ? so.revPend.n : 0 };
       d.itens.forEach(x => { if (x.cores && x.cores.length && x.impTipo !== 'Chapado' && x.tipo === 'MN') APREND_TINTA.casosMes.push({ c: +x.c, cob: +s.cob[x.n] || cobPadrao(x) }); });
@@ -5715,7 +5750,7 @@ const FU = [
   { orc:'O-1181', cli:'Frutas do Vale', rep:'Camila Duarte', du:3, env:'24/11', itens:[ ['CX UVA 5KG', 20000, 1.42] ], contatos:[ ['26/11','Ligação','Marcos','Não atendeu',''] ] },
   { orc:'O-1176', cli:'Cosméticos Aurora', rep:'Rafael', du:5, env:'20/11', itens:[ ['CX 24 FRASCOS', 3000, 3.35], ['CX DISPLAY', 1500, 2.20] ], contatos:[ ['24/11','E-mail','Paula','Pediu revisão de preço','Quer 5% a menos no display'] ], prox:'27/11' },
   { orc:'O-1170', cli:'Farma Popular', rep:'Rafael', du:6, env:'19/11', itens:[ ['CX 400×300×250 C-04', 6000, 3.10] ], contatos:[ ['21/11','Ligação','Sr. Antônio','Vai analisar',''] , ['26/11','Ligação','Sr. Antônio','Não atendeu',''] ] },
-  { orc:'O-912', so:'SO-2026-0112', cli:'Embalagens Horizonte Ltda', rep:'Rafael', du:6, env:'21/11', itens:[ ['CX CONG 8KG', 5000, 3.78], ['CX-1042 · Caixa congelados 5 kg', 10000, 2.80], ['CH-0210 · Chapa divisória', 12000, 0.62] ], contatos:[ ['24/11','Visita','Fernanda Alves','Vai analisar','Decide na reunião de compras de 03/12'] ], prox:'03/12' },
+  { orc:'O-912', so:'SO-2026-0112', cli:'Embalagens Horizonte Ltda', rep:'Rafael', du:6, env:'21/11', itens:[ ['CX CONG 8KG', 5000, 3.78], ['CX-01042 · Caixa congelados 5 kg', 10000, 2.80], ['CH-00210 · Chapa divisória', 12000, 0.62] ], contatos:[ ['24/11','Visita','Fernanda Alves','Vai analisar','Decide na reunião de compras de 03/12'] ], prox:'03/12' },
   { orc:'O-1085', cli:'Cestas Bem Servir Ltda', rep:'Thiago Ramos', du:13, env:'10/11', itens:[ ['CX CESTA BÁSICA', 8000, 3.90] ], contatos:[ ['13/11','Ligação','Camila','Vai analisar',''], ['19/11','Ligação','Camila','Não atendeu',''] ] },
   { orc:'O-1088', cli:'Refratários Forte Ltda', rep:'Thiago Ramos', du:13, env:'10/11', itens:[ ['CX REFRATÁRIO 25KG', 1500, 7.40] ], contatos:[] },
   { orc:'O-1101', cli:'Lar Limpo', rep:'Camila Duarte', du:9, env:'14/11', itens:[ ['CX 12 LITROS', 9000, 2.25] ], contatos:[ ['18/11','WhatsApp','Bruno','Vai analisar',''] ] },
@@ -5944,6 +5979,80 @@ TELAS.auditoria = (box) => {
   desenha();
 };
 
+/* ── Industrial › Engenharia de produto › Produtos (pedido do usuário, 30/11) ──
+   Painel de TODOS os produtos do sistema. Código = tipo + número (CX/CV/CH/AC-00000), gerado sozinho ao criar.
+   Lista com busca e filtros (tipo, cliente, situação, onda) → ficha do produto (dados técnicos, ferramental,
+   preço por quantidade, onde é usado, quem criou/alterou). Produto nasce do orçamento aprovado ("em desenvolvimento")
+   ou direto aqui (+ Novo produto). */
+TELAS.produtos = (box) => {
+  box.classList.add('cl-box');
+  const st = box._pr || (box._pr = { q:'', tipo:'', cli:'', sit:'', onda:'', sel:null });
+  const lista = () => todosProdutos().filter(pr => { const c = cliDe(pr.cli), n = norm(st.q || '');
+    return (!st.tipo || pr.cod.startsWith(st.tipo + '-')) && (!st.cli || String(pr.cli) === st.cli) && (!st.sit || (pr.sit || 'Ativo') === st.sit) && (!st.onda || pr.onda === st.onda)
+      && (!n || norm(pr.cod + ' ' + pr.desc + ' ' + (c ? nomeExib(c) + ' ' + c.razao : '') + ' ' + pr.med).includes(n)); }).sort((a, b) => a.cod.localeCompare(b.cod));
+  const pillSit = (x) => `<span class="pill ${x === 'Ativo' ? 'p-ok' : x === 'Inativo' ? 'p-bad' : 'p-warn'}">${esc(x || 'Ativo')}</span>`;
+  const usos = (cod) => ({ ped: PEDIDOS.filter(p => (p.itens || []).some(i => i.cod === cod)).map(p => p.n), orc: SOLICITACOES.filter(so => (so.itensOrc || []).some(i => i.cod === cod) || (so.aceite && so.aceite.itens.some(i => i.cod === cod))).map(so => so.orc || so.p) });
+  const ficha = (pr) => { const c = cliDe(pr.cli), u = usos(pr.cod), reg = pr.cod + ' · ' + pr.desc;
+    return `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-pr-volta>‹ Lista</button><span class="av grande pr-cod">${esc(pr.cod.split('-')[0])}</span>
+      <div class="cl-nome"><b><span class="mono">${esc(pr.cod)}</span> · ${esc(pr.desc)}</b><small>${esc(PREF_PROD[pr.cod.split('-')[0]] || '')} · ${c ? esc(nomeExib(c)) : 'sem cliente'} · ${esc(pr.med)} · onda ${esc(pr.onda)}</small><small class="cl-carimbo">${carimbo(['Produto'], reg, pr.cria)}</small></div>
+      ${pillSit(pr.sit)}<span class="cl-acoes">${pr.sit === 'Em desenvolvimento' ? '<button class="go" type="button" data-pr-liberar>Liberar produto</button>' : ''}<button class="btn2" type="button" data-pr-sit>${pr.sit === 'Inativo' ? 'Reativar' : 'Inativar'}</button><button class="btn2" type="button" data-pr-editar>Editar</button></span></div>
+      <div class="pd-corpo pr-grid">
+        <section class="cl-bloco"><h4>Dados técnicos</h4><div class="pa-kv"><span>Código</span><b class="mono">${esc(pr.cod)}</b><span>Tipo</span><b>${esc(PREF_PROD[pr.cod.split('-')[0]] || pr.tipo)}</b><span>Descrição</span><b>${esc(pr.desc)}</b><span>Medidas (mm)</span><b>${esc(pr.med)}</b><span>Onda</span><b>${esc(pr.onda)}</b><span>Qualidade</span><b>${esc(pr.qual || pr.comp || '—')}</b><span>Peso unitário</span><b>${n2((pr.peso || 0) * 1000, 0)} g</b></div></section>
+        <section class="cl-bloco"><h4>Cliente e ferramental</h4><div class="pa-kv"><span>Cliente</span><b>${c ? esc(nomeExib(c)) + ' · ' + esc(c.razao) : '—'}</b><span>Representante</span><b>${c ? esc(repDe(c) || '—') : '—'}</b><span>Faca</span><b>${esc(pr.faca || '—')}</b><span>Clichê</span><b>${esc(pr.cliche || '—')}</b>${pr.orc ? `<span>Nasceu do</span><b class="mono">${esc(pr.orc)}</b>` : ''}</div></section>
+        <section class="cl-bloco"><h4>Preço por quantidade <small>último preço praticado</small></h4><table class="pd-tab"><thead><tr><th>A partir de</th><th class="num">Preço un.</th></tr></thead><tbody>${(pr.faixas || []).map(f => `<tr><td>${un(f.min)} un.</td><td class="num">${brl(f.preco)}</td></tr>`).join('')}</tbody></table></section>
+        <section class="cl-bloco"><h4>Onde é usado</h4><div class="pa-kv"><span>Pedidos</span><b>${u.ped.length ? u.ped.map(esc).join(', ') : '—'}</b><span>Orçamentos</span><b>${u.orc.length ? u.orc.map(esc).join(', ') : '—'}</b></div></section>
+        <section class="cl-bloco pr-hist"><h4>Quem criou e quem alterou</h4>${(() => { const l = AUDIT.filter(a => a.tipo === 'Produto' && a.registro === reg); return l.length ? `<table class="pd-tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead><tbody>${l.map(a => a.campos.map((cp, i) => `<tr>${i ? '<td></td><td></td><td></td>' : `<td class="mono">${a.quando}</td><td><b>${esc(a.quem)}</b></td><td>${a.evento === 'Criou' ? 'criou' : 'alterou'}</td>`}<td>${esc(cp[0])}</td><td class="cl-txt">${esc(cp[1] || '—')}</td><td>${esc(cp[2] || '—')}</td></tr>`).join('')).join('')}</tbody></table>` : `<p class="cl-txt">${carimbo(['Produto'], reg, pr.cria)} · sem alterações registradas.</p>`; })()}</section>
+      </div></div>`; };
+  const desenha = () => {
+    if (st.sel) { const pr = todosProdutos().find(x => x.cod === st.sel); if (pr) { box.innerHTML = ficha(pr); return; } st.sel = null; }
+    if (st.novo) { box.innerHTML = novoProd(); return; }
+    const l = lista(), todos = todosProdutos(), cont = (k) => todos.filter(p => p.cod.startsWith(k + '-')).length;
+    const clis = [...new Set(todos.map(p => p.cli))].map(id => cliDe(id)).filter(Boolean).sort((a, b) => nomeExib(a).localeCompare(nomeExib(b)));
+    box.innerHTML = `<div class="cl-topo cl-filtros">
+        <label class="srch cl-busca">${LUPA}<input data-pr-q placeholder="Código, descrição, cliente ou medida…" value="${esc(st.q)}"></label>
+        <label class="cl-f"><span>Tipo</span><span class="calc-seg"><button type="button" data-pr-tipo="" aria-pressed="${!st.tipo}">Todos <small>${todos.length}</small></button>${Object.entries(PREF_PROD).map(([k]) => `<button type="button" data-pr-tipo="${k}" aria-pressed="${st.tipo === k}" title="${PREF_PROD[k]}">${k} <small>${cont(k)}</small></button>`).join('')}</span></label>
+        <label class="cl-f"><span>Cliente</span><select data-pr="cli"><option value="">Todos</option>${clis.map(c => `<option value="${c.id}"${st.cli === String(c.id) ? ' selected' : ''}>${esc(nomeExib(c))}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Situação</span><select data-pr="sit">${[['', 'Todas'], ['Ativo', 'Ativos'], ['Em desenvolvimento', 'Em desenvolvimento'], ['Inativo', 'Inativos']].map(([v, t]) => `<option value="${v}"${st.sit === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Onda</span><select data-pr="onda">${[['', 'Todas'], ['B', 'B'], ['C', 'C'], ['BC', 'BC']].map(([v, t]) => `<option value="${v}"${st.onda === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <button class="go cl-novo" type="button" data-pr-novo>＋ Novo produto</button>
+      </div>
+      <div class="pd-corpo"><div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'produto' : 'produtos'}</span><span class="cl-txt">código = tipo + número (CX caixa · CV corte e vinco · CH chapa · AC acessório), gerado sozinho</span><span class="sa-sp" style="flex:1"></span><button class="mini" type="button" data-pr-exp>Exportar</button></div>
+      <table class="pd-tab cl-tab"><thead><tr><th>Código</th><th>Descrição</th><th>Cliente</th><th>Medidas (mm)</th><th>Onda · qualidade</th><th class="num">Peso</th><th class="num">Último preço</th><th>Situação</th></tr></thead><tbody>
+      ${l.map(pr => { const c = cliDe(pr.cli); return `<tr data-pr-abre="${esc(pr.cod)}"><td class="mono"><b>${esc(pr.cod)}</b></td><td>${esc(pr.desc)}<small>${esc(PREF_PROD[pr.cod.split('-')[0]] || '')}</small></td><td>${c ? esc(nomeExib(c)) : '—'}</td><td>${esc(pr.med)}</td><td>${esc(pr.onda)} · ${esc(pr.qual || pr.comp || '')}</td><td class="num">${n2((pr.peso || 0) * 1000, 0)} g</td><td class="num">${brl(pr.preco)}</td><td>${pillSit(pr.sit)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum produto com esses filtros.</td></tr>'}</tbody></table></div>`;
+  };
+  const novoProd = () => { const n = st.novo, pref = n.pref, prev = proximoCod(pref);
+    return `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-pr-volta>‹ Lista</button><div class="cl-nome"><b>Novo produto · <span class="mono">${prev}</span></b><small>O código é gerado sozinho pelo tipo e não muda depois.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-pr-volta>Cancelar</button><button class="go" type="button" data-pr-gravar>Gravar produto</button></span></div>
+      <div class="pd-corpo"><section class="cl-bloco"><div class="calc-g" style="grid-template-columns:repeat(auto-fill,minmax(170px,1fr))">
+        <label class="calc-c"><span>Tipo</span><select data-pn="pref">${Object.entries(PREF_PROD).map(([k, t]) => `<option value="${k}"${pref === k ? ' selected' : ''}>${k} · ${t}</option>`).join('')}</select></label>
+        <label class="calc-c" style="grid-column:span 2"><span>Descrição *</span><input data-pn="desc" value="${esc(n.desc)}" placeholder="Ex.: Caixa 12 garrafas 600 ml"></label>
+        <label class="calc-c"><span>Cliente *</span><select data-pn="cli"><option value="">Escolha…</option>${CLIENTES.filter(c => c.status === 'Ativo').map(c => `<option value="${c.id}"${String(n.cli) === String(c.id) ? ' selected' : ''}>${esc(nomeExib(c))}</option>`).join('')}</select></label>
+        <label class="calc-c"><span>Medidas (mm) *</span><input data-pn="med" value="${esc(n.med)}" placeholder="C×L×A"></label>
+        <label class="calc-c"><span>Qualidade</span><select data-pn="qual">${QUALIDADES.map(([q]) => `<option${n.qual === q ? ' selected' : ''}>${q}</option>`).join('')}</select></label>
+      </div></section></div></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('input', (e) => { const t = e.target;
+    if (t.matches('[data-pr-q]')) { st.q = t.value; const pos = t.selectionStart; desenha(); const i = box.querySelector('[data-pr-q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
+    if (t.dataset.pn && st.novo) st.novo[t.dataset.pn] = t.value; });
+  box.addEventListener('change', (e) => { const t = e.target; if (t.dataset.pr) { st[t.dataset.pr] = t.value; desenha(); } if (t.dataset.pn && st.novo) { st.novo[t.dataset.pn] = t.value; if (t.dataset.pn === 'pref') desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    const tp = q('[data-pr-tipo]'); if (tp) { st.tipo = tp.dataset.prTipo; return desenha(); }
+    const ab = q('[data-pr-abre]'); if (ab) { st.sel = ab.dataset.prAbre; return desenha(); }
+    if (q('[data-pr-volta]')) { st.sel = null; st.novo = null; return desenha(); }
+    if (q('[data-pr-novo]')) { st.novo = { pref:'CX', desc:'', cli:'', med:'', qual: QUALIDADES[0][0] }; return desenha(); }
+    if (q('[data-pr-gravar]')) { const n = st.novo; if (!n.desc || !n.cli || !n.med) return toast('Preencha descrição, cliente e medidas');
+      const cod = proximoCod(n.pref), qd = QD[n.qual] || { onda:'C', gram:0 }, tipo = { CX:'caixa', CV:'corte e vinco', CH:'chapa', AC:'acessório' }[n.pref];
+      (PRODUTOS_CLI[n.cli] = PRODUTOS_CLI[n.cli] || []).push({ cod, desc: n.desc, med: n.med, onda: qd.onda, qual: n.qual, comp: n.qual, peso: 0, preco: 0, tipo, sit:'Em desenvolvimento', cria:[USUARIO.nome, '30/11/2026'], faca:'—', cliche:'—', faixas:[] });
+      registrar('Produto', cod + ' · ' + n.desc, 'Criou', [['Tipo', '', PREF_PROD[n.pref]], ['Cliente', '', nomeExib(cliDe(+n.cli))], ['Medidas', '', n.med], ['Qualidade', '', n.qual]], 'Industrial › Engenharia de produto › Produtos');
+      st.novo = null; st.sel = cod; desenha(); return toast(`Produto ${cod} criado`); }
+    const pr = st.sel && todosProdutos().find(x => x.cod === st.sel), orig = pr && (PRODUTOS_CLI[pr.cli] || []).find(x => x.cod === pr.cod);
+    if (q('[data-pr-liberar]') && orig) { const antes = orig.sit; orig.sit = 'Ativo'; registrar('Produto', orig.cod + ' · ' + orig.desc, 'Alterou', [['Situação', antes, 'Ativo']], 'Industrial › Engenharia de produto › Produtos'); desenha(); return toast('Produto liberado: já pode ir para a produção'); }
+    if (q('[data-pr-sit]') && orig) { const antes = orig.sit || 'Ativo'; orig.sit = antes === 'Inativo' ? 'Ativo' : 'Inativo'; registrar('Produto', orig.cod + ' · ' + orig.desc, 'Alterou', [['Situação', antes, orig.sit]], 'Industrial › Engenharia de produto › Produtos'); desenha(); return toast(orig.sit === 'Inativo' ? 'Produto inativado (o código fica guardado)' : 'Produto reativado'); }
+    if (q('[data-pr-editar]')) return toast('Abriria a ficha técnica completa para editar (cada mudança fica no histórico)');
+    if (q('[data-pr-exp]')) return toast('Exportaria a lista de produtos para Excel');
+  });
+  desenha();
+};
+
 /* ── Vendas › Orçamentos › Calculadora de preço (pedido do usuário, 29/11) ──
    Preço rápido SEM cadastro: digita medidas, qualidade, quantidade, impressão (cores e % de tinta),
    paletizado, prazo de pagamento, contribuinte de ICMS (+ UF) e o markup desejado. Usa o MESMO motor da
@@ -6086,7 +6195,9 @@ TELAS.vendasAprovados = (box) => {
     if (q('[data-ap-gerar]')) { if (!box._verif) return toast('Marque "Informações verificadas"'); const so = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[so.p] || {}, c = cliDe(d.cliId); if (!c) return;
       const prods = PRODUTOS_CLI[c.id] || (PRODUTOS_CLI[c.id] = []);
       so.aceite.itens.forEach(i => { if (!prods.find(p => p.cod === i.cod)) { const it = (d.itens || []).find(x => x.n === i.n) || {}, q2 = QD[it.qual] || { onda:'C' };
-        prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: it.tipo === 'CH' ? 'chapa' : 'caixa', faixas:[{ min: i.qtd, preco: i.preco }] }); } });
+        const tipoP = it.tipo === 'CH' ? 'chapa' : it.tipo === 'CV' ? 'corte e vinco' : it.tipo === 'O' ? 'acessório' : 'caixa';
+        prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', qual: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: tipoP, sit:'Em desenvolvimento', cria:[USUARIO.nome, '30/11/2026'], orc: so.orc, faca: it.faca === 'Novo' ? 'nova (a fazer)' : '—', cliche: it.cliche === 'Novo' ? 'novo (a fazer)' : '—', faixas:[{ min: i.qtd, preco: i.preco }] });
+        registrar('Produto', i.cod + ' · ' + (i.desc || i.ref), 'Criou', [['Medidas', '', `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`], ['Qualidade', '', it.qual || '—'], ['Cliente', '', nomeExib(c)], ['Origem', '', so.orc]], 'Comercial › Vendas › Orçamentos aprovados'); } });
       const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
       const barraCr = creditoBarra(c); registrar('Pedido', 'Pedido ' + n, 'Criou', [['Origem', '', so.orc], ['Cliente', '', nomeExib(c)], ['Itens', '', String(so.aceite.itens.length)]], 'Comercial › Vendas › Pedidos');
       PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: barraCr ? 1 : 2, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', orc: so.orc, obsLista: (so.obsLista || []).slice(), obs:'',

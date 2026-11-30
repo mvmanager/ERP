@@ -1094,6 +1094,22 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
     dados completos"; os **itens ficam em evidência**.
   Fotos 124–128.
 
+### Produtos: painel e numeração (Industrial › Engenharia de produto › Produtos; usuário, 30/11)
+- **Numeração = tipo + número**, gerada sozinha ao criar, seguida dentro do tipo: **CX** caixa maleta · **CV** corte
+  e vinco · **CH** chapa · **AC** acessório/divisória/outro (ex.: CX-01042, CV-00317, CH-00210, AC-00045). O código
+  **nunca muda nem é reaproveitado** (produto inativo guarda o número). Os códigos antigos do protótipo
+  (PRD-05313, CX-1042…) foram padronizados.
+- **Painel Produtos:** todos os produtos do sistema, com busca (código, descrição, cliente, medida) e filtros por
+  **tipo** (com contagem), **cliente**, **situação** (ativo, em desenvolvimento, inativo) e **onda**; colunas código,
+  descrição, cliente, medidas, onda·qualidade, peso, último preço, situação. Exportar.
+- **Ficha do produto:** dados técnicos, cliente e ferramental (faca, clichê, de qual orçamento nasceu), preço por
+  quantidade, **onde é usado** (pedidos e orçamentos) e **quem criou e quem alterou** (antes → depois). Botões
+  **Liberar produto** (em desenvolvimento → ativo), Inativar/Reativar e Editar.
+- **Como o produto nasce:** (1) **sozinho**, quando Vendas gera o pedido de um orçamento aprovado com item novo — já
+  com o código reservado desde a Central de orçamentos, situação **"em desenvolvimento"** e histórico "criado por";
+  (2) **à mão**, em "+ Novo produto" (tipo, descrição, cliente, medidas, qualidade), mostrando o próximo código.
+- Na busca geral: Produtos, e listas prontas por tipo, em desenvolvimento e inativos. Fotos 135–136.
+
 ### Histórico de cada cadastro + Painel de controle (decisão do usuário, 30/11)
 - **Follow-up:** o orçamento **vencido não fecha sozinho** — fica até ser tratado. Aprova e reprova **quem tiver a
   permissão** (processos internos); sem ela, aparece 🔒.
@@ -1224,6 +1240,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
 | Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |
 | Vendas › Parâmetros de vendas | Vendas › Follow-up | faixas 24h/48h/72h úteis e prazo final |
+| Central de orçamentos (item novo) | Engenharia de produto › Produtos | código do produto reservado (CX/CV/CH/AC + nº) |
+| Vendas › Orçamentos aprovados (Gerar pedido) | Engenharia de produto › Produtos | produto novo criado "em desenvolvimento", com cliente, medidas, qualidade, preço e origem |
+| Engenharia de produto › Produtos (Liberar) | PCP / Pedidos | produto liberado para produção |
 | Todas as telas que criam ou alteram cadastros (todos os módulos) | Suporte › Usuários e permissões › Painel de controle + a própria ficha | quem criou, quem alterou, quando, campo antes → depois |
 | Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
 | Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |

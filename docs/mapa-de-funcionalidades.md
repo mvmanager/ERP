@@ -58,7 +58,7 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 ### Engenharia de produto
 
 - **Desenvolvimento:** Requisições de desenvolvimento (RD) · Amostras
-- **Produtos:** Produtos
+- **Produtos:** Produtos ✓
 - **Ferramental:** Facas · Clichês · Ferramental de terceiros
 - **Cadastros:** Classificação de produtos · Corrugado · Textos padrão de advertência · Parâmetros de engenharia de produto
 - **Consultas:** Estrutura e onde é usado · Produtos por cliente
