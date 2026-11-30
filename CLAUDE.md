@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–132) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–133) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -44,8 +44,10 @@ na tela o pedido segue nas cores do sistema.
    (cobrar a cada quantos dias, quantas tentativas)?
 
 7. **Vídeo demonstrativo** (30/11): aprovado; **modelo guardado** (seção "Modelo de vídeo demonstrativo") para um
-   vídeo completo no futuro. Em aberto do Follow-up: vencido fecha sozinho ou só avisa? quem aprova/reprova pelo
-   Follow-up (só Vendas interno ou supervisor também)?
+   vídeo completo no futuro. (Resolvido 30/11: vencido **não fecha**, fica até ser tratado; aprova/reprova quem tiver
+   permissão; **toda ação assinada** + **Painel de controle** em Suporte, foto 133.)
+8. **Mapa do Comercial** em `docs/comercial-mapa.md` (93 funcionalidades, 22 desenhadas). Próximo sugerido: cadastros
+   e Parâmetros de vendas, alterar/cancelar pedido, Crédito, Atividades dos representantes.
 
 **Depois disso:** tela de **Follow-up**, Operações e Consultas de Vendas; revisão geral de integrações.
 
@@ -110,6 +112,9 @@ esta seção para a conversa seguinte saber de onde continuar.
   dê descrição clara e sinônimos no campo `chaves` do item; se a tela tem partes internas (abas, quadradinhos,
   seções, listas prontas), cadastre cada parte em `subs` do item (`{ t, d, chaves, prep(box) }`, e a tela
   precisa ter `box._redesenha`) para a busca abrir direto nela. Conferir com um teste de busca a cada entrega.
+- **Regra: toda ação fica assinada** (decisão do usuário, 30/11). Qualquer tela nova que grava, aprova, envia,
+  imprime ou altera algo chama `registrar(onde, acao, documento, detalhe, sensivel)`; aparece em Suporte › Usuários e
+  permissões › **Painel de controle**. Assinatura não se apaga nem se edita.
 - **Regra: mapear integrações no ato.** Ao desenhar ou construir qualquer tela, anotar na
   mesma hora, na tabela "Integrações entre módulos" do README, o que ela recebe e entrega para
   outras áreas (de onde vem cada dado e para onde vai). Não deixar para depois.

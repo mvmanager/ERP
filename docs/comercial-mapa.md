@@ -58,8 +58,8 @@ conferência de fretes, embalagens de terceiros) · Inventário (inventário, co
 saldos, volumes, embalagens de terceiros, embarques e entregas, inventário de produtos).
 
 ## Decisões que ainda esperam o usuário
-1. Follow-up: o orçamento **vencido** fecha sozinho ou só avisa? Quem aprova/reprova pelo Follow-up (só Vendas
-   interno ou supervisor também)? Juntar "Atividades dos representantes"?
+1. ~~Vencido fecha sozinho?~~ **Não fecha** (fica até ser tratado). ~~Quem aprova?~~ **Quem tiver a permissão**;
+   toda ação assinada e consultável no **Painel de controle** (Suporte). Falta: juntar "Atividades dos representantes"?
 2. **Outras máquinas de corte e vinco** (nomes e limites — usar dados genéricos no protótipo).
 3. Layout de **Pedir amostra** e **Pedir clichê** (referência de campos, com dados fictícios).
 4. Aprovação da **Política de preço** (Controladoria › Custos).

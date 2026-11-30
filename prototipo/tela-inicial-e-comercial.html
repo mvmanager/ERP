@@ -1270,6 +1270,9 @@ tr.fo-esc td{background:var(--ok-soft)}
 .cl-res{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;margin-bottom:8px}
 .cl-chip{font:inherit;font-size:12px;border:1px solid var(--line-2);background:var(--surface-2);border-radius:99px;padding:2px 9px;cursor:pointer;color:var(--ink)}
 .cl-inicio{padding:40px 10px}
+.au-tab{table-layout:fixed;width:100%}.au-tab th:nth-child(1){width:128px}.au-tab th:nth-child(2){width:150px}.au-tab th:nth-child(3){width:19%}.au-tab th:nth-child(4){width:21%}.au-tab th:nth-child(5){width:120px}.au-tab td{white-space:normal;overflow-wrap:anywhere;vertical-align:top}
+.au-tab tr[data-au-abre]{cursor:pointer}.au-tab tr[data-au-abre]:hover td{background:var(--surface-2)}.au-tab tr.au-sens td:first-child{border-left:4px solid #c9a227}
+.au-sig{display:inline-block;min-width:34px;margin-right:6px;padding:1px 5px;border-radius:6px;background:var(--kraft-soft);color:var(--kraft-deep);font:700 11px var(--f-mono);text-align:center}
 /* Follow-up */
 .fu-faixas{display:flex;flex-wrap:wrap;gap:6px}
 .fu-fx{font:inherit;display:grid;gap:0;text-align:left;border:1px solid var(--line-2);border-left-width:5px;border-radius:9px;background:var(--surface);padding:5px 10px;cursor:pointer;min-width:118px;color:var(--ink)}
@@ -3375,6 +3378,30 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true };
 const pode = (k) => !!PERMS[k];
+PERMS.followupDecidir = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+/* ── Assinatura de todas as ações (decisão do usuário, 30/11): tudo que alguém faz no sistema fica registrado com
+   QUEM, QUANDO, ONDE e O QUÊ (e o antes/depois quando há). Consulta em Suporte › Usuários e permissões › Painel de
+   controle. No sistema de verdade: gravado no servidor, sem poder apagar nem editar. ── */
+const agoraTxt = () => { const d = new Date(); return '30/11/2026 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const AUDIT = [
+  ['30/11/2026 08:12','Beatriz Lima','Controladoria › Custos','Salvou nova versão da política de preço','Política v13','Papéis: reajuste do miolo comum (3,50 → 3,60 R$/kg) · motivo: tabela nova do fornecedor',1],
+  ['30/11/2026 08:40','Rafael','Comercial › Vendas › Central de orçamentos','Aprovou e enviou orçamento','O-931','Cosméticos Aurora · 2 itens · R$ 13.350,00'],
+  ['30/11/2026 09:05','Camila Duarte','Comercial › Portal do representante','Enviou solicitação de orçamento','SO-2026-0125','Frutas do Vale · 1 item'],
+  ['30/11/2026 09:31','Fernanda Alves','Comercial › Crédito','Bloqueou cliente','Lar Limpo','Motivo: título vencido há 30 dias',1],
+  ['30/11/2026 10:02','Rafael','Comercial › Vendas › Follow-up','Registrou observação','O-1170','Farma Popular · "Não atendeu" · retorno 02/12'],
+  ['30/11/2026 10:20','Eduardo Nunes','Comercial › Portal do representante','Registrou aceite do cliente','O-1150','Bebidas Rio Claro · 1 item aprovado · confirmação: oc-4471.pdf'],
+  ['30/11/2026 10:48','Ana Martins','Comercial › Vendas › Pedidos','Gerou pedido','Pedido 4512','A partir do O-1150 · Bebidas Rio Claro'],
+  ['29/11/2026 16:10','Rafael','Comercial › Vendas › Prospects e clientes','Imprimiu ficha cadastral','Granja Feliz','Ficha cadastral (A4)',1],
+  ['29/11/2026 15:42','Beatriz Lima','Comercial › Vendas › Follow-up','Reprovou item','O-1142','Móveis Serra Gaúcha · item 1 · motivo: Preço'],
+  ['29/11/2026 14:05','Carlos Prado','Suporte › Usuários e permissões','Alterou permissão','Camila Duarte','Liberou "Imprimir lista de clientes"',1],
+  ['29/11/2026 11:30','Rafael','Comercial › Vendas › Prospects e clientes','Alterou cadastro de cliente','Cosméticos Aurora','E-mail do comprador: paula@ → compras@aurora.exemplo'],
+  ['28/11/2026 17:55','Eduardo Nunes','Comercial › Portal do representante','Pediu alteração de orçamento','O-897 Rev. 2','Motivo: mudou quantidade'],
+  ['28/11/2026 09:15','Beatriz Lima','Controladoria › Custos','Salvou nova versão da política de preço','Política v12','Margens: B de 24% para 25% · motivo: revisão comercial',1],
+].map(([quando, quem, onde, acao, alvo, detalhe, sens]) => ({ quando, quem, onde, acao, alvo, detalhe, sens: !!sens }));
+function registrar(onde, acao, alvo, detalhe, sens){
+  AUDIT.unshift({ quando: agoraTxt(), quem: USUARIO.nome, onde, acao, alvo: alvo || '—', detalhe: detalhe || '', sens: !!sens });
+  document.querySelectorAll('[data-audit]').forEach(b => b._redesenha && b._redesenha());
+}
 const ICAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.8"/></svg>';
 const ILISTA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>';
 const IIMG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
@@ -3609,6 +3636,18 @@ function abrirMeusChamados(){
 }
 
 /* ── Suporte › Chamados: fila com todos os chamados ── */
+TOPICOS['suporte/usuarios'] = [
+  { nome:'Controle', itens:[
+    { ic:'lupa', t:'Painel de controle', d:'Quem fez o quê, quando e onde em todo o sistema: cada ação fica assinada (aprovações, preços, cadastros, impressões, permissões)', tela:'auditoria',
+      chaves:'auditoria assinatura quem fez historico log registro rastrear localizar acao usuario alteracao controle',
+      subs: [ ['Ações de hoje', { per:'hoje' }, 'hoje dia'], ['Ações sensíveis (preço, crédito, permissões, impressões)', { sens:true }, 'sensivel preco credito permissao impressao'], ['Minhas ações', { quem: '__eu' }, 'minhas eu'] ]
+        .map(([t, f, ch]) => ({ t, d: 'Painel de controle · filtro pronto', chaves: ch + ' auditoria acoes', prep: (b) => { b._au = { q:'', quem:'', onde:'', per:'', sens:false, abre:null, ...f, quem: f.quem === '__eu' ? USUARIO.nome : '' }; } })) },
+  ]},
+  { nome:'Usuários', itens:[
+    { ic:'pessoa', t:'Usuários', d:'Criar usuários, ativar e desativar acessos' },
+    { ic:'cadeado', t:'Perfis e permissões', d:'O que cada perfil vê e pode fazer (ex.: aprovar no follow-up, imprimir lista de clientes)' },
+  ]},
+];
 TOPICOS['suporte/chamados'] = [
   { nome:'Chamados', itens:[ { ic:'lupa', t:'Fila de chamados', d:'Todos os chamados recebidos, com print e descrição', tela:'fila' } ] },
 ];
@@ -4060,8 +4099,8 @@ function cliqueClientes(box, e){
   if (t('[data-cf-tira]')) { const k = t('[data-cf-tira]').dataset.cfTira; box._f[k] = ''; if (k === 'uf') box._f.cidade = ''; return listaClientes(box); }
   if (t('[data-cf-limpar]')) { const mais = box._f.mais; box._f = { ...CL_F0(), mais }; box._busca = ''; box._mostrar = false; return listaClientes(box); }
   if (t('[data-cf-ok]')) { box._mostrar = true; return listaClientes(box); }
-  if (t('[data-cf-imp]')) { if (!pode('clientesImprimirLista')) return toast('Sem permissão para imprimir a lista'); return imprimirDoc(listaClientesDocHTML(box._lista, box._f, box._busca), 'Lista de clientes'); }
-  if (t('[data-imp-ficha]')) { if (!pode('clientesImprimirFicha')) return toast('Sem permissão para imprimir a ficha'); const c = CLIENTES.find(x => x.id === box._sel); return imprimirDoc(fichaClienteDocHTML(c), 'Ficha ' + nomeExib(c)); }
+  if (t('[data-cf-imp]')) { if (!pode('clientesImprimirLista')) return toast('Sem permissão para imprimir a lista'); registrar('Comercial › Vendas › Prospects e clientes', 'Imprimiu lista de clientes', box._lista.length + ' cadastros', '', true); return imprimirDoc(listaClientesDocHTML(box._lista, box._f, box._busca), 'Lista de clientes'); }
+  if (t('[data-imp-ficha]')) { if (!pode('clientesImprimirFicha')) return toast('Sem permissão para imprimir a ficha'); const c = CLIENTES.find(x => x.id === box._sel); registrar('Comercial › Vendas › Prospects e clientes', 'Imprimiu ficha cadastral', nomeExib(c), 'Ficha cadastral (A4)', true); return imprimirDoc(fichaClienteDocHTML(c), 'Ficha ' + nomeExib(c)); }
   if (t('[data-cf-mais]')) { box._f.mais = !box._f.mais; return listaClientes(box); }
   if (t('[data-cf-exp]')) return toast('Exportaria esta lista (com os filtros) para Excel');
   if (t('[data-cli]')) { box._sel = +t('[data-cli]').dataset.cli; box._sec = 'resumo'; box._edit = false; return fichaCliente(box); }
@@ -4069,7 +4108,7 @@ function cliqueClientes(box, e){
   if (t('[data-sec]')) { box._sec = t('[data-sec]').dataset.sec; fichaCliente(box); box.scrollTop = 0; return; }
   if (t('[data-editar]')) { box._edit = true; return fichaCliente(box); }
   if (t('[data-cancelar]')) { box._edit = false; return fichaCliente(box); }
-  if (t('[data-salvar]')) { box._edit = false; fichaCliente(box); return toast('Alterações salvas (protótipo)'); }
+  if (t('[data-salvar]')) { box._edit = false; registrar('Comercial › Vendas › Prospects e clientes', 'Alterou cadastro de cliente', nomeExib(CLIENTES.find(x => x.id === box._sel))); fichaCliente(box); return toast('Alterações salvas (protótipo)'); }
   if (t('[data-pedido]')) {
     const tp = (TOPICOS['comercial/vendas'] || []).find(x => x.nome === 'Pedidos'), it = tp && tp.itens.find(x => x.tela === 'pedidos');
     const ja = JANELAS.find(j => j.chave === atual.ctx + '›' + tp.nome + '›' + it.t);
@@ -4874,6 +4913,7 @@ function enviarSO(box, forcar){
   const n = 'SO-2026-' + String(Math.max(...SOLICITACOES.map(s => +s.p.slice(-4))) + 1).padStart(4, '0'), para = st.outraCarteira ? 'Supervisão' : 'Central de orçamentos';
   SOLICITACOES.unshift({ p:n, tipo:'Orçamento', cli: st.nome || st.cnpj, novo: st.tipo === 'Prospect' && !st.cli, prod: st.itens.map(it => it.ref).join(', '), data:'', etapa:0, resp: para, email: st.email, comprador: st.comprador });
   DADOS_SOL[n] = { ...JSON.parse(JSON.stringify(st)), rep: REP_LOGADO, recebida:'agora', cliId: st.cli, itens: JSON.parse(JSON.stringify(st.itens)) };
+  registrar('Comercial › Portal do representante', 'Enviou solicitação de orçamento', n, `${st.nome || st.cnpj}${st.tipo === 'Prospect' ? ' (prospect)' : ''} · ${st.itens.length} ${st.itens.length > 1 ? 'itens' : 'item'}`);
   apagarRascunhoSO(); st._mexeu = false;
   document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
   box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Solicitação <b class="proto">${n}</b> enviada para <b>${para}</b> · ${st.itens.length} ${st.itens.length > 1 ? 'itens' : 'item'} · peso total ${n2(st.itens.reduce((a, it) => a + calcSO(it).pt, 0))} kg.<br>${st.outraCarteira ? 'A supervisão decide quem atende este cliente. ' : ''}Quando o preço ficar pronto, você recebe um aviso no sino e por e-mail.</span></div><div><button class="btn2" type="button" data-so-nova>Nova solicitação</button></div></div>`;
@@ -5187,6 +5227,7 @@ ${exp}${chk}</div>
       if (typeof FU !== 'undefined') { const itensFu = so.itensOrc.map(x => { const fx = x.faixas.find(f => f[0] === x.qtd) || x.faixas[0]; return [x.ref || x.desc, fx[0], fx[1]]; }), ja = FU.find(o => o.so === so.p);
         if (ja) Object.assign(ja, { du:0, env: FU_HOJE, itens: itensFu, st:{}, prox:null, _d:null }); else FU.unshift({ orc, so: so.p, cli: d.nome || so.cli, rep: d.rep || REP_LOGADO, du:0, env: FU_HOJE, prospect: !d.cliId, itens: itensFu, contatos:[] }); }
       box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Orçamento <b class="proto">${orc}${revN ? ' · Rev. ' + revN : ''}</b> ${revN ? 'revisado (a revisão anterior ficou substituída) e enviado' : 'gerado e enviado'} para <b>${esc(d.rep)}</b>.${!d.cliId ? '<br>O prospect foi cadastrado em Vendas › Prospects e clientes.' : ''}<br>Ele já recebeu o aviso no sino e por e-mail. Entrou no follow-up (cobrar resposta em 5 dias).</span></div><div><button class="btn2" type="button" data-fo-volta>Voltar à fila</button></div></div>`;
+      registrar('Comercial › Vendas › Central de orçamentos', revN ? 'Aprovou e enviou revisão de orçamento' : 'Aprovou e enviou orçamento', orc + (revN ? ' Rev. ' + revN : ''), `${d.nome || so.cli} · ${d.itens.length} ${d.itens.length > 1 ? 'itens' : 'item'}`);
       box._sel = null; document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha()); if (typeof marcarNotif === 'function') marcarNotif();
     }
   });
@@ -5425,6 +5466,7 @@ TELAS.custosMotor = (box) => {
     if (q('[data-pm-salvar]')) {
       if (!(box._motivo || '').trim()) { const m = box.querySelector('[data-pm-motivo]'); m.focus(); m.closest('.pm-c').classList.add('fo-falta'); return toast('Escreva o motivo da alteração'); }
       PM_VERSOES.unshift({ v: PM_VERSOES[0].v + 1, quando:'agora', quem:'Rafael', vale: (box._vale || '2026-11-29').split('-').reverse().join('/'), oque: [...new Set(Object.keys(PM).filter(k => JSON.stringify(PM[k]) !== JSON.stringify(PM_SALVO[k])).map(k => k === 'ufs' ? 'impostos' : k).map(k => (PM_SECOES.flatMap(g => g[1]).find(x => x[0] === k) || [k, k])[1]))].join(', '), motivo: box._motivo });
+      registrar('Controladoria › Custos › Política de preço', 'Salvou nova versão da política de preço', 'Política v' + PM_VERSOES[0].v, `${PM_VERSOES[0].oque} · motivo: ${PM_VERSOES[0].motivo}`, true);
       PM_SALVO = JSON.parse(JSON.stringify(PM)); aplicarMotor(PM); box._motivo = ''; box._impacto = false;
       document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
       toast(`Versão v${PM_VERSOES[0].v} salva · a Fila de orçamentos já calcula com ela`); return desenha(); }
@@ -5505,10 +5547,11 @@ function eventosAceite(box){
       so.aceite = { data:'28/11', reprovados: its.filter(it => ac.dec[it.n] === 'rp').map(it => ({ n: it.n, ref: it.ref, motivo: ac.mot[it.n] || '' })), itens: its.filter(it => ac.dec[it.n] === 'ap').map(it => { const k = ac.qtd[it.n] ?? Math.max(0, it.faixas.findIndex(f => f[0] === it.qtd)), [qq, vv] = it.faixas[k] || it.faixas[0]; return { n: it.n, ref: it.ref, cod: it.cod, desc: it.desc, qtd: qq, preco: vv }; }),
         oc: ac.oc, anexos: ac.anexos, audioUrl: ac.audioUrl || null, rev: so.rev || 0 };
       so.etapa = 3; so.resp = 'Vendas › Pedidos'; box._ac = null; red(); document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
+      registrar('Comercial › Portal do representante', 'Registrou aceite do cliente', so.orc, `${so.cli} · ${so.aceite.itens.length} aprovado(s), ${so.aceite.reprovados.length} reprovado(s) · confirmação: ${so.aceite.anexos.join(', ')}`);
       return toast('Aceite registrado: Vendas recebeu para converter em pedido'); }
     if (q('[data-ps-desfazer]')) { so.aceite = null; so.etapa = 2; so.resp = 'Representante'; red(); return toast('Aceite desfeito (fica registrado no histórico)'); }
     if (q('[data-rc-confirmar]')) { const m = box.querySelector('[data-rc-mot]').value; if (!m) return toast('Escolha o motivo da recusa');
-      so.recusa = { motivo: m, obs: box.querySelector('[data-rc-obs]').value, data:'28/11' }; box._rc = null; red(); return toast('Recusa registrada'); }
+      so.recusa = { motivo: m, obs: box.querySelector('[data-rc-obs]').value, data:'28/11' }; registrar('Comercial › Portal do representante', 'Registrou recusa do cliente', so.orc, `${so.cli} · motivo: ${m}`); box._rc = null; red(); return toast('Recusa registrada'); }
     if (q('[data-ps-reabrir]')) { so.recusa = null; red(); }
   });
 }
@@ -5761,7 +5804,7 @@ TELAS.vendasFollow = (box) => {
   const orcamento = (o) => { const i = FU.indexOf(o), f = fuFaixa(o), m = MODS.find(x => x.k === f), d = fuDados(o), p = fuPend(o), r = st.reg, dc = st.dec;
     const topo = `<div class="fo-conf ps-topo fu-topo"><span class="fo-tag">Follow-up</span><span>Enviado <b>${o.env} ${fuHora(o)}</b></span><span>Em aberto <b>${fuAberto(o)}</b></span><span class="pill" style="background:${m.cor};color:#fff">${ROT[f]}</span><span>Rep. <b>${esc(o.rep)}</b></span><span><b>${p.length}</b> de ${o.itens.length} itens pendentes · <b>${brl(fuValor(o))}</b></span>${o.prox ? `<span>Retorno <b>${o.prox}</b></span>` : ''}</div>`;
     const itemSit = (k) => { const it = o.itens[k]; if (!it) return ''; const x = o.st[k];
-      let sit = !x ? `<span class="fo-tag">Pendente</span><span class="fu-it-ac grande"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ Aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ Reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo da reprovação…</option>${MOTIVOS_RECUSA.map(mm => `<option${dc.mot[k] === mm ? ' selected' : ''}>${mm}</option>`).join('')}</select>` : ''}`
+      let sit = !x && !pode('followupDecidir') ? '<span class="fo-tag">Pendente</span><span class="cl-txt">🔒 sem permissão para aprovar/reprovar</span>' : !x ? `<span class="fo-tag">Pendente</span><span class="fu-it-ac grande"><button type="button" class="ap" data-fu-it="${k}|ap" aria-pressed="${dc.it[k] === 'ap'}">✓ Aprovar</button><button type="button" class="rp" data-fu-it="${k}|rp" aria-pressed="${dc.it[k] === 'rp'}">✗ Reprovar</button></span>${dc.it[k] === 'rp' ? ` <select data-fu-mot="${k}"><option value="">motivo da reprovação…</option>${MOTIVOS_RECUSA.map(mm => `<option${dc.mot[k] === mm ? ' selected' : ''}>${mm}</option>`).join('')}</select>` : ''}`
         : x.res === 'ap' ? `<span class="fo-tag ok">✓ Aprovado · ${esc(x.por)} · ${x.data} → Orçamentos aprovados</span>` : `<span class="fo-tag ruim">✗ Reprovado · ${esc(x.motivo || '')} · ${esc(x.por)} · ${x.data}</span>`;
       return `<div class="fo-conf fu-it-faixa${x ? (x.res === 'ap' ? ' feito' : ' repr') : dc.it[k] ? ' marcado' : ''}"><div class="fo-l1"><span class="fo-tag">Item ${k + 1}</span><span>${un(it[1])} un. × ${brl(it[2])} = <b>${brl(it[1] * it[2])}</b></span>${sit}</div></div>`; };
     return `<div class="fu-cab"><button class="voltar" type="button" data-fu-volta="${f}">‹ Voltar</button><div class="fu-cab-t"><b>${orcN(o.orc)} · ${esc(o.cli)}</b><small>Follow-up › ${m.t}</small></div><span class="sa-sp" style="flex:1"></span>
@@ -5776,7 +5819,7 @@ ${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</but
           <label class="cl-f fu-obs"><span>Observação</span><input data-fr="obs" value="${esc(r.obs)}" placeholder="Ex.: em análise, cliente vai retornar na quinta"></label>
           <span style="grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-fu-cancel>Cancelar</button><button class="go" type="button" data-fu-salvar="${i}">Salvar</button></span></div>` : ''}
         ${topo}
-        <section class="cl-bloco"><h4>Observações e contatos <small>não fecham o orçamento</small></h4>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[3])} <small>· ${esc(c[1])} com ${esc(c[2])}</small>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt" style="margin:0">Nenhuma observação ainda.</p>'}</section>
+        <section class="cl-bloco"><h4>Observações e contatos <small>não fecham o orçamento</small></h4>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[3])} <small>· ${esc(c[1])} com ${esc(c[2])} · assinado por <b>${esc(c[5] || o.rep)}</b></small>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt" style="margin:0">Nenhuma observação ainda.</p>'}</section>
         ${fuRecolherDados(verSolicitacaoHTML(d, o.orc, { aposItem: itemSit }), d, st.dados)}</div>`; };
   const concluidos = () => { const rc = resumoConc();
     return `${cabec('<span class="fu-dot" style="background:#2e7d4f"></span>Concluídos', `${rc.conc.length} orçamentos · convertido ${brl(rc.ganho)} · reprovado ${brl(rc.perd)} · conversão ${rc.taxa}%`, 'home')}
@@ -5826,7 +5869,7 @@ ${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</but
       if (!ks.length) return toast('Marque pelo menos um item como aprovado ou reprovado');
       if (ks.some(k => dc.it[k] === 'ap') && !dc.anexo) return toast('Anexe a confirmação do cliente para aprovar');
       if (ks.some(k => dc.it[k] === 'rp' && !dc.mot[k])) return toast('Escolha o motivo de cada item reprovado');
-      ks.forEach(k => { o.st[k] = { res: dc.it[k], por:'Vendas (Follow-up)', data: FU_HOJE, motivo: dc.mot[k] || '' }; });
+      ks.forEach(k => { o.st[k] = { res: dc.it[k], por: USUARIO.nome + ' (Follow-up)', data: FU_HOJE, motivo: dc.mot[k] || '' }; registrar('Comercial › Vendas › Follow-up', dc.it[k] === 'ap' ? 'Aprovou item' : 'Reprovou item', o.orc, `${o.cli} · item ${+k + 1} (${o.itens[k][0]})${dc.mot[k] ? ' · motivo: ' + dc.mot[k] : ''}${dc.anexo && dc.it[k] === 'ap' ? ' · confirmação: ' + dc.anexo : ''}`); });
       if (o.so) { const so = SOLICITACOES.find(x => x.p === o.so), its = itensOrcDe(so), ac = so.aceite || (so.aceite = { data: FU_HOJE, itens:[], reprovados:[], oc: dc.oc, anexos:[], rev: so.rev || 0 });
         ks.forEach(k => { const n = +k + 1, it2 = its.find(x => x.n === n) || {}; if (dc.it[k] === 'ap') { if (!ac.itens.some(a => a.n === n)) ac.itens.push({ n, ref: it2.ref || o.itens[k][0], cod: it2.cod, desc: it2.desc, qtd: o.itens[k][1], preco: o.itens[k][2] }); }
           else if (!ac.reprovados.some(r => r.n === n)) ac.reprovados.push({ n, ref: it2.ref || o.itens[k][0], motivo: dc.mot[k] }); });
@@ -5835,11 +5878,51 @@ ${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</but
       return toast(`${nap ? nap + ' aprovado(s) → Vendas › Orçamentos aprovados. ' : ''}${nrp ? nrp + ' reprovado(s). ' : ''}${resta ? resta + ' item(ns) seguem pendentes.' : 'Orçamento concluído: saiu do Follow-up.'}`); }
     const sv = q('[data-fu-salvar]'); if (sv) { const o = FU[+sv.dataset.fuSalvar], r = st.reg;
       if (!r.res) return toast('Escolha a situação');
-      o.contatos.push([FU_HOJE, r.como, r.quem || 'comprador', r.res, r.obs]); o.prox = r.prox || null; st.reg = null; desenha();
+      o.contatos.push([FU_HOJE, r.como, r.quem || 'comprador', r.res, r.obs, USUARIO.nome]); o.prox = r.prox || null; st.reg = null; registrar('Comercial › Vendas › Follow-up', 'Registrou observação', o.orc, `${o.cli} · "${r.res}"${r.obs ? ' · ' + r.obs : ''}${o.prox ? ' · retorno ' + o.prox : ''}`); desenha();
       return toast(o.prox && ddmm(o.prox) > ddmm(FU_HOJE) ? `Observação salva · vai para Agendados até ${o.prox}` : 'Observação salva · continua pendente'); }
     if (q('[data-fu-rel-imp]')) return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FOLLOW-UP DE ORÇAMENTOS</div><div class="pa-num"><div>Novembro/2026</div><div>${st.rep ? 'Rep. ' + esc(st.rep) : 'Todos os representantes'}</div></div></div>${relHTML(relDados())}</div>`, 'Relatório de follow-up');
     if (q('[data-fu-wpp]')) return toast('Abriria o WhatsApp do comprador (o contato fica registrado)');
     if (q('[data-fu-mail]')) return toast('Abriria um e-mail para o comprador com o PDF do orçamento');
+  });
+  desenha();
+};
+
+/* ── Suporte › Usuários e permissões › Painel de controle (pedido do usuário, 30/11) ──
+   Busca nas assinaturas de todas as ações: quem, quando, onde, o quê e em qual documento. Filtros por usuário,
+   módulo, período, só ações sensíveis e texto livre (nº do orçamento, cliente, pedido). Clicar abre o detalhe. */
+TELAS.auditoria = (box) => {
+  box.classList.add('cl-box'); box.dataset.audit = '';
+  const st = box._au || (box._au = { q:'', quem:'', onde:'', per:'', sens:false, abre:null });
+  const dias = (q) => { const [d, m] = q.slice(0, 5).split('/').map(Number); return (11 - m) * 30 + (30 - d); };
+  const desenha = () => {
+    if (!pode('auditoriaVer')) { box.innerHTML = '<div class="vazio"><b>🔒 Sem permissão</b><span>O Painel de controle é liberado em Perfis e permissões.</span></div>'; return; }
+    const mods = [...new Set(AUDIT.map(a => a.onde.split(' › ')[0]))].sort(), users = [...new Set(AUDIT.map(a => a.quem))].sort();
+    const n = norm(st.q || '');
+    const l = AUDIT.filter(a => (!st.quem || a.quem === st.quem) && (!st.onde || a.onde.startsWith(st.onde)) && (!st.sens || a.sens)
+      && (!st.per || (st.per === 'hoje' ? dias(a.quando) === 0 : st.per === '7' ? dias(a.quando) <= 7 : dias(a.quando) <= 30))
+      && (!n || norm(a.quem + ' ' + a.onde + ' ' + a.acao + ' ' + a.alvo + ' ' + a.detalhe).includes(n)));
+    const hoje = AUDIT.filter(a => dias(a.quando) === 0);
+    box.innerHTML = `<div class="cl-topo cl-filtros">
+        <label class="srch cl-busca">${LUPA}<input data-au-q placeholder="Nº do orçamento, pedido, cliente, ação…" value="${esc(st.q)}"></label>
+        <label class="cl-f"><span>Usuário</span><select data-au="quem"><option value="">Todos</option>${users.map(u => `<option${st.quem === u ? ' selected' : ''}>${esc(u)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Módulo</span><select data-au="onde"><option value="">Todos</option>${mods.map(m => `<option${st.onde === m ? ' selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Período</span><select data-au="per">${[['', 'Tudo'], ['hoje', 'Hoje'], ['7', 'Últimos 7 dias'], ['30', 'Últimos 30 dias']].map(([v, t]) => `<option value="${v}"${st.per === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>&nbsp;</span><span class="calc-seg"><button type="button" data-au-sens aria-pressed="${st.sens}">Só sensíveis</button></span></label>
+        <div class="fu-res"><div>Ações hoje<b>${hoje.length}</b></div><div>Usuários hoje<b>${new Set(hoje.map(a => a.quem)).size}</b></div><div>Sensíveis hoje<b>${hoje.filter(a => a.sens).length}</b></div></div>
+      </div>
+      <div class="pd-corpo"><div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'ação' : 'ações'}</span><span class="cl-txt">cada linha é uma assinatura: não pode ser apagada nem editada</span><span class="sa-sp" style="flex:1"></span>${pode('auditoriaExportar') ? '<button class="mini" type="button" data-au-imp>Imprimir</button><button class="mini" type="button" data-au-exp>Exportar</button>' : ''}</div>
+      <table class="pd-tab au-tab"><thead><tr><th>Quando</th><th>Quem</th><th>Onde</th><th>O que fez</th><th>Documento</th><th>Detalhe</th></tr></thead><tbody>
+      ${l.map((a, i) => `<tr data-au-abre="${i}" class="${a.sens ? 'au-sens' : ''}"><td class="mono">${a.quando}</td><td><span class="au-sig">${esc(siglaDe(a.quem))}</span>${esc(a.quem)}</td><td class="cl-txt">${esc(a.onde)}</td><td><b>${esc(a.acao)}</b>${a.sens ? ' <span class="pill p-warn">sensível</span>' : ''}</td><td class="mono">${esc(a.alvo)}</td><td class="cl-txt">${esc(a.detalhe)}</td></tr>
+        ${st.abre === i ? `<tr class="fu-det"><td colspan="6"><b>Assinatura</b> · ${esc(a.quem)} (${esc(siglaDe(a.quem))}) · ${a.quando} · ${esc(a.onde)}<br><b>${esc(a.acao)}</b> em <b>${esc(a.alvo)}</b> — ${esc(a.detalhe || 'sem detalhe')}<br><small class="cl-txt">No sistema de verdade: também o computador/IP de origem e o antes/depois de cada campo alterado.</small></td></tr>` : ''}`).join('') || '<tr><td colspan="6" class="cl-txt">Nenhuma ação com esses filtros.</td></tr>'}</tbody></table></div>`;
+  };
+  box._redesenha = desenha;
+  box.addEventListener('input', (e) => { if (e.target.matches('[data-au-q]')) { st.q = e.target.value; const pos = e.target.selectionStart; desenha(); const i = box.querySelector('[data-au-q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
+  box.addEventListener('change', (e) => { const k = e.target.dataset.au; if (k) { st[k] = e.target.value; st.abre = null; desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-au-sens]')) { st.sens = !st.sens; return desenha(); }
+    const ab = q('[data-au-abre]'); if (ab) { const i = +ab.dataset.auAbre; st.abre = st.abre === i ? null : i; return desenha(); }
+    if (q('[data-au-exp]')) return toast('Exportaria esta lista (com os filtros) para Excel');
+    if (q('[data-au-imp]')) return toast('Imprimiria esta lista em A4');
   });
   desenha();
 };
@@ -5988,7 +6071,7 @@ TELAS.vendasAprovados = (box) => {
       so.aceite.itens.forEach(i => { if (!prods.find(p => p.cod === i.cod)) { const it = (d.itens || []).find(x => x.n === i.n) || {}, q2 = QD[it.qual] || { onda:'C' };
         prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: it.tipo === 'CH' ? 'chapa' : 'caixa', faixas:[{ min: i.qtd, preco: i.preco }] }); } });
       const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
-      const barraCr = creditoBarra(c);
+      const barraCr = creditoBarra(c); registrar('Comercial › Vendas › Pedidos', 'Gerou pedido', 'Pedido ' + n, `A partir do ${so.orc} · ${nomeExib(c)}`);
       PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: barraCr ? 1 : 2, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', orc: so.orc, obsLista: (so.obsLista || []).slice(), obs:'',
         itens: so.aceite.itens.map(i => ({ cod: i.cod, qtd: i.qtd, preco: i.preco, ents:[{ data: box._ent[i.n] || '15/12/2026', qtd: i.qtd }] })),
         hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ], barraCr ? ['28/11 agora','Aguardando análise de crédito','Sistema'] : ['28/11 agora','Cliente ativo: segue direto para o PCP','Sistema']] });

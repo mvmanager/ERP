@@ -1,7 +1,7 @@
 # Mapa de funcionalidades
 
 Gerado a partir do protótipo em 29/11/2026. Níveis: **Módulo › Área › Tópico › Funcionalidade**.
-Situação: **31 áreas**, **24 com funcionalidades definidas**, **307 funcionalidades** (✓ = tela já desenhada por dentro).
+Situação: **31 áreas**, **25 com funcionalidades definidas**, **310 funcionalidades** (✓ = tela já desenhada por dentro).
 As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ## Comercial
@@ -12,7 +12,7 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 - **Orçamentos:** Central de orçamentos ✓ · Buscar orçamento ✓ · Calculadora de preço ✓
 - **Operações:** Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido
 - **Pedidos:** Orçamentos aprovados ✓ · Pedidos ✓ · Alterar pedido · Liberação de pedidos · Cancelar item ou entrega
-- **Follow-up:** Follow-up · Atividades dos representantes
+- **Follow-up:** Follow-up ✓ · Atividades dos representantes
 - **Comissões:** Regras de comissão ✓ · Notas de crédito de comissão ✓ · Acerto de comissões ✓ · Relatório de comissões ✓
 - **Consultas:** Entregas · Atendimentos (SAC) · Ocorrências e alterações
 - **Relatórios:** Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF
@@ -194,7 +194,10 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 - **Chamados:** Fila de chamados ✓
 
-### Usuários e permissões — *a definir*
+### Usuários e permissões
+
+- **Controle:** Painel de controle ✓
+- **Usuários:** Usuários · Perfis e permissões
 
 ## Gerencial
 

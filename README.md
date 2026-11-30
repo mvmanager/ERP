@@ -1094,6 +1094,22 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
     dados completos"; os **itens ficam em evidência**.
   Fotos 124–128.
 
+### Assinatura de todas as ações + Painel de controle (decisão do usuário, 30/11)
+- **Follow-up:** o orçamento **vencido não fecha sozinho** — fica no Follow-up até ser tratado. **Quem aprova e
+  reprova** é o responsável pelo follow-up (processos internos): **qualquer usuário com a permissão** pode
+  (permissão "aprovar/reprovar no follow-up"; sem ela, aparece 🔒).
+- **Tudo no sistema fica assinado:** cada ação registra **quem, quando, onde (módulo › tela), o que fez, em qual
+  documento** e o detalhe (no sistema de verdade também o computador/IP e o antes/depois de cada campo). A
+  assinatura **não pode ser apagada nem editada**. Já assinam no protótipo: enviar solicitação, aprovar e enviar
+  orçamento (Central), aceite e recusa do cliente, aprovar/reprovar item e observação no Follow-up, gerar pedido,
+  salvar versão da Política de preço, alterar cadastro de cliente, imprimir lista e ficha. As observações do
+  Follow-up mostram "assinado por …".
+- **Suporte › Usuários e permissões › Painel de controle:** busca nas assinaturas por texto (nº do orçamento,
+  pedido, cliente), **usuário**, **módulo**, **período** (hoje, 7, 30 dias) e **só ações sensíveis** (preço, crédito,
+  permissões, impressões); contadores do dia; clicar abre a assinatura completa; imprimir e exportar com permissão.
+  Na busca geral: "Painel de controle", "Ações de hoje", "Ações sensíveis", "Minhas ações". Foto 133.
+- **Regra:** toda tela nova que grava algo chama o registro de assinatura.
+
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
   **pelo mesmo motor da Central** (Parâmetros do motor). Não grava nada; para mandar ao cliente, faz a
@@ -1207,6 +1223,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
 | Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |
 | Vendas › Parâmetros de vendas | Vendas › Follow-up | faixas 24h/48h/72h úteis e prazo final |
+| Todas as telas que gravam algo (todos os módulos) | Suporte › Usuários e permissões › Painel de controle | assinatura de cada ação: quem, quando, onde, o quê, documento, detalhe |
 | Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
 | Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |
 | Comercial › Crédito / Contas a receber | Prospects e clientes (filtros e lista) | título em atraso, bloqueado, limite usado |
