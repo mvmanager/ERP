@@ -1097,6 +1097,32 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
     dados completos"; os **itens ficam em evidência**.
   Fotos 124–128.
 
+### Conjuntos e acessórios (decisão do usuário, 30/11)
+- **Conjunto** = venda de vários componentes; a **caixa é sempre o principal** (exceto venda só de acessório).
+  Acessórios: **Separador** (placa lisa em pé, divide na lateral) · **Tabuleiro** (placa lisa deitada, separa camadas)
+  · **Calço vincado** (com vincos que dão forma; precisa de faca) · **Colmeia** (divisão 1 + divisão 2 encaixadas,
+  formando casas; definida por "linhas × colunas" e altura; vai **desmontada ou montada**). Pode ter várias camadas
+  (ex.: 2 colmeias + 1 tabuleiro numa caixa alta).
+- **Códigos de 3 letras, cada um com sua numeração:** **SEP** separador · **TAB** tabuleiro · **CAL** calço vincado ·
+  **DIV** divisória da colmeia · **KIT** conjunto (ex.: SEP-00009, KIT-00004). Caixa continua CX, corte e vinco CV,
+  chapa CH. O KIT guarda a lista de componentes e quantidades por conjunto.
+- **Preço:** cada componente é calculado **individualmente** (medidas e qualidade próprias; separador/tabuleiro como
+  chapa, calço e divisórias como corte e vinco) e o **preço do conjunto = soma**. **Peso do conjunto = soma dos pesos.**
+  A colmeia vira as peças: (linhas − 1) divisões 1 de C × altura + (colunas − 1) divisões 2 de L × altura.
+- **Montagem da colmeia** = processo, como uma máquina: velocidade padrão (**1.000 colmeias/h** de exemplo), acerto e
+  equipe (**4 auxiliares**, normalmente manual). Custo em Política de preço › Hora máquina; velocidade em
+  Política › Regras de preço › **Conjuntos**.
+- **Venda de componente avulso** é **política da empresa** (liga/desliga na implantação, em Política › Conjuntos):
+  desligado, separador, tabuleiro, calço e divisória **só saem dentro de conjunto** (cadeado no novo pedido, na
+  carteira do representante e na ficha do produto).
+- **Qualidade dos acessórios:** costuma ser a mesma da caixa (vem preenchida igual), mas o cliente pode pedir menor —
+  cada componente tem a sua.
+- **Onde aparece:** Solicitação (Único/Conjunto → componentes com qtde/conjunto, medidas, altura e casas da colmeia,
+  montada sim/não, qualidade; peso total já somado) · **Central** (abertura do conjunto: cada componente com preço,
+  subtotal e peso + total) · ao gerar o pedido, o sistema cria o **KIT** e os componentes (CX, DIV, SEP, TAB, CAL)
+  "em desenvolvimento", com histórico · **Produtos** (ficha do KIT com componentes; ficha do acessório com "faz parte
+  dos conjuntos"). Fotos 140–143.
+
 ### Produtos: painel e numeração (Industrial › Engenharia de produto › Produtos; usuário, 30/11)
 - **Numeração = tipo + número**, gerada sozinha ao criar, seguida dentro do tipo: **CX** caixa maleta · **CV** corte
   e vinco · **CH** chapa · **AC** acessório/divisória/outro (ex.: CX-01042, CV-00317, CH-00210, AC-00045). O código
@@ -1248,6 +1274,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
 | Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |
 | Vendas › Parâmetros de vendas | Vendas › Follow-up | faixas 24h/48h/72h úteis e prazo final |
+| Vendas › Orçamentos aprovados (Gerar pedido de conjunto) | Engenharia de produto › Produtos + PCP (futuro) | KIT + componentes (CX, DIV, SEP, TAB, CAL) e a etapa de montagem |
+| Política de preço › Conjuntos | Novo pedido, Carteira do representante, Produtos | permite ou não vender acessório avulso |
 | Central de orçamentos (item novo) | Engenharia de produto › Produtos | código do produto reservado (CX/CV/CH/AC + nº) |
 | Vendas › Orçamentos aprovados (Gerar pedido) | Engenharia de produto › Produtos | produto novo criado "em desenvolvimento", com cliente, medidas, qualidade, preço e origem |
 | Engenharia de produto › Produtos (Liberar) | PCP / Pedidos | produto liberado para produção |
