@@ -15,7 +15,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    (link antigo: https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
-**Onde paramos (29/11/2026):** o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
+**Onde paramos (30/11/2026):** Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
 no protótipo (Vendas › Pedidos; fotos 96): sem linha de ICMS (preço já com ICMS), Total + Total com IPI,
 sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observação única do orçamento com
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
@@ -42,6 +42,10 @@ na tela o pedido segue nas cores do sistema.
    reagenda, histórico na ficha, resumo do supervisor, prazos em Parâmetros de vendas. Perguntas abertas:
    juntar as duas telas? quem cobra (representante, interno ou os dois)? quais automáticos? cadência
    (cobrar a cada quantos dias, quantas tentativas)?
+
+7. **Vídeo demonstrativo** (30/11): aprovado; **modelo guardado** (seção "Modelo de vídeo demonstrativo") para um
+   vídeo completo no futuro. Em aberto do Follow-up: vencido fecha sozinho ou só avisa? quem aprova/reprova pelo
+   Follow-up (só Vendas interno ou supervisor também)?
 
 **Depois disso:** tela de **Follow-up**, Operações e Consultas de Vendas; revisão geral de integrações.
 
@@ -115,6 +119,25 @@ esta seção para a conversa seguinte saber de onde continuar.
   (pedido do usuário) para conferir que tudo se conecta e nada é digitado duas vezes.
 - Todas as decisões de tela já aprovadas estão no `README.md`. Siga-as em telas novas
   (cores de papelão, módulos que abrem vazios, itens abrindo em janelas móveis etc.).
+
+## Modelo de vídeo demonstrativo (aprovado pelo usuário em 29–30/11 — usar para o vídeo completo futuro)
+
+O usuário aprovou o vídeo `docs/videos/demo-prospect-orcamento-ate-aprovacao.mp4` e pediu para **guardar este modelo**
+para, no futuro, fazer um **vídeo completo do sistema**. Seguir exatamente este padrão:
+- **Voz:** ElevenLabs, voz **"Beto"** (`xNGAXaCH8MaasNuo7Hr7`), modelo `eleven_multilingual_v2`, ajuste natural
+  `stability 0.35 · similarity_boost 0.75 · style 0.35 · speaker_boost`. A chave do ElevenLabs **não fica no código**:
+  pedir com `request_credential` (host `api.elevenlabs.io`, header `xi-api-key`) se não estiver no ambiente.
+- **Roteiro por cenas** (`roteiro2.json`: id + fala), linguagem simples, cada cena = uma etapa; legenda com a fala na
+  parte de baixo e etiqueta da etapa no canto ("1 · Representante…"); cursor visível que se move e clica.
+- **Exemplo realista e completo:** usar caso de **prospect** quando fizer sentido (o representante informa os dados;
+  Receita só preenche o público) e mostrar **onde cada pessoa consulta** (ex.: Minhas solicitações, PDF).
+- **Imagem:** gravar em **1600×900** e ampliar para **1920×1080** (letra legível, quadro inteiro, sem bordas).
+- **Ritmo sincronizado:** ensaio mede o tempo das ações de cada cena (`tempos2.json`) e a gravação estica esperas e
+  digitação para ocupar ~90% da fala (fator 1×–3,2×). Conferir com folha de quadros e tabela "ações × fala".
+- **Ferramentas:** Playwright (já instalado) grava; `montar2.py` junta as falas no tempo de cada cena (ffmpeg).
+  Scripts e passo a passo em `docs/videos/roteiro/` e `docs/videos/LEIAME.md`.
+- **Vídeo completo (futuro):** um capítulo por processo (orçamento → pedido → crédito → PCP → produção →
+  expedição → faturamento/NF-e → financeiro), mesmo padrão, podendo juntar os capítulos num vídeo só.
 
 ## Origem e reaproveitamento
 
