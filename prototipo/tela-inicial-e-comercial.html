@@ -2639,7 +2639,7 @@ const TOPICOS = {
       { ic:'doc', t:'Produtos', d:'Todos os produtos do sistema com código próprio (CX, CV, CH, AC + número): ficha técnica, cliente, situação, preço, onde é usado e quem criou/alterou', tela:'produtos',
         chaves:'produto produtos catalogo cadastro codigo numeracao ficha tecnica caixa chapa corte vinco acessorio sku item',
         subs: [ ['Produtos · caixas maleta (CX)', { tipo:'CX' }, 'caixa maleta'], ['Produtos · corte e vinco (CV)', { tipo:'CV' }, 'corte vinco faca'], ['Produtos · chapas (CH)', { tipo:'CH' }, 'chapa'], ['Produtos · acessórios (AC)', { tipo:'AC' }, 'acessorio divisoria'], ['Produtos em desenvolvimento', { sit:'Em desenvolvimento' }, 'novo desenvolvimento liberar'], ['Produtos inativos', { sit:'Inativo' }, 'inativo parado'] ]
-          .map(([t, f, ch]) => ({ t, d: 'Engenharia de produto › Produtos · lista filtrada', chaves: ch + ' produtos', prep: (b) => { b._pr = { q:'', tipo:'', cli:'', sit:'', onda:'', sel:null, ...f }; } })) },
+          .map(([t, f, ch]) => ({ t, d: 'Engenharia de produto › Produtos · lista filtrada', chaves: ch + ' produtos', prep: (b) => { Object.assign(b._pr || (b._pr = {}), { q:'', tipo:'', cli:'', sit:'', onda:'', sel:null, novo:null, ver:true, ...f }); } })) },
     ]},
     { nome:'Ferramental', itens:[
       { ic:'regua', t:'Facas', d:'Facas de corte, com imagem e tipos de lâmina' },
@@ -6006,7 +6006,8 @@ TELAS.produtos = (box) => {
   const desenha = () => {
     if (st.sel) { const pr = todosProdutos().find(x => x.cod === st.sel); if (pr) { box.innerHTML = ficha(pr); return; } st.sel = null; }
     if (st.novo) { box.innerHTML = novoProd(); return; }
-    const l = lista(), todos = todosProdutos(), cont = (k) => todos.filter(p => p.cod.startsWith(k + '-')).length;
+    const mostrar = st.ver || !!(st.q || '').trim();
+    const l = mostrar ? lista() : [], todos = todosProdutos(), cont = (k) => todos.filter(p => p.cod.startsWith(k + '-')).length;
     const clis = [...new Set(todos.map(p => p.cli))].map(id => cliDe(id)).filter(Boolean).sort((a, b) => nomeExib(a).localeCompare(nomeExib(b)));
     box.innerHTML = `<div class="cl-topo cl-filtros">
         <label class="srch cl-busca">${LUPA}<input data-pr-q placeholder="Código, descrição, cliente ou medida…" value="${esc(st.q)}"></label>
@@ -6014,11 +6015,12 @@ TELAS.produtos = (box) => {
         <label class="cl-f"><span>Cliente</span><select data-pr="cli"><option value="">Todos</option>${clis.map(c => `<option value="${c.id}"${st.cli === String(c.id) ? ' selected' : ''}>${esc(nomeExib(c))}</option>`).join('')}</select></label>
         <label class="cl-f"><span>Situação</span><select data-pr="sit">${[['', 'Todas'], ['Ativo', 'Ativos'], ['Em desenvolvimento', 'Em desenvolvimento'], ['Inativo', 'Inativos']].map(([v, t]) => `<option value="${v}"${st.sit === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
         <label class="cl-f"><span>Onda</span><select data-pr="onda">${[['', 'Todas'], ['B', 'B'], ['C', 'C'], ['BC', 'BC']].map(([v, t]) => `<option value="${v}"${st.onda === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
-        <button class="go cl-novo" type="button" data-pr-novo>＋ Novo produto</button>
+        <button class="go" type="button" data-pr-ok>Filtrar</button>
+        <button class="btn2 cl-novo" type="button" data-pr-novo>＋ Novo produto</button>
       </div>
-      <div class="pd-corpo"><div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'produto' : 'produtos'}</span><span class="cl-txt">código = tipo + número (CX caixa · CV corte e vinco · CH chapa · AC acessório), gerado sozinho</span><span class="sa-sp" style="flex:1"></span><button class="mini" type="button" data-pr-exp>Exportar</button></div>
+      <div class="pd-corpo">${!mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Por exemplo: tipo CX, um cliente, só em desenvolvimento. Ou digite um código, descrição ou medida na busca.</span></div>' : `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'produto' : 'produtos'}</span><button class="mini" type="button" data-pr-limpar>Limpar filtros</button><span class="cl-txt">código = tipo + número (CX caixa · CV corte e vinco · CH chapa · AC acessório), gerado sozinho</span><span class="sa-sp" style="flex:1"></span><button class="mini" type="button" data-pr-exp>Exportar</button></div>
       <table class="pd-tab cl-tab"><thead><tr><th>Código</th><th>Descrição</th><th>Cliente</th><th>Medidas (mm)</th><th>Onda · qualidade</th><th class="num">Peso</th><th class="num">Último preço</th><th>Situação</th></tr></thead><tbody>
-      ${l.map(pr => { const c = cliDe(pr.cli); return `<tr data-pr-abre="${esc(pr.cod)}"><td class="mono"><b>${esc(pr.cod)}</b></td><td>${esc(pr.desc)}<small>${esc(PREF_PROD[pr.cod.split('-')[0]] || '')}</small></td><td>${c ? esc(nomeExib(c)) : '—'}</td><td>${esc(pr.med)}</td><td>${esc(pr.onda)} · ${esc(pr.qual || pr.comp || '')}</td><td class="num">${n2((pr.peso || 0) * 1000, 0)} g</td><td class="num">${brl(pr.preco)}</td><td>${pillSit(pr.sit)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum produto com esses filtros.</td></tr>'}</tbody></table></div>`;
+      ${l.map(pr => { const c = cliDe(pr.cli); return `<tr data-pr-abre="${esc(pr.cod)}"><td class="mono"><b>${esc(pr.cod)}</b></td><td>${esc(pr.desc)}<small>${esc(PREF_PROD[pr.cod.split('-')[0]] || '')}</small></td><td>${c ? esc(nomeExib(c)) : '—'}</td><td>${esc(pr.med)}</td><td>${esc(pr.onda)} · ${esc(pr.qual || pr.comp || '')}</td><td class="num">${n2((pr.peso || 0) * 1000, 0)} g</td><td class="num">${brl(pr.preco)}</td><td>${pillSit(pr.sit)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum produto com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
   };
   const novoProd = () => { const n = st.novo, pref = n.pref, prev = proximoCod(pref);
     return `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-pr-volta>‹ Lista</button><div class="cl-nome"><b>Novo produto · <span class="mono">${prev}</span></b><small>O código é gerado sozinho pelo tipo e não muda depois.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-pr-volta>Cancelar</button><button class="go" type="button" data-pr-gravar>Gravar produto</button></span></div>
@@ -6036,6 +6038,8 @@ TELAS.produtos = (box) => {
   box.addEventListener('change', (e) => { const t = e.target; if (t.dataset.pr) { st[t.dataset.pr] = t.value; desenha(); } if (t.dataset.pn && st.novo) { st.novo[t.dataset.pn] = t.value; if (t.dataset.pn === 'pref') desenha(); } });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
     const tp = q('[data-pr-tipo]'); if (tp) { st.tipo = tp.dataset.prTipo; return desenha(); }
+    if (q('[data-pr-ok]')) { st.ver = true; return desenha(); }
+    if (q('[data-pr-limpar]')) { Object.assign(st, { q:'', tipo:'', cli:'', sit:'', onda:'', ver:false }); return desenha(); }
     const ab = q('[data-pr-abre]'); if (ab) { st.sel = ab.dataset.prAbre; return desenha(); }
     if (q('[data-pr-volta]')) { st.sel = null; st.novo = null; return desenha(); }
     if (q('[data-pr-novo]')) { st.novo = { pref:'CX', desc:'', cli:'', med:'', qual: QUALIDADES[0][0] }; return desenha(); }

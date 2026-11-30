@@ -1099,6 +1099,8 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   e vinco · **CH** chapa · **AC** acessório/divisória/outro (ex.: CX-01042, CV-00317, CH-00210, AC-00045). O código
   **nunca muda nem é reaproveitado** (produto inativo guarda o número). Os códigos antigos do protótipo
   (PRD-05313, CX-1042…) foram padronizados.
+- **Começa vazio** (usuário, 30/11, mesmo padrão de Prospects e clientes): escolhe os filtros e clica em **Filtrar**
+  (ou digita na busca); **Limpar filtros** volta ao vazio; as listas prontas da busca geral já abrem filtradas. Foto 137.
 - **Painel Produtos:** todos os produtos do sistema, com busca (código, descrição, cliente, medida) e filtros por
   **tipo** (com contagem), **cliente**, **situação** (ativo, em desenvolvimento, inativo) e **onda**; colunas código,
   descrição, cliente, medidas, onda·qualidade, peso, último preço, situação. Exportar.
