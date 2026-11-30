@@ -1,0 +1,83 @@
+# Comercial — o que já temos e o que falta (30/11/2026)
+
+Módulo Comercial: **6 áreas · 93 funcionalidades** · **22 já desenhadas por dentro no protótipo (24%)**.
+Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mais definição) · ⬜ só o nome no menu.
+
+## 1. Vendas — 11 de 36
+
+| Tópico | Funcionalidade | Situação |
+|---|---|---|
+| Cadastros | Prospects e clientes (ficha completa, quadro de filtros, imprimir lista e ficha com permissão) | ✅ |
+| | Áreas de vendas · Representantes · Supervisores de vendas · Metas de vendas · Prazos de pagamento | ⬜ |
+| | Parâmetros de vendas (validade do pedido, faixas de quantidade, prazos do follow-up 24/48/72h e prazo final) | ⬜ (regras já decididas, falta a tela) |
+| Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
+| | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
+| | Calculadora de preço (preço rápido sem cadastro, markup por parte) | ✅ |
+| Operações | Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido | ⬜ |
+| Pedidos | Orçamentos aprovados (converter em pedido, confirmação do cliente, itens sem resposta) | ✅ |
+| | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
+| | Alterar pedido · Liberação de pedidos · Cancelar item ou entrega | ⬜ |
+| Follow-up | Follow-up (quadradinhos por prazo, faixa por representante, orçamento no layout original, aprovar/reprovar por item, observação, relatórios) | ✅ (falta aprovar 2 regras) |
+| | Atividades dos representantes (visitas, contatos, tarefas) | ⬜ (pode juntar ao Follow-up) |
+| Comissões | Regras de comissão · Notas de crédito · Acerto de comissões · Relatório de comissões | ✅ |
+| Consultas | Entregas · Atendimentos (SAC) · Ocorrências e alterações | ⬜ |
+| Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF | ⬜ |
+
+## 2. Portal do representante — 11 de 11
+
+| Tópico | Funcionalidade | Situação |
+|---|---|---|
+| Solicitações | Solicitar orçamento (prospect com CNPJ, itens com desenho e peso, revisões, Cliente aceitou/recusou) | ✅ |
+| | Pedir amostra · Pedir clichê · Pedir desenvolvimento de produto | 🟡 formulário simples (falta o layout definitivo) |
+| | Minhas solicitações (etapas, preço pronto, PDF, aceite) | ✅ |
+| Meus clientes | Carteira de clientes (só os dele, gerar orçamento de produtos já cadastrados) | ✅ |
+| Meus pedidos | Acompanhar pedidos (etapa de cada pedido) | ✅ |
+| Agenda | Agenda | 🟡 lista simples |
+| | Registrar visita ou contato | 🟡 formulário simples (não aparece ainda em Vendas) |
+| Meus números | Minhas comissões · Minhas vendas × meta | ✅ |
+
+## 3. Crédito — 0 de 6
+Regra **já decidida** (28/11): o Crédito só barra **prospect no 1º pedido** e **cliente bloqueado manualmente**;
+cliente ativo segue direto para o PCP (atraso/limite só como informação). Falta desenhar as telas:
+Análise de crédito · Liberação de pedidos pelo crédito · Situação da documentação · Itens reprovados pelo crédito ·
+Política de crédito · Parâmetros de crédito.
+
+## 4. Faturamento — 0 de 10
+Transações de nota fiscal · Grupos de faturamento · Mensagens padronizadas · Parâmetros de faturamento ·
+Composição de faturas · Notas fiscais · Desconto no item da nota · Aviso de embarque · Informe de material retornado ·
+Declaração de exportação.
+
+## 5. NFe — 0 de 7
+Gerenciar notas · Lotes de envio · Inutilizar número de nota · Distribuição das notas · Exportar XML ·
+Forma de emissão · Parâmetros de NFe. *(Exige homologação na SEFAZ e certificado digital no sistema de verdade.)*
+
+## 6. Expedição — 0 de 23
+Cadastros (armazéns, embalagens, etiquetas e volumes, transporte, parâmetros) · Operações (estoque não embalado,
+embalar, volumes, transformação, transferir localização, reparo, planejar entregas, previsão de embarque, embarques,
+conferência de fretes, embalagens de terceiros) · Inventário (inventário, coletor) · Consultas (movimentação e
+saldos, volumes, embalagens de terceiros, embarques e entregas, inventário de produtos).
+
+## Decisões que ainda esperam o usuário
+1. Follow-up: o orçamento **vencido** fecha sozinho ou só avisa? Quem aprova/reprova pelo Follow-up (só Vendas
+   interno ou supervisor também)? Juntar "Atividades dos representantes"?
+2. **Outras máquinas de corte e vinco** (nomes e limites — usar dados genéricos no protótipo).
+3. Layout de **Pedir amostra** e **Pedir clichê** (referência de campos, com dados fictícios).
+4. Aprovação da **Política de preço** (Controladoria › Custos).
+
+## O que falta para virar sistema de verdade (além das telas)
+- **Base do sistema:** servidor e banco de dados (PostgreSQL com separação por empresa — RLS), login, usuários e
+  permissões (Suporte › Usuários e permissões, ainda a definir), histórico de alterações, backup.
+- **Motor de preço e calculadora de caixa reescritos do zero** (regra de 30/11), rodando no servidor.
+- **Integrações:** consulta de CNPJ e CEP, envio de e-mail (orçamento em PDF, avisos), WhatsApp, avisos no sino.
+- **PDF de verdade** do orçamento e do pedido; anexos guardados em armazenamento separado.
+- **Ligações com outros módulos:** pedido → PCP e Engenharia de produto (produtos, facas, clichês); Faturamento →
+  Contas a receber e Fiscal; Expedição ↔ estoque (Suprimentos/Industrial).
+- **Segurança** desde o início (ferramentas automáticas, testes de isolamento) e **checagem** antes de usar.
+
+## Sugestão de ordem (para ter um "Comercial vendável" cedo)
+1. **Fechar o que falta do núcleo de vendas:** Representantes, Áreas, Supervisores, Prazos, **Parâmetros de vendas**;
+   Alterar/Cancelar pedido e Liberação; Crédito (análise do prospect e bloqueio); Atividades dos representantes.
+2. **Construir de verdade** esse núcleo (cadastros → solicitação → Central → follow-up → aceite → pedido → crédito),
+   funcionando **ao lado** do ERP atual do cliente (o pedido pode ser exportado para ele).
+3. Depois: Consultas e Relatórios de Vendas; Operações (tabela de preços, negociação, EDI).
+4. Por último no Comercial: **Faturamento, NF-e e Expedição** (os mais pesados, ligados ao fiscal e ao estoque).
