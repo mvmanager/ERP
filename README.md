@@ -1104,6 +1104,9 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   (PRD-05313, CX-1042…) foram padronizados.
 - **Começa vazio** (usuário, 30/11, mesmo padrão de Prospects e clientes): escolhe os filtros e clica em **Filtrar**
   (ou digita na busca); **Limpar filtros** volta ao vazio; as listas prontas da busca geral já abrem filtradas. Foto 137.
+- **Imprimir lista** (usuário, 30/11): imprime exatamente o que está filtrado, com os filtros escritos no topo, em A4
+  horizontal branca; só com permissão (sem ela, botão com cadeado). O Painel de controle também imprime o histórico
+  filtrado. Foto 139.
 - **Painel Produtos:** todos os produtos do sistema, com busca (código, descrição, cliente, medida) e filtros por
   **tipo** (com contagem), **cliente**, **situação** (ativo, em desenvolvimento, inativo) e **onda**; colunas código,
   descrição, cliente, medidas, onda·qualidade, peso, último preço, situação. Exportar.

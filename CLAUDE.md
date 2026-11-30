@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–138) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–139) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -115,6 +115,7 @@ esta seção para a conversa seguinte saber de onde continuar.
   precisa ter `box._redesenha`) para a busca abrir direto nela. Conferir com um teste de busca a cada entrega.
 - **Regra: listas de consulta começam vazias** (usuário, 30/11): telas de consulta (clientes, produtos e as próximas)
   abrem sem nada; a pessoa escolhe os filtros e clica em **Filtrar** (ou digita na busca); "Limpar filtros" volta ao vazio.
+  Toda lista de consulta tem **Imprimir lista** (o que está filtrado, filtros no topo, A4 horizontal branca, com permissão).
 - **Regra: histórico de cada cadastro** (decisão do usuário, 30/11 — NÃO é vigiar tudo o que o usuário faz). Toda
   tela que cria ou altera um cadastro (cliente, prospect, produto, material, orçamento, pedido, política, permissão)
   chama `registrar(tipo, cadastro, 'Criou'|'Alterou', [[campo, antes, depois]], onde)` e mostra na ficha o carimbo

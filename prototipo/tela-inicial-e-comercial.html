@@ -3389,7 +3389,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true };
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.followupDecidir = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -5979,7 +5979,13 @@ TELAS.auditoria = (box) => {
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
     const ab = q('[data-au-abre]'); if (ab) { const i = +ab.dataset.auAbre; st.abre = st.abre === i ? null : i; return desenha(); }
     if (q('[data-au-exp]')) return toast('Exportaria esta lista (com os filtros) para Excel');
-    if (q('[data-au-imp]')) return toast('Imprimiria esta lista em A4');
+    if (q('[data-au-imp]')) { const n = norm(st.q || ''), dias2 = (qq) => { const [d, m] = qq.slice(0, 5).split('/').map(Number); return (11 - m) * 30 + (30 - d); };
+      const l = AUDIT.filter(a => (!st.quem || a.quem === st.quem) && (!st.tipo || a.tipo === st.tipo) && (!st.ev || a.evento === st.ev) && (!st.per || (st.per === 'hoje' ? dias2(a.quando) === 0 : st.per === '7' ? dias2(a.quando) <= 7 : dias2(a.quando) <= 30)) && (!n || norm(a.quem + ' ' + a.tipo + ' ' + a.registro + ' ' + a.campos.flat().join(' ')).includes(n)));
+      const filtros = [st.tipo || 'Todos os cadastros', st.ev ? (st.ev === 'Criou' ? 'só criações' : 'só alterações') : '', st.quem ? 'Quem: ' + st.quem : '', st.per ? 'Período: ' + ({ hoje:'hoje', '7':'últimos 7 dias', '30':'últimos 30 dias' })[st.per] : '', st.q ? 'Busca: "' + st.q + '"' : ''].filter(Boolean).join(' · ');
+      return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">HISTÓRICO DE CADASTROS</div><div class="pa-num"><div>Emitido <b>30/11/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div><div><b>${l.length}</b> registro(s)</div></div></div>
+        <p class="pa-nota"><b>Filtros:</b> ${esc(filtros)}</p>
+        <table class="pa-tab"><thead><tr><th>Quando</th><th>Quem</th><th>Tipo</th><th>Cadastro</th><th>O que</th><th>O que mudou (antes → depois)</th></tr></thead><tbody>
+        ${l.map(a => `<tr><td class="mono">${a.quando}</td><td>${esc(a.quem)}</td><td>${esc(a.tipo)}</td><td><b>${esc(a.registro)}</b></td><td>${a.evento === 'Criou' ? 'criou' : 'alterou'}</td><td>${a.campos.map(c => `${esc(c[0])}: ${c[1] ? esc(c[1]) + ' → ' : ''}${esc(c[2])}`).join(' · ')}</td></tr>`).join('')}</tbody></table></div>`, 'Histórico de cadastros'); }
   });
   desenha();
 };
@@ -6023,7 +6029,7 @@ TELAS.produtos = (box) => {
         <button class="go" type="button" data-pr-ok>Filtrar</button>
         <button class="btn2 cl-novo" type="button" data-pr-novo>＋ Novo produto</button>
       </div>
-      <div class="pd-corpo">${!mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Por exemplo: tipo CX, um cliente, só em desenvolvimento. Ou digite um código, descrição ou medida na busca.</span></div>' : `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'produto' : 'produtos'}</span><button class="mini" type="button" data-pr-limpar>Limpar filtros</button><span class="cl-txt">código = tipo + número (CX caixa · CV corte e vinco · CH chapa · AC acessório), gerado sozinho</span><span class="sa-sp" style="flex:1"></span><button class="mini" type="button" data-pr-exp>Exportar</button></div>
+      <div class="pd-corpo">${!mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Por exemplo: tipo CX, um cliente, só em desenvolvimento. Ou digite um código, descrição ou medida na busca.</span></div>' : `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'produto' : 'produtos'}</span><button class="mini" type="button" data-pr-limpar>Limpar filtros</button><span class="cl-txt">código = tipo + número (CX caixa · CV corte e vinco · CH chapa · AC acessório), gerado sozinho</span><span class="sa-sp" style="flex:1"></span>${l.length ? (pode('produtosImprimirLista') ? '<button class="mini" type="button" data-pr-imp>Imprimir lista</button><button class="mini" type="button" data-pr-exp>Exportar</button>' : '<button class="mini" type="button" disabled title="Sem permissão para imprimir a lista de produtos">🔒 Imprimir lista</button>') : ''}</div>
       <table class="pd-tab cl-tab"><thead><tr><th>Código</th><th>Descrição</th><th>Cliente</th><th>Medidas (mm)</th><th>Onda · qualidade</th><th class="num">Peso</th><th class="num">Último preço</th><th>Situação</th></tr></thead><tbody>
       ${l.map(pr => { const c = cliDe(pr.cli); return `<tr data-pr-abre="${esc(pr.cod)}"><td class="mono"><b>${esc(pr.cod)}</b></td><td>${esc(pr.desc)}<small>${esc(PREF_PROD[pr.cod.split('-')[0]] || '')}</small></td><td>${c ? esc(nomeExib(c)) : '—'}</td><td>${esc(pr.med)}</td><td>${esc(pr.onda)} · ${esc(pr.qual || pr.comp || '')}</td><td class="num">${n2((pr.peso || 0) * 1000, 0)} g</td><td class="num">${brl(pr.preco)}</td><td>${pillSit(pr.sit)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum produto com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
   };
@@ -6058,6 +6064,13 @@ TELAS.produtos = (box) => {
     if (q('[data-pr-sit]') && orig) { const antes = orig.sit || 'Ativo'; orig.sit = antes === 'Inativo' ? 'Ativo' : 'Inativo'; registrar('Produto', orig.cod + ' · ' + orig.desc, 'Alterou', [['Situação', antes, orig.sit]], 'Industrial › Engenharia de produto › Produtos'); desenha(); return toast(orig.sit === 'Inativo' ? 'Produto inativado (o código fica guardado)' : 'Produto reativado'); }
     if (q('[data-pr-editar]')) return toast('Abriria a ficha técnica completa para editar (cada mudança fica no histórico)');
     if (q('[data-pr-exp]')) return toast('Exportaria a lista de produtos para Excel');
+    if (q('[data-pr-imp]')) { if (!pode('produtosImprimirLista')) return toast('Sem permissão para imprimir a lista');
+      const l = lista(), c = st.cli && cliDe(+st.cli), filtros = [st.tipo ? 'Tipo: ' + st.tipo + ' · ' + PREF_PROD[st.tipo] : 'Todos os tipos', c ? 'Cliente: ' + nomeExib(c) : '', st.sit ? 'Situação: ' + st.sit : '', st.onda ? 'Onda: ' + st.onda : '', st.q ? 'Busca: "' + st.q + '"' : ''].filter(Boolean).join(' · ');
+      return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">LISTA DE PRODUTOS</div><div class="pa-num"><div>Emitida <b>30/11/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div><div><b>${l.length}</b> produto(s)</div></div></div>
+        <p class="pa-nota"><b>Filtros:</b> ${esc(filtros)}</p>
+        <table class="pa-tab"><thead><tr><th>Código</th><th>Descrição</th><th>Tipo</th><th>Cliente</th><th>Medidas (mm)</th><th>Onda · qualidade</th><th class="num">Peso</th><th class="num">Último preço</th><th>Situação</th></tr></thead><tbody>
+        ${l.map(pr => { const cc = cliDe(pr.cli); return `<tr><td class="mono"><b>${esc(pr.cod)}</b></td><td>${esc(pr.desc)}</td><td>${esc(PREF_PROD[pr.cod.split('-')[0]] || '')}</td><td>${cc ? esc(nomeExib(cc)) : '—'}</td><td>${esc(pr.med)}</td><td>${esc(pr.onda)} · ${esc(pr.qual || pr.comp || '')}</td><td class="num">${n2((pr.peso || 0) * 1000, 0)} g</td><td class="num">${brl(pr.preco)}</td><td>${esc(pr.sit || 'Ativo')}</td></tr>`; }).join('')}</tbody></table>
+        <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 30/11/2026.</p></div>`, 'Lista de produtos'); }
   });
   desenha();
 };
