@@ -1097,6 +1097,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
     dados completos"; os **itens ficam em evidência**.
   Fotos 124–128.
 
+### Solicitação: clonar item (usuário, 30/11)
+- **Adicionar item** = linha em branco. **Clonar item** = cópia de um item já preenchido: com um item só, copia direto;
+  com mais de um, abre a lista **"Qual item você quer clonar?"** (referência, medidas, qualidade, conjunto) e copia o
+  escolhido para o fim da lista. Foto 146.
+
 ### Conjuntos e acessórios (decisão do usuário, 30/11)
 - **Conjunto** = venda de vários componentes; a **caixa é sempre o principal** (exceto venda só de acessório).
   Acessórios: **Separador** (placa lisa em pé, divide na lateral) · **Tabuleiro** (placa lisa deitada, separa camadas)

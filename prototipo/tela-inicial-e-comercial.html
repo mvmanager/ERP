@@ -1281,6 +1281,8 @@ tr.fo-esc td{background:var(--ok-soft)}
 .pr-cod{font-family:var(--f-mono);font-size:13px!important}
 .pr-grid a{color:var(--kraft-deep);font-weight:700;text-decoration:none}.pr-grid a:hover{text-decoration:underline}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;align-items:start}.pr-grid .pr-hist{grid-column:1/-1}
+.so-clonar-w{position:relative;display:inline-block}.so-clonar-m{position:absolute;z-index:20;left:0;bottom:calc(100% + 6px);min-width:300px;max-height:320px;overflow:auto;display:grid;gap:3px;padding:8px;background:var(--surface);border:1px solid var(--line-2);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.so-clonar-m button[data-so-clonar-k]{font:inherit;font-size:13px;text-align:left;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);padding:5px 9px;cursor:pointer;color:var(--ink)}.so-clonar-m button[data-so-clonar-k]:hover{border-color:var(--kraft)}.so-clonar-m small{display:block;color:var(--muted);font-size:11.5px}.so-clonar-m .mini{justify-self:end}
 .so-colm td{border-top:1px dashed var(--line-2)}.so-div td{padding-top:2px!important}.so-div-n{font-size:12px;font-weight:700;color:var(--kraft-deep);padding-left:8px;white-space:nowrap}
 .fo-conj{margin-top:6px}.fo-conj .fo-conj-tot td{border-top:2px solid var(--ink)}
 .cl-carimbo{font-size:11.5px!important;color:var(--muted)}
@@ -4856,7 +4858,7 @@ function desenharSO(box){
       const sub = (k, nm) => `<tr class="so-div"><td><span class="so-div-n">↳ ${nm}</span></td><td>${inp(kk(k + 'qtd'), cp[k + 'qtd'] || '', 'peças', 'class="num" title="peças por colmeia"')}</td><td>${inp(kk(k + 'c'), cp[k + 'c'] || '', 'compr.', 'class="num"')}</td><td>${inp(kk(k + 'l'), cp[k + 'l'] || '', 'largura', 'class="num"')}</td><td colspan="2">${inp(kk(k + 'cortes'), cp[k + 'cortes'] || '', 'cortes', 'class="num" title="cortes (encaixes) por peça"')}</td><td colspan="3" class="cl-txt">peças · comprimento × largura · cortes</td></tr>`;
       return lin + (col ? sub('d1', 'Divisória 1') + sub('d2', 'Divisória 2') : ''); }).join('')}</tbody></table><button type="button" class="pd-mais" data-so-addc="${i}">+ Componente</button></div>` : ''}
   </section>`; }).join('')}
-  <div class="so-acoes-it"><button type="button" class="pd-mais" data-so-add${nItens >= 25 ? ' disabled' : ''}>+ Adicionar item (${nItens}/25)</button><button type="button" class="pd-mais" data-so-clonar>⧉ Clonar último item</button>
+  <div class="so-acoes-it"><button type="button" class="pd-mais" data-so-add${nItens >= 25 ? ' disabled' : ''}>+ Adicionar item (${nItens}/25)</button><span class="so-clonar-w"><button type="button" class="pd-mais" data-so-clonar${nItens >= 25 ? ' disabled' : ''}>⧉ Clonar item${nItens > 1 ? '…' : ''}</button>${st._clonar && nItens > 1 ? `<div class="so-clonar-m" role="menu"><b>Qual item você quer clonar?</b>${st.itens.map((it, k) => `<button type="button" data-so-clonar-k="${k}">Item ${it.n} · ${esc(it.ref || 'sem referência')}<small>${it.c ? it.c + '×' + it.l + (it.a ? '×' + it.a : '') : 'sem medidas'}${it.qual ? ' · ' + esc(it.qual) : ''}${it.conj ? ' · conjunto' : ''}</small></button>`).join('')}<button type="button" class="mini" data-so-clonar-x>Cancelar</button></div>` : ''}</span>
     <span class="so-anexos">${(st.anexos || []).map(a => `<span class="pd-ent">📎 ${esc(a)}</span>`).join('')}<button type="button" class="pd-mais" data-so-anexo>+ Anexo (foto, desenho, arte)</button></span></div>
   ${st._confere ? `<div class="so-confere"><b>Confira antes de enviar:</b><ul>${st._confere.map(a => `<li>${esc(a)}</li>`).join('')}</ul><span><button type="button" class="mini" data-so-corrigir>Corrigir</button><button type="button" class="go" data-so-enviar-mesmo>Enviar assim mesmo</button></span></div>` : ''}
   <div class="so-rodape"><span>Campos ${NOVO} são os que o motor precisa para o preço sair sozinho. <i class="so-erro">*</i> obrigatório.</span><small data-so-salvo>${st._mexeu || st._rascunho ? 'Rascunho salvo automaticamente' : ''}</small><button type="button" class="go" data-so-enviar>${st._rev ? 'Enviar revisão ' + st._rev.n : st.outraCarteira ? 'Enviar para a supervisão' : 'Enviar solicitação'}</button></div>
@@ -4950,7 +4952,10 @@ function cliqueSO(box, e){
   if (t('[data-so-addc]')) { (() => { const it = st.itens[+t('[data-so-addc]').dataset.soAddc]; it.comps.push({ tipo:'Tabuleiro', ref:'', qtd:1, c: it.c || 0, l: it.l || 0, a:0, casas:'', montada:'não', qual: it.qual || '' }); })(); return desenharSO(box); }
   if (t('[data-so-rmc]')) { const [i, j] = t('[data-so-rmc]').dataset.soRmc.split('.'); st.itens[+i].comps.splice(+j, 1); return desenharSO(box); }
   if (t('[data-so-add]')) { if (st.itens.length < 25) st.itens.push(novoItemSO(st.itens.length + 1)); return desenharSO(box); }
-  if (t('[data-so-clonar]')) { if (st.itens.length >= 25) return; const u = st.itens[st.itens.length - 1]; st.itens.push({ ...JSON.parse(JSON.stringify(u)), n: st.itens.length + 1 }); return desenharSO(box); }
+  const clonar = (k) => { if (st.itens.length >= 25) return; const u = st.itens[k]; st.itens.push({ ...JSON.parse(JSON.stringify(u)), n: st.itens.length + 1, existente: undefined }); st._clonar = false; desenharSO(box); toast(`Item ${u.n} clonado como item ${st.itens.length}`); };
+  if (t('[data-so-clonar-k]')) return clonar(+t('[data-so-clonar-k]').dataset.soClonarK);
+  if (t('[data-so-clonar-x]')) { st._clonar = false; return desenharSO(box); }
+  if (t('[data-so-clonar]')) { if (st.itens.length === 1) return clonar(0); st._clonar = !st._clonar; return desenharSO(box); }
   if (t('[data-so-rm]')) { st.itens.splice(+t('[data-so-rm]').dataset.soRm, 1); st.itens.forEach((it, i) => it.n = i + 1); return desenharSO(box); }
   const ps = t('[data-so-prodsel]'); if (ps) { const [i, cod] = ps.dataset.soProdsel.split('|'); st.itens[+i] = prodParaItem((PRODUTOS_CLI[st.cli] || []).find(x => x.cod === cod), st.itens[+i].n); st._buscaProd = null; desenharSO(box); return toast('Produto cadastrado: ' + cod); }
   if (t('[data-so-prod]')) { const i = +t('[data-so-prod]').dataset.soProd, prods = st.cli ? (PRODUTOS_CLI[st.cli] || []) : [];
@@ -5120,7 +5125,7 @@ const COMP_TIPOS = [['Separador','SEP'],['Tabuleiro','TAB'],['Calço vincado','C
 /* Colmeia (ajuste do usuário, 30/11): duas linhas fixas — DIVISÓRIA 1 e DIVISÓRIA 2 — cada uma com comprimento,
    largura, quantidade de peças (por colmeia) e quantidade de CORTES (os encaixes onde uma divisória se conecta na
    outra). Casas = (peças da div. 1 + 1) × (peças da div. 2 + 1). Os cortes de uma devem bater com as peças da outra. */
-function pecasColmeia(cp){ const d = (k) => ({ c: +cp[k + 'c'] || 0, l: +cp[k + 'l'] || 0, q: +cp[k + 'qtd'] || 0, k: +cp[k + 'cortes'] || 0 });
+function pecasColmeia(cp){ if (cp.d1qtd == null && cp.tipo === 'Colmeia') Object.assign(cp, { d1qtd:1, d1cortes:2, d2qtd:2, d2cortes:1 }); const d = (k) => ({ c: +cp[k + 'c'] || 0, l: +cp[k + 'l'] || 0, q: +cp[k + 'qtd'] || 0, k: +cp[k + 'cortes'] || 0 });
   const d1 = d('d1'), d2 = d('d2'); return { d1, d2, casas: (d1.q + 1) * (d2.q + 1), ok: (!d1.k || d1.k === d2.q) && (!d2.k || d2.k === d1.q) }; }
 function calcMotor(it, o = {}){
   if (!it.conj || !(it.comps || []).length) return calcMotorBase(it, o);
