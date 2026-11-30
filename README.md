@@ -43,6 +43,9 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 - Textura leve de papel no fundo e a **onda do papelão** (flute) como detalhe da marca.
 - Na barra de cima aparece só o **logo**, sem o nome do sistema.
 
+- **Fundo de todas as telas igual ao da tela inicial** (usuário, 30/11): o "papel" acinzentado também dentro das
+  janelas; quadros, cartões e campos continuam no tom claro por cima (como os quadradinhos dos módulos). Foto 138.
+
 ### Tela inicial
 - Saudação pequena com o nome do usuário e "Bom dia / Boa tarde / Boa noite" pelo horário.
 - **Busca no sistema** pequena, à direita da saudação. O assistente:

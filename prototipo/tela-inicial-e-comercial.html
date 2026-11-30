@@ -1172,6 +1172,11 @@ tr.fo-esc td{background:var(--ok-soft)}
 .jan.maxi .jan-res{display:none}
 .jan.redim{user-select:none;-webkit-user-select:none}
 .jan-corpo{flex:1;overflow:auto;padding:18px;display:grid;gap:12px;align-content:start}
+/* Fundo das telas igual ao da tela inicial (pedido do usuário, 30/11): o "papel" acinzentado; quadros, cartões e campos
+   continuam no tom claro por cima, como os quadradinhos dos módulos. */
+.jan{background:var(--paper) var(--noise)}
+.jan .jan-corpo,.jan .cl-topo,.jan .cl-cab,.jan .fu-cab{background:var(--paper)}
+.jan .cl-topo,.jan .cl-cab,.jan .fu-cab{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(3px)}
 .jan-corpo .vazio{padding:28px 16px}
 .barra-jan{position:fixed;left:max(14px, env(safe-area-inset-left, 0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px;max-height:60vh;overflow-y:auto}
 .bj{display:flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:9px;padding:4px 9px 4px 4px;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:600;max-width:190px;box-shadow:0 8px 18px -12px var(--shadow);transition:transform .2s,border-color .2s;animation:rise .2s ease both}
