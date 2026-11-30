@@ -856,6 +856,7 @@ textarea.falta{border-color:var(--bad)!important}
 @media (max-width:900px){.calc{grid-template-columns:1fr}.calc-res{position:static}.calc-mkg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .orc-n,.orc-n .orc-o{display:inline!important;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
 .a4 .pa-nota{font-size:11px;color:#555;margin:0}
+.a4 .pa-tab td.mono{white-space:nowrap}
 .a4 .pa-tab th,.a4 .pa-tab td.num,.a4 .pa-val,.a4 .pa-kv b.mono,.a4 .pa-tot td{white-space:nowrap}
 .a4 .pa-box,.a4 .pa-tab{font-size:11.5px}.a4 .pa-num{justify-items:start}
 @page{size:A4 landscape;margin:12mm}
@@ -5075,7 +5076,7 @@ const MOTOR = {
   /* Onduladeira: maior chapa que ela faz (chapa e corte e vinco). */
   ond2: { largMax:1580, compMax:3000 },
   manual: { nome:'Colagem manual (mesa)', cxh:300, acerto:30, rsH:10 + 200 },
-  montagem: { pch:1000, acerto:15, rsH: 0 + 4 * 40.3 }, // montagem manual da colmeia: 1.000 colmeias/h, 4 auxiliares
+  montagem: { cph:6000, acerto:15, rsH: 0 + 4 * 40.3 }, // montagem manual da colmeia: 6.000 casas montadas por hora, 4 auxiliares
   manualAPartirC: 800, tintaRsKg: 30, tintaGm2: 17, faces: 2,
   cob: { padrao:30, grande:40, limiteC:1000, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
   markups: { A:31, B:25, C:17 }, margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 } }, icms: 18, pisCofins: 9.25, freteInclusoKm: 100, finPor30: 1,
@@ -5122,8 +5123,8 @@ function calcMotor(it, o = {}){
       [['Divisão 1 (longa)', cp.c, pc.longas], ['Divisão 2 (curta)', cp.l, pc.curtas]].forEach(([nm, comp, k]) => { if (!k) return;
         const r = calcMotorBase({ tipo:'CV', c: comp, l: a, a:0, qual, fech:'S/ F.', cores:[] }, { ...oc, qtd: Q * n * k }); if (r.erros && r.erros.length) return erros.push(`${nm}: ${r.erros[0]}`);
         partes.push({ nome: nm, ref: `${pc.li}×${pc.co} casas · ${comp}×${a}`, qtd: n * k, preco: r.preco, custo: r.custoUn, peso: r.pesoUn }); });
-      if (cp.montada === 'sim') { const M = MOTOR.montagem, tot = Q * n, custoTot = (M.acerto + tot / M.pch * 60) * M.rsH / 60, cu = custoTot / Q;
-        partes.push({ nome:'Montagem da colmeia', ref: `${un(M.pch)} colmeias/h · equipe`, qtd: n, preco: cu * fator / n, custo: cu / n, peso: 0, servico: true }); } }
+      if (cp.montada === 'sim') { const M = MOTOR.montagem, totCasas = Q * n * pc.casas, custoTot = (M.acerto + totCasas / M.cph * 60) * M.rsH / 60, cu = custoTot / Q;
+        partes.push({ nome:'Montagem da colmeia', ref: `${pc.casas} casas por colmeia · ${un(M.cph)} casas/h · equipe`, qtd: n, preco: cu * fator / n, custo: cu / n, peso: 0, servico: true }); } }
     else { const tipoM = cp.tipo === 'Calço vincado' ? 'CV' : 'CH', r = calcMotorBase({ tipo: tipoM, c:+cp.c, l:+cp.l, a:0, qual, fech:'S/ F.', cores:[] }, oc);
       if (r.erros && r.erros.length) return erros.push(`${cp.tipo}: ${r.erros[0]}`);
       partes.push({ nome: cp.tipo, ref: `${cp.c}×${cp.l}`, qtd: n, preco: r.preco, custo: r.custoUn, peso: r.pesoUn }); } });
@@ -5183,7 +5184,8 @@ function calcMotorBase(it, o = {}){
   if ((o.dist || 0) > MOTOR.freteInclusoKm && !o.fob) avisos.push(`Entrega a ${o.dist} km (acima de ${MOTOR.freteInclusoKm} km): incluir o frete cotado.`);
   return { erros, avisos, chapa, bob, pesoUn, viab, imp, col, cvm, custoUn, preco, rkg: preco / pesoUn, resumo: { chapa: custoChapa / Q, materiais: materiais / Q, fabric: fabric / Q, palet: palet / Q }, onda: q.onda, gram: q.gram };
 }
-const descProduto = (it) => `${it.tipo === 'CH' ? 'CHAPA' : it.tipo === 'CV' ? 'CORTE E VINCO (aberta)' : 'CX MALETA'} ${it.c}×${it.l}${it.a ? '×' + it.a : ''} ${it.qual} ${it.fech || ''} ${(it.cores || []).length ? it.cores.length + ' COR' + (it.cores.length > 1 ? 'ES' : '') : 'S/ IMPR.'}`.replace(/\s+/g, ' ').trim();
+const descConj = (it) => !it.conj || !(it.comps || []).length ? '' : ' + ' + it.comps.filter(cp => +cp.qtd).map(cp => cp.tipo === 'Colmeia' ? `${cp.qtd} COLMEIA${+cp.qtd > 1 ? 'S' : ''} ${pecasColmeia(cp).li}×${pecasColmeia(cp).co}${cp.montada === 'sim' ? ' MONTADA' + (+cp.qtd > 1 ? 'S' : '') : ''}` : `${cp.qtd} ${cp.tipo.toUpperCase()}`).join(' + ');
+const descProduto = (it) => (it.conj && (it.comps || []).length ? 'CONJUNTO: ' : '') + `${it.tipo === 'CH' ? 'CHAPA' : it.tipo === 'CV' ? 'CORTE E VINCO (aberta)' : 'CX MALETA'} ${it.c}×${it.l}${it.a ? '×' + it.a : ''} ${it.qual} ${it.fech || ''} ${(it.cores || []).length ? it.cores.length + ' COR' + (it.cores.length > 1 ? 'ES' : '') : 'S/ IMPR.'}${descConj(it)}`.replace(/\s+/g, ' ').trim();
 /* Análise do preço-alvo: não aprova nada; mostra se dá para chegar e o que precisaria mudar. */
 function analisarAlvo(it, o, alvo){
   const base = calcMotor(it, o); if (base.erros && base.erros.length) return null;
@@ -5357,7 +5359,7 @@ const PM_BASE = {
   ond: { uo:260, mmin:110, equipe:[['AUXILIAR DE PRODUÇÃO',3],['FORMATEIRO DE ONDULADEIRA',1],['OPERADOR DE FORRADEIRA',1],['OPERADOR DE ONDA',2],['LIDER DE ONDULADEIRA',1]] },
   chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, cvRefile:30, ondLargMax:1580, ondCompMax:3000, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
   colas: { ondS:13, ondD:26, ondRs:0.55, abaG:6.25, abaRs:9.50, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
-  montagem: { nome:'Montagem de colmeia (manual)', uo:0, pch:1000, acerto:15, equipe:[['AUXILIAR DE PRODUÇÃO',4]] },
+  montagem: { nome:'Montagem de colmeia (manual)', uo:0, cph:6000, acerto:15, equipe:[['AUXILIAR DE PRODUÇÃO',4]] },
   emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.035, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.00, arqM:12, arqRs:0.09, palMin:5, palUo:30, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
   margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
   frete: { inclusoKm:100, reducao:3, ferramental:20, finMes:1 },
@@ -5397,7 +5399,7 @@ function aplicarMotor(cfg){
   MOTOR.ond2 = { largMax: cfg.chapa.ondLargMax, compMax: cfg.chapa.ondCompMax };
   MOTOR.cv.refile = cfg.chapa.cvRefile;
   if (man) MOTOR.manual = { nome:man.nome, cxh:man.cxh, acerto:man.acerto, rsH: man.uo + moHora(cfg, man.equipe) };
-  if (cfg.montagem) MOTOR.montagem = { pch: cfg.montagem.pch, acerto: cfg.montagem.acerto, rsH: cfg.montagem.uo + moHora(cfg, cfg.montagem.equipe) };
+  if (cfg.montagem) MOTOR.montagem = { cph: cfg.montagem.cph, acerto: cfg.montagem.acerto, rsH: cfg.montagem.uo + moHora(cfg, cfg.montagem.equipe) };
   MOTOR.ond = { rsMin: (cfg.ond.uo + moHora(cfg, cfg.ond.equipe)) / 60, metrosMin: cfg.ond.mmin };
   const p = (s) => (cfg.papeis.find(x => x[0] === s) || [0, 0, 0, 3.5])[3]; MOTOR.papelRsKg = (p('CR') + p('MSZ') + p('MC')) / 3 * 1.1;
   MOTOR.markups = { A: somaMg(cfg.margens.A), B: somaMg(cfg.margens.B), C: somaMg(cfg.margens.C) }; MOTOR.margens = JSON.parse(JSON.stringify(cfg.margens));
@@ -5462,8 +5464,8 @@ function pmSecao(sec, box){
       return `<p class="pm-desc">Hora máquina: custo da máquina por hora (energia, manutenção, depreciação, rateio). A equipe de cada máquina vem da Engenharia industrial e o custo dela, da Hora homem. ${fonte('apuração: Rateio de gastos fixos')}</p>
       <table class="pd-tab pm-tab"><thead><tr><th>Máquina</th><th class="num">Máquina R$/h</th><th class="num">Equipe R$/h</th><th class="num">Total R$/h</th><th>Equipe (Engenharia industrial)</th></tr></thead><tbody>
       ${lin('Onduladeira', 'ond.uo', PM.ond.uo, PM.ond.equipe)}${PM.maquinas.map((m, i) => lin(m.nome, `maquinas.${i}.uo`, m.uo, m.equipe, m.ativa ? '' : '(inativa)')).join('')}${lin('Paletizadora', 'emb.palUo', PM.emb.palUo, PM.emb.palEquipe)}${lin('Montagem de colmeia', 'montagem.uo', PM.montagem.uo, PM.montagem.equipe, '(processo manual)')}</tbody></table>`; }
-    case 'conjunto': return `<p class="pm-desc">Como o conjunto é calculado: cada componente (caixa, separador, tabuleiro, calço vincado, colmeia) tem preço e peso próprios; o conjunto soma tudo. A montagem da colmeia é um processo com velocidade padrão e equipe.</p>
-      <div class="pm-grade">${pmCampo('Montagem: colmeias por hora', 'montagem.pch', PM.montagem.pch, 'colmeias/h', 0)}${pmCampo('Montagem: acerto', 'montagem.acerto', PM.montagem.acerto, 'min', 0)}<div class="pm-c"><span>Montagem: custo por hora</span><div class="pm-calc">R$ ${pmN(PM.montagem.uo + moHora(PM, PM.montagem.equipe))}/h · ${PM.montagem.equipe.map(([f, n]) => n + '× ' + f.toLowerCase()).join(', ')}</div></div>
+    case 'conjunto': return `<p class="pm-desc">Como o conjunto é calculado: cada componente (caixa, separador, tabuleiro, calço vincado, colmeia) tem preço e peso próprios; o conjunto soma tudo. A montagem da colmeia é um processo cobrado <b>por casa montada</b> (colmeia com mais casas demora mais), com equipe. O cliente vê só o <b>preço total do conjunto</b>; a abertura por componente é interna.</p>
+      <div class="pm-grade">${pmCampo('Montagem: casas montadas por hora', 'montagem.cph', PM.montagem.cph, 'casas/h', 0, 'Colmeia com mais casas demora mais: tempo = casas da colmeia × colmeias ÷ casas por hora')}<div class="pm-c"><span>Exemplo</span><div class="pm-calc">6 casas → ${pmN(PM.montagem.cph / 6, 0)} colmeias/h · 24 casas → ${pmN(PM.montagem.cph / 24, 0)} colmeias/h</div></div>${pmCampo('Montagem: acerto', 'montagem.acerto', PM.montagem.acerto, 'min', 0)}<div class="pm-c"><span>Montagem: custo por hora</span><div class="pm-calc">R$ ${pmN(PM.montagem.uo + moHora(PM, PM.montagem.equipe))}/h · ${PM.montagem.equipe.map(([f, n]) => n + '× ' + f.toLowerCase()).join(', ')}</div></div>
       <label class="pm-c"><span>Vender componente avulso</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="gerais.avulso"${PM.gerais.avulso ? ' checked' : ''}> permitir vender acessório sozinho (fora do conjunto)</label></div></label></div>
       <p class="cl-txt">"Vender componente avulso" é política da empresa: definido na implantação. Desligado, separador, tabuleiro, calço e divisória só saem dentro de um conjunto.</p>`;
     case 'maquinas': return `<p class="pm-desc">Impressoras e colagem: velocidade, acerto, limites, corte e vinco e equipe. O custo por hora fica em Hora máquina.</p>

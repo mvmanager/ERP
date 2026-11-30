@@ -1109,8 +1109,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Preço:** cada componente é calculado **individualmente** (medidas e qualidade próprias; separador/tabuleiro como
   chapa, calço e divisórias como corte e vinco) e o **preço do conjunto = soma**. **Peso do conjunto = soma dos pesos.**
   A colmeia vira as peças: (linhas − 1) divisões 1 de C × altura + (colunas − 1) divisões 2 de L × altura.
-- **Montagem da colmeia** = processo, como uma máquina: velocidade padrão (**1.000 colmeias/h** de exemplo), acerto e
-  equipe (**4 auxiliares**, normalmente manual). Custo em Política de preço › Hora máquina; velocidade em
+- **Montagem da colmeia** = processo cobrado **por casa montada** (decisão de 30/11: colmeia com mais casas demora mais):
+  velocidade padrão em **casas/h** (6.000 de exemplo → 6 casas = 1.000 colmeias/h; 24 casas = 250/h), acerto e equipe
+  (**4 auxiliares**, normalmente manual).
+- **O cliente vê só o preço total do conjunto** (orçamento e pedido impressos): descrição "CONJUNTO: CX … + 2 COLMEIAS 3×4
+  MONTADAS + 1 TABULEIRO"; a abertura por componente é interna (Central). Foto 144. Custo em Política de preço › Hora máquina; velocidade em
   Política › Regras de preço › **Conjuntos**.
 - **Venda de componente avulso** é **política da empresa** (liga/desliga na implantação, em Política › Conjuntos):
   desligado, separador, tabuleiro, calço e divisória **só saem dentro de conjunto** (cadeado no novo pedido, na

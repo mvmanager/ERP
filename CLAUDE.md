@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–143) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–144) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -47,7 +47,7 @@ na tela o pedido segue nas cores do sistema.
    vídeo completo no futuro. (Resolvido 30/11: vencido **não fecha**, fica até ser tratado; aprova/reprova quem tiver
    permissão; **histórico de cada cadastro** (quem criou/alterou, antes → depois) + **Painel de controle** em Suporte, fotos 133–134.)
 8. **Produtos (30/11):** painel em Engenharia de produto › Produtos + numeração **tipo + número** (CX/CV/CH/AC-00000) gerada sozinha; ficha com onde é usado e histórico (fotos 135–136).
-9. **Conjuntos (30/11):** KIT + acessórios com códigos de 3 letras (SEP, TAB, CAL, DIV); preço e peso = soma dos componentes; montagem da colmeia como processo (peças/h + equipe); venda avulsa liga/desliga por empresa (fotos 140–143; README › "Conjuntos e acessórios").
+9. **Conjuntos (30/11):** KIT + acessórios com códigos de 3 letras (SEP, TAB, CAL, DIV); preço e peso = soma dos componentes; montagem da colmeia por casa montada (casas/h + equipe); cliente vê só o preço total do conjunto; venda avulsa liga/desliga por empresa (fotos 140–143; README › "Conjuntos e acessórios").
 10. **Mapa do Comercial** em `docs/comercial-mapa.md` (93 funcionalidades, 22 desenhadas). Próximo sugerido: cadastros
    e Parâmetros de vendas, alterar/cancelar pedido, Crédito, Atividades dos representantes.
 
