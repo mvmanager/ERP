@@ -574,7 +574,7 @@ textarea.falta{border-color:var(--bad)!important}
 .po-ped-cab .pill{margin-left:auto}
 .po-ped .pd-etapas{margin:4px 0 0}
 .cl-novo-reg{display:flex}
-/* Solicitação de orçamento: layout da ficha RG 23 do CRM Salute, cores do ERP */
+/* Solicitação de orçamento: layout próprio, cores do ERP */
 .so-folha{padding:10px 12px 14px;display:grid;gap:0;font-size:12.5px}
 .so-folha table{border-collapse:collapse;width:100%}
 .so-folha td,.so-folha th{border:1px solid var(--line-2);padding:0}
@@ -1891,7 +1891,7 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
       </button>
       <div class="mdrop ajuda-menu notif-menu" id="notifMenu" role="menu" hidden></div>
     </div>
-    <div class="avatar" title="Matheus · Vendedor"><b>M</b><span>Matheus · Vendedor</span></div>
+    <div class="avatar" title="Rafael · Vendedor"><b>M</b><span>Rafael · Vendedor</span></div>
   </div>
 </header>
 
@@ -1900,7 +1900,7 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
     <div class="max hero-grid">
       <div class="hello">
         <div class="eyebrow" id="today">quinta, 26 de novembro</div>
-        <h1 id="greet">Boa tarde, Matheus</h1>
+        <h1 id="greet">Boa tarde, Rafael</h1>
       </div>
 
       <div class="buscar">
@@ -1931,9 +1931,9 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
       <div class="factory" role="status">
         <span class="fl">Fábrica agora</span>
         <span><span class="live pulse" style="background:var(--ok)"></span>Onduladeira <b>182 m/min</b></span>
-        <span><span class="live" style="background:var(--ok)"></span>Volans <b>OP-2231 · 62%</b></span>
-        <span><span class="live" style="background:var(--warn)"></span>Chinesa <b>setup 25 min</b></span>
-        <span><span class="live" style="background:var(--bad)"></span>Jumbo <b>manutenção</b></span>
+        <span><span class="live" style="background:var(--ok)"></span>Impressora 2 <b>OP-2231 · 62%</b></span>
+        <span><span class="live" style="background:var(--warn)"></span>Impressora 3 <b>setup 25 min</b></span>
+        <span><span class="live" style="background:var(--bad)"></span>Impressora 4 <b>manutenção</b></span>
         <span>Refile do dia <b>3,1%</b></span>
       </div>
     </div>
@@ -2236,7 +2236,7 @@ document.addEventListener('click', (e) => {
 /* ── Saudação e relógio ── */
 (function(){
   const d = new Date(); const h = d.getHours();
-  document.getElementById('greet').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', Matheus';
+  document.getElementById('greet').textContent = (h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite') + ', Rafael';
   const dia = d.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long' });
   document.getElementById('today').textContent = dia;
   const ck = () => document.getElementById('clock').textContent = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
@@ -2254,7 +2254,7 @@ try { const t = localStorage.getItem('tema'); if (t) document.documentElement.da
 
 /* ── Assistente: catálogo do sistema (exemplo) ── */
 const CATALOGO = [
-  {tipo:'Relatório', nome:'Refile por máquina', modulo:'Gerencial › Relatórios', ic:'producao', chaves:'refile perda perdas aparas desperdicio refugo maquina onduladeira volans chinesa jumbo'},
+  {tipo:'Relatório', nome:'Refile por máquina', modulo:'Gerencial › Relatórios', ic:'producao', chaves:'refile perda perdas aparas desperdicio refugo maquina onduladeira impressora corte vinco'},
   {tipo:'Relatório', nome:'Refugo diário', modulo:'Industrial › Reporte de produção', ic:'producao', chaves:'refugo perda perdas diario dia sucata'},
   {tipo:'Relatório', nome:'Produção por turno', modulo:'Industrial › Reporte de produção', ic:'producao', chaves:'producao turno turnos metros caixas apontamento'},
   {tipo:'Relatório', nome:'Margem por vendedor', modulo:'Gerencial › Relatórios', ic:'indicadores', chaves:'margem lucro vendedor representante comissao'},
@@ -3370,7 +3370,7 @@ function alternarMax(jan){
    e envia. Recebe um número de protocolo e acompanha em "Meus chamados".
    Os chamados chegam em Suporte › Chamados (só o administrador e o TI veem esse módulo).
    No protótipo tudo fica guardado só neste navegador; no sistema real, no banco de dados. */
-const USUARIO = { nome:'Matheus', setor:'Vendedor' };
+const USUARIO = { nome:'Rafael', setor:'Vendedor' };
 /* Permissões do usuário logado (protótipo). No sistema de verdade vêm de Suporte › Usuários e permissões e são
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true };
@@ -3388,7 +3388,7 @@ let memCh = null, chSoMemoria = false;
 function semearChamados(){
   const h = Date.now(), d = (dias, horas) => new Date(h - dias * 864e5 - horas * 36e5).toISOString();
   return [
-    { protocolo:'CH-2026-0001', quando:d(6,3), usuario:'Matheus', setor:'Vendedor', tela:'Comercial › Vendas › Consultar pedidos', tipo:'Dúvida',
+    { protocolo:'CH-2026-0001', quando:d(6,3), usuario:'Rafael', setor:'Vendedor', tela:'Comercial › Vendas › Consultar pedidos', tipo:'Dúvida',
       texto:'Como filtro os pedidos só da minha carteira?', imagem:null, status:'resolvido',
       respostas:[{ quem:'Suporte', quando:d(6,1), texto:'No filtro "Vendedor" escolha o seu nome. Na próxima versão isso já vem marcado.' }] },
     { protocolo:'CH-2026-0002', quando:d(2,5), usuario:'Ana', setor:'Financeiro', tela:'Financeiro › Contas a receber', tipo:'Erro no sistema',
@@ -3662,26 +3662,26 @@ function cliqueFila(box, e){
 const CLIENTES = [
   { id:1, tipo:'cliente', status:'Ativo', razao:'Embalagens Horizonte Ltda', fantasia:'Horizonte', cnpj:'12.345.678/0001-90',
     nat:'Sociedade limitada', ieInd:'Contribuinte', ie:'244.512.880.114', segmento:'Alimentos', grupo:'Grupo Horizonte',
-    rep:'Matheus', sup:'Carla Mendes', area:'SP Interior', desde:'03/2019', origem:'Indicação de cliente', codOrig:'C-0142', nossoCod:'FORN-88',
+    rep:'Rafael', sup:'Beatriz Lima', area:'SP Interior', desde:'03/2019', origem:'Indicação de cliente', codOrig:'C-0142', nossoCod:'FORN-88',
     end:{ cep:'13010-000', log:'Rua das Indústrias', num:'450', comp:'Galpão 2', bairro:'Distrito Industrial', cidade:'Campinas', uf:'SP' },
     entregas:[ { nome:'Fábrica Campinas', end:'Rua das Indústrias, 450 · Campinas/SP', edi:'E01' }, { nome:'CD Sumaré', end:'Av. da Logística, 1200 · Sumaré/SP', edi:'E02' } ],
     cobrancas:[ { nome:'Financeiro matriz', end:'Rua das Indústrias, 450 · Campinas/SP' } ],
     unidades:[ 'Matriz Campinas', 'Filial Sumaré' ],
     contatos:[
-      { nome:'Renata Lopes', depto:'Compras', tel:'(19) 3232-1000', cel:'(19) 99876-5432', email:'renata@horizonte.exemplo', aniv:'12/04', usos:['NF-e','Certificado'] },
+      { nome:'Fernanda Alves', depto:'Compras', tel:'(19) 3232-1000', cel:'(19) 99876-5432', email:'fernanda@horizonte.exemplo', aniv:'12/04', usos:['NF-e','Certificado'] },
       { nome:'Paulo Reis', depto:'Financeiro', tel:'(19) 3232-1010', cel:'', email:'financeiro@horizonte.exemplo', aniv:'', usos:['Cobrança'] },
     ],
     credito:{ limite:250000, usado:182000, aberto:96400, atraso:0 },
     resumo:{ fat12:'R$ 1,84 mi', ultimo:'21/11/2026', abertos:3, margem:'18,4%' },
     pedidos:[ { n:'4521', data:'21/11', valor:'R$ 42.300', sit:'Em produção' }, { n:'4488', data:'12/11', valor:'R$ 38.900', sit:'Faturado' }, { n:'4430', data:'30/10', valor:'R$ 51.200', sit:'Entregue' } ],
-    advert:{ vendas:'Pedidos acima de R$ 20 mil precisam do OK da Renata (Compras).', expedicao:'Recebe só até 15h. Agendar descarga com 1 dia de antecedência.', faturamento:'Sempre informar o número da OC na nota.' },
-    historico:[ { data:'21/11', txt:'Pedido 4521 lançado', quem:'Matheus' }, { data:'14/11', txt:'Visita técnica: nova caixa para linha de congelados', quem:'Matheus' }, { data:'02/10', txt:'Limite de crédito revisto para R$ 250 mil', quem:'Crédito' } ],
+    advert:{ vendas:'Pedidos acima de R$ 20 mil precisam do OK da Fernanda (Compras).', expedicao:'Recebe só até 15h. Agendar descarga com 1 dia de antecedência.', faturamento:'Sempre informar o número da OC na nota.' },
+    historico:[ { data:'21/11', txt:'Pedido 4521 lançado', quem:'Rafael' }, { data:'14/11', txt:'Visita técnica: nova caixa para linha de congelados', quem:'Rafael' }, { data:'02/10', txt:'Limite de crédito revisto para R$ 250 mil', quem:'Crédito' } ],
     docs:[ { nome:'Contrato social', sit:'ok', val:'—' }, { nome:'Balanço 2025', sit:'ok', val:'30/06/2027' }, { nome:'Ficha cadastral', sit:'vence', val:'15/12/2026' } ],
     extras:[ { attr:'Condição de entrega', val:'Palete PBR, altura máx. 1,6 m', obrig:true } ],
   },
   { id:2, tipo:'cliente', status:'Ativo', razao:'Frigorífico Serra Azul S.A.', fantasia:'Serra Azul', cnpj:'23.456.789/0001-01',
     nat:'Sociedade anônima', ieInd:'Contribuinte', ie:'455.120.330.010', segmento:'Carnes e frios', grupo:'—',
-    rep:'Matheus', sup:'Carla Mendes', area:'SP Interior', desde:'08/2021', origem:'Feira do setor', codOrig:'C-0311', nossoCod:'',
+    rep:'Rafael', sup:'Beatriz Lima', area:'SP Interior', desde:'08/2021', origem:'Feira do setor', codOrig:'C-0311', nossoCod:'',
     end:{ cep:'14800-000', log:'Rodovia SP-255, km 12', num:'s/n', comp:'', bairro:'Zona Rural', cidade:'Araraquara', uf:'SP' },
     entregas:[ { nome:'Planta Araraquara', end:'Rodovia SP-255, km 12 · Araraquara/SP', edi:'' } ],
     cobrancas:[ { nome:'Contas a pagar', end:'Rodovia SP-255, km 12 · Araraquara/SP' } ],
@@ -3691,51 +3691,51 @@ const CLIENTES = [
     resumo:{ fat12:'R$ 960 mil', ultimo:'18/11/2026', abertos:2, margem:'14,1%' },
     pedidos:[ { n:'4509', data:'18/11', valor:'R$ 27.800', sit:'Programado' }, { n:'4470', data:'05/11', valor:'R$ 31.100', sit:'Entregue' } ],
     advert:{ vendas:'Título vencido em aberto: confirmar com o Crédito antes de prometer prazo.', contas:'Paga sempre na sexta-feira seguinte ao vencimento.' },
-    historico:[ { data:'18/11', txt:'Pedido 4509 lançado', quem:'Matheus' }, { data:'10/11', txt:'Título 88412 vencido (R$ 12.400)', quem:'Contas a receber' } ],
+    historico:[ { data:'18/11', txt:'Pedido 4509 lançado', quem:'Rafael' }, { data:'10/11', txt:'Título 88412 vencido (R$ 12.400)', quem:'Contas a receber' } ],
     docs:[ { nome:'Contrato social', sit:'ok', val:'—' }, { nome:'Balanço 2025', sit:'falta', val:'—' } ],
     extras:[ { attr:'Condição de entrega', val:'Câmara fria, entregar em paletes filmados', obrig:true } ],
   },
   { id:3, tipo:'prospect', status:'Ativo', razao:'Calçados Passo Firme Ltda', fantasia:'Passo Firme', cnpj:'34.567.890/0001-12',
     nat:'Sociedade limitada', ieInd:'Contribuinte', ie:'', segmento:'Calçados', grupo:'—',
-    rep:'Matheus', sup:'Carla Mendes', area:'SP Interior', desde:'11/2026', origem:'Site', codOrig:'', nossoCod:'',
+    rep:'Rafael', sup:'Beatriz Lima', area:'SP Interior', desde:'11/2026', origem:'Site', codOrig:'', nossoCod:'',
     end:{ cep:'14400-000', log:'Av. dos Sapateiros', num:'88', comp:'', bairro:'Centro', cidade:'Franca', uf:'SP' },
     entregas:[], cobrancas:[], unidades:[],
     contatos:[ { nome:'Luciana Prado', depto:'Compras', tel:'(16) 3722-4400', cel:'(16) 99444-1100', email:'luciana@passofirme.exemplo', aniv:'', usos:[] } ],
     interesse:'Caixas de papelão para calçados (caixa individual e master).',
-    historico:[ { data:'25/11', txt:'Primeiro contato pelo site', quem:'Matheus' }, { data:'26/11', txt:'Solicitação de orçamento enviada', quem:'Matheus' } ],
+    historico:[ { data:'25/11', txt:'Primeiro contato pelo site', quem:'Rafael' }, { data:'26/11', txt:'Solicitação de orçamento enviada', quem:'Rafael' } ],
     pedidos:[], docs:[], extras:[], advert:{},
   },
   { id:4, tipo:'cliente', status:'Inativo', razao:'Laticínios Vale Verde Ltda', fantasia:'Vale Verde', cnpj:'45.678.901/0001-23',
     nat:'Sociedade limitada', ieInd:'Contribuinte', ie:'210.445.778.001', segmento:'Laticínios', grupo:'—',
-    rep:'Sandro', sup:'Carla Mendes', area:'MG Sul', desde:'02/2017', origem:'Representante', codOrig:'C-0058', nossoCod:'',
+    rep:'Eduardo', sup:'Beatriz Lima', area:'MG Sul', desde:'02/2017', origem:'Representante', codOrig:'C-0058', nossoCod:'',
     end:{ cep:'37500-000', log:'Rua do Leite', num:'15', comp:'', bairro:'Industrial', cidade:'Itajubá', uf:'MG' },
     entregas:[ { nome:'Fábrica Itajubá', end:'Rua do Leite, 15 · Itajubá/MG', edi:'' } ], cobrancas:[], unidades:[ 'Fábrica Itajubá' ],
     contatos:[], credito:{ limite:60000, usado:0, aberto:0, atraso:0 },
     resumo:{ fat12:'R$ 0', ultimo:'04/03/2025', abertos:0, margem:'—' },
-    pedidos:[], advert:{}, historico:[ { data:'04/03/25', txt:'Último pedido (3880)', quem:'Sandro' } ], docs:[], extras:[],
+    pedidos:[], advert:{}, historico:[ { data:'04/03/25', txt:'Último pedido (3880)', quem:'Eduardo' } ], docs:[], extras:[],
   },
 ];
 /* Mais clientes FICTÍCIOS só para ver os filtros funcionando no protótipo. */
 (() => {
   const L = [
-    ['cliente','Ativo','Bebidas Rio Claro S.A.','Rio Claro Bebidas','Bebidas','Sandro Lima','SP Interior','Rio Claro','SP','R$ 1,4 mi','21/11/2026',0,0],
-    ['cliente','Ativo','Frutas do Vale Ltda','Frutas do Vale','Horticultura e Fruticultura','Juliana Rocha','Nordeste','Petrolina','PE','R$ 640 mil','12/11/2026',0,0],
-    ['cliente','Ativo','Cosméticos Aurora Ltda','Aurora','Cosméticos','Matheus','SP Capital','São Paulo','SP','R$ 310 mil','30/09/2026',0,0],
-    ['cliente','Ativo','Ovos Granja Feliz Ltda','Granja Feliz','Avicultura (ovos)','Sandro Lima','MG Sul','Pouso Alegre','MG','R$ 520 mil','25/11/2026',8200,0],
-    ['cliente','Ativo','Higiene Lar Limpo Ltda','Lar Limpo','Higiene e Limpeza','Juliana Rocha','PR/SC','Joinville','SC','R$ 880 mil','05/08/2026',0,1],
-    ['cliente','Ativo','Móveis Serra Gaúcha Ltda','Serra Gaúcha Móveis','Madeira e Mobiliário','Juliana Rocha','RS','Bento Gonçalves','RS','R$ 270 mil','02/06/2026',0,0],
-    ['cliente','Ativo','Farmácia Popular Distribuidora Ltda','Farma Popular','Farmacêuticos','Matheus','SP Interior','Ribeirão Preto','SP','R$ 450 mil','27/11/2026',0,0],
-    ['cliente','Inativo','Doces Tia Nena Ltda','Tia Nena','Alimentos','Matheus','SP Interior','Piracicaba','SP','R$ 0','10/01/2025',0,0],
-    ['cliente','Inativo','Calçados Andarilho Ltda','Andarilho','Calçados','Sandro Lima','SP Interior','Franca','SP','R$ 0','22/07/2024',0,0],
-    ['prospect','Ativo','Sucos Pomar Ltda','Pomar','Bebidas','Sandro Lima','SP Interior','Limeira','SP','','',0,0],
-    ['prospect','Ativo','Pet Feliz Rações Ltda','Pet Feliz','Alimentos','Juliana Rocha','PR/SC','Curitiba','PR','','',0,0],
+    ['cliente','Ativo','Bebidas Rio Claro S.A.','Rio Claro Bebidas','Bebidas','Eduardo Nunes','SP Interior','Rio Claro','SP','R$ 1,4 mi','21/11/2026',0,0],
+    ['cliente','Ativo','Frutas do Vale Ltda','Frutas do Vale','Horticultura e Fruticultura','Camila Duarte','Nordeste','Petrolina','PE','R$ 640 mil','12/11/2026',0,0],
+    ['cliente','Ativo','Cosméticos Aurora Ltda','Aurora','Cosméticos','Rafael','SP Capital','São Paulo','SP','R$ 310 mil','30/09/2026',0,0],
+    ['cliente','Ativo','Ovos Granja Feliz Ltda','Granja Feliz','Avicultura (ovos)','Eduardo Nunes','MG Sul','Pouso Alegre','MG','R$ 520 mil','25/11/2026',8200,0],
+    ['cliente','Ativo','Higiene Lar Limpo Ltda','Lar Limpo','Higiene e Limpeza','Camila Duarte','PR/SC','Joinville','SC','R$ 880 mil','05/08/2026',0,1],
+    ['cliente','Ativo','Móveis Serra Gaúcha Ltda','Serra Gaúcha Móveis','Madeira e Mobiliário','Camila Duarte','RS','Bento Gonçalves','RS','R$ 270 mil','02/06/2026',0,0],
+    ['cliente','Ativo','Farmácia Popular Distribuidora Ltda','Farma Popular','Farmacêuticos','Rafael','SP Interior','Ribeirão Preto','SP','R$ 450 mil','27/11/2026',0,0],
+    ['cliente','Inativo','Doces Tia Nena Ltda','Tia Nena','Alimentos','Rafael','SP Interior','Piracicaba','SP','R$ 0','10/01/2025',0,0],
+    ['cliente','Inativo','Calçados Andarilho Ltda','Andarilho','Calçados','Eduardo Nunes','SP Interior','Franca','SP','R$ 0','22/07/2024',0,0],
+    ['prospect','Ativo','Sucos Pomar Ltda','Pomar','Bebidas','Eduardo Nunes','SP Interior','Limeira','SP','','',0,0],
+    ['prospect','Ativo','Pet Feliz Rações Ltda','Pet Feliz','Alimentos','Camila Duarte','PR/SC','Curitiba','PR','','',0,0],
     ['prospect','Ativo','Tecidos Fio de Ouro Ltda','Fio de Ouro','Têxtil','','SP Capital','Americana','SP','','',0,0],
-    ['prospect','Inativo','Vinhos Colina Ltda','Colina','Bebidas','Juliana Rocha','RS','Garibaldi','RS','','',0,0],
+    ['prospect','Inativo','Vinhos Colina Ltda','Colina','Bebidas','Camila Duarte','RS','Garibaldi','RS','','',0,0],
   ];
   L.forEach(([tipo, status, razao, fantasia, segmento, rep, area, cidade, uf, fat12, ultimo, atraso, bloq], i) => {
     const id = 20 + i, cli = tipo === 'cliente';
     CLIENTES.push({ id, tipo, status, razao, fantasia, cnpj: `${String(50 + i).padStart(2,'0')}.${100 + i * 7}.${200 + i * 3}/0001-${String(10 + i).padStart(2,'0')}`,
-      nat:'Sociedade limitada', ieInd:'Contribuinte', ie: cli ? '123.456.789.' + String(100 + i) : '', segmento, grupo:'—', rep, sup:'Carla Mendes', area, desde: cli ? '05/2021' : '11/2026', origem:'Representante', codOrig:'', nossoCod:'',
+      nat:'Sociedade limitada', ieInd:'Contribuinte', ie: cli ? '123.456.789.' + String(100 + i) : '', segmento, grupo:'—', rep, sup:'Beatriz Lima', area, desde: cli ? '05/2021' : '11/2026', origem:'Representante', codOrig:'', nossoCod:'',
       end:{ cep:'00000-000', log:'Rua Exemplo', num: String(100 + i), comp:'', bairro:'Centro', cidade, uf },
       entregas: cli ? [ { nome:'Fábrica ' + cidade, end:'Rua Exemplo, ' + (100 + i) + ' · ' + cidade + '/' + uf, edi:'' } ] : [], cobrancas: cli ? [ { nome:'Financeiro', end: cidade + '/' + uf } ] : [], unidades: cli ? [ 'Matriz ' + cidade ] : [],
       contatos:[ { nome:'Contato de compras', depto:'Compras', tel:'', cel:'', email:'compras@' + norm(fantasia).replace(/ /g, '') + '.exemplo', aniv:'', usos:[] } ],
@@ -4009,7 +4009,7 @@ function listaClientesDocHTML(l, f, busca){
   const NOMES = { rep:'Representante', sup:'Supervisor', area:'Área', uf:'UF', cidade:'Cidade', seg:'Segmento', ult:'Última compra', cred:'Crédito' };
   const filtros = [ f.tipo !== 'todos' ? (f.tipo === 'cliente' ? 'Clientes' : 'Prospects') : 'Clientes e prospects', f.sit === 'ativos' ? 'ativos' : f.sit === 'inativos' ? 'inativos' : 'ativos e inativos',
     ...Object.keys(NOMES).filter(k => f[k]).map(k => NOMES[k] + ': ' + (k === 'rep' && f[k] === '-' ? 'sem representante' : k === 'ult' ? CL_ULT.find(x => x[0] === f[k])[1] : k === 'cred' ? CL_CRED.find(x => x[0] === f[k])[1] : f[k])), busca ? 'busca: "' + busca + '"' : '' ].filter(Boolean).join(' · ');
-  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">LISTA DE CLIENTES</div>
+  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">LISTA DE CLIENTES</div>
     <div class="pa-num"><div>Emitida <b>29/11/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div><div><b>${l.length}</b> cadastro(s)</div></div></div>
     <p class="pa-nota"><b>Filtros:</b> ${esc(filtros)}</p>
     <table class="pa-tab"><thead><tr><th>Cliente</th><th>Razão social · CNPJ</th><th>Cidade</th><th>Representante</th><th>Segmento</th><th>Última compra</th><th class="num">Fat. 12 meses</th><th>Situação</th></tr></thead><tbody>
@@ -4018,7 +4018,7 @@ function listaClientesDocHTML(l, f, busca){
 }
 function fichaClienteDocHTML(c){
   const kv = (pares) => `<div class="pa-kv">${pares.filter(p => p[1]).map(([k, v]) => `<span>${k}</span><b>${esc(String(v))}</b>`).join('')}</div>`;
-  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FICHA CADASTRAL</div>
+  return `<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FICHA CADASTRAL</div>
     <div class="pa-num"><div><b>${esc(nomeExib(c))}</b></div><div>Situação <b>${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente ativo' : 'Prospect'}</b></div><div>Impressa <b>29/11/2026</b></div></div></div>
     <div class="pa-g3">
       <div class="pa-box"><h4>Dados da empresa</h4>${kv([['Razão', c.razao], ['Fantasia', c.fantasia], ['CNPJ', c.cnpj], ['IE', c.ie || (c.ieInd === 'Contribuinte' ? '—' : c.ieInd)], ['Natureza', c.nat], ['Grupo', c.grupo !== '—' ? c.grupo : ''], ['Segmento', c.segmento]])}</div>
@@ -4089,7 +4089,7 @@ function cliqueClientes(box, e){
   if (t('[data-buscar-cnpj]')) {
     const v = box.querySelector('#nvCnpj').value.trim() || '56.789.012/0001-34';
     const novo = { id: Math.max(...CLIENTES.map(c => c.id)) + 1, tipo:'prospect', status:'Ativo', razao:'Indústria de Exemplo Ltda', fantasia:'Exemplo', cnpj:v,
-      nat:'Sociedade limitada', ieInd:'Contribuinte', ie:'', segmento:'', grupo:'—', rep:USUARIO.nome, sup:'Carla Mendes', area:'SP Interior', desde:'11/2026', origem:'', codOrig:'', nossoCod:'',
+      nat:'Sociedade limitada', ieInd:'Contribuinte', ie:'', segmento:'', grupo:'—', rep:USUARIO.nome, sup:'Beatriz Lima', area:'SP Interior', desde:'11/2026', origem:'', codOrig:'', nossoCod:'',
       end:{ cep:'13400-000', log:'Av. Industrial', num:'1000', comp:'', bairro:'Distrito', cidade:'Piracicaba', uf:'SP' },
       entregas:[], cobrancas:[], unidades:[], contatos:[], interesse:'', historico:[ { data:'hoje', txt:'Prospect cadastrado', quem:USUARIO.nome } ], pedidos:[], docs:[], extras:[], advert:{} };
     CLIENTES.push(novo); box._sel = novo.id; box._sec = 'dados'; box._edit = true; fichaCliente(box);
@@ -4127,21 +4127,21 @@ const PRODUTOS_CLI = {
   3: [], 4: [],
 };
 const PEDIDOS = [
-  { n:'4521', cli:1, data:'21/11/2026', oc:'OC-77812', etapa:3, rep:'Matheus', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
+  { n:'4521', cli:1, data:'21/11/2026', oc:'OC-77812', etapa:3, rep:'Rafael', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-1042', qtd:15000, preco:2.85, ents:[ { data:'05/12/2026', qtd:10000 }, { data:'19/12/2026', qtd:5000 } ] }, { cod:'CH-0210', qtd:12000, preco:0.61, ents:[ { data:'05/12/2026', qtd:12000 } ] } ],
-    hist:[ ['21/11 09:12','Pedido lançado','Matheus'], ['21/11 10:40','Crédito liberado','Crédito'], ['22/11 08:05','Programado na onduladeira (OF 9921)','PCP'], ['26/11 14:20','Em produção','Produção'] ] },
-  { n:'4509', cli:2, data:'18/11/2026', oc:'PC 3310', orc:'O-897', obsLista:[ { sigla:'CAR', txt:'Preço com margem B por volume anual.' }, { sigla:'MAT', txt:'Câmara fria: entregar em paletes filmados.' } ], etapa:2, rep:'Matheus', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'Câmara fria: entregar em paletes filmados.',
+    hist:[ ['21/11 09:12','Pedido lançado','Rafael'], ['21/11 10:40','Crédito liberado','Crédito'], ['22/11 08:05','Programado na onduladeira (OF 9921)','PCP'], ['26/11 14:20','Em produção','Produção'] ] },
+  { n:'4509', cli:2, data:'18/11/2026', oc:'PC 3310', orc:'O-897', obsLista:[ { sigla:'BEA', txt:'Preço com margem B por volume anual.' }, { sigla:'RAF', txt:'Câmara fria: entregar em paletes filmados.' } ], etapa:2, rep:'Rafael', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'Câmara fria: entregar em paletes filmados.',
     itens:[ { cod:'CX-2201', qtd:5000, preco:4.71, ents:[ { data:'02/12/2026', qtd:5000 } ] }, { cod:'CX-2205', qtd:1500, preco:2.34, ents:[ { data:'02/12/2026', qtd:1500 } ] } ],
-    hist:[ ['18/11 15:30','Pedido lançado','Matheus'], ['19/11 09:00','Crédito liberado pela gerência (limite em 95%)','Crédito'] ] },
-  { n:'4488', cli:1, data:'12/11/2026', oc:'OC-77640', etapa:5, rep:'Matheus', entrega:'CD Sumaré', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
+    hist:[ ['18/11 15:30','Pedido lançado','Rafael'], ['19/11 09:00','Crédito liberado pela gerência (limite em 95%)','Crédito'] ] },
+  { n:'4488', cli:1, data:'12/11/2026', oc:'OC-77640', etapa:5, rep:'Rafael', entrega:'CD Sumaré', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-1043', qtd:9900, preco:3.92, ents:[ { data:'25/11/2026', qtd:9900 } ] } ],
-    hist:[ ['12/11','Pedido lançado','Matheus'], ['24/11','Faturado · NF 88430','Faturamento'] ] },
-  { n:'4530', cli:2, data:'26/11/2026', oc:'', etapa:2, rep:'Matheus', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
+    hist:[ ['12/11','Pedido lançado','Rafael'], ['24/11','Faturado · NF 88430','Faturamento'] ] },
+  { n:'4530', cli:2, data:'26/11/2026', oc:'', etapa:2, rep:'Rafael', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-2205', qtd:4000, preco:2.34, ents:[ { data:'10/12/2026', qtd:4000 } ] } ],
-    hist:[ ['26/11 16:02','Pedido lançado','Matheus'], ['26/11 16:02','Cliente ativo: segue direto para o PCP','Sistema'] ] },
-  { n:'4430', cli:1, data:'30/10/2026', oc:'OC-77210', etapa:6, rep:'Matheus', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
+    hist:[ ['26/11 16:02','Pedido lançado','Rafael'], ['26/11 16:02','Cliente ativo: segue direto para o PCP','Sistema'] ] },
+  { n:'4430', cli:1, data:'30/10/2026', oc:'OC-77210', etapa:6, rep:'Rafael', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-1042', qtd:18000, preco:2.79, ents:[ { data:'14/11/2026', qtd:18000 } ] } ],
-    hist:[ ['30/10','Pedido lançado','Matheus'], ['13/11','Faturado · NF 88102','Faturamento'], ['14/11','Entregue','Expedição'] ] },
+    hist:[ ['30/10','Pedido lançado','Rafael'], ['13/11','Faturado · NF 88102','Faturamento'], ['14/11','Entregue','Expedição'] ] },
 ];
 const brl = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits:2, maximumFractionDigits:2 });
 const prodDe = (cli, cod) => (PRODUTOS_CLI[cli] || []).find(p => p.cod === cod) || { desc:cod, med:'', onda:'', comp:'', peso:0, preco:0 };
@@ -4329,31 +4329,31 @@ function cliquePedidos(box, e){
    gera a nota de crédito e manda o valor para Contas a pagar; o representante vê o dele em
    Portal › Minhas comissões; a comissão do item pode ser ajustada em Alterar pedido. */
 const REPS = [
-  { id:'mat', nome:'Matheus', tipo:'Vendedor interno', sup:'Carla Mendes' },
-  { id:'san', nome:'Sandro Lima', tipo:'Representante', sup:'Carla Mendes' },
-  { id:'jul', nome:'Juliana Rocha', tipo:'Representante', sup:'Carla Mendes' },
+  { id:'mat', nome:'Rafael', tipo:'Vendedor interno', sup:'Beatriz Lima' },
+  { id:'san', nome:'Eduardo Nunes', tipo:'Representante', sup:'Beatriz Lima' },
+  { id:'jul', nome:'Camila Duarte', tipo:'Representante', sup:'Beatriz Lima' },
 ];
 const REGRAS = [
-  { quem:'Sandro Lima', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
-  { quem:'Juliana Rocha', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
-  { quem:'Juliana Rocha', aplica:'Cliente: Serra Azul', pct:3, base:'Valor sem IPI', quando:'No faturamento', vig:'06/2026 →', exc:true },
-  { quem:'Matheus', aplica:'Todos os clientes e produtos', pct:1.5, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
+  { quem:'Eduardo Nunes', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
+  { quem:'Camila Duarte', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
+  { quem:'Camila Duarte', aplica:'Cliente: Serra Azul', pct:3, base:'Valor sem IPI', quando:'No faturamento', vig:'06/2026 →', exc:true },
+  { quem:'Rafael', aplica:'Todos os clientes e produtos', pct:1.5, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
   { quem:'Todos', aplica:'Produto: Chapa divisória', pct:2, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →', exc:true },
 ];
 const ACERTO = {
   '2026-11': [
-    { rep:'Sandro Lima', fat:412300, rec:388900, com:15556, aj:-420, sit:'conferido', det:[ ['NF 88430','Horizonte','14/11',38900,1556], ['NF 88411','Vale Verde','10/11',0,0], ['Título 88102','Horizonte','05/11',51200,2048] ] },
-    { rep:'Juliana Rocha', fat:298700, rec:301500, com:11810, aj:0, sit:'aberto', det:[ ['NF 88402','Serra Azul','08/11',31100,933], ['NF 88399','Passo Firme','07/11',12000,480] ] },
-    { rep:'Matheus', fat:186200, rec:0, com:2793, aj:0, sit:'aberto', det:[ ['NF 88430','Horizonte','14/11',38900,584] ] },
+    { rep:'Eduardo Nunes', fat:412300, rec:388900, com:15556, aj:-420, sit:'conferido', det:[ ['NF 88430','Horizonte','14/11',38900,1556], ['NF 88411','Vale Verde','10/11',0,0], ['Título 88102','Horizonte','05/11',51200,2048] ] },
+    { rep:'Camila Duarte', fat:298700, rec:301500, com:11810, aj:0, sit:'aberto', det:[ ['NF 88402','Serra Azul','08/11',31100,933], ['NF 88399','Passo Firme','07/11',12000,480] ] },
+    { rep:'Rafael', fat:186200, rec:0, com:2793, aj:0, sit:'aberto', det:[ ['NF 88430','Horizonte','14/11',38900,584] ] },
   ],
 };
 const NOTAS_COM = [
-  { n:'NC-1031', rep:'Sandro Lima', per:'10/2026', valor:14980, sit:'emitida', data:'05/11/2026' },
-  { n:'NC-1032', rep:'Juliana Rocha', per:'10/2026', valor:12240, sit:'emitida', data:'05/11/2026' },
-  { n:'NC-1029', rep:'Sandro Lima', per:'09/2026', valor:13710, sit:'desfeita', data:'04/10/2026', motivo:'Valor errado: refeita na NC-1030' },
-  { n:'NC-1030', rep:'Sandro Lima', per:'09/2026', valor:13290, sit:'emitida', data:'06/10/2026' },
+  { n:'NC-1031', rep:'Eduardo Nunes', per:'10/2026', valor:14980, sit:'emitida', data:'05/11/2026' },
+  { n:'NC-1032', rep:'Camila Duarte', per:'10/2026', valor:12240, sit:'emitida', data:'05/11/2026' },
+  { n:'NC-1029', rep:'Eduardo Nunes', per:'09/2026', valor:13710, sit:'desfeita', data:'04/10/2026', motivo:'Valor errado: refeita na NC-1030' },
+  { n:'NC-1030', rep:'Eduardo Nunes', per:'09/2026', valor:13290, sit:'emitida', data:'06/10/2026' },
 ];
-const HIST_COM = { 'Sandro Lima':[11200,12800,13290,14980,15136], 'Juliana Rocha':[9800,10400,11020,12240,11810], 'Matheus':[2100,2450,2380,2610,2793] };
+const HIST_COM = { 'Eduardo Nunes':[11200,12800,13290,14980,15136], 'Camila Duarte':[9800,10400,11020,12240,11810], 'Rafael':[2100,2450,2380,2610,2793] };
 const MESES_COM = ['07/26','08/26','09/26','10/26','11/26'];
 
 TELAS.comRegras = (box) => {
@@ -4445,11 +4445,11 @@ TELAS.comRelatorio = (box) => {
    Integrações (ver README): solicitação de orçamento → Custos; amostra/clichê/desenvolvimento →
    Engenharia de produto; cliente novo → Vendas cadastra; andamento volta para Minhas solicitações;
    pedidos (etapas) → Meus pedidos; acerto de comissões → Minhas comissões; visitas → Vendas › Follow-up. */
-const REP_LOGADO = 'Matheus';
+const REP_LOGADO = 'Rafael';
 const SOLICITACOES = [
-  { p:'SO-2026-0121', tipo:'Orçamento', cli:'Serra Azul', prod:'CX EMB 12KG, BANDEJA 30', data:'27/11', etapa:0, resp:'Central de orçamentos', rep:'Sandro Lima' },
+  { p:'SO-2026-0121', tipo:'Orçamento', cli:'Serra Azul', prod:'CX EMB 12KG, BANDEJA 30', data:'27/11', etapa:0, resp:'Central de orçamentos', rep:'Eduardo Nunes' },
   { p:'SO-2026-0118', tipo:'Orçamento', cli:'Doces Bela Vista', novo:true, prod:'CX DOCES 2KG, CHAPA DIVISÓRIA', data:'26/11', etapa:1, resp:'Central de orçamentos' },
-  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'CX CONG 8KG, CX-1042, CH-0210', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'renata@horizonte.exemplo', orc:'O-912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'PRD-05313', desc:'CX MALETA 400×300×250 1CR70BC COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
+  { p:'SO-2026-0112', tipo:'Orçamento', cli:'Horizonte', prod:'CX CONG 8KG, CX-1042, CH-0210', data:'20/11', etapa:2, resp:'Central de orçamentos', email:'fernanda@horizonte.exemplo', orc:'O-912', rev:0, revs:[ { n:0, data:'21/11', motivo:'Orçamento original' } ], follow:{ cobrarEm:'26/11', rev:0 }, itensOrc:[ { n:1, ref:'CX CONG 8KG', cod:'PRD-05313', desc:'CX MALETA 400×300×250 BC-02 COLA 2 CORES', qtd:5000, pesoUn:0.535, faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
       { n:2, ref:'CX-1042 · Caixa congelados 5 kg', cod:'CX-1042', desc:'Caixa congelados 5 kg', qtd:10000, pesoUn:0.62, faixas:[ [5000, 2.91], [10000, 2.80], [20000, 2.72] ] },
       { n:3, ref:'CH-0210 · Chapa divisória', cod:'CH-0210', desc:'Chapa divisória', qtd:12000, pesoUn:0.11, faixas:[ [5000, 0.64], [12000, 0.62], [20000, 0.60] ] } ],
     faixas:[ [1000, 4.12], [2000, 3.95], [5000, 3.78], [10000, 3.66] ] },
@@ -4468,11 +4468,11 @@ const TIPOS_CAIXA = [
 const minhaCarteira = () => CLIENTES.filter(c => c.rep === REP_LOGADO);
 const pillSol = (s) => { if (s.recusa) return '<span class="pill p-bad">Recusado</span>'; if (s.pedido) return `<span class="pill p-ok">Virou pedido ${s.pedido}</span>`; if (s.aceite) return '<span class="pill p-ok">Aceito · vira pedido</span>'; const et = ETAPAS_SOL[s.tipo]; const fim = s.etapa >= et.length - 1; return `<span class="pill ${fim ? 'p-ok' : s.etapa >= 2 ? 'p-warn' : 'p-info'}">${et[s.etapa]}</span>`; };
 
-/* ── Solicitar orçamento: MESMO LAYOUT da "Solicitação de Orçamento" do CRM Salute (ficha RG 23),
-   com as cores do nosso ERP. Regras de cálculo iguais às do CRM Salute:
+/* ── Solicitar orçamento: layout próprio de solicitação de orçamento,
+   com as cores do nosso ERP. Regras de cálculo genéricas de papelão ondulado:
    chapa MN = (C+L)×2+fator × L+A+fator (B/C: 40/10 · BC: 50/18); CV = C+30 × L+30; CH = C × L;
    área = chapa/1.000.000 m²; peso unit = área × gramatura (g); qtde mín = 500.000 / peso unit. */
-const QUALIDADES = [['BFS','C',260],['1R40B','B',360],['1R40C','C',370],['1R45B','B',370],['1R45C','C',380],['1R70BC','BC',650],['1CR40B','B',360],['1CR40C','C',370],['1CR45B','B',370],['1CR45C','C',380],['1CR50B','B',410],['1CR50C','C',420],['1CR55B','B',420],['1CR55C','C',430],['3CR45B','B',380],['3CR45C','C',390],['1CR70BC','BC',650],['1CR75BC','BC',680],['1CR80BC','BC',710],['1TL50B','B',410],['1TL55C','C',430],['1TL60C','C',450],['1TL65C','C',490],['1TL70C','C',530],['1TL80BC','BC',680],['1TL90BC','BC',700]];
+const QUALIDADES = [['C-01','C',260],['B-01','B',360],['C-02','C',370],['B-02','B',370],['C-03','C',380],['BC-01','BC',650],['B-03','B',360],['C-04','C',370],['B-04','B',370],['C-05','C',380],['B-05','B',410],['C-06','C',420],['B-06','B',420],['C-07','C',430],['B-07','B',380],['C-08','C',390],['BC-02','BC',650],['BC-03','BC',680],['BC-04','BC',710],['B-08','B',410],['C-09','C',430],['C-10','C',450],['C-11','C',490],['C-12','C',530],['BC-05','BC',680],['BC-06','BC',700]];
 const QD = Object.fromEntries(QUALIDADES.map(([n, o, g]) => [n, { onda:o, gram:g }]));
 const SEGMENTOS_SO = ['Alimentos','Avicultura (ovos)','Bebidas (refrigerantes e alcoólicos)','Chapa (produto chapa)','Cosméticos (cremes, perfumes)','Farmacêuticos (medicamentos)','Fumos','Horticultura e Fruticultura','Higiene e Limpeza','Laticínios (leite, yogurt, queijos)','Madeira e Mobiliários','Materiais de Transporte (caixa mudança)','Material Elétrico e de Comunicação','Mecânica (automobilístico)','Metalúrgica','Plásticos e Borrachas (potes, tapetes)','Proteínas (abates e processados)','Químicos e derivados (óleo, graxa)','Têxteis, Vestuários, calçados','Vidros e Cerâmicas','Outros'];
 const PRAZOS_SO = ['10 DD','14-28 DD','21-28-35 DD','28 DD','28-35-42','28-42-56 DD','30 DD','30-45 DD','30-60 DD','35 DD','42 DD','45-60 DD','30-45-60','120 DD'];
@@ -4705,7 +4705,7 @@ function desenharSO(box){
         ${cpo(ob('E-mail do comprador'), inp('email', st.email, 'email@empresa.com.br'))}
       </div>
       <div class="sa-g" style="grid-template-columns:1fr 1fr">${cpo('Telefone', inp('tel1', st.tel1, '(11) 0000-0000'))}${cpo('Celular', inp('tel2', st.tel2, '(11) 9 0000-0000'))}</div>
-      <div class="sa-g">${cpo('Concorrente atual', inp('concorrente', st.concorrente, 'Quem atende hoje'))}${cpo(st.protocolo ? 'E-mail do rep.' : 'Seu e-mail', `<div class="sa-fixo">${esc((st.repNome || REP_LOGADO).split(' ')[0].toLowerCase())}@salute.exemplo</div>`)}</div></section>
+      <div class="sa-g">${cpo('Concorrente atual', inp('concorrente', st.concorrente, 'Quem atende hoje'))}${cpo(st.protocolo ? 'E-mail do rep.' : 'Seu e-mail', `<div class="sa-fixo">${esc((st.repNome || REP_LOGADO).split(' ')[0].toLowerCase())}@fabrica.exemplo</div>`)}</div></section>
     <section class="sa-cx"><h4><i>3</i>Entrega e condições</h4>
       <div class="sa-g">${cpo(ob('Local de entrega'), `<div class="so-ent"><label class="so-usar${st.usarEnd ? ' on' : ''}"><input type="checkbox" data-so="usarEnd"${st.usarEnd ? ' checked' : ''}> Mesmo do cliente</label>${inp('entrega', st.entrega, 'Ou digite o endereço…')}</div>`)}</div>
       <div class="sa-g" style="grid-template-columns:1fr 1fr">
@@ -4759,7 +4759,7 @@ function ultimaCompra(cod){
 function prodParaItem(pr, n){
   const [c, l, a] = pr.med.split('×').map(Number), ch = pr.tipo === 'chapa' || !a, ex = PROD_EXTRA[pr.cod] || {}, uc = ultimaCompra(pr.cod);
   const cores = ex.cores || [];
-  return { ...novoItemSO(n), ref: pr.cod + ' · ' + pr.desc, c, l, a: a || 0, tipo: ch ? 'CH' : 'MN', qual: pr.onda === 'BC' ? '1CR70BC' : pr.onda === 'B' ? '1CR40B' : '1CR40C', fech: ch ? 'S/ F.' : 'COLA',
+  return { ...novoItemSO(n), ref: pr.cod + ' · ' + pr.desc, c, l, a: a || 0, tipo: ch ? 'CH' : 'MN', qual: pr.onda === 'BC' ? 'BC-02' : pr.onda === 'B' ? 'B-03' : 'C-04', fech: ch ? 'S/ F.' : 'COLA',
     cores, cliche: cores.length ? 'Já existe' : 'Não precisa', faca: 'Não precisa', qtd: ex.custume || (uc ? uc.qtd : 0),
     existente: { cod: pr.cod, desc: pr.desc, ultPreco: uc ? uc.preco : pr.preco, ultData: uc ? uc.data : '—', ultQtd: uc ? uc.qtd : 0 } };
 }
@@ -4840,7 +4840,7 @@ function cliqueSO(box, e){
   if (t('[data-so-prod]')) { const i = +t('[data-so-prod]').dataset.soProd, prods = st.cli ? (PRODUTOS_CLI[st.cli] || []) : [];
     if (!prods.length) return toast(st.cli ? 'Este cliente ainda não tem produtos' : 'Busque o cliente primeiro');
     st._buscaProd = st._buscaProd === i ? null : i; return desenharSO(box);
-    const pr = prods[0], [c, l, a] = pr.med.split('×').map(Number); Object.assign(st.itens[i], { ref: pr.cod, c, l, a: a || 0, tipo: a ? 'MN' : 'CH', qual: pr.onda === 'BC' ? '1CR70BC' : pr.onda === 'B' ? '1CR40B' : '1CR40C', fech:'COLA' });
+    const pr = prods[0], [c, l, a] = pr.med.split('×').map(Number); Object.assign(st.itens[i], { ref: pr.cod, c, l, a: a || 0, tipo: a ? 'MN' : 'CH', qual: pr.onda === 'BC' ? 'BC-02' : pr.onda === 'B' ? 'B-03' : 'C-04', fech:'COLA' });
     desenharSO(box); return toast('Produto da carteira: ' + pr.desc); }
   const cor = e.target.closest('[data-so-cor]');
   if (cor && e.target.tagName === 'INPUT') { const it = st.itens[+cor.dataset.soCor]; it.cores = e.target.checked ? it.cores.concat(e.target.value) : it.cores.filter(x => x !== e.target.value); e.target.closest('details').querySelector('summary').textContent = it.cores.length ? it.cores.join(', ') : 'Selecionar cores…'; return; }
@@ -4946,26 +4946,26 @@ TELAS.portalSolicitacoes = (box) => {
    No sistema de verdade o motor roda no servidor e os parâmetros são de cada empresa
    (Custos › Parâmetros do motor), separados por empresa no banco (RLS). */
 const MOTOR = {
-  papelRsKg: 3.85, colaOndGm2: { s:13, d:26 }, colaOndRsKg: 0.56,
-  ond: { rsMin: (256.14 + 296.5) / 60, metrosMin: 110 },
+  papelRsKg: 3.40, colaOndGm2: { s:13, d:26 }, colaOndRsKg: 0.55,
+  ond: { rsMin: (260 + 300) / 60, metrosMin: 110 },
   bob: { min:850, max:1600, passo:50, maxChapas:4, refileLarg:20, refileComp:10 },
   acresc: { compS:40, compD:50, largS:11, largD:19 },
   maquinas: [
-    { id:'932', nome:'Impressora 1 Tomasoni', cxh:6000, acerto:30, rsH:37.84 + 152.8, colaNaMaq:true, compMax:2500, largMin:340, esloteMax:1290, faca:false },
-    { id:'933', nome:'Impressora 2 Volans', cxh:6000, acerto:30, rsH:37.84 + 152.8, colaNaMaq:true, compMax:2600, largMin:350, esloteMax:1290, faca:true, cvCompMax:2150, cvLargMax:1150 },
-    { id:'982', nome:'Impressora 3 Chinesa', cxh:6000, acerto:30, rsH:37.84 + 121.1, colaDepois:'auto', compMax:2300, largMin:270, esloteMax:1290, faca:true, cvCompMax:2150, cvLargMax:1150 },
-    { id:'1037', nome:'Impressora 6 Jumbo', cxh:2000, acerto:60, rsH:37.84 + 121.1, colaDepois:'manual', compMax:3100, largMin:600, esloteMax:1500, faca:true, cvCompMax:2800, cvLargMax:1400, cvSoSemImpr:true },
+    { id:'101', nome:'Impressora 1', cxh:6000, acerto:30, rsH:40 + 160, colaNaMaq:true, compMax:2500, largMin:340, esloteMax:1290, faca:false },
+    { id:'102', nome:'Impressora 2', cxh:6000, acerto:30, rsH:40 + 160, colaNaMaq:true, compMax:2600, largMin:350, esloteMax:1290, faca:true, cvCompMax:2150, cvLargMax:1150 },
+    { id:'103', nome:'Impressora 3', cxh:6000, acerto:30, rsH:40 + 130, colaDepois:'auto', compMax:2300, largMin:270, esloteMax:1290, faca:true, cvCompMax:2150, cvLargMax:1150 },
+    { id:'104', nome:'Impressora 4', cxh:2000, acerto:60, rsH:40 + 130, colaDepois:'manual', compMax:3100, largMin:600, esloteMax:1500, faca:true, cvCompMax:2800, cvLargMax:1400, cvSoSemImpr:true },
   ],
-  coladeira: { nome:'Coladeira automática', cxh:5000, acerto:30, rsH:27.69 + 68.8 },
+  coladeira: { nome:'Coladeira automática', cxh:5000, acerto:30, rsH:30 + 70 },
   /* Corte e vinco: o cliente informa C × L da CHAPA ABERTA; soma-se o refile (30 mm em cada lado) e
      o preço/peso saem dessa área. Máquina com valores de EXEMPLO até o usuário passar os reais. */
   cv: { refile:30 },
   /* Onduladeira: maior chapa que ela faz (chapa e corte e vinco). */
   ond2: { largMax:1580, compMax:3000 },
-  manual: { nome:'Colagem manual (mesa)', cxh:300, acerto:30, rsH:9.85 + 185.5 },
+  manual: { nome:'Colagem manual (mesa)', cxh:300, acerto:30, rsH:10 + 200 },
   manualAPartirC: 800, tintaRsKg: 30, tintaGm2: 17, faces: 2,
   cob: { padrao:30, grande:40, limiteC:1000, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
-  markups: { A:31.9, B:25.95, C:17 }, margens: { A:{ adm:4.19, ind:12.71, com:5, lucro:10 }, B:{ adm:4.10, ind:9.28, com:4.19, lucro:8.38 }, C:{ adm:4, ind:6, com:2, lucro:5 } }, icms: 18, pisCofins: 9.25, freteInclusoKm: 100, finPor30: 1,
+  markups: { A:31, B:25, C:17 }, margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 } }, icms: 18, pisCofins: 9.25, freteInclusoKm: 100, finPor30: 1,
 };
 /* Cobertura padrão da tinta (regra da empresa): o comercial só confere; pode alterar. */
 function cobPadrao(it){ const c = MOTOR.cob; return it.impTipo === 'Chapado' ? c.chapado : (+it.c || 0) <= c.limiteC ? c.padrao : c.grande; }
@@ -4989,7 +4989,7 @@ function calcAprendizado(casos, cfg){
   const m30 = media(baixo), m40 = media(alto), ok = baixo.length >= APREND_TINTA.minCasos && alto.length >= APREND_TINTA.minCasos;
   return { n30: baixo.length, n40: alto.length, m30: Math.round(m30), m40: Math.round(m40), ok, novo: ok ? Math.round((m30 + m40) / 2 / 10) * 10 : cfg.cobLimiteC };
 }
-const MOTOR_TEXTO = 'Versão de exemplo do motor do Novo Comercial (CRM Salute): chapa, bobina, máquina, custos e markup.';
+const MOTOR_TEXTO = 'Motor de preço de exemplo: chapa, bobina, máquina, custos e markup.';
 function prazoMedioDias(prazo){ const n = String(prazo || '').match(/\d+/g); return n ? n.reduce((a, b) => a + +b, 0) / n.length : 0; }
 function calcMotor(it, o = {}){
   const Q = o.qtd || it.qtd, qual = o.qual || it.qual, q = QD[qual], avisos = [], erros = [];
@@ -5011,7 +5011,7 @@ function calcMotor(it, o = {}){
   const baseCh = papel + cola + tOnd * MOTOR.ond.rsMin, custoChapa = baseCh * (1 + bob.quebra / 100);
   const chImpr = it.tipo === 'CH' && it.chImpr === '1' && (it.cores || []).length > 0, eslote = it.l / 2 + (dupla ? 4 : 2) + it.a, temImpr = it.tipo === 'MN' || (it.tipo !== 'CH' && (it.cores || []).length) || chImpr;
   /* Chapa: só onduladeira (sem cartonagem). Corte e vinco: só impressoras que aceitam faca, nos limites de
-     corte e vinco delas (Jumbo só sem impressão). Maleta: impressoras pelos limites normais. */
+     corte e vinco delas (Impressora 4 só sem impressão). Maleta: impressoras pelos limites normais. */
   const cabeCV = (m) => { const a = Math.max(chapa.comp, chapa.larg), b2 = Math.min(chapa.comp, chapa.larg); return a <= Math.max(m.cvCompMax, m.cvLargMax) && b2 <= Math.min(m.cvCompMax, m.cvLargMax); };
   const viab = it.tipo === 'CH' && !chImpr ? [] : MOTOR.maquinas.map(m => { const mot = [];
     if (cv) { if (!m.faca) mot.push('não aceita faca de corte e vinco'); else { if (!cabeCV(m)) mot.push(`chapa ${chapa.comp}×${chapa.larg} passa do limite de corte e vinco (${m.cvCompMax}×${m.cvLargMax} mm)`); if (m.cvSoSemImpr && temImpr) mot.push('corte e vinco só sem impressão'); } }
@@ -5062,16 +5062,16 @@ function analisarAlvo(it, o, alvo){
 const parseBR = (v) => +String(v || '').replace(/[^\d,.-]/g, '').replace(/\./g, '').replace(',', '.') || 0;
 /* Solicitações completas que chegaram do Portal (exemplo). As enviadas pelo Portal entram aqui também. */
 const DADOS_SOL = {
-  'SO-2026-0118': { rep:'Matheus', recebida:'26/11 15:12', cliId:null, tipo:'Prospect', cnpj:'11.222.333/0001-81', nome:'Doces Bela Vista Ltda', end:'Rua das Flores', num:'120', cep:'13030-000', bairro:'Jardim Paulista', cidade:'Campinas', uf:'SP', tel1:'(19) 3333-4444', comprador:'Ana Souza', email:'compras@belavista.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true, concorrente:'Papelão Sul',
-    itens:[ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'1CR40C', fech:'COLA', cores:['Vermelho'], faces:'2', impTipo:'Normal', cliche:'Novo', faca:'Não precisa', tipo:'MN', preco:'1,95', alvo:'1,62', obs:'Caixa para 12 potes de doce de 150 g.' },
-            { n:2, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'BFS', fech:'S/ F.', cores:[], tipo:'CH', preco:'', alvo:'', obs:'' } ] },
-  'SO-2026-0112': { rep:'Matheus', recebida:'20/11 10:40', cliId:1, tipo:'Cliente', nome:'Embalagens Horizonte Ltda', cidade:'Campinas', uf:'SP', comprador:'Renata Lopes', email:'renata@horizonte.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true,
-    itens:[ { n:1, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'1CR70BC', fech:'COLA', cores:['Azul','Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
-            { n:2, ref:'CX-1042 · Caixa congelados 5 kg', qtd:10000, c:400, l:300, a:200, qual:'1CR70BC', fech:'COLA', cores:['Azul'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
-            { n:3, ref:'CH-0210 · Chapa divisória', qtd:12000, c:380, l:280, a:0, qual:'1CR40B', fech:'S/ F.', cores:[], cliche:'Não precisa', faca:'Não precisa', tipo:'CH', preco:'', alvo:'', obs:'' } ] },
-  'SO-2026-0121': { rep:'Sandro Lima', recebida:'27/11 17:05', cliId:2, tipo:'Cliente', nome:'Frigorífico Serra Azul S.A.', cidade:'Araraquara', uf:'SP', comprador:'Marcos Teixeira', email:'compras@serraazul.exemplo', segmento:'Proteínas (abates e processados)', prazo:'30-60 DD', usarEnd:true, dist:'190', paletizado:true,
-    itens:[ { n:1, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'1CR80BC', fech:'COLA', cores:['Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'9,60', alvo:'9,40', obs:'Câmara fria.' },
-            { n:2, ref:'BANDEJA 30', qtd:4000, c:460, l:360, a:0, qual:'1CR40B', fech:'S/ F.', cores:[], tipo:'CV', preco:'', alvo:'', obs:'Faca nova.' } ] },
+  'SO-2026-0118': { rep:'Rafael', recebida:'26/11 15:12', cliId:null, tipo:'Prospect', cnpj:'11.222.333/0001-81', nome:'Doces Bela Vista Ltda', end:'Rua das Flores', num:'120', cep:'13030-000', bairro:'Jardim Paulista', cidade:'Campinas', uf:'SP', tel1:'(19) 3333-4444', comprador:'Ana Souza', email:'compras@belavista.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true, concorrente:'Papelão Sul',
+    itens:[ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'C-04', fech:'COLA', cores:['Vermelho'], faces:'2', impTipo:'Normal', cliche:'Novo', faca:'Não precisa', tipo:'MN', preco:'1,95', alvo:'1,62', obs:'Caixa para 12 potes de doce de 150 g.' },
+            { n:2, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'C-01', fech:'S/ F.', cores:[], tipo:'CH', preco:'', alvo:'', obs:'' } ] },
+  'SO-2026-0112': { rep:'Rafael', recebida:'20/11 10:40', cliId:1, tipo:'Cliente', nome:'Embalagens Horizonte Ltda', cidade:'Campinas', uf:'SP', comprador:'Fernanda Alves', email:'fernanda@horizonte.exemplo', segmento:'Alimentos', prazo:'28-42-56 DD', usarEnd:true, dist:'12', paletizado:true,
+    itens:[ { n:1, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'BC-02', fech:'COLA', cores:['Azul','Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
+            { n:2, ref:'CX-1042 · Caixa congelados 5 kg', qtd:10000, c:400, l:300, a:200, qual:'BC-02', fech:'COLA', cores:['Azul'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'', alvo:'', obs:'' },
+            { n:3, ref:'CH-0210 · Chapa divisória', qtd:12000, c:380, l:280, a:0, qual:'B-03', fech:'S/ F.', cores:[], cliche:'Não precisa', faca:'Não precisa', tipo:'CH', preco:'', alvo:'', obs:'' } ] },
+  'SO-2026-0121': { rep:'Eduardo Nunes', recebida:'27/11 17:05', cliId:2, tipo:'Cliente', nome:'Frigorífico Serra Azul S.A.', cidade:'Araraquara', uf:'SP', comprador:'Marcos Teixeira', email:'compras@serraazul.exemplo', segmento:'Proteínas (abates e processados)', prazo:'30-60 DD', usarEnd:true, dist:'190', paletizado:true,
+    itens:[ { n:1, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'BC-04', fech:'COLA', cores:['Preto'], cliche:'Já existe', faca:'Não precisa', tipo:'MN', preco:'9,60', alvo:'9,40', obs:'Câmara fria.' },
+            { n:2, ref:'BANDEJA 30', qtd:4000, c:460, l:360, a:0, qual:'B-03', fech:'S/ F.', cores:[], tipo:'CV', preco:'', alvo:'', obs:'Faca nova.' } ] },
 };
 const PASSOS_FILA = ['Cliente', 'Produto', 'Preço', 'Enviar'];
 const FILA_ESTADO = {};
@@ -5193,31 +5193,31 @@ ${exp}${chk}</div>
   desenha();
 };
 
-const PM_QUALIDADES = [["BFS","C",0,0,0,["MC",100],["MC",100]],["1R40B","B",["MC",100],["MC",100],0,0,["MC",100]],["1R40C","C",["MC",100],0,0,["MC",100],["MC",100]],["1R45B","B",["MC",100],["MSZ",110],0,0,["MC",100]],["1R45C","C",["MC",100],0,0,["MSZ",110],["MC",100]],["1R70BC","BC",["MC",100],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["1CR40B","B",["CR",100],["MSZ",100],0,0,["MC",100]],["1CR40C","C",["CR",100],0,0,["MSZ",100],["MC",100]],["1CR45B","B",["CR",100],["MSZ",110],0,0,["MC",100]],["1CR45C","C",["CR",100],0,0,["MSZ",110],["MC",100]],["1CR50B","B",["CR",120],["MSZ",120],0,0,["MSZ",110]],["1CR50C","C",["CR",120],0,0,["MSZ",120],["MSZ",110]],["3CR45B","B",["CR",100],["MSZ",100],0,0,["BR",120]],["3CR45C","C",["CR",100],0,0,["MSZ",100],["BR",120]],["3CR50B","B",["CR",120],["MSZ",110],0,0,["BR",120]],["3CR50C","C",["CR",120],0,0,["MSZ",110],["BR",120]],["1CR70BC","BC",["CR",100],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["1CR75BC","BC",["CR",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["1CR80BC","BC",["CR",120],["MSZ",120],["MC",100],["MSZ",120],["MC",100]],["1TL50B","B",["TL",120],["MSZ",120],0,0,["MSZ",110]],["1TL50C","C",["TL",120],0,0,["MSZ",120],["MSZ",110]],["1TL55B","B",["TL",120],["MSZ",120],0,0,["MSZ",120]],["1TL55C","C",["TL",120],0,0,["MSZ",120],["MSZ",120]],["1TL60B","B",["TL",120],["MSZ",110],0,0,["MSZ",150]],["1TL60C","C",["TL",120],0,0,["MSZ",110],["MSZ",150]],["1TL65B","B",["TL",120],["MSZ",150],0,0,["MSZ",120]],["1TL65C","C",["TL",120],0,0,["MSZ",150],["MSZ",120]],["1TL70B","B",["TL",120],["MSZ",170],0,0,["MSZ",150]],["1TL70C","C",["TL",120],0,0,["MSZ",170],["MSZ",150]],["1TL75B","B",["TL",120],["MSZ",170],0,0,["MSZ",170]],["1TL75C","C",["TL",120],0,0,["MSZ",170],["MSZ",170]],["1TL80BC","BC",["TL",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["1TL90BC","BC",["TL",120],["MSZ",120],["MC",100],["MSZ",120],["MC",100]],["2TL50B","B",["TL",120],["MSZ",120],0,0,["TL",100]],["2TL50C","C",["TL",120],0,0,["MSZ",120],["TL",100]],["2TL55B","B",["TL",120],["MSZ",120],0,0,["TL",120]],["2TL55C","C",["TL",120],0,0,["MSZ",120],["TL",120]],["2TL60B","B",["TL",120],["MSZ",150],0,0,["TL",100]],["2TL60C","C",["TL",120],0,0,["MSZ",150],["TL",100]],["2TL65B","B",["TL",140],["MSZ",120],0,0,["TL",140]],["2TL65C","C",["TL",140],0,0,["MSZ",120],["TL",140]],["2TL70B","B",["TL",140],["MSZ",170],0,0,["TL",120]],["2TL70C","C",["TL",140],0,0,["MSZ",170],["TL",120]],["2TL75B","B",["TL",170],["MSZ",170],0,0,["TL",120]],["2TL75C","C",["TL",170],0,0,["MSZ",170],["TL",120]],["2TL80BC","BC",["TL",120],["MSZ",110],["MC",100],["MSZ",110],["TL",100]],["2TL90BC","BC",["TL",120],["MSZ",120],["MC",100],["MSZ",120],["TL",120]],["2TL100BC","BC",["TL",120],["MSZ",120],["MC",100],["MSZ",150],["TL",120]],["2TL140BC","BC",["TL",140],["MSZ",170],["MSZ",170],["MSZ",170],["TL",120]],["1KL50B","B",["KL",120],["MSZ",120],0,0,["MSZ",110]],["1KL50C","C",["KL",120],0,0,["MSZ",120],["MSZ",110]],["1KL55B","B",["KL",120],["MSZ",120],0,0,["MSZ",120]],["1KL55C","C",["KL",120],0,0,["MSZ",120],["MSZ",120]],["1KL60B","B",["KL",120],["MSZ",150],0,0,["MSZ",110]],["1KL60C","C",["KL",120],0,0,["MSZ",150],["MSZ",110]],["1KL65B","B",["KL",120],["MSZ",150],0,0,["MSZ",120]],["1KL65C","C",["KL",120],0,0,["MSZ",150],["MSZ",120]],["1KL70B","B",["KL",120],["MSZ",170],0,0,["MSZ",150]],["1KL70C","C",["KL",120],0,0,["MSZ",170],["MSZ",150]],["1KL80BC","BC",["KL",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["1KL90BC","BC",["KL",120],["MSZ",120],["MC",100],["MSZ",120],["MC",100]],["2KL50B","B",["KL",120],["MSZ",120],0,0,["KL",100]],["2KL50C","C",["KL",120],0,0,["MSZ",120],["KL",100]],["2KL55B","B",["KL",120],["MSZ",120],0,0,["KL",120]],["2KL55C","C",["KL",120],0,0,["MSZ",120],["KL",120]],["2KL60B","B",["KL",120],["MSZ",150],0,0,["KL",100]],["2KL60C","C",["KL",120],0,0,["MSZ",150],["KL",100]],["2KL65B","B",["KL",120],["MSZ",150],0,0,["KL",120]],["2KL65C","C",["KL",120],0,0,["MSZ",150],["KL",120]],["2KL70B","B",["KL",140],["MSZ",170],0,0,["KL",120]],["2KL70C","C",["KL",140],0,0,["MSZ",170],["KL",120]],["2KL80B","B",["KL",170],["MSZ",170],0,0,["KL",120]],["2KL80C","C",["KL",170],0,0,["MSZ",170],["KL",120]],["2KL90B","B",["KL",190],["MSZ",170],0,0,["KL",170]],["2KL90C","C",["KL",190],0,0,["MSZ",170],["KL",170]],["2KL80BC","BC",["KL",120],["MSZ",110],["MC",100],["MSZ",110],["KL",100]],["2KL90BC","BC",["KL",120],["MSZ",120],["MC",100],["MSZ",120],["KL",120]],["2KL100BC","BC",["KL",120],["MSZ",120],["MC",100],["MSZ",150],["KL",120]],["2KL120BC","BC",["KL",170],["MSZ",170],["MSZ",110],["MSZ",150],["KL",120]],["2KL140BC","BC",["KL",170],["MSZ",170],["MSZ",150],["MSZ",170],["KL",120]],["1BR50B","B",["BR",120],["MSZ",120],0,0,["MSZ",110]],["1BR50C","C",["BR",120],0,0,["MSZ",120],["MSZ",110]],["1BR55B","B",["BR",120],["MSZ",120],0,0,["MSZ",120]],["1BR55C","C",["BR",120],0,0,["MSZ",120],["MSZ",120]],["1BR60B","B",["BR",120],["MSZ",120],0,0,["MSZ",150]],["1BR60C","C",["BR",120],0,0,["MSZ",120],["MSZ",150]],["1BR70B","B",["BR",120],["MSZ",170],0,0,["MSZ",150]],["1BR70C","C",["BR",120],0,0,["MSZ",170],["MSZ",150]],["1BR80BC","BC",["BR",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["1BR90BC","BC",["BR",120],["MSZ",120],["MC",100],["MSZ",170],["MC",100]],["3BR55B","B",["BR",120],["MSZ",120],0,0,["TL",120]],["3BR55C","C",["BR",120],0,0,["MSZ",120],["TL",120]],["3BR70B","B",["BR",120],["MSZ",150],0,0,["TL",120]],["3BR70C","C",["BR",120],0,0,["MSZ",150],["TL",120]],["3BR90BC","BC",["BR",120],["MSZ",120],["MC",100],["MSZ",120],["TL",120]],["4BR50B","B",["BR",120],["MSZ",110],0,0,["KL",100]],["4BR50C","C",["BR",120],0,0,["MSZ",110],["KL",100]],["4BR55B","B",["BR",120],["MSZ",120],0,0,["KL",120]],["4BR55C","C",["BR",120],0,0,["MSZ",120],["KL",120]],["4BR70B","B",["BR",120],["MSZ",150],0,0,["KL",120]],["4BR70C","C",["BR",120],0,0,["MSZ",150],["KL",120]],["4BR75B","B",["BR",120],["MSZ",150],0,0,["KL",140]],["4BR75C","C",["BR",120],0,0,["MSZ",150],["KL",140]],["4BR80B","B",["BR",120],["MSZ",170],0,0,["KL",140]],["4BR80C","C",["BR",120],0,0,["MSZ",170],["KL",140]],["4BR90B","B",["BR",190],["MSZ",170],0,0,["KL",170]],["4BR90C","C",["BR",190],0,0,["MSZ",170],["KL",170]],["4BR90BC","BC",["BR",120],["MSZ",120],["MC",100],["MSZ",120],["KL",120]],["4BR110BC","BC",["BR",150],["MSZ",150],["MSZ",120],["MSZ",150],["KL",120]],["5BR50B","B",["BR",120],["BR",120],0,0,["BR",120]],["2BR50B","B",["BR",120],["MSZ",120],0,0,["BR",120]],["2BR50C","C",["BR",120],0,0,["MSZ",120],["BR",120]],["2BR55B","B",["BR",120],["MSZ",150],0,0,["BR",120]],["2BR55C","C",["BR",120],0,0,["MSZ",150],["BR",120]],["2BR80BC","BC",["BR",120],["MSZ",110],["MC",100],["MSZ",110],["BR",120]],["3BR50B","B",["BR",120],["MSZ",110],0,0,["TL",100]],["6BR55B","B",["KL",120],["MSZ",120],0,0,["BR",120]],["6BR55C","C",["KL",120],0,0,["MSZ",120],["BR",120]]];
-const PM_TINTAS = [["01.02.00286-0","AMARELO 21",11.75],["01.02.00485-4","AMARELO 21 TOMASONI",11.829],["01.02.00294-0","AMARELO 22",17.33],["01.02.00488-9","AMARELO 22 TOMASONI",12.978],["01.02.00504-4","AMARELO CROMIA",20.0],["01.02.00512-5","AMARELO DH 806 BETTER BEEF RESINADO",21.98],["01.02.00295-9","AMARELO KN 21",15.476],["01.02.00508-7","AMARELO P 7407 C P FRIGOR",20.0],["01.02.00313-0","AMARELO P-1245 C (B)",20.46],["01.02.00364-5","AZUL 05",16.704],["01.02.00479-0","AZUL 05 TOMASONI",14.768],["01.02.00365-3","AZUL 08 VB",10.163],["01.02.00367-0","AZUL 21",15.238],["01.02.00368-8","AZUL 21 UV",18.671],["01.02.00369-6","AZUL 22",15.799],["01.02.00470-6","AZUL 22 TOMASONI",14.421],["01.02.00370-0","AZUL 23",14.949],["01.02.00480-3","AZUL 23 TOMASONI",13.218],["01.02.00371-8","AZUL 24",12.746],["01.02.00372-6","AZUL 25",17.017],["01.02.00481-1","AZUL 25 TOMASONI",15.961],["01.02.00373-4","AZUL 26",12.171],["01.02.00515-0","AZUL 2754 (FORUSI) TOMASONI NV",20.0],["01.02.00376-9","AZUL DH 1965 (FEEL CARE)",11.705],["01.02.00459-5","AZUL DH 2230 ( BWB ) VB",21.694],["01.02.00451-0","AZUL DH 2475",16.645],["01.02.00497-8","AZUL DH 2550 (FORUSI) TOMASONI",20.0],["01.02.00572-9","AZUL DH 3155 (FRITOP)",18.53],["01.02.00382-3","AZUL DH 384",13.668],["01.02.00383-1","AZUL DH 563",8.701],["01.02.00463-3","AZUL P 2728 U P",25.029],["01.02.00579-6","AZUL P 2766 C B",20.0],["01.02.00519-2","AZUL P 2945 C",29.64],["01.02.00500-1","AZUL P 2965 C (B)",20.0],["01.02.00499-4","AZUL P 7668 C P",20.0],["01.02.00521-4","AZUL P 7710 U P",19.88],["01.02.00518-4","AZUL P- 2746 C (B)",26.72],["01.02.00574-5","AZUL P- 282 C P",20.0],["01.02.00547-8","AZUL P- 296 C B",20.0],["01.02.00565-6","AZUL P- 302 C B",20.0],["01.02.00540-0","AZUL P- 540 C (B)",20.0],["01.02.00471-4","AZUL P- PROCESS CYAN U B",14.828],["01.02.00386-6","AZUL P-2184 C (P)",24.012],["01.02.00465-0","AZUL P-2747 C (B)",18.536],["01.02.00387-4","AZUL P-2766 C (P) FRIGOR",14.811],["01.02.00388-2","AZUL P-2766 C P",18.7],["01.02.00549-4","AZUL P-282 C (B)",20.0],["01.02.00529-0","AZUL P-288 U (B)",17.39],["01.02.00391-2","AZUL P-293 C P",15.727],["01.02.00393-9","AZUL P-2935 U (P)",11.327],["01.02.00394-7","AZUL P-295 C (B)",15.941],["01.02.00474-9","AZUL P-3005 CP",16.711],["01.02.00395-5","AZUL P-301 C (P)",13.727],["01.02.00321-1","AZUL P-302 C (P)",20.28],["01.02.00396-3","AZUL P-303 C (P)",14.252],["01.02.00397-1","AZUL P-305 U P",15.525],["01.02.00398-0","AZUL P-3145 C (B)",13.022],["01.02.00527-3","AZUL P-3591 C B",20.0],["01.02.00399-8","AZUL P-5395 C (P)",15.75],["01.02.00400-5","AZUL P-632 C (P)",16.45],["01.02.00530-3","AZUL P-655 C B TOMASONI SR NV",20.0],["01.02.00496-0","AZUL P-661 C P",20.0],["01.02.00528-1","AZUL P-7691 C B",20.0],["01.02.00401-3","AZUL P-REF. BLUE CP CARREFOUR",20.0],["01.02.00402-1","AZUL P-REFLEX BLUE U (B)",16.91],["01.02.00403-0","BASE ESPESSANTE NV",5.6383],["01.02.00040-9","BASE ESPESSANTE NV",7.6023],["01.02.00457-9","BORDO DH 165",13.061],["01.02.00511-7","BORDO DH 253 BETTER BEEF RESINADO",20.76],["01.02.00408-0","BORDO P-1955 C (P)",14.447],["01.02.00546-0","BORDO P-202 C B",20.0],["01.02.00410-2","BORDO SANTA EDWIGES CONC",18.666],["01.02.00489-7","BORDO SANTA EDWIGES TOMASONI",17.743],["01.02.00413-7","BRANCO A80",16.338],["01.02.00486-2","BRANCO A80 TOMASONI",18.821],["01.02.00414-5","CINZA 02 CONCENTRADO",10.864],["01.02.00415-3","CINZA 21",11.88],["01.02.00416-1","CINZA 22",13.779],["01.02.00576-1","CINZA P- 430 C B",16.87],["01.02.00575-3","CINZA P- COOL GRAY 05 C B",16.34],["01.02.00505-2","CYANO CROMIA",20.0],["01.02.00288-6","DALSOLVE",11.705],["01.02.00458-7","DILUENTE",18.813],["01.02.00289-4","DOURADO DH 035",12.592],["01.02.00568-0","DOURADO P- 2009 C P",15.74],["01.02.00564-8","DOURADO P- 7509 C B",16.31],["01.02.00569-9","DOURADO P- 7509 C P",16.31],["01.02.00291-6","DOURADO P-456 C (B)",9.727],["01.02.00292-4","DOURADO P-7509 C (B)",11.865],["01.02.00293-2","LARANJA 01 A72",13.757],["01.02.00297-5","LARANJA 21",18.041],["01.02.00298-3","LARANJA 22",10.808],["01.02.00299-1","LARANJA 23",18.004],["01.02.00520-6","LARANJA P 1495 U P",22.51],["01.02.00539-7","LARANJA P- 158 C (B)",20.0],["01.02.00453-6","LARANJA P- 166 U B VB",14.47],["01.02.00305-0","LARANJA P-165 C (P)",12.244],["01.02.00306-8","LARANJA P-166 C (B)",15.16],["01.02.00308-4","LILAS 21",13.451],["01.02.00309-2","LILAS 21-F. RESINADO",15.307],["01.02.00310-6","LILAS 22",11.378],["01.02.00311-4","LILAS DH 132 (PROFI PLUS)",14.753],["01.02.00314-9","MAGENTA CROMIA",20.0],["01.02.00322-0","MARROM 02",7.6025],["01.02.00318-1","MARROM 21",10.65],["01.02.00319-0","MARROM 23",13.262],["01.02.00323-8","MARROM 24",5.6017],["01.02.00324-6","MARROM AGABE",13.359],["01.02.00326-2","MARROM DH 331 (P-29-3 U )",11.065],["01.02.00468-4","MARROM DH 364 (P-19-1220)",15.583],["01.02.00566-4","MARROM P- 4625 C B",20.0],["01.02.00567-2","MARROM P- 4625 C P",20.0],["01.02.00570-2","MARROM P-7600 C B",20.0],["01.02.00503-6","PRETO 09 CROMIA",16.52],["01.02.00490-0","PRETO 09 ESPECIAL",13.594],["01.02.00475-7","PRETO 22",13.216],["01.02.00456-0","PRETO 22 CONSIG.",13.349],["01.02.00494-3","ROSA DH 278 (SUBLYME)",22.94],["01.02.00460-9","ROSA P-64-10 U (B)",11.196],["01.02.00545-1","ROXO P-5185 C (P)",20.0],["01.02.00336-0","ROXO 03",6.3656],["01.02.00337-8","ROXO 04",14.229],["01.02.00506-0","ROXO DH 324 (ELISAFER)",15.3],["01.02.00338-6","ROXO P-268 C (P)",17.24],["01.02.00340-8","ROXO P-7657 C (P) ACAI",15.023],["01.02.00571-0","SALMÃO P- 2339 C B",14.68],["01.02.00341-6","SECANTE",16.58],["01.02.00235-5","TINTA AMARELO (A DEFINIR)",30.0],["01.02.00144-8","TINTA AMARELO 01",5.6526],["01.02.00004-2","TINTA AMARELO 21",5.6526],["01.02.00016-6","TINTA AMARELO 21 UV ATR",5.6526],["01.02.00005-0","TINTA AMARELO 22",5.6308],["01.02.00008-5","TINTA AMARELO P 116 C (B)",14.542],["01.02.00143-0","TINTA AMARELO P 1205 C (P)",13.335],["01.02.00236-3","TINTA AZUL (A DEFINIR)",30.0],["01.02.00108-1","TINTA AZUL 03",9.8139],["01.02.00106-5","TINTA AZUL 05",6.0746],["01.02.00190-1","TINTA AZUL 08 VB",8.4972],["01.02.00011-5","TINTA AZUL 14 T",10.148],["01.02.00015-8","TINTA AZUL 21",6.6566],["01.02.00017-4","TINTA AZUL 22",5.7399],["01.02.00085-9","TINTA AZUL 22 REC",5.7399],["01.02.00018-2","TINTA AZUL 23",5.9218],["01.02.00019-0","TINTA AZUL 24",5.5872],["01.02.00020-4","TINTA AZUL 25",6.9621],["01.02.00021-2","TINTA AZUL 26",6.4965],["01.02.00201-0","TINTA AZUL DH 1562",14.855],["01.02.00450-1","TINTA AZUL DH 2475 (P-302 C P BR)",22.88],["01.02.00099-9","TINTA AZUL DH 384",9.472],["01.02.00027-1","TINTA AZUL DH 563",8.7009],["01.02.00028-0","TINTA AZUL DH 778 (AUDAXCO)",8.9191],["01.02.00198-7","TINTA AZUL P 2766 C P",10.534],["01.02.00082-4","TINTA AZUL P 293 C (P)",9.2028],["01.02.00097-2","TINTA AZUL P 2935 U (P)",9.5739],["01.02.00096-4","TINTA AZUL P 2965 C (B)",9.81],["01.02.00193-6","TINTA AZUL P 301C",10.381],["01.02.00083-2","TINTA AZUL P 3145 C",9.8139],["01.02.00212-6","TINTA AZUL P-2766 C (P) FRIGOR",10.0],["01.02.00213-4","TINTA AZUL P-295 C (B)",19.58],["01.02.00320-3","TINTA AZUL P-302 C (P)",22.41],["01.02.00035-2","TINTA AZUL P-7672 C (B)",8.0],["01.02.00237-1","TINTA BEGE (A DEFINIR)",30.0],["01.02.00238-0","TINTA BORDO (A DEFINIR)",30.0],["01.02.00186-3","TINTA BORDO 26699",13.975],["01.02.00103-0","TINTA BORDO P 1955 C(P)",9.4793],["01.02.00184-7","TINTA BORDO P 216 U (P)",9.5884],["01.02.00197-9","TINTA BORDO SANTA EDWIGES",15.4],["01.02.00124-3","TINTA BORDO SUZANELI",12.091],["01.02.00239-8","TINTA BRANCO (A DEFINIR)",30.0],["01.02.00147-2","TINTA BRANCO A-80",6.642],["01.02.00240-1","TINTA CINZA (A DEFINIR)",30.0],["01.02.00056-5","TINTA CINZA 02",5.9218],["01.02.00177-4","TINTA CINZA 21",5.3107],["01.02.00178-2","TINTA CINZA 22",5.4344],["01.02.00241-0","TINTA DOURADO (A DEFINIR)",30.0],["01.02.00145-6","TINTA DOURADO DH 035",12.64],["01.02.00114-6","TINTA DOURADO P 456 C (B)",7.3186],["01.02.00242-8","TINTA LARANJA (A DEFINIR)",30.0],["01.02.00081-6","TINTA LARANJA 01",6.0819],["01.02.00080-8","TINTA LARANJA 02 A10728",6.0819],["01.02.00165-0","TINTA LARANJA 21",9.5302],["01.02.00166-9","TINTA LARANJA 22",6.8603],["01.02.00183-9","TINTA LARANJA 23",7.7478],["01.02.00076-0","TINTA LARANJA DENVER",8.4826],["01.02.00075-1","TINTA LARANJA P 165 C (P)",16.83],["01.02.00074-3","TINTA LARANJA P 166 C (B)",9.8212],["01.02.00073-5","TINTA LARANJA P 166 U (B) VB",9.8212],["01.02.00072-7","TINTA LARANJA P 1665 C (B)",7.3986],["01.02.00243-6","TINTA LILAS (A DEFINIR)",30.0],["01.02.00220-7","TINTA LILAS 21",10.0],["01.02.00167-7","TINTA LILÁS 21",7.7333],["01.02.00202-9","TINTA LILAS 21-F RESINADO",11.523],["01.02.00168-5","TINTA LILÁS 22",6.5475],["01.02.00208-8","TINTA LILAS DH 132",13.77],["01.02.00181-2","TINTA MAGENTA CROMIA",8.3589],["01.02.00244-4","TINTA MARROM (A DEFINIR)",30.0],["01.02.00051-4","TINTA MARROM 02",6.9621],["01.02.00173-1","TINTA MARROM 21",6.4965],["01.02.00175-8","TINTA MARROM 23",7.0567],["01.02.00176-6","TINTA MARROM 24",4.8087],["01.02.00047-6","TINTA MARROM AGABE",7.5369],["01.02.00037-9","TINTA P-REFLEX BLUE C (P)",12.302],["01.02.00245-2","TINTA PRETO (A DEFINIR)",30.0],["01.02.00171-5","TINTA PRETO 21",8.0],["01.02.00172-3","TINTA PRETO 22",4.6778],["01.02.00046-8","TINTA PRETO DH 77",4.3868],["01.02.00246-0","TINTA ROXO (A DEFINIR)",30.0],["01.02.00123-5","TINTA ROXO 02",10.192],["01.02.00122-7","TINTA ROXO 03",6.0018],["01.02.00121-9","TINTA ROXO 04",5.4708],["01.02.00034-4","TINTA ROXO P 268 C (P)",12.542],["01.02.00116-2","TINTA ROXO P 7657 C(P)",12.054],["01.02.00185-5","TINTA ROXO P-669",9.392],["01.02.00247-9","TINTA VERDE (A DEFINIR)",30.0],["01.02.00069-7","TINTA VERDE 02",6.5475],["01.02.00066-2","TINTA VERDE 06",6.5475],["01.02.00065-4","TINTA VERDE 07",5.9218],["01.02.00187-1","TINTA VERDE 07 ATR",7.5514],["01.02.00063-8","TINTA VERDE 09 A10951",6.6202],["01.02.00055-7","TINTA VERDE 10",8.5699],["01.02.00204-5","TINTA VERDE 11",9.4356],["01.02.00153-7","TINTA VERDE 21",6.1255],["01.02.00154-5","TINTA VERDE 22",6.0237],["01.02.00155-3","TINTA VERDE 23",7.1949],["01.02.00156-1","TINTA VERDE 24",10.781],["01.02.00157-0","TINTA VERDE 25",6.642],["01.02.00158-8","TINTA VERDE 26",8.2716],["01.02.00001-8","TINTA VERDE 27",6.9694],["01.02.00199-5","TINTA VERDE DH 1063 (SAO MANOEL)",13.7],["01.02.00071-9","TINTA VERDE P 360 C (P)",10.606],["01.02.00192-8","TINTA VERDE P 382C",13.131],["01.02.00194-4","TINTA VERDE P 7740C",12.77],["01.02.00248-7","TINTA VERMELHO (A DEFINIR)",30.0],["01.02.00133-2","TINTA VERMELHO 15-T",9.7121],["01.02.00161-8","TINTA VERMELHO 21",6.9403],["01.02.00162-6","TINTA VERMELHO 22",6.4602],["01.02.00163-4","TINTA VERMELHO 23",5.9873],["01.02.00164-2","TINTA VERMELHO 24",6.7221],["01.02.00002-6","TINTA VERMELHO 25",8.6645],["01.02.00160-0","TINTA VERMELHO 26",6.562],["01.02.00130-8","TINTA VERMELHO P 485",10.89],["01.02.00226-6","TINTA VERMELHO P-193 C (B)",19.8],["01.02.00249-5","TINTA VINHO (A DEFINIR)",30.0],["01.02.00169-3","TINTA VINHO 21",7.9297],["01.02.00455-2","VERDE 02",11.625],["01.02.00342-4","VERDE 06",14.346],["01.02.00343-2","VERDE 07",8.3005],["01.02.00344-0","VERDE 07 UV ATR",20.818],["01.02.00487-0","VERDE 07 UV ATR TOMASONI",17.19],["01.02.00345-9","VERDE 09",9.421],["01.02.00347-5","VERDE 11 ( P- 3242 C B )",15.772],["01.02.00348-3","VERDE 21",10.868],["01.02.00482-0","VERDE 21 TOMASONI",11.196],["01.02.00349-1","VERDE 22",15.289],["01.02.00483-8","VERDE 22 TOMASONI",13.08],["01.02.00350-5","VERDE 23",9.6102],["01.02.00351-3","VERDE 24",17.431],["01.02.00352-1","VERDE 25",15.02],["01.02.00353-0","VERDE 26",23.159],["01.02.00484-6","VERDE 26 TOMASONI",19.118],["01.02.00355-6","VERDE 27",11.585],["01.02.00454-4","VERDE DH 1449 (TIFFANY)",20.973],["01.02.00462-5","VERDE DH 1461",14.383],["01.02.00531-1","VERDE DH 1909 (CMYK 91 0 66 0)",20.0],["01.02.00578-8","VERDE DH 2107",17.16],["01.02.00537-0","VERDE P 370 UP",17.44],["01.02.00464-1","VERDE P 7739 C P",25.701],["01.02.00548-6","VERDE P- 2410 C B",19.24],["01.02.00550-8","VERDE P- 5777 C B",15.44],["01.02.00466-8","VERDE P-326 C (B)",13.626],["01.02.00577-0","VERDE P-330 U (P)",20.0],["01.02.00362-9","VERDE P-360 C (P) ACAI",14.004],["01.02.00461-7","VERDE P-361 C (B)",19.584],["01.02.00551-6","VERDE P-5777 C B",15.44],["01.02.00421-8","VERDE P-7722 C (B)",18.86],["01.02.00423-4","VERDE P-7740 C (P)",13.575],["01.02.00425-0","VERMELHO 21",16.08],["01.02.00426-9","VERMELHO 22",14.094],["01.02.00427-7","VERMELHO 23",13.28],["01.02.00428-5","VERMELHO 24",17.377],["01.02.00469-2","VERMELHO 24 (DH 1351) RESINADO",19.838],["01.02.00476-5","VERMELHO 24 TOMASONI",14.797],["01.02.00429-3","VERMELHO 25",16.331],["01.02.00477-3","VERMELHO 25 TOMASONI",14.957],["01.02.00430-7","VERMELHO 26",16.354],["01.02.00513-3","VERMELHO DH 1532 BETTER BEEF RESINADO",22.76],["01.02.00536-2","VERMELHO DH 1639",20.0],["01.02.00543-5","VERMELHO DH 1685",20.0],["01.02.00573-7","VERMELHO DH 1760 FRITOP",19.44],["01.02.00563-0","VERMELHO FHR 60",20.0],["01.02.00510-9","VERMELHO P 484 C P FRIGOR",20.0],["01.02.00509-5","VERMELHO P 485 C P FRIGOR",20.0],["01.02.00498-6","VERMELHO P- 1805",19.8],["01.02.00492-7","VERMELHO P- 185 U P",22.56],["01.02.00439-0","VERMELHO P-199 C (B)",20.0],["01.02.00443-9","VERMELHO P-485 C (P)",14.831],["01.02.00445-5","VERMELHO P-7623 C (P)",14.324],["01.02.00446-3","VINHO 21",14.048],["01.02.00467-6","VINHO P 7428 CP",17.455]];
+const PM_QUALIDADES = [["C-01","C",0,0,0,["MC",100],["MC",100]],["B-01","B",["MC",100],["MC",100],0,0,["MC",100]],["C-02","C",["MC",100],0,0,["MC",100],["MC",100]],["B-02","B",["MC",100],["MSZ",110],0,0,["MC",100]],["C-03","C",["MC",100],0,0,["MSZ",110],["MC",100]],["BC-01","BC",["MC",100],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["B-03","B",["CR",100],["MSZ",100],0,0,["MC",100]],["C-04","C",["CR",100],0,0,["MSZ",100],["MC",100]],["B-04","B",["CR",100],["MSZ",110],0,0,["MC",100]],["C-05","C",["CR",100],0,0,["MSZ",110],["MC",100]],["B-05","B",["CR",120],["MSZ",120],0,0,["MSZ",110]],["C-06","C",["CR",120],0,0,["MSZ",120],["MSZ",110]],["B-07","B",["CR",100],["MSZ",100],0,0,["BR",120]],["C-08","C",["CR",100],0,0,["MSZ",100],["BR",120]],["B-09","B",["CR",120],["MSZ",110],0,0,["BR",120]],["C-13","C",["CR",120],0,0,["MSZ",110],["BR",120]],["BC-02","BC",["CR",100],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["BC-03","BC",["CR",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["BC-04","BC",["CR",120],["MSZ",120],["MC",100],["MSZ",120],["MC",100]],["B-08","B",["TL",120],["MSZ",120],0,0,["MSZ",110]],["C-14","C",["TL",120],0,0,["MSZ",120],["MSZ",110]],["B-10","B",["TL",120],["MSZ",120],0,0,["MSZ",120]],["C-09","C",["TL",120],0,0,["MSZ",120],["MSZ",120]],["B-11","B",["TL",120],["MSZ",110],0,0,["MSZ",150]],["C-10","C",["TL",120],0,0,["MSZ",110],["MSZ",150]],["B-12","B",["TL",120],["MSZ",150],0,0,["MSZ",120]],["C-11","C",["TL",120],0,0,["MSZ",150],["MSZ",120]],["B-13","B",["TL",120],["MSZ",170],0,0,["MSZ",150]],["C-12","C",["TL",120],0,0,["MSZ",170],["MSZ",150]],["B-14","B",["TL",120],["MSZ",170],0,0,["MSZ",170]],["C-15","C",["TL",120],0,0,["MSZ",170],["MSZ",170]],["BC-05","BC",["TL",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["BC-06","BC",["TL",120],["MSZ",120],["MC",100],["MSZ",120],["MC",100]],["B-15","B",["TL",120],["MSZ",120],0,0,["TL",100]],["C-16","C",["TL",120],0,0,["MSZ",120],["TL",100]],["B-16","B",["TL",120],["MSZ",120],0,0,["TL",120]],["C-17","C",["TL",120],0,0,["MSZ",120],["TL",120]],["B-17","B",["TL",120],["MSZ",150],0,0,["TL",100]],["C-18","C",["TL",120],0,0,["MSZ",150],["TL",100]],["B-18","B",["TL",140],["MSZ",120],0,0,["TL",140]],["C-19","C",["TL",140],0,0,["MSZ",120],["TL",140]],["B-19","B",["TL",140],["MSZ",170],0,0,["TL",120]],["C-20","C",["TL",140],0,0,["MSZ",170],["TL",120]],["B-20","B",["TL",170],["MSZ",170],0,0,["TL",120]],["C-21","C",["TL",170],0,0,["MSZ",170],["TL",120]],["BC-07","BC",["TL",120],["MSZ",110],["MC",100],["MSZ",110],["TL",100]],["BC-08","BC",["TL",120],["MSZ",120],["MC",100],["MSZ",120],["TL",120]],["BC-09","BC",["TL",120],["MSZ",120],["MC",100],["MSZ",150],["TL",120]],["BC-10","BC",["TL",140],["MSZ",170],["MSZ",170],["MSZ",170],["TL",120]],["B-21","B",["KL",120],["MSZ",120],0,0,["MSZ",110]],["C-22","C",["KL",120],0,0,["MSZ",120],["MSZ",110]],["B-22","B",["KL",120],["MSZ",120],0,0,["MSZ",120]],["C-23","C",["KL",120],0,0,["MSZ",120],["MSZ",120]],["B-23","B",["KL",120],["MSZ",150],0,0,["MSZ",110]],["C-24","C",["KL",120],0,0,["MSZ",150],["MSZ",110]],["B-24","B",["KL",120],["MSZ",150],0,0,["MSZ",120]],["C-25","C",["KL",120],0,0,["MSZ",150],["MSZ",120]],["B-25","B",["KL",120],["MSZ",170],0,0,["MSZ",150]],["C-26","C",["KL",120],0,0,["MSZ",170],["MSZ",150]],["BC-11","BC",["KL",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["BC-12","BC",["KL",120],["MSZ",120],["MC",100],["MSZ",120],["MC",100]],["B-26","B",["KL",120],["MSZ",120],0,0,["KL",100]],["C-27","C",["KL",120],0,0,["MSZ",120],["KL",100]],["B-27","B",["KL",120],["MSZ",120],0,0,["KL",120]],["C-28","C",["KL",120],0,0,["MSZ",120],["KL",120]],["B-28","B",["KL",120],["MSZ",150],0,0,["KL",100]],["C-29","C",["KL",120],0,0,["MSZ",150],["KL",100]],["B-29","B",["KL",120],["MSZ",150],0,0,["KL",120]],["C-30","C",["KL",120],0,0,["MSZ",150],["KL",120]],["B-30","B",["KL",140],["MSZ",170],0,0,["KL",120]],["C-31","C",["KL",140],0,0,["MSZ",170],["KL",120]],["B-31","B",["KL",170],["MSZ",170],0,0,["KL",120]],["C-32","C",["KL",170],0,0,["MSZ",170],["KL",120]],["B-32","B",["KL",190],["MSZ",170],0,0,["KL",170]],["C-33","C",["KL",190],0,0,["MSZ",170],["KL",170]],["BC-13","BC",["KL",120],["MSZ",110],["MC",100],["MSZ",110],["KL",100]],["BC-14","BC",["KL",120],["MSZ",120],["MC",100],["MSZ",120],["KL",120]],["BC-15","BC",["KL",120],["MSZ",120],["MC",100],["MSZ",150],["KL",120]],["BC-16","BC",["KL",170],["MSZ",170],["MSZ",110],["MSZ",150],["KL",120]],["BC-17","BC",["KL",170],["MSZ",170],["MSZ",150],["MSZ",170],["KL",120]],["B-33","B",["BR",120],["MSZ",120],0,0,["MSZ",110]],["C-34","C",["BR",120],0,0,["MSZ",120],["MSZ",110]],["B-34","B",["BR",120],["MSZ",120],0,0,["MSZ",120]],["C-35","C",["BR",120],0,0,["MSZ",120],["MSZ",120]],["B-35","B",["BR",120],["MSZ",120],0,0,["MSZ",150]],["C-36","C",["BR",120],0,0,["MSZ",120],["MSZ",150]],["B-36","B",["BR",120],["MSZ",170],0,0,["MSZ",150]],["C-37","C",["BR",120],0,0,["MSZ",170],["MSZ",150]],["BC-18","BC",["BR",120],["MSZ",110],["MC",100],["MSZ",110],["MC",100]],["BC-19","BC",["BR",120],["MSZ",120],["MC",100],["MSZ",170],["MC",100]],["B-37","B",["BR",120],["MSZ",120],0,0,["TL",120]],["C-38","C",["BR",120],0,0,["MSZ",120],["TL",120]],["B-38","B",["BR",120],["MSZ",150],0,0,["TL",120]],["C-39","C",["BR",120],0,0,["MSZ",150],["TL",120]],["BC-20","BC",["BR",120],["MSZ",120],["MC",100],["MSZ",120],["TL",120]],["B-39","B",["BR",120],["MSZ",110],0,0,["KL",100]],["C-40","C",["BR",120],0,0,["MSZ",110],["KL",100]],["B-40","B",["BR",120],["MSZ",120],0,0,["KL",120]],["C-41","C",["BR",120],0,0,["MSZ",120],["KL",120]],["B-41","B",["BR",120],["MSZ",150],0,0,["KL",120]],["C-42","C",["BR",120],0,0,["MSZ",150],["KL",120]],["B-42","B",["BR",120],["MSZ",150],0,0,["KL",140]],["C-43","C",["BR",120],0,0,["MSZ",150],["KL",140]],["B-43","B",["BR",120],["MSZ",170],0,0,["KL",140]],["C-44","C",["BR",120],0,0,["MSZ",170],["KL",140]],["B-44","B",["BR",190],["MSZ",170],0,0,["KL",170]],["C-45","C",["BR",190],0,0,["MSZ",170],["KL",170]],["BC-21","BC",["BR",120],["MSZ",120],["MC",100],["MSZ",120],["KL",120]],["BC-22","BC",["BR",150],["MSZ",150],["MSZ",120],["MSZ",150],["KL",120]],["B-45","B",["BR",120],["BR",120],0,0,["BR",120]],["B-46","B",["BR",120],["MSZ",120],0,0,["BR",120]],["C-46","C",["BR",120],0,0,["MSZ",120],["BR",120]],["B-47","B",["BR",120],["MSZ",150],0,0,["BR",120]],["C-47","C",["BR",120],0,0,["MSZ",150],["BR",120]],["BC-23","BC",["BR",120],["MSZ",110],["MC",100],["MSZ",110],["BR",120]],["B-48","B",["BR",120],["MSZ",110],0,0,["TL",100]],["B-49","B",["KL",120],["MSZ",120],0,0,["BR",120]],["C-48","C",["KL",120],0,0,["MSZ",120],["BR",120]]];
+const PM_TINTAS = [["TIN-001", "PRETO", 11.18], ["TIN-002", "AZUL REFLEX", 8.41], ["TIN-003", "AZUL CLARO", 16.41], ["TIN-004", "AZUL ROYAL", 7.16], ["TIN-005", "VERMELHO", 14.57], ["TIN-006", "VERMELHO VIVO", 11.85], ["TIN-007", "VERDE BANDEIRA", 6.93], ["TIN-008", "VERDE LIMÃO", 14.12], ["TIN-009", "AMARELO OURO", 6.6], ["TIN-010", "AMARELO CLARO", 12.94], ["TIN-011", "LARANJA", 7.12], ["TIN-012", "MARROM", 7.45], ["TIN-013", "BORDÔ", 12.79], ["TIN-014", "ROXO", 19.23], ["TIN-015", "LILÁS", 7.98], ["TIN-016", "ROSA", 9.57], ["TIN-017", "CINZA", 16.04], ["TIN-018", "DOURADO", 21.16], ["TIN-019", "BRANCO OPACO", 15.23], ["TIN-020", "MAGENTA", 12.35], ["TIN-021", "CIANO", 21.62], ["TIN-022", "BASE ESPESSANTE", 6.75], ["TIN-023", "DILUENTE", 19.74], ["TIN-099", "COR A DEFINIR", 30.0]];
 /* ── Controladoria › Custos › Parâmetros do motor de preço ("Sala de Controle" do Novo Comercial, do nosso jeito)
    Tudo que o motor usa vira parâmetro DA EMPRESA: outra empresa só troca os valores.
-   Melhorias sobre o CRM Salute: seções agrupadas por assunto; de onde vem cada valor (integração com
+   Pontos principais: seções agrupadas por assunto; de onde vem cada valor (integração com
    Compras, Custo hora, Engenharia industrial); custo total da máquina com a equipe; "ver impacto" antes
    de salvar; cada gravação vira uma VERSÃO com data de validade, quem e por quê (auditoria).
    No sistema de verdade: só Custos edita; o servidor guarda as versões por empresa (RLS). */
-const PM_MO = [['AJUDANTE DE CARTONAGEM',37.32],['AJUDANTE GERAL',37.32],['ALIMENTADOR DE PRODUÇÃO',37.11],['APRENDIZ',33.46],['ASSISTENTE OPERACIONAL',37.11],['AUXILIAR DE LABORATORIO',37.11],['AUXILIAR DE PRODUÇÃO',37.11],['DESENHISTA DE CLICHERIA',32.11],['ENCARREGADO DE ONDULADEIRA',37.32],['ENCARREGADO DE PRODUÇÃO',37.11],['FORMATEIRO DE ONDULADEIRA',37.32],['FORMATEIRO IMPRESSORA',42.02],['GERENTE DE PROCESSOS',37.11],['LIDER DE ACABAMENTO',32.88],['LIDER DE IMPRESSORA',42.02],['LIDER DE ONDULADEIRA',37.32],['LIDER DO SETOR DE ACESSORIOS',32.88],['OPERADOR DE CALDEIRA',37.32],['OPERADOR DE COLADEIRA',31.66],['OPERADOR DE CORTE E VINCO',32.88],['OPERADOR DE FORRADEIRA',37.32],['OPERADOR DE IMPRESSORA',42.02],['OPERADOR DE MÁQUINA',37.11],['OPERADOR DE ONDA',37.32],['OPERADOR DE PALETIZADORA',36.81],['OPERADOR DE PRENSA',37.11],['OPERADOR DE SERRA',32.88],['PREPARADOR DE COLA',31.66],['PROGRAMADOR DE PRODUCAO',37.11],['SUPERVISOR DE IMPRESSORAS',42.02]];
+const PM_MO = [['AJUDANTE DE CARTONAGEM',40.31],['AJUDANTE GERAL',40.31],['ALIMENTADOR DE PRODUÇÃO',40.08],['APRENDIZ',36.14],['ASSISTENTE OPERACIONAL',40.08],['AUXILIAR DE LABORATORIO',40.08],['AUXILIAR DE PRODUÇÃO',40.08],['DESENHISTA DE CLICHERIA',34.68],['ENCARREGADO DE ONDULADEIRA',40.31],['ENCARREGADO DE PRODUÇÃO',40.08],['FORMATEIRO DE ONDULADEIRA',40.31],['FORMATEIRO IMPRESSORA',45.38],['GERENTE DE PROCESSOS',40.08],['LIDER DE ACABAMENTO',35.51],['LIDER DE IMPRESSORA',45.38],['LIDER DE ONDULADEIRA',40.31],['LIDER DO SETOR DE ACESSORIOS',35.51],['OPERADOR DE CALDEIRA',40.31],['OPERADOR DE COLADEIRA',34.19],['OPERADOR DE CORTE E VINCO',35.51],['OPERADOR DE FORRADEIRA',40.31],['OPERADOR DE IMPRESSORA',45.38],['OPERADOR DE MÁQUINA',40.08],['OPERADOR DE ONDA',40.31],['OPERADOR DE PALETIZADORA',39.75],['OPERADOR DE PRENSA',40.08],['OPERADOR DE SERRA',35.51],['PREPARADOR DE COLA',34.19],['PROGRAMADOR DE PRODUCAO',40.08],['SUPERVISOR DE IMPRESSORAS',45.38]];
 const PM_UFS = { SP:[18,18], MG:[12,18], PR:[12,19.5], RJ:[12,22], RS:[12,17], SC:[12,17], AC:[7,19], AL:[7,20.5], AM:[7,20], AP:[7,18], BA:[7,20.5], CE:[7,20], DF:[7,20], ES:[7,17], GO:[7,19], MA:[7,23], MS:[7,17], MT:[7,17], PA:[7,19], PB:[7,20], PE:[7,20.5], PI:[7,22.5], RN:[7,20], RO:[7,19.5], RR:[7,20], SE:[7,20], TO:[7,20] };
 const PM_BASE = {
-  papeis: [ ['KL','Kraft',5.80,5.74933,'5,95 · 12/11'],['TL','Semi Kraft',4.60,3.97207,'4,60 · 18/11'],['MSZ','Miolo Size',4.41,3.80827,'4,52 · 21/11'],['MC','Miolo comum',3.90,3.38239,'3,90 · 21/11'],['CR','Capa reciclado',3.90,3.38239,'3,95 · 14/11'],['BR','Branco',6.70,5.733,'6,70 · 02/10'] ],
+  papeis: [ ['KL','Kraft',5.40,4.2525,'5,52 · 12/11'],['TL','Semi Kraft',4.30,3.38625,'4,30 · 18/11'],['MSZ','Miolo especial',4.10,3.22875,'4,20 · 21/11'],['MC','Miolo comum',3.60,2.835,'3,60 · 21/11'],['CR','Capa reciclada',3.60,2.835,'3,65 · 14/11'],['BR','Branco',6.20,4.8825,'6,20 · 02/10'] ],
   maquinas: [
-    { id:'932', nome:'Impressora 1 Tomasoni', tipo:'Impressora', ativa:true, faca:false, uo:37.84, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2500, largMin:340, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'933', nome:'Impressora 2 Volans', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2150, cvLargMax:1150, uo:37.84, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2600, largMin:350, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'982', nome:'Impressora 3 Chinesa', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2150, cvLargMax:1150, uo:37.84, cxh:6000, acerto:30, colaNaMaq:false, depois:'Automática ou manual', compMax:2300, largMin:270, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'1037', nome:'Impressora 6 Jumbo', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2800, cvLargMax:1400, cvSoSemImpr:true, uo:37.84, cxh:2000, acerto:60, colaNaMaq:false, depois:'Sempre manual', compMax:3100, largMin:600, esloteMax:1500, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'3345', nome:'Coladeira automática', tipo:'Colagem', ativa:true, uo:27.69, cxh:5000, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-    { id:'9875', nome:'Colagem manual (mesa)', tipo:'Colagem', ativa:true, uo:9.85, cxh:300, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE MÁQUINA',1],['AUXILIAR DE PRODUÇÃO',4]] },
+    { id:'101', nome:'Impressora 1', tipo:'Impressora', ativa:true, faca:false, uo:40, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2500, largMin:340, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'102', nome:'Impressora 2', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2150, cvLargMax:1150, uo:40, cxh:6000, acerto:30, colaNaMaq:true, depois:'—', compMax:2600, largMin:350, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'103', nome:'Impressora 3', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2150, cvLargMax:1150, uo:40, cxh:6000, acerto:30, colaNaMaq:false, depois:'Automática ou manual', compMax:2300, largMin:270, esloteMax:1290, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'104', nome:'Impressora 4', tipo:'Impressora', ativa:true, faca:true, cvCompMax:2800, cvLargMax:1400, cvSoSemImpr:true, uo:40, cxh:2000, acerto:60, colaNaMaq:false, depois:'Sempre manual', compMax:3100, largMin:600, esloteMax:1500, equipe:[['OPERADOR DE IMPRESSORA',1],['FORMATEIRO IMPRESSORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'105', nome:'Coladeira automática', tipo:'Colagem', ativa:true, uo:30, cxh:5000, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE COLADEIRA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+    { id:'106', nome:'Colagem manual (mesa)', tipo:'Colagem', ativa:true, uo:10, cxh:300, acerto:30, colaNaMaq:false, depois:'—', equipe:[['OPERADOR DE MÁQUINA',1],['AUXILIAR DE PRODUÇÃO',4]] },
   ],
-  ond: { uo:256.14, mmin:110, equipe:[['AUXILIAR DE PRODUÇÃO',3],['FORMATEIRO DE ONDULADEIRA',1],['OPERADOR DE FORRADEIRA',1],['OPERADOR DE ONDA',2],['LIDER DE ONDULADEIRA',1]] },
+  ond: { uo:260, mmin:110, equipe:[['AUXILIAR DE PRODUÇÃO',3],['FORMATEIRO DE ONDULADEIRA',1],['OPERADOR DE FORRADEIRA',1],['OPERADOR DE ONDA',2],['LIDER DE ONDULADEIRA',1]] },
   chapa: { compS:40, compD:50, refComp:10, largS:11, largD:19, refLarg:20, cvRefile:30, ondLargMax:1580, ondCompMax:3000, bobMin:850, bobMax:1600, bobPasso:50, maxChapas:4, mioloB:1.32, mioloC:1.45 },
-  colas: { ondS:13, ondD:26, ondRs:0.5593, abaG:6.25, abaRs:9.8674, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
-  emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.0347, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.2375, arqM:12, arqRs:0.0934, palMin:5, palUo:27.69, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-  margens: { A:{ adm:4.19, ind:12.71, com:5, lucro:10 }, B:{ adm:4.10, ind:9.28, com:4.19, lucro:8.38 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
+  colas: { ondS:13, ondD:26, ondRs:0.55, abaG:6.25, abaRs:9.50, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
+  emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.035, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.00, arqM:12, arqRs:0.09, palMin:5, palUo:30, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
+  margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
   frete: { inclusoKm:100, reducao:3, ferramental:20, finMes:1 },
   impostos: { pisCofins:9.25, ipi:15, ipiNaBase:true },
   gerais: { validade:3, entrega:7, faixas:'1000, 2000, 5000, 10000', credito:45, casas:3 },
@@ -5242,7 +5242,7 @@ const PM_CONSULTA = {
   impostos: ['Controladoria › Fiscal', { ctx:'controladoria/fiscal', tp:'Cadastros', t:'Alíquotas e tributações' }],
   gerais: ['Comercial › Vendas (e Crédito)', { ctx:'comercial/vendas', tp:'Cadastros', t:'Parâmetros de vendas' }],
 };
-const PM_VERSOES = [ { v:12, quando:'20/11/2026 09:14', quem:'Carla (Custos)', vale:'21/11/2026', oque:'Papéis', motivo:'Reajuste do papel MSZ e MC' }, { v:11, quando:'03/11/2026 16:40', quem:'Carla (Custos)', vale:'04/11/2026', oque:'Mão de obra', motivo:'Dissídio: novo custo hora' }, { v:10, quando:'30/10/2026 11:02', quem:'Matheus (adm.)', vale:'30/10/2026', oque:'Tintas', motivo:'Custo padrão das tintas do relatório de 30/10' } ];
+const PM_VERSOES = [ { v:12, quando:'20/11/2026 09:14', quem:'Beatriz (Custos)', vale:'21/11/2026', oque:'Papéis', motivo:'Reajuste do papel MSZ e MC' }, { v:11, quando:'03/11/2026 16:40', quem:'Beatriz (Custos)', vale:'04/11/2026', oque:'Mão de obra', motivo:'Dissídio: novo custo hora' }, { v:10, quando:'30/10/2026 11:02', quem:'Rafael (adm.)', vale:'30/10/2026', oque:'Tintas', motivo:'Custo padrão das tintas do relatório de 30/10' } ];
 let PM = JSON.parse(JSON.stringify(PM_BASE)); PM.qualidades = PM_QUALIDADES.map(q => JSON.parse(JSON.stringify(q))); PM.tintas = PM_TINTAS.map(t => t.slice()); PM.mo = PM_MO.map(m => m.slice()); PM.ufs = JSON.parse(JSON.stringify(PM_UFS));
 const moHora = (cfg, eq) => eq.reduce((a, [f, n]) => a + ((cfg.mo.find(m => m[0] === f) || [0, 0])[1]) * n, 0);
 const somaMg = (m) => m.adm + m.ind + m.com + m.lucro;
@@ -5266,7 +5266,7 @@ function aplicarMotor(cfg){
 }
 let PM_SALVO = JSON.parse(JSON.stringify(PM));
 /* Produtos de exemplo para "ver impacto" antes de salvar. */
-const PM_AMOSTRA = [ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'1CR40C', fech:'COLA', cores:['Vermelho'], tipo:'MN' }, { n:2, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'1CR70BC', fech:'COLA', cores:['Azul','Preto'], tipo:'MN' }, { n:3, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'1CR80BC', fech:'COLA', cores:['Preto'], tipo:'MN' }, { n:4, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'BFS', fech:'S/ F.', cores:[], tipo:'CH' } ];
+const PM_AMOSTRA = [ { n:1, ref:'CX DOCES 2KG', qtd:3000, c:300, l:200, a:150, qual:'C-04', fech:'COLA', cores:['Vermelho'], tipo:'MN' }, { n:2, ref:'CX CONG 8KG', qtd:5000, c:400, l:300, a:250, qual:'BC-02', fech:'COLA', cores:['Azul','Preto'], tipo:'MN' }, { n:3, ref:'CX EMB 12KG', qtd:8000, c:600, l:400, a:300, qual:'BC-04', fech:'COLA', cores:['Preto'], tipo:'MN' }, { n:4, ref:'CHAPA DIVISÓRIA', qtd:3000, c:290, l:190, a:0, qual:'C-01', fech:'S/ F.', cores:[], tipo:'CH' } ];
 function impactoPM(){
   const antes = JSON.parse(JSON.stringify(MOTOR)), op = { prazo:'28-42-56 DD', dist:12, paletizado:true };
   aplicarMotor(PM_SALVO); const v0 = PM_AMOSTRA.map(it => calcMotor(it, op).preco);
@@ -5291,7 +5291,7 @@ function pmSecao(sec, box){
     case 'qualidades': { const l = PM.qualidades.map((x, i) => [x, i]).filter(([x]) => !q || norm(x[0]).includes(q));
       const cam = (x, i, k) => x[k] ? `<td><select data-pm-qp="${i}.${k}">${PM.papeis.map(p => `<option${p[0] === x[k][0] ? ' selected' : ''}>${p[0]}</option>`).join('')}</select></td><td class="num">${pmIn(`qualidades.${i}.${k}.1`, x[k][1], 0, ' pm-xs')}</td>` : `<td class="pm-vz" colspan="2"><button type="button" data-pm-qadd="${i}.${k}">+ camada</button></td>`;
       const gram = (x) => [2,3,4,5,6].reduce((a, k) => a + (x[k] ? x[k][1] * (k === 3 ? PM.chapa.mioloB : k === 5 ? PM.chapa.mioloC : 1) : 0), 0);
-      return `<p class="pm-desc">Composição de cada qualidade (Especificação Técnica Rev.19): papel e gramatura de cada camada. A gramatura total sai sozinha (miolos × fator de ondulação).</p>
+      return `<p class="pm-desc">Composição de cada qualidade (cadastro de qualidades): papel e gramatura de cada camada. A gramatura total sai sozinha (miolos × fator de ondulação).</p>
       <div class="pm-barra">${busca('Buscar qualidade…')}<span class="cl-txt">${l.length} de ${PM.qualidades.length}</span><button type="button" class="pd-mais" data-pm-add="qualidades">+ Qualidade</button></div>
       <div class="pm-rola"><table class="pd-tab pm-tab"><thead><tr><th>Qualidade</th><th>Onda</th><th colspan="2">Capa ext.</th><th colspan="2">Miolo B</th><th colspan="2">Capa mid.</th><th colspan="2">Miolo C</th><th colspan="2">Capa int.</th><th class="num">g/m² total</th></tr></thead><tbody>
       ${l.slice(0, 60).map(([x, i]) => `<tr><td><b>${esc(x[0])}</b></td><td>${x[1]}</td>${cam(x, i, 2)}${cam(x, i, 3)}${cam(x, i, 4)}${cam(x, i, 5)}${cam(x, i, 6)}<td class="num"><b>${pmN(gram(x), 0)}</b></td></tr>`).join('')}</tbody></table></div>${l.length > 60 ? `<p class="cl-txt">Mostrando 60; use a busca.</p>` : ''}`; }
@@ -5341,7 +5341,7 @@ function pmSecao(sec, box){
       ${pmCampo('Largura: acréscimo onda simples', 'chapa.largS', PM.chapa.largS, 'mm', 0)}${pmCampo('Largura: acréscimo onda dupla', 'chapa.largD', PM.chapa.largD, 'mm', 0)}${pmCampo('Refile na largura (por bobina)', 'chapa.refLarg', PM.chapa.refLarg, 'mm', 0)}</div>
       <div class="pm-sub">Corte e vinco</div><p class="cl-txt">O cliente informa C × L da caixa ABERTA (chapa inteira). Soma-se este refile em cada lado e o preço e o peso saem dessa área; o sistema enquadra na bobina (850 a 1.600 mm) girando a chapa se der menos perda. Chapa e corte e vinco não têm altura.</p>
       <div class="pm-grade">${pmCampo('Refile do corte e vinco (C e L)', 'chapa.cvRefile', PM.chapa.cvRefile, 'mm', 0)}${pmCampo('Onduladeira: largura máx. da chapa', 'chapa.ondLargMax', PM.chapa.ondLargMax, 'mm', 0)}${pmCampo('Onduladeira: comprimento máx. da chapa', 'chapa.ondCompMax', PM.chapa.ondCompMax, 'mm', 0)}</div>
-      <p class="cl-txt">O corte e vinco é feito nas impressoras que aceitam faca (veja em Máquinas: Volans e Chinesa até 2.150 × 1.150 mm; Jumbo até 2.800 × 1.400 mm só sem impressão; Tomasoni não aceita faca). Chapa não passa por cartonagem: só onduladeira.</p>
+      <p class="cl-txt">O corte e vinco é feito nas impressoras que aceitam faca (veja em Máquinas: Impressoras 2 e 3 até 2.150 × 1.150 mm; Impressora 4 até 2.800 × 1.400 mm só sem impressão; Impressora 1 não aceita faca). Chapa não passa por cartonagem: só onduladeira.</p>
       <div class="pm-sub">Bobina e ondulação</div><div class="pm-grade">${pmCampo('Bobina mínima', 'chapa.bobMin', PM.chapa.bobMin, 'mm', 0)}${pmCampo('Bobina máxima', 'chapa.bobMax', PM.chapa.bobMax, 'mm', 0)}${pmCampo('Passo entre bobinas', 'chapa.bobPasso', PM.chapa.bobPasso, 'mm', 0)}
       ${pmCampo('Máx. chapas por bobina', 'chapa.maxChapas', PM.chapa.maxChapas, '', 0)}${pmCampo('Fator miolo B', 'chapa.mioloB', PM.chapa.mioloB, '×')}${pmCampo('Fator miolo C', 'chapa.mioloC', PM.chapa.mioloC, '×')}</div>`;
     case 'emb': return `<p class="pm-desc">Amarração em pacotes e paletização.</p>
@@ -5376,7 +5376,7 @@ TELAS.custosMotor = (box) => {
     const imp = box._impacto ? impactoPM() : null;
     box.innerHTML = `<div class="pm-wrap">
       <nav class="pm-nav">${PM_SECOES.map(([g, l]) => `<div class="pm-grupo">${g}</div>${l.map(([k, t]) => `<button type="button" data-pm-sec="${k}" aria-current="${box._sec === k}">${t}</button>`).join('')}`).join('')}
-        <div class="pm-emp"><span>Empresa</span><b>Salute Indústria</b><small>cada empresa tem os seus parâmetros</small></div></nav>
+        <div class="pm-emp"><span>Empresa</span><b>Indústria Exemplo</b><small>cada empresa tem os seus parâmetros</small></div></nav>
       <div class="pm-corpo">
         <div class="pm-cab"><div><b>${nomeSec()}</b><small>Versão em uso: <b>v${PM_VERSOES[0].v}</b> · vale desde ${PM_VERSOES[0].vale} · ${esc(PM_VERSOES[0].quem)}</small></div><span class="sa-sp"></span>${mudou() ? '<span class="pill p-warn">alterações não salvas</span>' : ''}<button type="button" class="btn2" data-pm-hist>Histórico</button><button type="button" class="btn2" data-pm-desfazer${mudou() ? '' : ' disabled'}>Desfazer</button></div>
         ${box._hist ? `<section class="cl-bloco"><h4>Histórico de versões <small>cada gravação fica registrada: quem, quando, a partir de quando vale e por quê</small></h4><table class="pd-tab"><thead><tr><th>Versão</th><th>Salva em</th><th>Por</th><th>Vale a partir de</th><th>O que mudou</th><th>Motivo</th></tr></thead><tbody>${PM_VERSOES.map(v => `<tr><td><b>v${v.v}</b></td><td>${v.quando}</td><td>${esc(v.quem)}</td><td>${v.vale}</td><td>${esc(v.oque)}</td><td>${esc(v.motivo)}</td></tr>`).join('')}</tbody></table></section>` : ''}
@@ -5419,12 +5419,12 @@ TELAS.custosMotor = (box) => {
     const ea = q('[data-pm-eqadd]'); if (ea) { pmGet(ea.dataset.pmEqadd).push(['AUXILIAR DE PRODUÇÃO', 1]); return desenha(); }
     const qa = q('[data-pm-qadd]'); if (qa) { const [i, k] = qa.dataset.pmQadd.split('.'); PM.qualidades[+i][+k] = ['MC', 100]; return desenha(); }
     const ad = q('[data-pm-add]'); if (ad) { const k = ad.dataset.pmAdd;
-      if (k === 'papeis') PM.papeis.push(['NOVO','Novo papel',0,0,'—']); if (k === 'mo') PM.mo.push(['NOVA FUNÇÃO',0]); if (k === 'tintas') PM.tintas.unshift(['01.02.0000-0','NOVA TINTA',0]);
+      if (k === 'papeis') PM.papeis.push(['NOVO','Novo papel',0,0,'—']); if (k === 'mo') PM.mo.push(['NOVA FUNÇÃO',0]); if (k === 'tintas') PM.tintas.unshift(['TIN-000','NOVA TINTA',0]);
       if (k === 'qualidades') PM.qualidades.unshift(['NOVA','C',['CR',100],0,0,['MSZ',100],['MC',100]]); if (k === 'maquinas') PM.maquinas.push({ id:'—', nome:'Nova máquina', tipo:'Impressora', ativa:false, uo:0, cxh:0, acerto:0, colaNaMaq:false, depois:'—', compMax:0, largMin:0, esloteMax:0, equipe:[] });
       return desenha(); }
     if (q('[data-pm-salvar]')) {
       if (!(box._motivo || '').trim()) { const m = box.querySelector('[data-pm-motivo]'); m.focus(); m.closest('.pm-c').classList.add('fo-falta'); return toast('Escreva o motivo da alteração'); }
-      PM_VERSOES.unshift({ v: PM_VERSOES[0].v + 1, quando:'agora', quem:'Matheus', vale: (box._vale || '2026-11-29').split('-').reverse().join('/'), oque: [...new Set(Object.keys(PM).filter(k => JSON.stringify(PM[k]) !== JSON.stringify(PM_SALVO[k])).map(k => k === 'ufs' ? 'impostos' : k).map(k => (PM_SECOES.flatMap(g => g[1]).find(x => x[0] === k) || [k, k])[1]))].join(', '), motivo: box._motivo });
+      PM_VERSOES.unshift({ v: PM_VERSOES[0].v + 1, quando:'agora', quem:'Rafael', vale: (box._vale || '2026-11-29').split('-').reverse().join('/'), oque: [...new Set(Object.keys(PM).filter(k => JSON.stringify(PM[k]) !== JSON.stringify(PM_SALVO[k])).map(k => k === 'ufs' ? 'impostos' : k).map(k => (PM_SECOES.flatMap(g => g[1]).find(x => x[0] === k) || [k, k])[1]))].join(', '), motivo: box._motivo });
       PM_SALVO = JSON.parse(JSON.stringify(PM)); aplicarMotor(PM); box._motivo = ''; box._impacto = false;
       document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
       toast(`Versão v${PM_VERSOES[0].v} salva · a Fila de orçamentos já calcula com ela`); return desenha(); }
@@ -5575,13 +5575,13 @@ function pedidoDocHTML(p){
   const tot = itens.reduce((a, i) => a + i.tot, 0), ipi = tot * ipiPct() / 100;
   const obs = p.obsLista || (p.obs ? [{ sigla:'VEN', txt: p.obs }] : []);
   return `<div class="pa-folha">
-    <div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
+    <div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
       <div class="pa-tit">PEDIDO DE VENDA</div>
       <div class="pa-num"><div>Nº <b>${p.n}</b></div><div>Emitido <b>${p.data}</b></div>${p.orc ? `<div>Orçamento <b>${orcN(p.orc)}</b></div>` : ''}<div><span class="pa-val">Validade até ${somaMeses(p.data, validadeMeses())} <small>(${validadeMeses()} ${validadeMeses() === 1 ? 'mês' : 'meses'})</small></span></div></div></div>
     <div class="pa-g3">
       <div class="pa-box"><h4>Cliente</h4><div class="pa-kv"><span>Razão</span><b>${esc(c.razao)}</b><span>CNPJ</span><b class="mono">${c.cnpj}</b><span>IE</span><b class="mono">${esc(c.ie || '—')}</b><span>Endereço</span><b>${esc(c.end.log)}, ${esc(c.end.num)}${c.end.comp ? ' · ' + esc(c.end.comp) : ''}</b><span></span><b>${esc(c.end.bairro)} · ${esc(c.end.cidade)}/${c.end.uf} · ${c.end.cep}</b><span>Cobrança</span><b>${esc(cob.nome || '—')}</b></div></div>
       <div class="pa-box"><h4>Entrega</h4><div class="pa-kv"><span>Local</span><b>${esc(ent.nome || p.entrega || '—')}</b><span>Endereço</span><b>${esc(ent.end || '—')}</b><span>Frete</span><b>${esc(p.frete || 'CIF')}</b><span>Transport.</span><b>${esc(p.transp || '—')}</b></div></div>
-      <div class="pa-box"><h4>Comprador · Representante · Condições</h4><div class="pa-kv"><span>Comprador</span><b>${esc(k.nome || '—')}</b><span>E-mail</span><b>${esc(k.email || '—')}</b><span>Telefone</span><b>${esc(k.tel || k.cel || '—')}</b><span>Representante</span><b>${esc(p.rep)} · ${esc(siglaDe(p.rep).toLowerCase() === 'mat' ? 'matheus' : p.rep.split(' ')[0].toLowerCase())}@salute.exemplo</b><span>Prazo pgto.</span><b>${esc(p.prazo)}</b><span>OC do cliente</span><b class="mono">${esc(p.oc || '—')}</b></div></div>
+      <div class="pa-box"><h4>Comprador · Representante · Condições</h4><div class="pa-kv"><span>Comprador</span><b>${esc(k.nome || '—')}</b><span>E-mail</span><b>${esc(k.email || '—')}</b><span>Telefone</span><b>${esc(k.tel || k.cel || '—')}</b><span>Representante</span><b>${esc(p.rep)} · ${esc(siglaDe(p.rep).toLowerCase() === 'raf' ? 'rafael' : p.rep.split(' ')[0].toLowerCase())}@fabrica.exemplo</b><span>Prazo pgto.</span><b>${esc(p.prazo)}</b><span>OC do cliente</span><b class="mono">${esc(p.oc || '—')}</b></div></div>
     </div>
     <table class="pa-tab"><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Qtde</th><th class="num">Preço un.</th><th class="num">Total do item</th><th>Entregas</th></tr></thead><tbody>
       ${itens.map(i => `<tr><td>${i.n}</td><td class="mono">${esc(i.cod)}</td><td>${esc(i.desc)}</td><td>${esc(i.med)}</td><td class="num">${un(i.qtd)}</td><td class="num">${brl(i.preco)}</td><td class="num"><b>${brl(i.tot)}</b></td><td>${i.ents.map(e => `${e.data.slice(0, 5)} · ${un(e.qtd)}`).join(' · ')}</td></tr>`).join('')}</tbody></table>
@@ -5618,7 +5618,7 @@ function orcamentoDocHTML(s){
   const linhas = its.map((it, n) => { const di = (d.itens || []).find(x => x.n === it.n) || {}, med = di.c ? [di.c, di.l, di.a].filter(Boolean).join('×') : '—';
     return it.faixas.map(([q, v], j) => `<tr${j === 0 && n ? ' class="pa-sep"' : ''}>${j === 0 ? `<td rowspan="${it.faixas.length}">${n + 1}</td><td rowspan="${it.faixas.length}" class="mono">${esc(it.cod && it.cod !== '—' ? it.cod : '—')}</td><td rowspan="${it.faixas.length}"><b>${esc(it.ref)}</b>${it.desc && it.desc !== it.ref ? `<br><span class="cl-txt">${esc(it.desc)}</span>` : ''}</td><td rowspan="${it.faixas.length}">${med}${di.qual ? `<br><span class="cl-txt">${esc(di.qual)}</span>` : ''}</td>` : ''}<td class="num">${q === it.qtd ? '<b>' + un(q) + '</b>' : un(q)}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join(''); }).join('');
   return `<div class="pa-folha">
-    <div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
+    <div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
       <div class="pa-tit">ORÇAMENTO</div>
       <div class="pa-num"><div>Nº <b>${orcN(s.orc)}</b></div><div>Emitido <b>${dt}</b></div><div><span class="pa-val">Validade até ${val} <small>(30 dias)</small></span></div></div></div>
     <div class="pa-g3">
@@ -5635,7 +5635,7 @@ function orcamentoDocHTML(s){
   </div>`;
 }
 
-/* ── Vendas › Follow-up (desenhado em 29/11 a partir dos prints do CRM Salute, melhorado) ──
+/* ── Vendas › Follow-up (desenhado em 29/11 a partir da referência do sistema anterior, melhorado) ──
    Fila ÚNICA por prioridade (com opção de agrupar por representante). Faixas pelo tempo em aberto em dias
    ÚTEIS desde o envio (parâmetros em Vendas › Parâmetros de vendas): recém enviado · 24h · 48h · 72h ·
    prazo final (7º dia útil) · vencido (passou do prazo: decidir). "Para hoje" = sem contato marcado e já
@@ -5645,26 +5645,26 @@ function orcamentoDocHTML(s){
    Representante vê só os dele (Portal); interno vê todos. Dados fictícios. */
 const FU_REGRAS = { h24:1, h48:2, h72:3, prazo:7 };
 const FU = [
-  { orc:'O-1192', cli:'L.A Shopping e Comércio Ltda', rep:'Daniel Henrique', du:2, env:'25/11', itens:[ ['CX 400×300×200 1CR40C', 3000, 2.41] ], contatos:[] },
-  { orc:'O-1188', cli:'Markitto Doces Caseiros Ltda', rep:'Almir Lucas', du:2, env:'25/11', itens:[ ['CX DOCES 2KG', 5000, 1.95], ['DIVISÓRIA 290×190', 5000, 0.38] ], contatos:[] },
-  { orc:'O-1187', cli:'Compacta Print Limitada', rep:'Almir Lucas', du:2, env:'25/11', itens:[ ['CHAPA 1200×800 BFS', 8000, 1.12] ], contatos:[ ['26/11','WhatsApp','Rafael (compras)','Vai analisar','Comparando com outro fornecedor'] ], prox:'02/12' },
-  { orc:'O-1185', cli:'Colimark Distribuidora', rep:'Katia Gaspar', du:2, env:'25/11', itens:[ ['CX MALETA 500×350×300', 2000, 4.80] ], contatos:[] },
-  { orc:'O-1196', cli:'Pet Feliz Rações Ltda', rep:'Juliana Rocha', du:0, env:'28/11', prospect:true, itens:[ ['CX RAÇÃO 15KG', 4000, 5.70] ], contatos:[] },
-  { orc:'O-1195', cli:'Sucos Pomar Ltda', rep:'Sandro Lima', du:1, env:'27/11', prospect:true, itens:[ ['CX 12 GARRAFAS', 10000, 2.95], ['CX 6 GARRAFAS', 6000, 1.88] ], contatos:[] },
-  { orc:'O-1190', cli:'Granja Feliz', rep:'Sandro Lima', du:1, env:'27/11', itens:[ ['CX 30 DÚZIAS', 12000, 2.10] ], contatos:[] },
-  { orc:'O-1181', cli:'Frutas do Vale', rep:'Juliana Rocha', du:3, env:'24/11', itens:[ ['CX UVA 5KG', 20000, 1.42] ], contatos:[ ['26/11','Ligação','Marcos','Não atendeu',''] ] },
-  { orc:'O-1176', cli:'Cosméticos Aurora', rep:'Matheus', du:5, env:'20/11', itens:[ ['CX 24 FRASCOS', 3000, 3.35], ['CX DISPLAY', 1500, 2.20] ], contatos:[ ['24/11','E-mail','Paula','Pediu revisão de preço','Quer 5% a menos no display'] ], prox:'27/11' },
-  { orc:'O-1170', cli:'Farma Popular', rep:'Matheus', du:6, env:'19/11', itens:[ ['CX 400×300×250 1CR40C', 6000, 3.10] ], contatos:[ ['21/11','Ligação','Sr. Antônio','Vai analisar',''] , ['26/11','Ligação','Sr. Antônio','Não atendeu',''] ] },
-  { orc:'O-912', so:'SO-2026-0112', cli:'Embalagens Horizonte Ltda', rep:'Matheus', du:6, env:'21/11', itens:[ ['CX CONG 8KG', 5000, 3.78], ['CX-1042 · Caixa congelados 5 kg', 10000, 2.80], ['CH-0210 · Chapa divisória', 12000, 0.62] ], contatos:[ ['24/11','Visita','Renata Lopes','Vai analisar','Decide na reunião de compras de 03/12'] ], prox:'03/12' },
-  { orc:'O-1085', cli:'Ideal Cestas de Alimentos Ltda', rep:'Kaiki Salute', du:13, env:'10/11', itens:[ ['CX CESTA BÁSICA', 8000, 3.90] ], contatos:[ ['13/11','Ligação','Juliana','Vai analisar',''], ['19/11','Ligação','Juliana','Não atendeu',''] ] },
-  { orc:'O-1088', cli:'IBAR Artigos Refratários Ltda', rep:'Kaiki Salute', du:13, env:'10/11', itens:[ ['CX REFRATÁRIO 25KG', 1500, 7.40] ], contatos:[] },
-  { orc:'O-1101', cli:'Lar Limpo', rep:'Juliana Rocha', du:9, env:'14/11', itens:[ ['CX 12 LITROS', 9000, 2.25] ], contatos:[ ['18/11','WhatsApp','Bruno','Vai analisar',''] ] },
+  { orc:'O-1192', cli:'Mercado Bom Preço Ltda', rep:'Gustavo Ferraz', du:2, env:'25/11', itens:[ ['CX 400×300×200 C-04', 3000, 2.41] ], contatos:[] },
+  { orc:'O-1188', cli:'Doces da Vovó Ltda', rep:'Diego Santos', du:2, env:'25/11', itens:[ ['CX DOCES 2KG', 5000, 1.95], ['DIVISÓRIA 290×190', 5000, 0.38] ], contatos:[] },
+  { orc:'O-1187', cli:'Gráfica Ponto Certo Ltda', rep:'Diego Santos', du:2, env:'25/11', itens:[ ['CHAPA 1200×800 C-01', 8000, 1.12] ], contatos:[ ['26/11','WhatsApp','Rogério (compras)','Vai analisar','Comparando com outro fornecedor'] ], prox:'02/12' },
+  { orc:'O-1185', cli:'Distribuidora Rota Sul', rep:'Larissa Moura', du:2, env:'25/11', itens:[ ['CX MALETA 500×350×300', 2000, 4.80] ], contatos:[] },
+  { orc:'O-1196', cli:'Pet Feliz Rações Ltda', rep:'Camila Duarte', du:0, env:'28/11', prospect:true, itens:[ ['CX RAÇÃO 15KG', 4000, 5.70] ], contatos:[] },
+  { orc:'O-1195', cli:'Sucos Pomar Ltda', rep:'Eduardo Nunes', du:1, env:'27/11', prospect:true, itens:[ ['CX 12 GARRAFAS', 10000, 2.95], ['CX 6 GARRAFAS', 6000, 1.88] ], contatos:[] },
+  { orc:'O-1190', cli:'Granja Feliz', rep:'Eduardo Nunes', du:1, env:'27/11', itens:[ ['CX 30 DÚZIAS', 12000, 2.10] ], contatos:[] },
+  { orc:'O-1181', cli:'Frutas do Vale', rep:'Camila Duarte', du:3, env:'24/11', itens:[ ['CX UVA 5KG', 20000, 1.42] ], contatos:[ ['26/11','Ligação','Marcos','Não atendeu',''] ] },
+  { orc:'O-1176', cli:'Cosméticos Aurora', rep:'Rafael', du:5, env:'20/11', itens:[ ['CX 24 FRASCOS', 3000, 3.35], ['CX DISPLAY', 1500, 2.20] ], contatos:[ ['24/11','E-mail','Paula','Pediu revisão de preço','Quer 5% a menos no display'] ], prox:'27/11' },
+  { orc:'O-1170', cli:'Farma Popular', rep:'Rafael', du:6, env:'19/11', itens:[ ['CX 400×300×250 C-04', 6000, 3.10] ], contatos:[ ['21/11','Ligação','Sr. Antônio','Vai analisar',''] , ['26/11','Ligação','Sr. Antônio','Não atendeu',''] ] },
+  { orc:'O-912', so:'SO-2026-0112', cli:'Embalagens Horizonte Ltda', rep:'Rafael', du:6, env:'21/11', itens:[ ['CX CONG 8KG', 5000, 3.78], ['CX-1042 · Caixa congelados 5 kg', 10000, 2.80], ['CH-0210 · Chapa divisória', 12000, 0.62] ], contatos:[ ['24/11','Visita','Fernanda Alves','Vai analisar','Decide na reunião de compras de 03/12'] ], prox:'03/12' },
+  { orc:'O-1085', cli:'Cestas Bem Servir Ltda', rep:'Thiago Ramos', du:13, env:'10/11', itens:[ ['CX CESTA BÁSICA', 8000, 3.90] ], contatos:[ ['13/11','Ligação','Camila','Vai analisar',''], ['19/11','Ligação','Camila','Não atendeu',''] ] },
+  { orc:'O-1088', cli:'Refratários Forte Ltda', rep:'Thiago Ramos', du:13, env:'10/11', itens:[ ['CX REFRATÁRIO 25KG', 1500, 7.40] ], contatos:[] },
+  { orc:'O-1101', cli:'Lar Limpo', rep:'Camila Duarte', du:9, env:'14/11', itens:[ ['CX 12 LITROS', 9000, 2.25] ], contatos:[ ['18/11','WhatsApp','Bruno','Vai analisar',''] ] },
 ];
 const FU_CONCL = [
-  { orc:'O-1150', cli:'Bebidas Rio Claro S.A.', rep:'Sandro Lima', fim:'26/11', res:'ganho', valor:48600, kg:21800 },
-  { orc:'O-1142', cli:'Móveis Serra Gaúcha', rep:'Juliana Rocha', fim:'25/11', res:'perdido', valor:12400, kg:6100, motivo:'Preço' },
-  { orc:'O-1138', cli:'Horizonte', rep:'Matheus', fim:'22/11', res:'parcial', valor:31000, kg:15200, motivo:'1 item reprovado: Prazo de entrega' },
-  { orc:'O-1131', cli:'Tia Nena', rep:'Matheus', fim:'20/11', res:'perdido', valor:7800, kg:3100, motivo:'Cliente desistiu / sem demanda' },
+  { orc:'O-1150', cli:'Bebidas Rio Claro S.A.', rep:'Eduardo Nunes', fim:'26/11', res:'ganho', valor:48600, kg:21800 },
+  { orc:'O-1142', cli:'Móveis Serra Gaúcha', rep:'Camila Duarte', fim:'25/11', res:'perdido', valor:12400, kg:6100, motivo:'Preço' },
+  { orc:'O-1138', cli:'Horizonte', rep:'Rafael', fim:'22/11', res:'parcial', valor:31000, kg:15200, motivo:'1 item reprovado: Prazo de entrega' },
+  { orc:'O-1131', cli:'Tia Nena', rep:'Rafael', fim:'20/11', res:'perdido', valor:7800, kg:3100, motivo:'Cliente desistiu / sem demanda' },
 ];
 const FU_RESULTADOS = ['Em análise / vai analisar','Cliente vai retornar','Pediu revisão de preço','Não atendeu','Em negociação'];
 const FU_HOJE = '29/11';
@@ -5704,7 +5704,7 @@ function fuDados(o){
   const med = (ref) => { const m = ref.match(/(\d{3,4})×(\d{3,4})(?:×(\d{3,4}))?/); return m ? [+m[1], +m[2], +(m[3] || 0)] : [400, 300, 250]; };
   return (o._d = { rep: o.rep, recebida: o.env, cliId: c ? c.id : null, tipo: o.prospect ? 'Prospect' : 'Cliente', nome: c ? c.razao : o.cli, cnpj: c ? c.cnpj : '', cidade: c ? c.end.cidade : '', uf: c ? c.end.uf : '',
     comprador: (o.contatos[0] || [])[2] || 'Comprador', email: c && c.contatos[0] ? c.contatos[0].email : '', segmento: c ? c.segmento : '', prazo:'28-42-56 DD', usarEnd:true, dist:'50', paletizado:true,
-    itens: o.itens.map((it, k) => { const [cc, ll, aa] = med(it[0]), ch = /^CHAPA|DIVIS/i.test(it[0]); return { n: k + 1, ref: it[0], qtd: it[1], c: cc, l: ll, a: ch ? 0 : aa, qual: ch ? 'BFS' : '1CR40C', fech: ch ? 'S/ F.' : 'COLA', cores: ch ? [] : ['Preto'], tipo: ch ? 'CH' : 'MN', preco: it[2].toFixed(2).replace('.', ','), cliche: ch ? 'Não precisa' : 'Já existe', faca:'Não precisa', obs:'' }; }) });
+    itens: o.itens.map((it, k) => { const [cc, ll, aa] = med(it[0]), ch = /^CHAPA|DIVIS/i.test(it[0]); return { n: k + 1, ref: it[0], qtd: it[1], c: cc, l: ll, a: ch ? 0 : aa, qual: ch ? 'C-01' : 'C-04', fech: ch ? 'S/ F.' : 'COLA', cores: ch ? [] : ['Preto'], tipo: ch ? 'CH' : 'MN', preco: it[2].toFixed(2).replace('.', ','), cliche: ch ? 'Não precisa' : 'Já existe', faca:'Não precisa', obs:'' }; }) });
 }
 /* Dados gerais (cliente, contato, entrega) recolhidos numa linha de resumo; os ITENS ficam em evidência. */
 function fuRecolherDados(html, d, aberto){
@@ -5837,7 +5837,7 @@ ${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</but
       if (!r.res) return toast('Escolha a situação');
       o.contatos.push([FU_HOJE, r.como, r.quem || 'comprador', r.res, r.obs]); o.prox = r.prox || null; st.reg = null; desenha();
       return toast(o.prox && ddmm(o.prox) > ddmm(FU_HOJE) ? `Observação salva · vai para Agendados até ${o.prox}` : 'Observação salva · continua pendente'); }
-    if (q('[data-fu-rel-imp]')) return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">SALUTE INDÚSTRIA<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FOLLOW-UP DE ORÇAMENTOS</div><div class="pa-num"><div>Novembro/2026</div><div>${st.rep ? 'Rep. ' + esc(st.rep) : 'Todos os representantes'}</div></div></div>${relHTML(relDados())}</div>`, 'Relatório de follow-up');
+    if (q('[data-fu-rel-imp]')) return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">FOLLOW-UP DE ORÇAMENTOS</div><div class="pa-num"><div>Novembro/2026</div><div>${st.rep ? 'Rep. ' + esc(st.rep) : 'Todos os representantes'}</div></div></div>${relHTML(relDados())}</div>`, 'Relatório de follow-up');
     if (q('[data-fu-wpp]')) return toast('Abriria o WhatsApp do comprador (o contato fica registrado)');
     if (q('[data-fu-mail]')) return toast('Abriria um e-mail para o comprador com o PDF do orçamento');
   });
@@ -5852,7 +5852,7 @@ const mgDe = (k) => { const g = MOTOR.margens[k]; return { adm: n2(g.adm, 2), in
 const finDe = (prazo) => MOTOR.finPor30 * prazoMedioDias(prazo) / 30;
 TELAS.vendasCalc = (box) => {
   box.classList.add('cl-box');
-  const st = box._calc || (box._calc = { tipo:'MN', c:400, l:300, a:250, qual:'1CR40C', qtd:5000, fech:'COLA', impr:true, cores:1, cob:'', pal:true, prazo:'28-42-56 DD', contrib:'Sim', uf:'SP', frete:'CIF', dist:50, mg:'A', ...mgDe('A'), fin: n2(finDe('28-42-56 DD'), 2), finManual:false });
+  const st = box._calc || (box._calc = { tipo:'MN', c:400, l:300, a:250, qual:'C-04', qtd:5000, fech:'COLA', impr:true, cores:1, cob:'', pal:true, prazo:'28-42-56 DD', contrib:'Sim', uf:'SP', frete:'CIF', dist:50, mg:'A', ...mgDe('A'), fin: n2(finDe('28-42-56 DD'), 2), finManual:false });
   const totMk = () => ['adm','ind','fin','com','lucro'].reduce((x, k) => x + parseBR(st[k]), 0);
   const seg = (k, ops) => `<span class="calc-seg">${ops.map(([v, t]) => `<button type="button" data-cs="${k}|${v}" aria-pressed="${String(st[k]) === String(v)}">${t}</button>`).join('')}</span>`;
   const cpo = (rot, html) => `<label class="calc-c"><span>${rot}</span>${html}</label>`;

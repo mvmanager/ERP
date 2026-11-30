@@ -1,5 +1,11 @@
 # ERP para indústria de papelão ondulado
 
+> **Propriedade e dados (decisão de 30/11):** este é um produto próprio, independente da empresa onde o autor trabalha.
+> **Nenhum código, regra ou dado do CRM Salute** (sistema da empresa) entra no produto: o motor de preço e a calculadora
+> de caixa serão **escritos do zero**. O protótipo usa **só dados fictícios e genéricos** (Indústria Exemplo, pessoas e
+> clientes fictícios, Impressoras 1–4, qualidades "onda-nº" como C-05/BC-02, tintas TIN-001…, custos de exemplo).
+> As menções ao CRM Salute abaixo são **histórico de referência** (de onde vieram ideias de tela), não reaproveitamento.
+
 Sistema de gestão novo, feito do zero para indústria de papelão ondulado.
 Nome do produto ainda provisório.
 
@@ -606,8 +612,8 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 3. Montar o sistema de verdade:
    - aplicação em Docker, banco PostgreSQL e configurações fora do código, para poder
      trocar de hospedagem sem retrabalho;
-   - trazer o **motor de precificação** do Novo Comercial (sistema atual, pasta
-     `shared/precificacao/` do CRM Salute), que já é feito só de cálculos e foi
+   - **escrever do zero** o motor de precificação (decisão de 30/11: nada do CRM Salute entra no produto;
+     antes o plano era trazer `shared/precificacao/` do CRM Salute, que já é feito só de cálculos e foi
      conferido contra demonstrativos de custo do ERP;
    - trazer a calculadora de caixa (eslote por cilindro de cada impressora).
 
@@ -967,8 +973,8 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Limite da onduladeira (chapa e corte e vinco)**: largura até **1.580 mm** e comprimento até
   **3.000 mm** (gira a chapa se couber no outro sentido); passou disso, o sistema avisa que não dá.
 - **Corte e vinco é feito nas impressoras que aceitam faca** (parâmetro por máquina):
-  **Volans** e **Chinesa** até **2.150 × 1.150 mm** (com ou sem impressão); **Jumbo** até
-  **2.800 × 1.400 mm**, **só sem impressão**; **Tomasoni não aceita faca**. O sistema escolhe a mais
+  **Impressora 2** e **Impressora 3** até **2.150 × 1.150 mm** (com ou sem impressão); **Impressora 4** até
+  **2.800 × 1.400 mm**, **só sem impressão**; **Impressora 1 não aceita faca**. O sistema escolhe a mais
   barata entre as que comportam. Outras máquinas de corte e vinco: o usuário vai passar depois.
 
 ### Regra de crédito (decisão do usuário, 28/11)

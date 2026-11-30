@@ -30,7 +30,7 @@ const ROT = JSON.parse(fs.readFileSync('roteiro.json')); const DUR = JSON.parse(
   await cena(2, '1 · Representante', async () => {
     await digitar('[data-so="it0.ref"]', 'CX CONGELADOS 6KG');
     await digitar('[data-so="it0.c"]', '400'); await digitar('[data-so="it0.l"]', '300'); await digitar('[data-so="it0.a"]', '200'); await digitar('[data-so="it0.qtd"]', '8000');
-    await escolher('[data-so="it0.qual"]', '1CR70BC'); await escolher('[data-so="it0.fech"]', 'COLA');
+    await escolher('[data-so="it0.qual"]', 'BC-02'); await escolher('[data-so="it0.fech"]', 'COLA');
     await clicar(pg.locator('details.so-cores summary').first(), 400); await clicar(pg.locator('[data-so-cor]').first(), 400); await pg.evaluate(() => document.querySelectorAll('details.so-cores[open]').forEach(d => d.open = false)); await escolher('[data-so="it0.cliche"]', 'Já existe');
     await mover('.sa-des, .sa-3d'); });
   await cena(3, '1 · Representante', async () => {

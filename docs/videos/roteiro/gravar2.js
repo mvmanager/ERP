@@ -34,12 +34,12 @@ const ROT = JSON.parse(fs.readFileSync('roteiro2.json')); const DUR = JSON.parse
     await escolher('[data-so="tipo"]', 'Prospect'); await digitar('[data-so="cnpj"]', '22333444000172', 70); await w(1500); await mover('[data-so="nome"]'); await w(500); await mover('[data-so="end"]'); });
   await cena(3, '1 · Representante pede o orçamento', async () => {
     await escolher('[data-so="segmento"]', 'Horticultura e Fruticultura'); await escolher('[data-so="contrib"]', 'Sim');
-    await digitar('[data-so="comprador"]', 'Carla Mendes'); await digitar('[data-so="email"]', 'compras@boacolheita.exemplo');
+    await digitar('[data-so="comprador"]', 'Beatriz Lima'); await digitar('[data-so="email"]', 'compras@boacolheita.exemplo');
     const ue = pg.locator('[data-so="usarEnd"]'); if (!(await ue.isChecked())) await clicar(ue, 400);
     await digitar('[data-so="prazo"]', '28-42-56 DD'); await pg.keyboard.press('Escape').catch(() => {}); });
   await cena(4, '1 · Representante pede o orçamento', async () => {
     await digitar('[data-so="it0.ref"]', 'CX MAMÃO 10KG'); await digitar('[data-so="it0.c"]', '500'); await digitar('[data-so="it0.l"]', '300'); await digitar('[data-so="it0.a"]', '180'); await digitar('[data-so="it0.qtd"]', '15000');
-    await escolher('[data-so="it0.qual"]', '1CR45C'); await escolher('[data-so="it0.fech"]', 'COLA');
+    await escolher('[data-so="it0.qual"]', 'C-05'); await escolher('[data-so="it0.fech"]', 'COLA');
     await clicar(pg.locator('details.so-cores summary').first(), 400); await clicar(pg.locator('[data-so-cor]').nth(3), 400); await pg.evaluate(() => document.querySelectorAll('details.so-cores[open]').forEach(d => d.open = false));
     await escolher('[data-so="it0.cliche"]', 'Novo'); await mover('.sa-des'); });
   await cena(5, '1 · Representante pede o orçamento', async () => {

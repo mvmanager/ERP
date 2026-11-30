@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–129) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–132) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -15,7 +15,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    (link antigo: https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
-**Onde paramos (30/11/2026):** Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
+**Onde paramos (30/11/2026):** **protótipo limpo** (só dados fictícios; ver "Origem, propriedade e dados"); Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
 no protótipo (Vendas › Pedidos; fotos 96): sem linha de ICMS (preço já com ICMS), Total + Total com IPI,
 sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observação única do orçamento com
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
@@ -28,7 +28,7 @@ na tela o pedido segue nas cores do sistema.
 1. (Resolvido 29/11: pedido nas cores do sistema aprovado; impressão A4 horizontal branca e nº curto O-912 aprovados.)
 2. (Resolvido: IPI = 15%.) (Resolvido: corte e vinco = C × L da caixa aberta + 30 mm de refile, preço e peso
    sobre essa área, enquadrado na bobina 850–1.600.) (Resolvido 29/11: corte e vinco
-   nas impressoras com faca — Volans/Chinesa 2.150×1.150, Jumbo 2.800×1.400 só sem impressão, Tomasoni não;
+   nas impressoras com faca — Impressoras 2 e 3 2.150×1.150, Impressora 4 2.800×1.400 só sem impressão, Impressora 1 não;
    chapa/corte e vinco sem altura; chapa só sem fechamento e só onduladeira, limite 1.580×3.000.)
    **Falta**: o usuário vai passar as **outras máquinas de corte e vinco**.
 4. **Prints do CRM Salute** da solicitação de **clichê** e de **amostra** (para montar no mesmo layout).
@@ -139,12 +139,22 @@ para, no futuro, fazer um **vídeo completo do sistema**. Seguir exatamente este
 - **Vídeo completo (futuro):** um capítulo por processo (orçamento → pedido → crédito → PCP → produção →
   expedição → faturamento/NF-e → financeiro), mesmo padrão, podendo juntar os capítulos num vídeo só.
 
-## Origem e reaproveitamento
+## Origem, propriedade e dados (decisão do usuário, 30/11 — IMPORTANTE)
 
-- O sistema atual da empresa é o CRM Salute (`mvmanager/crm-salute`). Daqui só se
-  aproveita o **motor de precificação** do Novo Comercial (`shared/precificacao/`
-  naquele repositório) e a calculadora de caixa (`shared/calculadoraCaixa.ts`).
-- O resto é construído do zero neste repositório.
+- Este sistema é um **produto próprio do usuário**, separado do emprego dele. O CRM Salute
+  (`mvmanager/crm-salute`) foi feito pelo usuário **para a empresa onde ele trabalha, foi pago e é da empresa**.
+- **Nada de código, regras ou dados do CRM Salute entra aqui.** O motor de preço e a calculadora de caixa serão
+  **escritos do zero** no produto, a partir do conhecimento do ramo (não copiar o que está no CRM Salute).
+  Não mexer/apagar nada no sistema da empresa.
+- **Só dados fictícios e genéricos** (limpeza feita em 30/11): empresa "Indústria Exemplo", pessoas e clientes
+  fictícios, máquinas "Impressora 1–4", qualidades no padrão genérico "onda-nº" (ex.: C-05, BC-02; mapa de/para
+  não guardado no repositório), tintas "TIN-001…", custos e margens de exemplo. Nunca usar nome da empresa,
+  custos reais, tabelas internas, clientes ou pessoas reais. Cada fábrica cadastra os seus valores na Política
+  de preço.
+- O usuário trabalha no projeto **fora do horário e no equipamento/contas pessoais** (orientação dada). Antes de
+  apresentar à empresa: advogado (Lei 9.609/98, art. 4º), registro no INPI, proposta por escrito como fornecedor.
+- Fotos antigas em `docs/fotos/` e os vídeos de 29/11 ainda mostram os dados anteriores; ao refazer, usar os
+  dados fictícios.
 
 ## Segurança (regra de construção)
 
