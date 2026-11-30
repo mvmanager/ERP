@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–144) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–145) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as

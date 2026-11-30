@@ -1108,7 +1108,10 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   chapa CH. O KIT guarda a lista de componentes e quantidades por conjunto.
 - **Preço:** cada componente é calculado **individualmente** (medidas e qualidade próprias; separador/tabuleiro como
   chapa, calço e divisórias como corte e vinco) e o **preço do conjunto = soma**. **Peso do conjunto = soma dos pesos.**
-  A colmeia vira as peças: (linhas − 1) divisões 1 de C × altura + (colunas − 1) divisões 2 de L × altura.
+- **Colmeia (ajuste de 30/11):** ao escolher Colmeia aparecem duas linhas fixas, **Divisória 1** e **Divisória 2**, cada uma
+  com **peças (por colmeia), comprimento, largura e cortes** (os encaixes onde uma divisória se conecta na outra).
+  O sistema calcula as **casas** = (peças da div. 1 + 1) × (peças da div. 2 + 1) e avisa se os cortes de uma não batem
+  com as peças da outra. Cada divisória é calculada como corte e vinco (precisa de faca). Foto 145.
 - **Montagem da colmeia** = processo cobrado **por casa montada** (decisão de 30/11: colmeia com mais casas demora mais):
   velocidade padrão em **casas/h** (6.000 de exemplo → 6 casas = 1.000 colmeias/h; 24 casas = 250/h), acerto e equipe
   (**4 auxiliares**, normalmente manual).

@@ -1281,6 +1281,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .pr-cod{font-family:var(--f-mono);font-size:13px!important}
 .pr-grid a{color:var(--kraft-deep);font-weight:700;text-decoration:none}.pr-grid a:hover{text-decoration:underline}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px;align-items:start}.pr-grid .pr-hist{grid-column:1/-1}
+.so-colm td{border-top:1px dashed var(--line-2)}.so-div td{padding-top:2px!important}.so-div-n{font-size:12px;font-weight:700;color:var(--kraft-deep);padding-left:8px;white-space:nowrap}
 .fo-conj{margin-top:6px}.fo-conj .fo-conj-tot td{border-top:2px solid var(--ink)}
 .cl-carimbo{font-size:11.5px!important;color:var(--muted)}
 .au-sig{display:inline-block;min-width:34px;margin-right:6px;padding:1px 5px;border-radius:6px;background:var(--kraft-soft);color:var(--kraft-deep);font:700 11px var(--f-mono);text-align:center}
@@ -4608,8 +4609,8 @@ function calcSO(it){
   else if (it.tipo === 'CH' || !it.a) { cc = it.c; ll = it.l; }
   else { const f = q.onda === 'BC' ? [50, 18] : [40, 10]; cc = (it.c + it.l) * 2 + f[0]; ll = it.l + it.a + f[1]; }
   const area = cc * ll / 1e6, pu = area * q.gram;
-  let puC = 0; if (it.conj) (it.comps || []).forEach(cp => { const qc = QD[cp.qual || it.qual]; if (!qc || !cp.qtd || !cp.c || !cp.l) return;
-    if (cp.tipo === 'Colmeia') { const pc = pecasColmeia(cp), a = +cp.a || +it.a || 0; puC += cp.qtd * (pc.longas * (cp.c + 30) * (a + 30) + pc.curtas * (cp.l + 30) * (a + 30)) / 1e6 * qc.gram; }
+  let puC = 0; if (it.conj) (it.comps || []).forEach(cp => { const qc = QD[cp.qual || it.qual]; if (!qc || !cp.qtd || (cp.tipo !== 'Colmeia' && (!cp.c || !cp.l))) return;
+    if (cp.tipo === 'Colmeia') { const pc = pecasColmeia(cp); puC += cp.qtd * (pc.d1.q * (pc.d1.c + 30) * (pc.d1.l + 30) + pc.d2.q * (pc.d2.c + 30) * (pc.d2.l + 30)) / 1e6 * qc.gram; }
     else puC += cp.qtd * (cp.tipo === 'Calço vincado' ? (cp.c + 30) * (cp.l + 30) : cp.c * cp.l) / 1e6 * qc.gram; });
   const put = pu + puC;
   return { area, pu: put, pt: put * it.qtd / 1000, min: pu > 0 ? Math.ceil(500000 / pu) : 0, onda: q.onda, conj: !!puC };
@@ -4646,7 +4647,8 @@ function lerCampoSO(box, el, redesenha){
   const k = el.dataset.so; if (!k) return;
   const st = box._so, v = el.type === 'checkbox' ? el.checked : el.value;
   const m = k.match(/^it(\d+)\.(\w+)$/), mc = k.match(/^it(\d+)\.comp(\d+)\.(\w+)$/);
-  if (mc) { const comp = st.itens[+mc[1]].comps[+mc[2]]; comp[mc[3]] = ['qtd','c','l','a'].includes(mc[3]) ? (+String(v).replace(/\./g, '').replace(',', '.') || 0) : v; }
+  if (mc) { const comp = st.itens[+mc[1]].comps[+mc[2]]; comp[mc[3]] = ['qtd','c','l','a','d1c','d1l','d1qtd','d1cortes','d2c','d2l','d2qtd','d2cortes'].includes(mc[3]) ? (+String(v).replace(/\./g, '').replace(',', '.') || 0) : v; }
+  if (mc && mc[3] === 'tipo' && v === 'Colmeia') { const comp = st.itens[+mc[1]].comps[+mc[2]]; if (comp.d1qtd == null) Object.assign(comp, { d1qtd:1, d1cortes:2, d2qtd:2, d2cortes:1, montada:'não' }); }
   else if (m) { const it = st.itens[+m[1]]; it[m[2]] = ['qtd','c','l','a'].includes(m[2]) ? (+String(v).replace(/\./g, '').replace(',', '.') || 0) : v; if (it.existente && ESPEC_ITEM.includes(m[2])) it.existente.alterado = true; }
   else st[k] = v;
   st._mexeu = true;
@@ -4849,7 +4851,10 @@ function desenharSO(box){
         <div class="sa-minav" data-calc="${i}.av">${it.qtd && r.min && it.qtd < r.min ? `Abaixo da mínima (${un(r.min)})` : ''}</div>
         <div class="sa-vistas"><span>Vista:</span>${[['3d','3D'],['frente','Frente'],['lado','Lado'],['cima','De cima']].map(([v, t]) => `<button type="button" data-cx-vista="${v}">${t}</button>`).join('')}<small>arraste o desenho para girar</small></div></div>
     </div>
-    ${it.conj ? `<div class="sa-comps"><div class="sa-sub">Componentes do conjunto <small class="cl-txt">a caixa acima é o principal · quantidade POR CONJUNTO · cada componente tem preço e peso próprios e o conjunto soma tudo</small></div><table class="so-itens-c"><thead><tr><th>Componente</th><th>Qtde./conj.</th><th>C</th><th>L</th><th>A</th><th>Casas</th><th>Montada?</th><th>Qualidade</th><th></th></tr></thead><tbody>${it.comps.map((cp, j) => { const kk = (c) => `it${i}.comp${j}.${c}`, col = cp.tipo === 'Colmeia', pc = col ? pecasColmeia(cp) : null; return `<tr><td>${sel(kk('tipo'), cp.tipo, COMPONENTES_SO)}</td><td>${inp(kk('qtd'), cp.qtd || '', '0', 'class="num"')}</td><td>${inp(kk('c'), cp.c || '', '0', 'class="num"')}</td><td>${inp(kk('l'), cp.l || '', '0', 'class="num"')}</td><td>${col ? inp(kk('a'), cp.a || '', 'altura', 'class="num"') : '<span class="so-na">—</span>'}</td><td>${col ? inp(kk('casas'), cp.casas || '', '2×3', 'class="num" title="linhas × colunas"') + `<small class="cl-txt">${pc.casas} casas · ${pc.longas} div. 1 + ${pc.curtas} div. 2</small>` : '<span class="so-na">—</span>'}</td><td>${col ? sel(kk('montada'), cp.montada || 'não', ['não','sim']) : '<span class="so-na">—</span>'}</td><td>${sel(kk('qual'), cp.qual || it.qual, QUALIDADES.map(q => q[0]))}</td><td><button type="button" class="pd-x" data-so-rmc="${i}.${j}">×</button></td></tr>`; }).join('')}</tbody></table><button type="button" class="pd-mais" data-so-addc="${i}">+ Componente</button></div>` : ''}
+    ${it.conj ? `<div class="sa-comps"><div class="sa-sub">Componentes do conjunto <small class="cl-txt">a caixa acima é o principal · quantidade POR CONJUNTO · cada componente tem preço e peso próprios e o conjunto soma tudo</small></div><table class="so-itens-c"><thead><tr><th>Componente</th><th>Qtde./conj.</th><th>C</th><th>L</th><th colspan="2">Cortes / casas</th><th>Montada?</th><th>Qualidade</th><th></th></tr></thead><tbody>${it.comps.map((cp, j) => { const kk = (c) => `it${i}.comp${j}.${c}`, col = cp.tipo === 'Colmeia', pc = col ? pecasColmeia(cp) : null, na = '<span class="so-na">—</span>';
+      const lin = `<tr${col ? ' class="so-colm"' : ''}><td>${sel(kk('tipo'), cp.tipo, COMPONENTES_SO)}</td><td>${inp(kk('qtd'), cp.qtd || '', '0', 'class="num"' + (col ? ' title="colmeias por conjunto"' : ''))}</td><td>${col ? na : inp(kk('c'), cp.c || '', '0', 'class="num"')}</td><td>${col ? na : inp(kk('l'), cp.l || '', '0', 'class="num"')}</td><td colspan="2">${col ? `<b>${pc.casas} casas</b>${pc.ok ? '' : ' <small class="so-erro">cortes não batem</small>'}` : na}</td><td>${col ? sel(kk('montada'), cp.montada || 'não', ['não','sim']) : na}</td><td>${sel(kk('qual'), cp.qual || it.qual, QUALIDADES.map(q => q[0]))}</td><td><button type="button" class="pd-x" data-so-rmc="${i}.${j}">×</button></td></tr>`;
+      const sub = (k, nm) => `<tr class="so-div"><td><span class="so-div-n">↳ ${nm}</span></td><td>${inp(kk(k + 'qtd'), cp[k + 'qtd'] || '', 'peças', 'class="num" title="peças por colmeia"')}</td><td>${inp(kk(k + 'c'), cp[k + 'c'] || '', 'compr.', 'class="num"')}</td><td>${inp(kk(k + 'l'), cp[k + 'l'] || '', 'largura', 'class="num"')}</td><td colspan="2">${inp(kk(k + 'cortes'), cp[k + 'cortes'] || '', 'cortes', 'class="num" title="cortes (encaixes) por peça"')}</td><td colspan="3" class="cl-txt">peças · comprimento × largura · cortes</td></tr>`;
+      return lin + (col ? sub('d1', 'Divisória 1') + sub('d2', 'Divisória 2') : ''); }).join('')}</tbody></table><button type="button" class="pd-mais" data-so-addc="${i}">+ Componente</button></div>` : ''}
   </section>`; }).join('')}
   <div class="so-acoes-it"><button type="button" class="pd-mais" data-so-add${nItens >= 25 ? ' disabled' : ''}>+ Adicionar item (${nItens}/25)</button><button type="button" class="pd-mais" data-so-clonar>⧉ Clonar último item</button>
     <span class="so-anexos">${(st.anexos || []).map(a => `<span class="pd-ent">📎 ${esc(a)}</span>`).join('')}<button type="button" class="pd-mais" data-so-anexo>+ Anexo (foto, desenho, arte)</button></span></div>
@@ -4930,7 +4935,7 @@ function cliqueSO(box, e){
     if (m) { const it = st.itens[+m[1]]; if (it.existente && ESPEC_ITEM.includes(m[2])) it.existente.alterado = true;
       if (m[2] === 'chImpr' && v === '0') { it.cores = []; it.cliche = 'Não precisa'; } if (m[2] === 'chImpr' && v === '1' && it.cliche === 'Não precisa') it.cliche = '';
       if (m[2] === 'tipo') { if (v === 'CH' || v === 'CV') it.a = 0; if (v === 'CH') { it.fech = 'S/ F.'; it.cores = []; it.cliche = 'Não precisa'; it.faca = 'Não precisa'; it.chImpr = '0'; } }
-      if (m[2] === 'conj') { it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Colmeia', ref:'', qtd:1, c:0, l:0, a:0, casas:'2×3', montada:'não', qual: it.qual || '' }); } else it[m[2]] = v; }
+      if (m[2] === 'conj') { it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Colmeia', ref:'', qtd:1, c:0, l:0, a:0, d1qtd:1, d1cortes:2, d2qtd:2, d2cortes:1, montada:'não', qual: it.qual || '' }); } else it[m[2]] = v; }
     else if (k === 'emb') { st.granel = v === 'granel'; st.paletizado = !st.granel; } else st[k] = v;
     return desenharSO(box); }
   const cq = t('[data-so-cotar]');
@@ -4941,7 +4946,7 @@ function cliqueSO(box, e){
   if (t('[data-so-enviar]')) return enviarSO(box, false);
   if (t('[data-so-buscar]')) { st.buscando = !st.buscando; return desenharSO(box); }
   if (t('[data-so-cli]')) { preencherCli(st, +t('[data-so-cli]').dataset.soCli); st.buscando = false; desenharSO(box); return toast('Dados do cliente preenchidos'); }
-  if (t('[data-so-conj]')) { const [i, v] = t('[data-so-conj]').dataset.soConj.split('.'); const it = st.itens[+i]; it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Colmeia', ref:'', qtd:1, c:0, l:0, a:0, casas:'2×3', montada:'não', qual: it.qual || '' }); return desenharSO(box); }
+  if (t('[data-so-conj]')) { const [i, v] = t('[data-so-conj]').dataset.soConj.split('.'); const it = st.itens[+i]; it.conj = v === '1'; if (it.conj && !it.comps.length) it.comps.push({ tipo:'Colmeia', ref:'', qtd:1, c:0, l:0, a:0, d1qtd:1, d1cortes:2, d2qtd:2, d2cortes:1, montada:'não', qual: it.qual || '' }); return desenharSO(box); }
   if (t('[data-so-addc]')) { (() => { const it = st.itens[+t('[data-so-addc]').dataset.soAddc]; it.comps.push({ tipo:'Tabuleiro', ref:'', qtd:1, c: it.c || 0, l: it.l || 0, a:0, casas:'', montada:'não', qual: it.qual || '' }); })(); return desenharSO(box); }
   if (t('[data-so-rmc]')) { const [i, j] = t('[data-so-rmc]').dataset.soRmc.split('.'); st.itens[+i].comps.splice(+j, 1); return desenharSO(box); }
   if (t('[data-so-add]')) { if (st.itens.length < 25) st.itens.push(novoItemSO(st.itens.length + 1)); return desenharSO(box); }
@@ -5112,17 +5117,20 @@ function prazoMedioDias(prazo){ const n = String(prazo || '').match(/\d+/g); ret
    calculado SEPARADO (medidas e qualidade próprias) e o preço do conjunto = soma; o PESO do conjunto = soma dos pesos.
    Montagem = processo com velocidade padrão (peças/h) e equipe, como as máquinas (Política de preço › Hora máquina). ── */
 const COMP_TIPOS = [['Separador','SEP'],['Tabuleiro','TAB'],['Calço vincado','CAL'],['Colmeia','DIV']];
-function pecasColmeia(cp){ const m = String(cp.casas || '2×3').match(/(\d+)\s*[x×]\s*(\d+)/i), li = m ? +m[1] : 2, co = m ? +m[2] : 3;
-  return { li, co, longas: Math.max(0, li - 1), curtas: Math.max(0, co - 1), casas: li * co }; }
+/* Colmeia (ajuste do usuário, 30/11): duas linhas fixas — DIVISÓRIA 1 e DIVISÓRIA 2 — cada uma com comprimento,
+   largura, quantidade de peças (por colmeia) e quantidade de CORTES (os encaixes onde uma divisória se conecta na
+   outra). Casas = (peças da div. 1 + 1) × (peças da div. 2 + 1). Os cortes de uma devem bater com as peças da outra. */
+function pecasColmeia(cp){ const d = (k) => ({ c: +cp[k + 'c'] || 0, l: +cp[k + 'l'] || 0, q: +cp[k + 'qtd'] || 0, k: +cp[k + 'cortes'] || 0 });
+  const d1 = d('d1'), d2 = d('d2'); return { d1, d2, casas: (d1.q + 1) * (d2.q + 1), ok: (!d1.k || d1.k === d2.q) && (!d2.k || d2.k === d1.q) }; }
 function calcMotor(it, o = {}){
   if (!it.conj || !(it.comps || []).length) return calcMotorBase(it, o);
   const Q = o.qtd || it.qtd, base = calcMotorBase(it, o); if (base.erros && base.erros.length) return base;
   const fator = base.preco / base.custoUn, partes = [{ nome:'Caixa', ref: it.ref, qtd:1, preco: base.preco, custo: base.custoUn, peso: base.pesoUn }], avisos = [...(base.avisos || [])], erros = [];
-  (it.comps || []).forEach(cp => { const n = +cp.qtd || 0; if (!n || !cp.c || !cp.l) return; const qual = cp.qual || it.qual, oc = { ...o, qtd: Q * n, cob: undefined, impId: undefined };
-    if (cp.tipo === 'Colmeia') { const pc = pecasColmeia(cp), a = +cp.a || +it.a || 0;
-      [['Divisão 1 (longa)', cp.c, pc.longas], ['Divisão 2 (curta)', cp.l, pc.curtas]].forEach(([nm, comp, k]) => { if (!k) return;
-        const r = calcMotorBase({ tipo:'CV', c: comp, l: a, a:0, qual, fech:'S/ F.', cores:[] }, { ...oc, qtd: Q * n * k }); if (r.erros && r.erros.length) return erros.push(`${nm}: ${r.erros[0]}`);
-        partes.push({ nome: nm, ref: `${pc.li}×${pc.co} casas · ${comp}×${a}`, qtd: n * k, preco: r.preco, custo: r.custoUn, peso: r.pesoUn }); });
+  (it.comps || []).forEach(cp => { const n = +cp.qtd || 0; if (!n || (cp.tipo !== 'Colmeia' && (!cp.c || !cp.l))) return; const qual = cp.qual || it.qual, oc = { ...o, qtd: Q * n, cob: undefined, impId: undefined };
+    if (cp.tipo === 'Colmeia') { const pc = pecasColmeia(cp); if (!pc.ok) avisos.push('Colmeia: os cortes de uma divisória não batem com a quantidade de peças da outra — confira.');
+      [['Divisória 1', pc.d1], ['Divisória 2', pc.d2]].forEach(([nm, dv]) => { if (!dv.q || !dv.c || !dv.l) return;
+        const r = calcMotorBase({ tipo:'CV', c: dv.c, l: dv.l, a:0, qual, fech:'S/ F.', cores:[] }, { ...oc, qtd: Q * n * dv.q }); if (r.erros && r.erros.length) return erros.push(`${nm}: ${r.erros[0]}`);
+        partes.push({ nome: nm, ref: `${dv.c}×${dv.l} · ${dv.k} corte${dv.k === 1 ? '' : 's'} · ${pc.casas} casas`, qtd: n * dv.q, preco: r.preco, custo: r.custoUn, peso: r.pesoUn }); });
       if (cp.montada === 'sim') { const M = MOTOR.montagem, totCasas = Q * n * pc.casas, custoTot = (M.acerto + totCasas / M.cph * 60) * M.rsH / 60, cu = custoTot / Q;
         partes.push({ nome:'Montagem da colmeia', ref: `${pc.casas} casas por colmeia · ${un(M.cph)} casas/h · equipe`, qtd: n, preco: cu * fator / n, custo: cu / n, peso: 0, servico: true }); } }
     else { const tipoM = cp.tipo === 'Calço vincado' ? 'CV' : 'CH', r = calcMotorBase({ tipo: tipoM, c:+cp.c, l:+cp.l, a:0, qual, fech:'S/ F.', cores:[] }, oc);
@@ -5184,7 +5192,7 @@ function calcMotorBase(it, o = {}){
   if ((o.dist || 0) > MOTOR.freteInclusoKm && !o.fob) avisos.push(`Entrega a ${o.dist} km (acima de ${MOTOR.freteInclusoKm} km): incluir o frete cotado.`);
   return { erros, avisos, chapa, bob, pesoUn, viab, imp, col, cvm, custoUn, preco, rkg: preco / pesoUn, resumo: { chapa: custoChapa / Q, materiais: materiais / Q, fabric: fabric / Q, palet: palet / Q }, onda: q.onda, gram: q.gram };
 }
-const descConj = (it) => !it.conj || !(it.comps || []).length ? '' : ' + ' + it.comps.filter(cp => +cp.qtd).map(cp => cp.tipo === 'Colmeia' ? `${cp.qtd} COLMEIA${+cp.qtd > 1 ? 'S' : ''} ${pecasColmeia(cp).li}×${pecasColmeia(cp).co}${cp.montada === 'sim' ? ' MONTADA' + (+cp.qtd > 1 ? 'S' : '') : ''}` : `${cp.qtd} ${cp.tipo.toUpperCase()}`).join(' + ');
+const descConj = (it) => !it.conj || !(it.comps || []).length ? '' : ' + ' + it.comps.filter(cp => +cp.qtd).map(cp => cp.tipo === 'Colmeia' ? `${cp.qtd} COLMEIA${+cp.qtd > 1 ? 'S' : ''} ${pecasColmeia(cp).casas} CASAS${cp.montada === 'sim' ? ' MONTADA' + (+cp.qtd > 1 ? 'S' : '') : ''}` : `${cp.qtd} ${cp.tipo.toUpperCase()}`).join(' + ');
 const descProduto = (it) => (it.conj && (it.comps || []).length ? 'CONJUNTO: ' : '') + `${it.tipo === 'CH' ? 'CHAPA' : it.tipo === 'CV' ? 'CORTE E VINCO (aberta)' : 'CX MALETA'} ${it.c}×${it.l}${it.a ? '×' + it.a : ''} ${it.qual} ${it.fech || ''} ${(it.cores || []).length ? it.cores.length + ' COR' + (it.cores.length > 1 ? 'ES' : '') : 'S/ IMPR.'}${descConj(it)}`.replace(/\s+/g, ' ').trim();
 /* Análise do preço-alvo: não aprova nada; mostra se dá para chegar e o que precisaria mudar. */
 function analisarAlvo(it, o, alvo){
@@ -6276,9 +6284,8 @@ TELAS.vendasAprovados = (box) => {
             registrar('Produto', cd + ' · ' + desc, 'Criou', [['Medidas', '', med], ['Qualidade', '', qual], ['Parte do conjunto', '', i.cod]], 'Comercial › Vendas › Orçamentos aprovados'); return cd; };
           const cx = novo('CX', (it.ref || 'Caixa') + ' (caixa do conjunto)', `${it.c}×${it.l}×${it.a}`, it.qual, 'caixa'); compsKit.push([cx, 1]);
           (it.comps || []).forEach(cp => { const ql = cp.qual || it.qual;
-            if (cp.tipo === 'Colmeia') { const pc = pecasColmeia(cp), a = cp.a || it.a;
-              if (pc.longas) compsKit.push([novo('DIV', `Divisão 1 colmeia ${pc.li}×${pc.co}`, `${cp.c}×${a}`, ql, 'divisória'), pc.longas * cp.qtd]);
-              if (pc.curtas) compsKit.push([novo('DIV', `Divisão 2 colmeia ${pc.li}×${pc.co}`, `${cp.l}×${a}`, ql, 'divisória'), pc.curtas * cp.qtd]);
+            if (cp.tipo === 'Colmeia') { const pc = pecasColmeia(cp);
+              [['1', pc.d1], ['2', pc.d2]].forEach(([k, dv]) => { if (dv.q) compsKit.push([novo('DIV', `Divisória ${k} colmeia ${pc.casas} casas (${dv.k} cortes)`, `${dv.c}×${dv.l}`, ql, 'divisória'), dv.q * cp.qtd]); });
               if (cp.montada === 'sim') compsKit.push(['Montagem da colmeia', +cp.qtd]); }
             else { const pf = { Separador:'SEP', Tabuleiro:'TAB', 'Calço vincado':'CAL' }[cp.tipo] || 'AC'; compsKit.push([novo(pf, cp.tipo + ' ' + (it.ref || ''), `${cp.c}×${cp.l}`, ql, cp.tipo.toLowerCase()), +cp.qtd]); } }); }
         prods.push({ cod: i.cod, desc: i.desc || i.ref, med: `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`, onda: q2.onda, comp: it.qual || '', qual: it.qual || '', peso: (so.itensOrc || []).find(x => x.n === i.n)?.pesoUn || 0.5, preco: i.preco, tipo: tipoP, sit:'Em desenvolvimento', cria:[USUARIO.nome, '30/11/2026'], orc: so.orc, faca: it.faca === 'Novo' ? 'nova (a fazer)' : '—', cliche: it.cliche === 'Novo' ? 'novo (a fazer)' : '—', faixas:[{ min: i.qtd, preco: i.preco }], ...(compsKit ? { comps: compsKit } : {}) });
