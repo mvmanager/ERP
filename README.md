@@ -1094,21 +1094,22 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
     dados completos"; os **itens ficam em evidência**.
   Fotos 124–128.
 
-### Assinatura de todas as ações + Painel de controle (decisão do usuário, 30/11)
-- **Follow-up:** o orçamento **vencido não fecha sozinho** — fica no Follow-up até ser tratado. **Quem aprova e
-  reprova** é o responsável pelo follow-up (processos internos): **qualquer usuário com a permissão** pode
-  (permissão "aprovar/reprovar no follow-up"; sem ela, aparece 🔒).
-- **Tudo no sistema fica assinado:** cada ação registra **quem, quando, onde (módulo › tela), o que fez, em qual
-  documento** e o detalhe (no sistema de verdade também o computador/IP e o antes/depois de cada campo). A
-  assinatura **não pode ser apagada nem editada**. Já assinam no protótipo: enviar solicitação, aprovar e enviar
-  orçamento (Central), aceite e recusa do cliente, aprovar/reprovar item e observação no Follow-up, gerar pedido,
-  salvar versão da Política de preço, alterar cadastro de cliente, imprimir lista e ficha. As observações do
-  Follow-up mostram "assinado por …".
-- **Suporte › Usuários e permissões › Painel de controle:** busca nas assinaturas por texto (nº do orçamento,
-  pedido, cliente), **usuário**, **módulo**, **período** (hoje, 7, 30 dias) e **só ações sensíveis** (preço, crédito,
-  permissões, impressões); contadores do dia; clicar abre a assinatura completa; imprimir e exportar com permissão.
-  Na busca geral: "Painel de controle", "Ações de hoje", "Ações sensíveis", "Minhas ações". Foto 133.
-- **Regra:** toda tela nova que grava algo chama o registro de assinatura.
+### Histórico de cada cadastro + Painel de controle (decisão do usuário, 30/11)
+- **Follow-up:** o orçamento **vencido não fecha sozinho** — fica até ser tratado. Aprova e reprova **quem tiver a
+  permissão** (processos internos); sem ela, aparece 🔒.
+- **Não é vigiar tudo o que o usuário faz** (nada de registrar impressões ou cliques). É o **histórico de cada
+  cadastro**: em cada cliente, prospect, produto, material, solicitação, orçamento, pedido, política de preço e
+  permissão fica anotado **quem criou e quando** e, a cada alteração, **quem alterou, quando e o que mudou (campo,
+  antes → depois)**. Não pode ser apagado nem editado.
+- **Na própria ficha:** abaixo do nome, "Criado por … em … · alterado por … em …"; na seção **Histórico**, a tabela
+  "Quem criou e quem alterou" com campo, antes e depois. (Feito na ficha de Prospects e clientes; vale para todas as
+  fichas novas.)
+- **Suporte › Usuários e permissões › Painel de controle:** busca por cadastro (cliente, produto, material, nº do
+  orçamento ou pedido), filtros **tipo de cadastro**, **criou/alterou**, **quem** e **período**; clicar mostra o antes →
+  depois de cada campo. Listas prontas na busca geral: alterações de hoje, cadastros criados, histórico de clientes,
+  de produtos, de materiais, minhas alterações. Fotos 133–134.
+- **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
+  [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
 ### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
@@ -1223,7 +1224,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
 | Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |
 | Vendas › Parâmetros de vendas | Vendas › Follow-up | faixas 24h/48h/72h úteis e prazo final |
-| Todas as telas que gravam algo (todos os módulos) | Suporte › Usuários e permissões › Painel de controle | assinatura de cada ação: quem, quando, onde, o quê, documento, detalhe |
+| Todas as telas que criam ou alteram cadastros (todos os módulos) | Suporte › Usuários e permissões › Painel de controle + a própria ficha | quem criou, quem alterou, quando, campo antes → depois |
 | Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
 | Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |
 | Comercial › Crédito / Contas a receber | Prospects e clientes (filtros e lista) | título em atraso, bloqueado, limite usado |
