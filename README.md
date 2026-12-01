@@ -1247,8 +1247,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   cancelamento descontam). A ficha mostra sempre faturado R$ e peso; com meta ligada, mostra também a meta na unidade
   escolhida e o % atingido; desligada, só o faturado. A meta de cada representante por mês será lançada em Metas de
   vendas (a desenhar). Mudança no parâmetro fica no histórico. Fotos 151–153.
-- Padrões assumidos (a confirmar com o usuário): 2 tipos; 1 comissão padrão por representante; dados da empresa e
-  conta para comissão na ficha; 1 representante responsável por cliente.
+- **Confirmado pelo usuário (01/12):** dois tipos — **representante externo** (o mais comum; empresa própria, CNPJ,
+  só comissão, paga na conta da empresa dele) e **vendedor interno** (algumas empresas têm; funcionário, CPF, **salário
+  fixo pela folha/RH + percentual menor**). **Comissão padrão por tipo** é decisão de cada empresa em **Parâmetros de
+  vendas › Comissão padrão por tipo** (exemplo: externo 5%, interno 2%); vem sugerida ao cadastrar e pode ser mudada em
+  cada representante; mudança fica no histórico. **Um representante por cliente.** Fotos 154–155.
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
@@ -1265,6 +1268,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Representantes (transferir carteira) | Ficha do cliente / histórico | troca do representante do cliente, com motivo |
 | Faturamento (NF-e emitidas) | Vendas › Representantes, Metas | faturado do mês em R$ e em peso por representante |
 | Vendas › Parâmetros de vendas (Metas) | Representantes, Metas, Portal, Relatórios | usa meta? medida por valor faturado ou peso |
+| Vendas › Parâmetros de vendas (Comissão padrão) | Vendas › Representantes (cadastro novo) | % sugerido para externo e interno |
+| RH › Folha (futuro) | Vendas › Representantes | vendedor interno: salário fixo pela folha; a comissão entra na folha |
 | Follow-up, Metas de vendas | Vendas › Representantes | orçamentos em aberto, conversão, meta do mês |
 | Vendas › Representantes | Financeiro › Contas a pagar (futuro) | conta da empresa do representante para pagar comissão |
 | Ficha do cliente | Pedidos | entrega, cobrança, prazo, frete, transportador, avisos |
