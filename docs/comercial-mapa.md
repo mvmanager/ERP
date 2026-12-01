@@ -9,7 +9,8 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 |---|---|---|
 | Cadastros | Prospects e clientes (ficha completa, quadro de filtros, imprimir lista e ficha com permissão) | ✅ |
 | | Representantes (lista com filtros, ficha, comissão padrão, carteira, transferir, inativar) | ✅ |
-| | Áreas de vendas · Supervisores de vendas · Metas de vendas · Prazos de pagamento | ⬜ |
+| | Áreas de vendas → resolvido: nº da área dentro do cadastro do representante | ✅ |
+| | Supervisores de vendas · Metas de vendas · Prazos de pagamento | ⬜ |
 | | Parâmetros de vendas (validade do pedido, faixas de quantidade, prazos do follow-up 24/48/72h e prazo final) | ⬜ (regras já decididas, falta a tela) |
 | Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
