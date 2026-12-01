@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–146) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–150) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -15,7 +15,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    (link antigo: https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
-**Onde paramos (30/11/2026):** **protótipo limpo** (só dados fictícios; ver "Origem, propriedade e dados"); Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
+**Onde paramos (01/12/2026):** cadastros de Vendas um por um — **Representantes feito** (lista, ficha, comissão, carteira/transferir, inativar; fotos 147–150; README › "Representantes"); confirmar os 4 padrões assumidos; próximo: **Áreas de vendas**, depois Supervisores, Prazos, Metas, Parâmetros de vendas. Antes (30/11): **protótipo limpo** (só dados fictícios; ver "Origem, propriedade e dados"); Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
 no protótipo (Vendas › Pedidos; fotos 96): sem linha de ICMS (preço já com ICMS), Total + Total com IPI,
 sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observação única do orçamento com
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)

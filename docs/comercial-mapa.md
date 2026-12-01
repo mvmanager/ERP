@@ -3,12 +3,13 @@
 Módulo Comercial: **6 áreas · 93 funcionalidades** · **22 já desenhadas por dentro no protótipo (24%)**.
 Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mais definição) · ⬜ só o nome no menu.
 
-## 1. Vendas — 11 de 36
+## 1. Vendas — 12 de 36
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
 | Cadastros | Prospects e clientes (ficha completa, quadro de filtros, imprimir lista e ficha com permissão) | ✅ |
-| | Áreas de vendas · Representantes · Supervisores de vendas · Metas de vendas · Prazos de pagamento | ⬜ |
+| | Representantes (lista com filtros, ficha, comissão padrão, carteira, transferir, inativar) | ✅ |
+| | Áreas de vendas · Supervisores de vendas · Metas de vendas · Prazos de pagamento | ⬜ |
 | | Parâmetros de vendas (validade do pedido, faixas de quantidade, prazos do follow-up 24/48/72h e prazo final) | ⬜ (regras já decididas, falta a tela) |
 | Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |

@@ -1227,6 +1227,23 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   30 dias, observações com sigla, nota "ICMS incluso, IPI 15% não incluso". Sem nº de revisão e sem custo.
   Fotos 102 (pedido) e 103 (orçamento).
 
+### Representantes (Comercial › Vendas › Cadastros; desenhado em 01/12)
+- **Lista** começa vazia: filtros Tipo (representante externo / vendedor interno), Área, Supervisor, Situação + busca
+  (nome, sigla, CPF/CNPJ, empresa, cidade) → **Filtrar**; Limpar filtros; **Imprimir lista** (com permissão) do que está
+  filtrado. Colunas: nome + empresa, tipo, área e estados, supervisor, nº de clientes na carteira, vendido × meta, situação.
+- **Ficha:** Dados (nome, sigla, tipo, CPF ou CNPJ, razão social da empresa do representante, telefone, celular, e-mail,
+  cidade-base, desde) · Comercial (área, supervisor, estados, segmentos) · **Comissão padrão %** e conta onde é paga
+  (interno: folha) — só quem tem permissão vê; exceções ficam em Comissões › Regras · Acesso ao Portal (usuário) ·
+  Números do mês (vendido, meta, % atingido, orçamentos em aberto, conversão) · **Carteira** (clientes e prospects) ·
+  Histórico (quem criou/alterou, antes → depois). Fotos 147–150.
+- **Novo representante:** campos obrigatórios nome, tipo, CPF/CNPJ, e-mail, área, supervisor; área e supervisor
+  escolhidos de lista (virão dos cadastros de Áreas e Supervisores).
+- **Transferir carteira:** escolhe para quem + motivo; cada cliente transferido ganha uma linha no histórico dele.
+- **Inativar não apaga** e exige transferir a carteira antes (nenhum cliente fica sem representante); inativar corta
+  o acesso ao Portal. Pode reativar.
+- Padrões assumidos (a confirmar com o usuário): 2 tipos; 1 comissão padrão por representante; dados da empresa e
+  conta para comissão na ficha; 1 representante responsável por cliente.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -1238,6 +1255,10 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Custos (motor de precificação) | Vendas › Orçamentos | orçamento com faixas de preço |
 | Vendas › Orçamentos (aprovado) | Pedidos | faixas de preço por cliente + produto |
 | Portal (amostra, clichê, desenvolvimento) | Industrial › Engenharia de produto | solicitações |
+| Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |
+| Vendas › Representantes (transferir carteira) | Ficha do cliente / histórico | troca do representante do cliente, com motivo |
+| Pedidos, Follow-up, Metas | Vendas › Representantes | vendido no mês, orçamentos em aberto, conversão, meta |
+| Vendas › Representantes | Financeiro › Contas a pagar (futuro) | conta da empresa do representante para pagar comissão |
 | Ficha do cliente | Pedidos | entrega, cobrança, prazo, frete, transportador, avisos |
 | Ficha do cliente (crédito) ↔ Crédito | Pedidos | limite livre; pedido acima do limite vai para aprovação |
 | Avisos do cliente | todas as áreas (Expedição, Faturamento, Produção…) | aviso automático ao trabalhar com o cliente |
