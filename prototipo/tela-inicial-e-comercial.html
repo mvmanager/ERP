@@ -3154,9 +3154,9 @@ const TOPICOS = {
       { ic:'pessoa', t:'Prospects e clientes', d:'Cadastrar e consultar prospects e clientes: filtros por representante, situação, última compra e crédito; imprimir lista e ficha cadastral', tela:'clientes', chaves:'cliente clientes prospect cadastro filtro representante carteira ativos inativos imprimir lista ficha cadastral exportar',
         subs: [ ['Clientes sem comprar há mais de 90 dias', { tipo:'cliente', ult:'s90', ord:'semcompra' }, 'esfriando parado sem compra inativo recuperar'], ['Clientes com título em atraso', { cred:'atraso' }, 'atraso inadimplente devendo vencido'], ['Clientes bloqueados pelo Crédito', { cred:'bloq' }, 'bloqueado credito'], ['Prospects ativos', { tipo:'prospect' }, 'prospeccao novos potenciais'], ['Clientes inativos', { sit:'inativos' }, 'inativo parado'], ['Cadastros sem representante', { rep:'-' }, 'sem dono carteira'] ]
           .map(([t, f, ch]) => ({ t, d: 'Prospects e clientes · lista já filtrada', chaves: ch + ' cliente clientes lista', prep: (b) => { b._f = { ...CL_F0(), ...f }; b._busca = ''; b._mostrar = true; b._sel = null; } })) },
-      { ic:'maleta', t:'Representantes', d:'Cadastro de representantes e vendedores internos (cada um é uma área de vendas numerada, ex.: Área 15): dados, CNPJ/CPF, área, supervisor, comissão, conta para comissão, acesso ao Portal e carteira de clientes', tela:'vendasReps',
-        chaves:'area de vendas areas numero da area area 15 regiao cadastrar cadastro de representante novo representante representante representantes vendedor vendedores cadastro cnpj cpf comissao carteira transferir clientes portal acesso supervisor area',
-        subs: [ ['Áreas de vendas (nº de cada representante)', { sit:'Ativo' }, 'area areas vendas numero regiao'], ['Representantes ativos', { sit:'Ativo' }, 'ativos'], ['Representantes inativos', { sit:'Inativo' }, 'inativos desligados'], ['Vendedores internos', { tipo:'Vendedor interno' }, 'interno funcionario'] ]
+      { ic:'maleta', t:'Representantes', d:'Cadastro de representantes e vendedores internos (cada um tem um código, ex.: Cód. 15, que substitui a antiga área de vendas): dados, CNPJ/CPF, área, supervisor, comissão, conta para comissão, acesso ao Portal e carteira de clientes', tela:'vendasReps',
+        chaves:'codigo do representante cod 15 area de vendas areas numero regiao cadastrar cadastro de representante novo representante representante representantes vendedor vendedores cadastro cnpj cpf comissao carteira transferir clientes portal acesso supervisor area',
+        subs: [ ['Código do representante (antiga área de vendas)', { sit:'Ativo' }, 'codigo cod numero area areas vendas regiao'], ['Representantes ativos', { sit:'Ativo' }, 'ativos'], ['Representantes inativos', { sit:'Inativo' }, 'inativos desligados'], ['Vendedores internos', { tipo:'Vendedor interno' }, 'interno funcionario'] ]
           .map(([t, f, ch]) => ({ t, d: 'Vendas › Cadastros › Representantes · lista filtrada', chaves: ch + ' representantes', prep: (b) => { Object.assign(b._rp || (b._rp = {}), { q:'', tipo:'', area:'', sup:'', sit:'', sel:null, edit:false, novo:null, transf:null, ver:true, ...f }); } })) },
       { ic:'estrela', t:'Supervisores de vendas', d:'Quem supervisiona cada equipe' },
       { ic:'alvo', t:'Metas de vendas', d:'Metas por representante e período' },
@@ -3905,7 +3905,7 @@ function secContatos(c){
     <div class="cl-dica">Cada contato pode ser marcado para receber automaticamente: <b>cobrança</b> (boletos), <b>NF-e</b>, <b>certificado de qualidade</b> e <b>EDI</b>.</div>`;
 }
 function secComercial(c){
-  return bloco('Quem atende', `${f('Representante', c.rep)}${f('Supervisor', c.sup)}${f('Área de vendas', areaDe(c) || '—')}`)
+  return bloco('Quem atende', `${f('Representante', c.rep)}${f('Supervisor', c.sup)}${f('Código do representante', areaDe(c) || '—')}`)
   + (ehCli(c) ? bloco('Condições de venda', `
       ${f('Política de preço', 'Tabela padrão 2026', { opcoes:['Tabela padrão 2026','Tabela grandes contas'] })}
       ${f('Índice de encargos (%)', '2,5')}
@@ -4005,7 +4005,7 @@ TELAS.clientes = (box) => {
 const HOJE_CL = new Date(2026, 10, 29);
 const diasDesde = (br) => { if (!br) return null; const [d, m, a] = br.split('/').map(Number); return Math.round((HOJE_CL - new Date(a, m - 1, d)) / 864e5); };
 const fatNum = (c) => { const t = (c.resumo && c.resumo.fat12) || ''; const v = parseFloat(t.replace(/[^\d,]/g, '').replace(',', '.')) || 0; return /mi\b/.test(t) && !/mil/.test(t) ? v * 1e6 : /mil/.test(t) ? v * 1e3 : v; };
-const areaRep = (r) => r ? 'Área ' + String(r.nArea).padStart(2, '0') : '';
+const areaRep = (r) => r ? 'Cód. ' + String(r.nArea).padStart(2, '0') : '';
 const repObj = (c) => { const n = repDe(c); return REPS.find(x => x.nome === n); };
 const areaDe = (c) => { const r = repObj(c); return r ? areaRep(r) + ' · ' + r.nome : ''; };
 const repDe = (c) => { if (!c.rep) return ''; const r = REPS.find(x => x.nome === c.rep || x.nome.split(' ')[0] === c.rep.split(' ')[0]); return r ? r.nome : c.rep; };
@@ -4071,7 +4071,7 @@ function listaClientes(box, soLinhas){
       <button class="go cl-novo" type="button" data-novo-cli>＋ Novo prospect</button>
       ${f.mais ? `<div class="cl-mais-g">
         <label class="cl-f"><span>Supervisor</span><select data-cfs="sup">${opts(uniq(c => c.sup), f.sup, 'Todos')}</select></label>
-        <label class="cl-f"><span>Área de vendas</span><select data-cfs="area">${opts(uniq(c => areaDe(c)).filter(Boolean), f.area, 'Todas')}</select></label>
+        <label class="cl-f"><span>Código do repr.</span><select data-cfs="area">${opts(uniq(c => areaDe(c)).filter(Boolean), f.area, 'Todas')}</select></label>
         <label class="cl-f"><span>UF</span><select data-cfs="uf">${opts(uniq(c => c.end.uf), f.uf, 'Todas')}</select></label>
         <label class="cl-f"><span>Cidade</span><select data-cfs="cidade">${opts(uniq(c => (!f.uf || c.end.uf === f.uf) ? c.end.cidade : ''), f.cidade, 'Todas')}</select></label>
         <label class="cl-f"><span>Segmento</span><select data-cfs="seg">${opts(uniq(c => c.segmento), f.seg, 'Todos')}</select></label>
@@ -4100,7 +4100,7 @@ function fichaClienteDocHTML(c){
     <div class="pa-g3">
       <div class="pa-box"><h4>Dados da empresa</h4>${kv([['Razão', c.razao], ['Fantasia', c.fantasia], ['CNPJ', c.cnpj], ['IE', c.ie || (c.ieInd === 'Contribuinte' ? '—' : c.ieInd)], ['Natureza', c.nat], ['Grupo', c.grupo !== '—' ? c.grupo : ''], ['Segmento', c.segmento]])}</div>
       <div class="pa-box"><h4>Endereço</h4>${kv([['Endereço', `${c.end.log}, ${c.end.num}${c.end.comp ? ' · ' + c.end.comp : ''}`], ['', `${c.end.bairro} · ${c.end.cidade}/${c.end.uf} · ${c.end.cep}`], ['Entrega', (c.entregas || []).map(e => e.nome).join(', ')], ['Cobrança', (c.cobrancas || []).map(e => e.nome).join(', ')]])}</div>
-      <div class="pa-box"><h4>Comercial</h4>${kv([['Representante', repDe(c) || 'sem representante'], ['Supervisor', c.sup], ['Área', areaDe(c)], ['Cliente desde', c.desde], ['Origem', c.origem]])}</div>
+      <div class="pa-box"><h4>Comercial</h4>${kv([['Representante', repDe(c) || 'sem representante'], ['Supervisor', c.sup], ['Código do repr.', areaDe(c)], ['Cliente desde', c.desde], ['Origem', c.origem]])}</div>
     </div>
     <table class="pa-tab"><thead><tr><th>Contato</th><th>Departamento</th><th>Telefone</th><th>Celular</th><th>E-mail</th></tr></thead><tbody>${(c.contatos || []).map(k => `<tr><td><b>${esc(k.nome)}</b></td><td>${esc(k.depto || '—')}</td><td>${esc(k.tel || '—')}</td><td>${esc(k.cel || '—')}</td><td>${esc(k.email || '—')}</td></tr>`).join('') || '<tr><td colspan="5">Sem contatos.</td></tr>'}</tbody></table>
     <div class="pa-rod"><div><h4>Avisos</h4>${c.advert && c.advert.vendas ? `<div class="pa-obs"><div><i>VEN</i>${esc(c.advert.vendas)}</div></div>` : '<p class="cl-txt">Sem avisos.</p>'}${c.interesse ? `<h4 style="margin-top:6px">Interesse</h4><p class="pa-nota">${esc(c.interesse)}</p>` : ''}</div>
@@ -6204,11 +6204,11 @@ TELAS.vendasReps = (box) => {
   box.classList.add('cl-box');
   const st = box._rp || (box._rp = { q:'', tipo:'', area:'', sup:'', sit:'', sel:null, edit:false, novo:null, transf:null });
   const lista = () => REPS.filter(r => { const n = norm(st.q || ''); return (!st.tipo || r.tipo === st.tipo) && (!st.area || r.area === st.area) && (!st.sup || r.sup === st.sup) && (!st.sit || r.status === st.sit)
-    && (!n || norm(areaRep(r) + ' area ' + r.nArea + ' ' + r.nome + ' ' + r.sigla + ' ' + r.doc + ' ' + r.razao + ' ' + r.cidade + ' ' + r.email).includes(n)); }).sort((a, b) => a.nArea - b.nArea);
+    && (!n || norm(areaRep(r) + ' codigo cod ' + r.nArea + ' ' + r.nome + ' ' + r.sigla + ' ' + r.doc + ' ' + r.razao + ' ' + r.cidade + ' ' + r.email).includes(n)); }).sort((a, b) => a.nArea - b.nArea);
   const peso = PV.metas.base === 'peso', metaDe = (r) => peso ? r.metaT : r.meta, realDe = (r) => peso ? r.fatT : r.fat;
   const pct = (r) => PV.metas.ligado && metaDe(r) ? Math.round(realDe(r) / metaDe(r) * 100) : null;
   const fmtT = (t) => n2(t, 1).replace(/,0$/, '') + ' t', fmtR = (v) => brl(v).replace(',00', ''), fmtMeta = (v) => v ? (peso ? fmtT(v) : fmtR(v)) : '—';
-  const CAMPOS = [['nArea','Nº da área'],['nome','Nome'],['sigla','Sigla'],['tipo','Tipo',['Representante','Vendedor interno']],['doc','CPF / CNPJ'],['razao','Razão social (empresa)'],['tel','Telefone'],['cel','Celular'],['email','E-mail'],['cidade','Cidade-base'],
+  const CAMPOS = [['nArea','Código'],['nome','Nome'],['sigla','Sigla'],['tipo','Tipo',['Representante','Vendedor interno']],['doc','CPF / CNPJ'],['razao','Razão social (empresa)'],['tel','Telefone'],['cel','Celular'],['email','E-mail'],['cidade','Cidade-base'],
     ['area','Região',() => [...new Set(REPS.map(r => r.area))].sort()],['sup','Supervisor',() => [...new Set(REPS.map(r => r.sup))].sort()],['ufs','Estados que atende'],['segs','Segmentos'],['com','Comissão padrão %'],['banco','Conta para a comissão'],['usuario','Usuário do Portal']];
   const ficha = (r) => { const cart = carteiraDe(r), fu = FU.filter(o => o.rep === r.nome && fuPend(o).length), conc = fuConcluidos().filter(o => o.rep === r.nome), g = conc.filter(o => o.res !== 'perdido');
     const kv = (pares) => `<div class="pa-kv">${pares.map(([k, v]) => `<span>${k}</span><b>${v === '' || v == null ? '—' : esc(String(v))}</b>`).join('')}</div>`;
@@ -6226,7 +6226,7 @@ TELAS.vendasReps = (box) => {
       ${st.edit ? `<section class="cl-bloco pr-hist"><h4>Editar cadastro <small>cada mudança fica no histórico (antes → depois)</small></h4><div class="calc-g" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">${CAMPOS.map(([k, t, op]) => inp(k, t, op)).join('')}
         <label class="calc-c"><span>Acesso ao Portal</span><select data-rpf="portal"><option value="sim"${st.edit.portal === 'sim' ? ' selected' : ''}>sim</option><option value="não"${st.edit.portal === 'não' ? ' selected' : ''}>não</option></select></label></div></section>` : `
         <section class="cl-bloco"><h4>Dados</h4>${kv([['Nome', r.nome], ['Sigla', r.sigla], ['Tipo', r.tipo], [r.doc.length > 14 ? 'CNPJ' : 'CPF', r.doc], ['Razão social', r.razao], ['Telefone', r.tel], ['Celular', r.cel], ['E-mail', r.email], ['Cidade-base', r.cidade], ['Desde', r.desde]])}</section>
-        <section class="cl-bloco"><h4>Comercial</h4>${kv([['Área de vendas', areaRep(r)], ['Região', r.area], ['Supervisor', r.sup], ['Estados', r.ufs], ['Segmentos', r.segs]])}
+        <section class="cl-bloco"><h4>Comercial</h4>${kv([['Código', areaRep(r)], ['Região', r.area], ['Supervisor', r.sup], ['Estados', r.ufs], ['Segmentos', r.segs]])}
           <h4 style="margin-top:8px">Comissão</h4>${pode('repsVerComissao') ? kv([['Comissão padrão', n2(r.com, 2) + '%'], ['Paga em', r.tipo === 'Vendedor interno' ? 'folha de pagamento (salário fixo + comissão)' : r.banco]]) + `<p class="cl-txt" style="margin:4px 0 0">Padrão da empresa: externo ${n2(PV.comissao.externo, 2)}% · interno ${n2(PV.comissao.interno, 2)}% (Parâmetros de vendas); pode ser diferente por representante. Exceções por cliente ou produto: Comissões › Regras.</p>` : '<p class="cl-txt">🔒 sem permissão para ver comissão</p>'}</section>
         <section class="cl-bloco"><h4>Acesso e números do mês <small>faturado vem das notas fiscais</small></h4>${kv([['Portal do representante', r.portal ? 'sim · usuário ' + r.usuario : 'sem acesso']])}
           <div class="fu-rel-kpis" style="margin-top:8px"><div>Faturado no mês<b>${fmtR(r.fat)}</b></div><div>Peso faturado<b>${fmtT(r.fatT)}</b></div>${PV.metas.ligado ? `<div>Meta (${peso ? 'peso' : 'valor'})<b>${fmtMeta(metaDe(r))}</b></div><div>Atingido<b>${pct(r) === null ? '—' : pct(r) + '%'}</b></div>` : ''}<div>Orçamentos em aberto<b>${fu.length}</b></div><div>Conversão<b>${conc.length ? Math.round(g.length / conc.length * 100) + '%' : '—'}</b></div></div></section>`}
@@ -6241,14 +6241,14 @@ TELAS.vendasReps = (box) => {
     const mostrar = st.ver || !!(st.q || '').trim(), l = mostrar ? lista() : [];
     const areas = [...new Set(REPS.map(r => r.area))].sort(), sups = [...new Set(REPS.map(r => r.sup))].sort();
     box.innerHTML = `<div class="cl-topo cl-filtros">
-        <label class="srch cl-busca">${LUPA}<input data-rp-q placeholder="Área, nome, sigla, CPF/CNPJ, empresa, cidade…" value="${esc(st.q)}"></label>
+        <label class="srch cl-busca">${LUPA}<input data-rp-q placeholder="Código, nome, sigla, CPF/CNPJ, empresa, cidade…" value="${esc(st.q)}"></label>
         <label class="cl-f"><span>Tipo</span><select data-rp="tipo"><option value="">Todos</option>${['Representante','Vendedor interno'].map(t => `<option${st.tipo === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
         <label class="cl-f"><span>Região</span><select data-rp="area"><option value="">Todas</option>${areas.map(t => `<option${st.area === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
         <label class="cl-f"><span>Supervisor</span><select data-rp="sup"><option value="">Todos</option>${sups.map(t => `<option${st.sup === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
         <label class="cl-f"><span>Situação</span><select data-rp="sit">${[['', 'Todas'], ['Ativo', 'Ativos'], ['Inativo', 'Inativos']].map(([v, t]) => `<option value="${v}"${st.sit === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
         <button class="go" type="button" data-rp-ok>Filtrar</button><button class="btn2 cl-novo" type="button" data-rp-novo>＋ Novo representante</button></div>
       <div class="pd-corpo">${!mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Ou digite um nome, sigla, CPF/CNPJ ou cidade na busca.</span></div>' : `<div class="cl-res"><span><b>${l.length}</b> representante(s)</span><button class="mini" type="button" data-rp-limpar>Limpar filtros</button><span class="sa-sp" style="flex:1"></span>${l.length ? (pode('repsImprimirLista') ? '<button class="mini" type="button" data-rp-imp>Imprimir lista</button>' : '<button class="mini" type="button" disabled>🔒 Imprimir lista</button>') : ''}</div>
-      <table class="pd-tab cl-tab"><thead><tr><th>Área</th><th>Representante</th><th>Tipo</th><th>Região · estados</th><th>Supervisor</th><th class="num">Carteira</th><th class="num">${PV.metas.ligado ? 'Faturado × meta' : 'Faturado no mês'}</th><th>Situação</th></tr></thead><tbody>
+      <table class="pd-tab cl-tab"><thead><tr><th>Cód.</th><th>Representante</th><th>Tipo</th><th>Região · estados</th><th>Supervisor</th><th class="num">Carteira</th><th class="num">${PV.metas.ligado ? 'Faturado × meta' : 'Faturado no mês'}</th><th>Situação</th></tr></thead><tbody>
       ${l.map(r => { const p = pct(r); return `<tr data-rp-abre="${r.id}"><td class="mono"><b>${String(r.nArea).padStart(2, '0')}</b></td><td><span class="au-sig">${esc(r.sigla)}</span><b>${esc(r.nome)}</b><small>${esc(r.razao || r.email)}</small></td><td>${esc(r.tipo)}</td><td>${esc(r.area)}<small>${esc(r.ufs)}</small></td><td>${esc(r.sup)}</td><td class="num">${carteiraDe(r).length}</td><td class="num">${peso ? fmtT(r.fatT) : fmtR(r.fat)}<small>${!PV.metas.ligado ? (peso ? fmtR(r.fat) : fmtT(r.fatT)) : p === null ? 'sem meta' : p + '% da meta'}</small></td><td><span class="pill ${r.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${r.status}</span></td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum representante com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
   };
   box._redesenha = desenha;
@@ -6264,16 +6264,16 @@ TELAS.vendasReps = (box) => {
     const ab = q('[data-rp-abre]'); if (ab) { st.sel = ab.dataset.rpAbre; st.edit = false; st.transf = null; return desenha(); }
     if (q('[data-rp-volta]')) { st.sel = null; st.novo = null; st.edit = false; st.transf = null; return desenha(); }
     if (q('[data-rp-novo]')) { st.novo = { nArea: String(Math.max(...REPS.map(x => x.nArea)) + 1), tipo:'Representante', com: n2(comPadrao('Representante'), 2) }; return desenha(); }
-    if (q('[data-rp-gravar]')) { const n = st.novo, falta = ['nArea','nome','doc','email','sup'].filter(k => !(n[k] || '').trim()); if (falta.length) return toast('Preencha os campos obrigatórios (*)'); if (REPS.some(x => x.nArea === +n.nArea)) return toast('Já existe a Área ' + n.nArea + ': escolha outro número');
+    if (q('[data-rp-gravar]')) { const n = st.novo, falta = ['nArea','nome','doc','email','sup'].filter(k => !(n[k] || '').trim()); if (falta.length) return toast('Preencha os campos obrigatórios (*)'); if (REPS.some(x => x.nArea === +n.nArea)) return toast('Já existe o código ' + n.nArea + ': escolha outro número');
       const novo = { id: 'r' + Date.now(), status:'Ativo', sigla: (n.sigla || siglaDe(n.nome)).toUpperCase().slice(0, 3), razao:'', tel:'', cel:'', cidade:'', area:'', ufs:'', segs:'Todos', banco:'', usuario:'', ...n, nArea: +n.nArea, com: parseBR(n.com) || 0, portal: !!n.usuario, meta:0, fat:0, fatT:0, metaT:0, desde:'11/2026', cria:[USUARIO.nome, '30/11/2026'] };
-      REPS.push(novo); registrar('Representante', novo.nome, 'Criou', [['Área de vendas', '', areaRep(novo)], ['Tipo', '', novo.tipo], ['CPF/CNPJ', '', novo.doc], ['Região', '', novo.area], ['Supervisor', '', novo.sup], ['Comissão padrão %', '', n2(novo.com, 2)]], 'Comercial › Vendas › Representantes');
+      REPS.push(novo); registrar('Representante', novo.nome, 'Criou', [['Código', '', areaRep(novo)], ['Tipo', '', novo.tipo], ['CPF/CNPJ', '', novo.doc], ['Região', '', novo.area], ['Supervisor', '', novo.sup], ['Comissão padrão %', '', n2(novo.com, 2)]], 'Comercial › Vendas › Representantes');
       st.novo = null; st.sel = novo.id; desenha(); return toast('Representante ' + novo.nome + ' cadastrado'); }
     if (q('[data-rp-editar]') && r) { st.edit = { ...r, com: n2(r.com, 2), portal: r.portal ? 'sim' : 'não' }; return desenha(); }
     if (q('[data-rp-cancel]')) { st.edit = false; return desenha(); }
     if (q('[data-rp-salvar]') && r) { const ed = st.edit, CAMP = CAMPOS.concat([['portal','Acesso ao Portal']]), mud = [];
       CAMP.forEach(([k, t]) => { const antes = k === 'com' ? n2(r.com, 2) : k === 'portal' ? (r.portal ? 'sim' : 'não') : String(r[k] ?? ''), depois = k === 'com' ? n2(parseBR(ed[k]) || 0, 2) : String(ed[k] ?? ''); if (antes !== depois) mud.push([t, antes, depois]); });
       if (!mud.length) { st.edit = false; desenha(); return toast('Nada foi alterado'); }
-      if (REPS.some(x => x !== r && x.nArea === +ed.nArea)) return toast('Já existe a Área ' + ed.nArea + ': escolha outro número');
+      if (REPS.some(x => x !== r && x.nArea === +ed.nArea)) return toast('Já existe o código ' + ed.nArea + ': escolha outro número');
       const nomeAntigo = r.nome; CAMPOS.forEach(([k]) => { r[k] = k === 'com' ? parseBR(ed[k]) : k === 'nArea' ? +ed[k] : ed[k]; }); r.portal = ed.portal === 'sim';
       if (nomeAntigo !== r.nome) CLIENTES.forEach(c => { if (c.rep === nomeAntigo) c.rep = r.nome; });
       registrar('Representante', r.nome, 'Alterou', mud, 'Comercial › Vendas › Representantes'); st.edit = false; desenha(); return toast(`${mud.length} alteração(ões) salva(s) no histórico`); }
@@ -6288,7 +6288,7 @@ TELAS.vendasReps = (box) => {
       r.status = 'Ativo'; registrar('Representante', r.nome, 'Alterou', [['Situação', 'Inativo', 'Ativo']], 'Comercial › Vendas › Representantes'); desenha(); return toast('Representante reativado'); }
     if (q('[data-rp-imp]')) { const l = lista(), filtros = [st.tipo || 'Todos os tipos', st.area ? 'Região: ' + st.area : '', st.sup ? 'Supervisor: ' + st.sup : '', st.sit ? 'Situação: ' + st.sit : '', st.q ? 'Busca: "' + st.q + '"' : ''].filter(Boolean).join(' · ');
       return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">REPRESENTANTES</div><div class="pa-num"><div>Emitida <b>30/11/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div><div><b>${l.length}</b> representante(s)</div></div></div><p class="pa-nota"><b>Filtros:</b> ${esc(filtros)}</p>
-        <table class="pa-tab"><thead><tr><th>Área</th><th>Representante</th><th>Tipo</th><th>CPF / CNPJ</th><th>Telefone · e-mail</th><th>Região · estados</th><th>Supervisor</th><th class="num">Carteira</th><th>Situação</th></tr></thead><tbody>${l.map(r => `<tr><td class="mono"><b>${String(r.nArea).padStart(2, '0')}</b></td><td><b>${esc(r.nome)}</b>${r.razao ? '<br>' + esc(r.razao) : ''}</td><td>${esc(r.tipo)}</td><td class="mono">${esc(r.doc)}</td><td>${esc(r.cel || r.tel)}<br>${esc(r.email)}</td><td>${esc(r.area)} · ${esc(r.ufs)}</td><td>${esc(r.sup)}</td><td class="num">${carteiraDe(r).length}</td><td>${r.status}</td></tr>`).join('')}</tbody></table>
+        <table class="pa-tab"><thead><tr><th>Cód.</th><th>Representante</th><th>Tipo</th><th>CPF / CNPJ</th><th>Telefone · e-mail</th><th>Região · estados</th><th>Supervisor</th><th class="num">Carteira</th><th>Situação</th></tr></thead><tbody>${l.map(r => `<tr><td class="mono"><b>${String(r.nArea).padStart(2, '0')}</b></td><td><b>${esc(r.nome)}</b>${r.razao ? '<br>' + esc(r.razao) : ''}</td><td>${esc(r.tipo)}</td><td class="mono">${esc(r.doc)}</td><td>${esc(r.cel || r.tel)}<br>${esc(r.email)}</td><td>${esc(r.area)} · ${esc(r.ufs)}</td><td>${esc(r.sup)}</td><td class="num">${carteiraDe(r).length}</td><td>${r.status}</td></tr>`).join('')}</tbody></table>
         <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 30/11/2026.</p></div>`, 'Lista de representantes'); }
   });
   desenha();

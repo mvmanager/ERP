@@ -1247,11 +1247,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   cancelamento descontam). A ficha mostra sempre faturado R$ e peso; com meta ligada, mostra também a meta na unidade
   escolhida e o % atingido; desligada, só o faturado. A meta de cada representante por mês será lançada em Metas de
   vendas (a desenhar). Mudança no parâmetro fica no histórico. Fotos 151–153.
-- **Área de vendas = o próprio representante (decisão do usuário, 01/12):** não há um cadastro separado de áreas.
-  Cada representante tem um **nº de área** (ex.: Área 15 = Eduardo Nunes), gerado sozinho (próximo número livre),
-  editável e sem repetir. A ficha do representante é o "documento" da área: empresa, representante e dados dele.
-  A lista é ordenada pelo nº da área e a busca aceita "área 15". O cliente mostra a área **automaticamente** a partir do
-  representante (nada digitado duas vezes); o filtro "Área de vendas" dos clientes usa isso. O antigo campo de nome
+- **Código do representante (antiga "área de vendas"; decisão do usuário, 01/12):** não há cadastro separado de áreas
+  e o nome "área" **não é usado** (o usuário escolheu **"Código"**). Cada representante tem um **código** (ex.: Cód. 15 =
+  Eduardo Nunes), gerado sozinho (próximo número livre), editável e sem repetir. A ficha do representante é o "documento":
+  empresa, representante e dados dele. A lista é ordenada pelo código e a busca aceita "cód 15". O cliente mostra o código
+  **automaticamente** a partir do representante (nada digitado duas vezes); o filtro "Código do repr." dos clientes usa isso. O antigo campo de nome
   ("SP Interior", "MG Sul") virou **Região** (opcional, para agrupar relatórios). O item "Áreas de vendas" saiu do menu;
   a busca por "área de vendas" abre Representantes. Fotos 156–157.
 - **Confirmado pelo usuário (01/12):** dois tipos — **representante externo** (o mais comum; empresa própria, CNPJ,
@@ -1272,7 +1272,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Orçamentos (aprovado) | Pedidos | faixas de preço por cliente + produto |
 | Portal (amostra, clichê, desenvolvimento) | Industrial › Engenharia de produto | solicitações |
 | Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |
-| Vendas › Representantes (nº da área) | Prospects e clientes, relatórios, comissões | área de vendas do cliente vem do representante |
+| Vendas › Representantes (código) | Prospects e clientes, relatórios, comissões | código do representante do cliente vem do representante |
 | Vendas › Representantes (transferir carteira) | Ficha do cliente / histórico | troca do representante do cliente, com motivo |
 | Faturamento (NF-e emitidas) | Vendas › Representantes, Metas | faturado do mês em R$ e em peso por representante |
 | Vendas › Parâmetros de vendas (Metas) | Representantes, Metas, Portal, Relatórios | usa meta? medida por valor faturado ou peso |
