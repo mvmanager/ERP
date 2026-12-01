@@ -1241,6 +1241,12 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Transferir carteira:** escolhe para quem + motivo; cada cliente transferido ganha uma linha no histórico dele.
 - **Inativar não apaga** e exige transferir a carteira antes (nenhum cliente fica sem representante); inativar corta
   o acesso ao Portal. Pode reativar.
+- **Meta e faturado (decisão do usuário, 01/12):** meta é **opcional e decisão da empresa**, em **Vendas › Cadastros ›
+  Parâmetros de vendas › Metas**: liga/desliga e escolhe se a meta é medida por **valor total faturado (R$)** ou por
+  **peso faturado (t)**. O faturado (R$ e peso) é **automático**, vem das notas fiscais emitidas no mês (devolução e
+  cancelamento descontam). A ficha mostra sempre faturado R$ e peso; com meta ligada, mostra também a meta na unidade
+  escolhida e o % atingido; desligada, só o faturado. A meta de cada representante por mês será lançada em Metas de
+  vendas (a desenhar). Mudança no parâmetro fica no histórico. Fotos 151–153.
 - Padrões assumidos (a confirmar com o usuário): 2 tipos; 1 comissão padrão por representante; dados da empresa e
   conta para comissão na ficha; 1 representante responsável por cliente.
 
@@ -1257,7 +1263,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Portal (amostra, clichê, desenvolvimento) | Industrial › Engenharia de produto | solicitações |
 | Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |
 | Vendas › Representantes (transferir carteira) | Ficha do cliente / histórico | troca do representante do cliente, com motivo |
-| Pedidos, Follow-up, Metas | Vendas › Representantes | vendido no mês, orçamentos em aberto, conversão, meta |
+| Faturamento (NF-e emitidas) | Vendas › Representantes, Metas | faturado do mês em R$ e em peso por representante |
+| Vendas › Parâmetros de vendas (Metas) | Representantes, Metas, Portal, Relatórios | usa meta? medida por valor faturado ou peso |
+| Follow-up, Metas de vendas | Vendas › Representantes | orçamentos em aberto, conversão, meta do mês |
 | Vendas › Representantes | Financeiro › Contas a pagar (futuro) | conta da empresa do representante para pagar comissão |
 | Ficha do cliente | Pedidos | entrega, cobrança, prazo, frete, transportador, avisos |
 | Ficha do cliente (crédito) ↔ Crédito | Pedidos | limite livre; pedido acima do limite vai para aprovação |

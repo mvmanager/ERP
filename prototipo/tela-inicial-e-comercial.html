@@ -3164,7 +3164,8 @@ const TOPICOS = {
       { sep:true },
       { ic:'calendario', t:'Prazos de pagamento', d:'Condições de pagamento oferecidas' },
       { sep:true },
-      { ic:'engrenagem', t:'Parâmetros de vendas', d:'Configurações da área de Vendas, como os atributos extras' },
+      { ic:'engrenagem', t:'Parâmetros de vendas', d:'Configurações da área de Vendas decididas pela empresa: metas (ligar/desligar, por valor faturado ou por peso), atributos extras, validade, faixas, prazos do follow-up', tela:'vendasParam',
+        chaves:'parametro parametros configuracao meta metas usar meta valor faturado peso toneladas politica empresa' },
     ]},
     /* Orçamentos (decisão 28/11): Representante solicita → Central de orçamentos (Vendas: UMA pessoa
        confere cliente, máquina e preço que o sistema montou e envia) → negocia e converte em pedido.
@@ -3419,7 +3420,7 @@ const AUDIT = [
   ['29/11/2026 11:30','Rafael','Cliente','Cosméticos Aurora','Alterou',[['E-mail do comprador','paula@aurora.exemplo','compras@aurora.exemplo']],'Comercial › Vendas › Prospects e clientes'],
   ['28/11/2026 16:20','Lucas Moreira','Produto','CX-01042 · Caixa congelados 5 kg','Alterou',[['Qualidade','BC-01','BC-02']],'Industrial › Engenharia de produto'],
 ].map(([quando, quem, tipo, registro, evento, campos, onde]) => ({ quando, quem, tipo, registro, evento, campos, onde }));
-const TIPOS_REG = ['Cliente','Prospect','Representante','Produto','Material','Solicitação','Orçamento','Pedido','Política de preço','Permissão'];
+const TIPOS_REG = ['Cliente','Prospect','Representante','Parâmetros de vendas','Produto','Material','Solicitação','Orçamento','Pedido','Política de preço','Permissão'];
 function registrar(tipo, registro, evento, campos, onde){
   AUDIT.unshift({ quando: agoraTxt(), quem: USUARIO.nome, tipo, registro: registro || '—', evento, campos: campos || [], onde: onde || '' });
   document.querySelectorAll('[data-audit]').forEach(b => b._redesenha && b._redesenha());
@@ -4445,15 +4446,20 @@ function cliquePedidos(box, e){
 /* Representantes (cadastro em Vendas › Cadastros › Representantes, 30/11). Dados FICTÍCIOS. Representante externo
    costuma ter empresa (CNPJ) e recebe a comissão na conta da empresa; vendedor interno é funcionário (CPF). */
 const REPS = [
-  { id:'mat', nome:'Rafael', tipo:'Vendedor interno', sup:'Beatriz Lima', sigla:'RAF', status:'Ativo', doc:'123.456.789-00', razao:'', tel:'(19) 3232-1010', cel:'(19) 99800-1010', email:'rafael@fabrica.exemplo', cidade:'Campinas/SP', area:'SP Interior', ufs:'SP', segs:'Todos', com:3, portal:true, usuario:'rafael', banco:'', meta:250000, vendido:212400, desde:'03/2019', cria:['Carlos Prado','03/2019'] },
-  { id:'san', nome:'Eduardo Nunes', tipo:'Representante', sup:'Beatriz Lima', sigla:'EDU', status:'Ativo', doc:'45.678.901/0001-55', razao:'Nunes Representações Ltda', tel:'(19) 3534-2200', cel:'(19) 99711-2200', email:'eduardo@nunesrep.exemplo', cidade:'Rio Claro/SP', area:'SP Interior', ufs:'SP, MG', segs:'Bebidas, Alimentos', com:4, portal:true, usuario:'eduardo.nunes', banco:'Banco Exemplo · ag. 0001 · cc 12345-6', meta:300000, vendido:318900, desde:'05/2021', cria:['Carlos Prado','05/2021'] },
-  { id:'jul', nome:'Camila Duarte', tipo:'Representante', sup:'Beatriz Lima', sigla:'CAM', status:'Ativo', doc:'56.789.012/0001-66', razao:'CD Representação Comercial ME', tel:'(41) 3322-4400', cel:'(41) 99622-4400', email:'camila@cdrep.exemplo', cidade:'Curitiba/PR', area:'PR/SC', ufs:'PR, SC, RS', segs:'Todos', com:4, portal:true, usuario:'camila.duarte', banco:'Banco Exemplo · ag. 0002 · cc 23456-7', meta:220000, vendido:176300, desde:'08/2022', cria:['Carlos Prado','08/2022'] },
-  { id:'die', nome:'Diego Santos', tipo:'Representante', sup:'Beatriz Lima', sigla:'DIE', status:'Ativo', doc:'67.890.123/0001-77', razao:'DS Embalagens Representações Ltda', tel:'(11) 3030-5500', cel:'(11) 98533-5500', email:'diego@dsrep.exemplo', cidade:'São Paulo/SP', area:'SP Capital', ufs:'SP', segs:'Alimentos, Cosméticos', com:3.5, portal:true, usuario:'diego.santos', banco:'Banco Exemplo · ag. 0003 · cc 34567-8', meta:180000, vendido:121500, desde:'02/2024', cria:['Carlos Prado','02/2024'] },
-  { id:'gus', nome:'Gustavo Ferraz', tipo:'Representante', sup:'Marcos Vieira', sigla:'GUS', status:'Ativo', doc:'78.901.234/0001-88', razao:'Ferraz & Filhos Representações', tel:'(16) 3611-7700', cel:'(16) 99144-7700', email:'gustavo@ferrazrep.exemplo', cidade:'Ribeirão Preto/SP', area:'SP Interior', ufs:'SP, GO', segs:'Todos', com:4, portal:true, usuario:'gustavo.ferraz', banco:'Banco Exemplo · ag. 0004 · cc 45678-9', meta:150000, vendido:98700, desde:'06/2023', cria:['Carlos Prado','06/2023'] },
-  { id:'lar', nome:'Larissa Moura', tipo:'Vendedor interno', sup:'Marcos Vieira', sigla:'LAR', status:'Ativo', doc:'234.567.890-11', razao:'', tel:'(19) 3232-1020', cel:'(19) 99800-1020', email:'larissa@fabrica.exemplo', cidade:'Campinas/SP', area:'Nordeste', ufs:'BA, PE, CE', segs:'Todos', com:2.5, portal:true, usuario:'larissa', banco:'', meta:120000, vendido:131200, desde:'01/2025', cria:['Carlos Prado','01/2025'] },
-  { id:'thi', nome:'Thiago Ramos', tipo:'Representante', sup:'Marcos Vieira', sigla:'THI', status:'Ativo', doc:'89.012.345/0001-99', razao:'TR Representações Ltda', tel:'(31) 3222-8800', cel:'(31) 99355-8800', email:'thiago@trrep.exemplo', cidade:'Belo Horizonte/MG', area:'MG Sul', ufs:'MG', segs:'Alimentos', com:4, portal:true, usuario:'thiago.ramos', banco:'Banco Exemplo · ag. 0005 · cc 56789-0', meta:160000, vendido:87400, desde:'09/2023', cria:['Carlos Prado','09/2023'] },
-  { id:'ped', nome:'Pedro Alencar', tipo:'Representante', sup:'Beatriz Lima', sigla:'PED', status:'Inativo', doc:'90.123.456/0001-00', razao:'Alencar Representações ME', tel:'(19) 3111-9900', cel:'', email:'pedro@alencarrep.exemplo', cidade:'Piracicaba/SP', area:'SP Interior', ufs:'SP', segs:'Todos', com:4, portal:false, usuario:'', banco:'Banco Exemplo · ag. 0006 · cc 67890-1', meta:0, vendido:0, desde:'04/2018', cria:['Carlos Prado','04/2018'] },
+  { id:'mat', nome:'Rafael', tipo:'Vendedor interno', sup:'Beatriz Lima', sigla:'RAF', status:'Ativo', doc:'123.456.789-00', razao:'', tel:'(19) 3232-1010', cel:'(19) 99800-1010', email:'rafael@fabrica.exemplo', cidade:'Campinas/SP', area:'SP Interior', ufs:'SP', segs:'Todos', com:3, portal:true, usuario:'rafael', banco:'', meta:250000, fat:212400, desde:'03/2019', cria:['Carlos Prado','03/2019'] },
+  { id:'san', nome:'Eduardo Nunes', tipo:'Representante', sup:'Beatriz Lima', sigla:'EDU', status:'Ativo', doc:'45.678.901/0001-55', razao:'Nunes Representações Ltda', tel:'(19) 3534-2200', cel:'(19) 99711-2200', email:'eduardo@nunesrep.exemplo', cidade:'Rio Claro/SP', area:'SP Interior', ufs:'SP, MG', segs:'Bebidas, Alimentos', com:4, portal:true, usuario:'eduardo.nunes', banco:'Banco Exemplo · ag. 0001 · cc 12345-6', meta:300000, fat:318900, desde:'05/2021', cria:['Carlos Prado','05/2021'] },
+  { id:'jul', nome:'Camila Duarte', tipo:'Representante', sup:'Beatriz Lima', sigla:'CAM', status:'Ativo', doc:'56.789.012/0001-66', razao:'CD Representação Comercial ME', tel:'(41) 3322-4400', cel:'(41) 99622-4400', email:'camila@cdrep.exemplo', cidade:'Curitiba/PR', area:'PR/SC', ufs:'PR, SC, RS', segs:'Todos', com:4, portal:true, usuario:'camila.duarte', banco:'Banco Exemplo · ag. 0002 · cc 23456-7', meta:220000, fat:176300, desde:'08/2022', cria:['Carlos Prado','08/2022'] },
+  { id:'die', nome:'Diego Santos', tipo:'Representante', sup:'Beatriz Lima', sigla:'DIE', status:'Ativo', doc:'67.890.123/0001-77', razao:'DS Embalagens Representações Ltda', tel:'(11) 3030-5500', cel:'(11) 98533-5500', email:'diego@dsrep.exemplo', cidade:'São Paulo/SP', area:'SP Capital', ufs:'SP', segs:'Alimentos, Cosméticos', com:3.5, portal:true, usuario:'diego.santos', banco:'Banco Exemplo · ag. 0003 · cc 34567-8', meta:180000, fat:121500, desde:'02/2024', cria:['Carlos Prado','02/2024'] },
+  { id:'gus', nome:'Gustavo Ferraz', tipo:'Representante', sup:'Marcos Vieira', sigla:'GUS', status:'Ativo', doc:'78.901.234/0001-88', razao:'Ferraz & Filhos Representações', tel:'(16) 3611-7700', cel:'(16) 99144-7700', email:'gustavo@ferrazrep.exemplo', cidade:'Ribeirão Preto/SP', area:'SP Interior', ufs:'SP, GO', segs:'Todos', com:4, portal:true, usuario:'gustavo.ferraz', banco:'Banco Exemplo · ag. 0004 · cc 45678-9', meta:150000, fat:98700, desde:'06/2023', cria:['Carlos Prado','06/2023'] },
+  { id:'lar', nome:'Larissa Moura', tipo:'Vendedor interno', sup:'Marcos Vieira', sigla:'LAR', status:'Ativo', doc:'234.567.890-11', razao:'', tel:'(19) 3232-1020', cel:'(19) 99800-1020', email:'larissa@fabrica.exemplo', cidade:'Campinas/SP', area:'Nordeste', ufs:'BA, PE, CE', segs:'Todos', com:2.5, portal:true, usuario:'larissa', banco:'', meta:120000, fat:131200, desde:'01/2025', cria:['Carlos Prado','01/2025'] },
+  { id:'thi', nome:'Thiago Ramos', tipo:'Representante', sup:'Marcos Vieira', sigla:'THI', status:'Ativo', doc:'89.012.345/0001-99', razao:'TR Representações Ltda', tel:'(31) 3222-8800', cel:'(31) 99355-8800', email:'thiago@trrep.exemplo', cidade:'Belo Horizonte/MG', area:'MG Sul', ufs:'MG', segs:'Alimentos', com:4, portal:true, usuario:'thiago.ramos', banco:'Banco Exemplo · ag. 0005 · cc 56789-0', meta:160000, fat:87400, desde:'09/2023', cria:['Carlos Prado','09/2023'] },
+  { id:'ped', nome:'Pedro Alencar', tipo:'Representante', sup:'Beatriz Lima', sigla:'PED', status:'Inativo', doc:'90.123.456/0001-00', razao:'Alencar Representações ME', tel:'(19) 3111-9900', cel:'', email:'pedro@alencarrep.exemplo', cidade:'Piracicaba/SP', area:'SP Interior', ufs:'SP', segs:'Todos', com:4, portal:false, usuario:'', banco:'Banco Exemplo · ag. 0006 · cc 67890-1', meta:0, fat:0, desde:'04/2018', cria:['Carlos Prado','04/2018'] },
 ];
+/* Peso faturado (t) e meta em peso: exemplo, ~R$ 6,20 por kg. No sistema de verdade o faturado (R$ e kg) vem sozinho
+   das notas fiscais emitidas (devolução e cancelamento descontam); a meta vem de Vendas › Cadastros › Metas de vendas. */
+REPS.forEach(r => { r.fatT = Math.round(r.fat / 6200 * 10) / 10; r.metaT = Math.round(r.meta / 6200); });
+/* Parâmetros de vendas (decisão da empresa). Metas: opcional; a empresa escolhe se mede por valor faturado ou por peso. */
+const PV = { metas: { ligado:true, base:'valor' } };
 const REGRAS = [
   { quem:'Eduardo Nunes', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
   { quem:'Camila Duarte', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
@@ -6152,6 +6158,32 @@ TELAS.produtos = (box) => {
   desenha();
 };
 
+/* ── Vendas › Cadastros › Parâmetros de vendas (01/12) — por enquanto a parte de Metas ── */
+TELAS.vendasParam = (box) => {
+  box.classList.add('cl-box');
+  const st = box._pv || (box._pv = { ed: { ...PV.metas } });
+  const desenha = () => { const e = st.ed, mudou = e.ligado !== PV.metas.ligado || e.base !== PV.metas.base;
+    box.innerHTML = `<div class="pd-corpo"><section class="cl-bloco" style="max-width:760px"><h4>Metas de vendas <small>decisão da empresa</small></h4>
+      <label class="pm-sn" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" data-pv-lig${e.ligado ? ' checked' : ''}> <b>A empresa usa metas de vendas</b></label>
+      <p class="cl-txt" style="margin:0 0 8px">Desligado: o sistema mostra só o faturado de cada representante, sem meta e sem % atingido.</p>
+      ${e.ligado ? `<div style="display:flex;flex-direction:column;gap:6px;margin:4px 0 8px"><span class="cl-txt">A meta é medida por:</span>
+        <label class="pm-sn"><input type="radio" name="pvbase" data-pv-base="valor"${e.base === 'valor' ? ' checked' : ''}> <b>Valor total faturado (R$)</b> <span class="cl-txt">— soma das notas fiscais emitidas no mês</span></label>
+        <label class="pm-sn"><input type="radio" name="pvbase" data-pv-base="peso"${e.base === 'peso' ? ' checked' : ''}> <b>Peso faturado (toneladas)</b> <span class="cl-txt">— soma do peso das notas fiscais emitidas no mês</span></label></div>
+        <p class="cl-txt" style="margin:0 0 8px">A meta de cada representante, mês a mês, é lançada em Vendas › Cadastros › Metas de vendas. O faturado é automático: devolução e cancelamento descontam.</p>` : ''}
+      <div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn2" type="button" data-pv-desf${mudou ? '' : ' disabled'}>Desfazer</button><button class="go" type="button" data-pv-salvar${mudou ? '' : ' disabled'}>Salvar</button></div>
+      <p class="cl-txt" style="margin:8px 0 0">${carimbo(['Parâmetros de vendas'], 'Metas', ['Carlos Prado', 'implantação'])}</p></section>
+      <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Próximas partes desta tela</h4><p class="cl-txt">Atributos extras do cliente, validade do pedido, faixas de quantidade, prazos do follow-up (24/48/72h e prazo final).</p></section></div>`; };
+  box._redesenha = () => { st.ed = { ...PV.metas }; desenha(); };
+  box.addEventListener('change', (ev) => { const t = ev.target; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
+  box.addEventListener('click', (ev) => { if (ev.target.closest('[data-pv-desf]')) { st.ed = { ...PV.metas }; return desenha(); }
+    if (ev.target.closest('[data-pv-salvar]')) { const nm = { valor:'valor total faturado (R$)', peso:'peso faturado (t)' }, mud = [];
+      if (st.ed.ligado !== PV.metas.ligado) mud.push(['Usa metas', PV.metas.ligado ? 'sim' : 'não', st.ed.ligado ? 'sim' : 'não']);
+      if (st.ed.base !== PV.metas.base) mud.push(['Meta medida por', nm[PV.metas.base], nm[st.ed.base]]);
+      Object.assign(PV.metas, st.ed); registrar('Parâmetros de vendas', 'Metas', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas');
+      document.querySelectorAll('.jan-corpo').forEach(b => b !== box && b._rp && b._redesenha && b._redesenha()); desenha(); return toast('Parâmetros de metas salvos'); } });
+  desenha();
+};
+
 /* ── Vendas › Cadastros › Representantes (30/11) ──
    Lista (começa vazia, Filtrar, Imprimir lista) → ficha: dados (CPF/CNPJ, razão social, contato), comercial (área,
    supervisor, estados, segmentos), comissão padrão (exceções em Comissões › Regras), conta para pagar a comissão,
@@ -6163,7 +6195,9 @@ TELAS.vendasReps = (box) => {
   const st = box._rp || (box._rp = { q:'', tipo:'', area:'', sup:'', sit:'', sel:null, edit:false, novo:null, transf:null });
   const lista = () => REPS.filter(r => { const n = norm(st.q || ''); return (!st.tipo || r.tipo === st.tipo) && (!st.area || r.area === st.area) && (!st.sup || r.sup === st.sup) && (!st.sit || r.status === st.sit)
     && (!n || norm(r.nome + ' ' + r.sigla + ' ' + r.doc + ' ' + r.razao + ' ' + r.cidade + ' ' + r.email).includes(n)); }).sort((a, b) => a.nome.localeCompare(b.nome));
-  const pct = (r) => r.meta ? Math.round(r.vendido / r.meta * 100) : null;
+  const peso = PV.metas.base === 'peso', metaDe = (r) => peso ? r.metaT : r.meta, realDe = (r) => peso ? r.fatT : r.fat;
+  const pct = (r) => PV.metas.ligado && metaDe(r) ? Math.round(realDe(r) / metaDe(r) * 100) : null;
+  const fmtT = (t) => n2(t, 1).replace(/,0$/, '') + ' t', fmtR = (v) => brl(v).replace(',00', ''), fmtMeta = (v) => v ? (peso ? fmtT(v) : fmtR(v)) : '—';
   const CAMPOS = [['nome','Nome'],['sigla','Sigla'],['tipo','Tipo',['Representante','Vendedor interno']],['doc','CPF / CNPJ'],['razao','Razão social (empresa)'],['tel','Telefone'],['cel','Celular'],['email','E-mail'],['cidade','Cidade-base'],
     ['area','Área de vendas',() => [...new Set(REPS.map(r => r.area))].sort()],['sup','Supervisor',() => [...new Set(REPS.map(r => r.sup))].sort()],['ufs','Estados que atende'],['segs','Segmentos'],['com','Comissão padrão %'],['banco','Conta para a comissão'],['usuario','Usuário do Portal']];
   const ficha = (r) => { const cart = carteiraDe(r), fu = FU.filter(o => o.rep === r.nome && fuPend(o).length), conc = fuConcluidos().filter(o => o.rep === r.nome), g = conc.filter(o => o.res !== 'perdido');
@@ -6184,8 +6218,8 @@ TELAS.vendasReps = (box) => {
         <section class="cl-bloco"><h4>Dados</h4>${kv([['Nome', r.nome], ['Sigla', r.sigla], ['Tipo', r.tipo], [r.doc.length > 14 ? 'CNPJ' : 'CPF', r.doc], ['Razão social', r.razao], ['Telefone', r.tel], ['Celular', r.cel], ['E-mail', r.email], ['Cidade-base', r.cidade], ['Desde', r.desde]])}</section>
         <section class="cl-bloco"><h4>Comercial</h4>${kv([['Área de vendas', r.area], ['Supervisor', r.sup], ['Estados', r.ufs], ['Segmentos', r.segs]])}
           <h4 style="margin-top:8px">Comissão</h4>${pode('repsVerComissao') ? kv([['Comissão padrão', n2(r.com, 2) + '%'], ['Paga em', r.banco || (r.tipo === 'Vendedor interno' ? 'folha de pagamento' : '')]]) + '<p class="cl-txt" style="margin:4px 0 0">Exceções por cliente ou produto: Vendas › Comissões › Regras de comissão.</p>' : '<p class="cl-txt">🔒 sem permissão para ver comissão</p>'}</section>
-        <section class="cl-bloco"><h4>Acesso e números do mês</h4>${kv([['Portal do representante', r.portal ? 'sim · usuário ' + r.usuario : 'sem acesso']])}
-          <div class="fu-rel-kpis" style="margin-top:8px"><div>Vendido no mês<b>${brl(r.vendido).replace(',00', '')}</b></div><div>Meta<b>${r.meta ? brl(r.meta).replace(',00', '') : '—'}</b></div><div>Atingido<b>${pct(r) === null ? '—' : pct(r) + '%'}</b></div><div>Orçamentos em aberto<b>${fu.length}</b></div><div>Conversão<b>${conc.length ? Math.round(g.length / conc.length * 100) + '%' : '—'}</b></div></div></section>`}
+        <section class="cl-bloco"><h4>Acesso e números do mês <small>faturado vem das notas fiscais</small></h4>${kv([['Portal do representante', r.portal ? 'sim · usuário ' + r.usuario : 'sem acesso']])}
+          <div class="fu-rel-kpis" style="margin-top:8px"><div>Faturado no mês<b>${fmtR(r.fat)}</b></div><div>Peso faturado<b>${fmtT(r.fatT)}</b></div>${PV.metas.ligado ? `<div>Meta (${peso ? 'peso' : 'valor'})<b>${fmtMeta(metaDe(r))}</b></div><div>Atingido<b>${pct(r) === null ? '—' : pct(r) + '%'}</b></div>` : ''}<div>Orçamentos em aberto<b>${fu.length}</b></div><div>Conversão<b>${conc.length ? Math.round(g.length / conc.length * 100) + '%' : '—'}</b></div></div></section>`}
         <section class="cl-bloco pr-hist"><h4>Carteira <small>${cart.length} cadastro(s) · o representante só enxerga os dele</small>${cart.length && !st.edit && !st.transf ? '<button class="mini" type="button" data-rp-transf style="margin-left:8px">Transferir carteira</button>' : ''}</h4>
           ${cart.length ? `<table class="pd-tab"><thead><tr><th>Cliente</th><th>Cidade</th><th>Tipo</th><th>Última compra</th></tr></thead><tbody>${cart.map(c => `<tr><td><b>${esc(nomeExib(c))}</b><small class="cl-txt"> ${esc(c.razao)}</small></td><td>${esc(c.end.cidade)}/${c.end.uf}</td><td>${c.status !== 'Ativo' ? 'Inativo' : ehCli(c) ? 'Cliente' : 'Prospect'}</td><td>${(c.resumo && c.resumo.ultimo) || '—'}</td></tr>`).join('')}</tbody></table>` : '<p class="cl-txt">Sem clientes na carteira.</p>'}</section>
         <section class="cl-bloco pr-hist"><h4>Quem criou e quem alterou</h4>${hist.length ? `<table class="pd-tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead><tbody>${hist.map(a => a.campos.map((cp, i) => `<tr>${i ? '<td></td><td></td><td></td>' : `<td class="mono">${a.quando}</td><td><b>${esc(a.quem)}</b></td><td>${a.evento === 'Criou' ? 'criou' : 'alterou'}</td>`}<td>${esc(cp[0])}</td><td class="cl-txt">${esc(cp[1] || '—')}</td><td>${esc(cp[2] || '—')}</td></tr>`).join('')).join('')}</tbody></table>` : `<p class="cl-txt">${carimbo(['Representante'], r.nome, r.cria)} · sem alterações registradas.</p>`}</section>
@@ -6204,8 +6238,8 @@ TELAS.vendasReps = (box) => {
         <label class="cl-f"><span>Situação</span><select data-rp="sit">${[['', 'Todas'], ['Ativo', 'Ativos'], ['Inativo', 'Inativos']].map(([v, t]) => `<option value="${v}"${st.sit === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
         <button class="go" type="button" data-rp-ok>Filtrar</button><button class="btn2 cl-novo" type="button" data-rp-novo>＋ Novo representante</button></div>
       <div class="pd-corpo">${!mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Ou digite um nome, sigla, CPF/CNPJ ou cidade na busca.</span></div>' : `<div class="cl-res"><span><b>${l.length}</b> representante(s)</span><button class="mini" type="button" data-rp-limpar>Limpar filtros</button><span class="sa-sp" style="flex:1"></span>${l.length ? (pode('repsImprimirLista') ? '<button class="mini" type="button" data-rp-imp>Imprimir lista</button>' : '<button class="mini" type="button" disabled>🔒 Imprimir lista</button>') : ''}</div>
-      <table class="pd-tab cl-tab"><thead><tr><th>Representante</th><th>Tipo</th><th>Área · estados</th><th>Supervisor</th><th class="num">Carteira</th><th class="num">Vendido × meta</th><th>Situação</th></tr></thead><tbody>
-      ${l.map(r => { const p = pct(r); return `<tr data-rp-abre="${r.id}"><td><span class="au-sig">${esc(r.sigla)}</span><b>${esc(r.nome)}</b><small>${esc(r.razao || r.email)}</small></td><td>${esc(r.tipo)}</td><td>${esc(r.area)}<small>${esc(r.ufs)}</small></td><td>${esc(r.sup)}</td><td class="num">${carteiraDe(r).length}</td><td class="num">${brl(r.vendido).replace(',00', '')}<small>${p === null ? '—' : p + '% da meta'}</small></td><td><span class="pill ${r.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${r.status}</span></td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nenhum representante com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
+      <table class="pd-tab cl-tab"><thead><tr><th>Representante</th><th>Tipo</th><th>Área · estados</th><th>Supervisor</th><th class="num">Carteira</th><th class="num">${PV.metas.ligado ? 'Faturado × meta' : 'Faturado no mês'}</th><th>Situação</th></tr></thead><tbody>
+      ${l.map(r => { const p = pct(r); return `<tr data-rp-abre="${r.id}"><td><span class="au-sig">${esc(r.sigla)}</span><b>${esc(r.nome)}</b><small>${esc(r.razao || r.email)}</small></td><td>${esc(r.tipo)}</td><td>${esc(r.area)}<small>${esc(r.ufs)}</small></td><td>${esc(r.sup)}</td><td class="num">${carteiraDe(r).length}</td><td class="num">${peso ? fmtT(r.fatT) : fmtR(r.fat)}<small>${!PV.metas.ligado ? (peso ? fmtR(r.fat) : fmtT(r.fatT)) : p === null ? 'sem meta' : p + '% da meta'}</small></td><td><span class="pill ${r.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${r.status}</span></td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nenhum representante com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
   };
   box._redesenha = desenha;
   box.addEventListener('input', (e) => { const t = e.target;
@@ -6221,7 +6255,7 @@ TELAS.vendasReps = (box) => {
     if (q('[data-rp-volta]')) { st.sel = null; st.novo = null; st.edit = false; st.transf = null; return desenha(); }
     if (q('[data-rp-novo]')) { st.novo = { tipo:'Representante', com:'4' }; return desenha(); }
     if (q('[data-rp-gravar]')) { const n = st.novo, falta = ['nome','doc','email','area','sup'].filter(k => !(n[k] || '').trim()); if (falta.length) return toast('Preencha os campos obrigatórios (*)');
-      const novo = { id: 'r' + Date.now(), status:'Ativo', sigla: (n.sigla || siglaDe(n.nome)).toUpperCase().slice(0, 3), razao:'', tel:'', cel:'', cidade:'', ufs:'', segs:'Todos', banco:'', usuario:'', ...n, com: parseBR(n.com) || 0, portal: !!n.usuario, meta:0, vendido:0, desde:'11/2026', cria:[USUARIO.nome, '30/11/2026'] };
+      const novo = { id: 'r' + Date.now(), status:'Ativo', sigla: (n.sigla || siglaDe(n.nome)).toUpperCase().slice(0, 3), razao:'', tel:'', cel:'', cidade:'', ufs:'', segs:'Todos', banco:'', usuario:'', ...n, com: parseBR(n.com) || 0, portal: !!n.usuario, meta:0, fat:0, fatT:0, metaT:0, desde:'11/2026', cria:[USUARIO.nome, '30/11/2026'] };
       REPS.push(novo); registrar('Representante', novo.nome, 'Criou', [['Tipo', '', novo.tipo], ['CPF/CNPJ', '', novo.doc], ['Área', '', novo.area], ['Supervisor', '', novo.sup], ['Comissão padrão %', '', n2(novo.com, 2)]], 'Comercial › Vendas › Representantes');
       st.novo = null; st.sel = novo.id; desenha(); return toast('Representante ' + novo.nome + ' cadastrado'); }
     if (q('[data-rp-editar]') && r) { st.edit = { ...r, com: n2(r.com, 2), portal: r.portal ? 'sim' : 'não' }; return desenha(); }
