@@ -1260,6 +1260,10 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   vendas › Comissão padrão por tipo** (exemplo: externo 5%, interno 2%); vem sugerida ao cadastrar e pode ser mudada em
   cada representante; mudança fica no histórico. **Um representante por cliente.** Fotos 154–155.
 
+### Tamanho das janelas (decisão do usuário, 02/12)
+- Toda funcionalidade abre numa janela com **90% da área**, centralizada (sobra uma margem em volta). O botão de
+  maximizar (ou duplo clique no título) ainda ocupa a tela toda e volta para os 90%. No celular continua inteira. Foto 158.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os

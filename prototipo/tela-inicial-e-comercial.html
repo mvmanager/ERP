@@ -3313,7 +3313,9 @@ function abrirJanela(tp, item){
   el.querySelector('[data-acao="max"]').addEventListener('click', (e) => { e.stopPropagation(); alternarMax(jan); });
   el.querySelector('.jan-tit').addEventListener('dblclick', (e) => { if (!e.target.closest('.jb')) alternarMax(jan); });
   arrastavel(jan); redimensionavel(jan);
-  alternarMax(jan); // padrão: abre grande, ocupando toda a área
+  // padrão (usuário, 02/12): abre com 90% da área, centralizada; o botão de maximizar ainda ocupa tudo
+  { const W = mesa.clientWidth, H = mesa.clientHeight, w = Math.round(W * .9), h = Math.round(H * .9), d = (n % 6) * 24;
+    if (W > 700) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = Math.round((W - w) / 2 + d) + 'px'; el.style.top = Math.round((H - h) / 2 + d) + 'px'; } }
   focar(jan); desenharBarra();
 }
 function focar(jan){

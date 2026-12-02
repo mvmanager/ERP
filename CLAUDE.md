@@ -5,7 +5,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
 
 1. Leia este `CLAUDE.md` inteiro e o `README.md` (principalmente **"Telas desenhadas por dentro"**, as
    seções de **orçamento/Central/revisões/aceite/pedido/crédito** e **"Integrações entre módulos"**).
-2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–157) e, se
+2. Dê uma olhada em `docs/fotos/` (as fotos mais recentes são as de número mais alto, 86–158) e, se
    precisar, em `prototipo/tela-inicial-e-comercial.html`, `prototipo/ideias-pedido.html` e
    `prototipo/ideias-solicitacao-orcamento.html`.
 3. Responda em português, em linguagem de negócio, com: **onde paramos** (resumo curto) e **as
@@ -15,7 +15,7 @@ outra conta — e quer continuar exatamente de onde parou. Faça, nesta ordem, s
    (link antigo: https://claude.ai/artifact/66uQw2s1s3jbjdmCZGZpoV — de outra conta pode não abrir;
    nesse caso publique de novo e passe o link novo ao usuário).
 
-**Onde paramos (01/12/2026):** cadastros de Vendas um por um — **Representantes feito** (lista, ficha, comissão, carteira/transferir, inativar; fotos 147–150; README › "Representantes"); meta opcional por empresa (Parâmetros de vendas › Metas: valor faturado R$ ou peso t; faturado automático das NF; fotos 151–153); padrões confirmados: externo (padrão 5%) e interno (salário fixo + % menor), comissão padrão por tipo em Parâmetros de vendas (fotos 154–155), 1 representante por cliente; **Áreas de vendas resolvido**: virou **Código** do representante (Cód. 15; o usuário NÃO quer o nome "área"), cliente herda do representante, antigo nome virou Região (fotos 156–157); próximo: **Supervisores**, depois Prazos, Metas, Parâmetros de vendas. Antes (30/11): **protótipo limpo** (só dados fictícios; ver "Origem, propriedade e dados"); Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
+**Onde paramos (01/12/2026):** cadastros de Vendas um por um — **Representantes feito** (lista, ficha, comissão, carteira/transferir, inativar; fotos 147–150; README › "Representantes"); meta opcional por empresa (Parâmetros de vendas › Metas: valor faturado R$ ou peso t; faturado automático das NF; fotos 151–153); padrões confirmados: externo (padrão 5%) e interno (salário fixo + % menor), comissão padrão por tipo em Parâmetros de vendas (fotos 154–155), 1 representante por cliente; **Áreas de vendas resolvido**: virou **Código** do representante (Cód. 15; o usuário NÃO quer o nome "área"), cliente herda do representante, antigo nome virou Região (fotos 156–157); janelas abrem com 90% da área (foto 158); próximo: **Supervisores**, depois Prazos, Metas, Parâmetros de vendas. Antes (30/11): **protótipo limpo** (só dados fictícios; ver "Origem, propriedade e dados"); Follow-up em quadradinhos + vídeo demonstrativo narrado aprovado (modelo guardado). Antes disso (29/11): o usuário escolheu o **Modelo A** do pedido (documento formal) e ele já está
 no protótipo (Vendas › Pedidos; fotos 96): sem linha de ICMS (preço já com ICMS), Total + Total com IPI,
 sem nº de revisão, validade = data do pedido + 3 meses (parâmetro), observação única do orçamento com
 **sigla** de quem escreveu. Também feito: **Buscar orçamento** (todas as revisões, qual está ativa; foto 95)
