@@ -1261,8 +1261,10 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   cada representante; mudança fica no histórico. **Um representante por cliente.** Fotos 154–155.
 
 ### Tamanho das janelas (decisão do usuário, 02/12)
-- Toda funcionalidade abre numa janela com **90% da área**, centralizada (sobra uma margem em volta). O botão de
-  maximizar (ou duplo clique no título) ainda ocupa a tela toda e volta para os 90%. No celular continua inteira. Foto 158.
+- Toda funcionalidade abre numa janela com **90% da área**, centralizada (sobra uma margem em volta). **90% é o tamanho
+  padrão e o maior pelo botão.** O botão do quadradinho (ou duplo clique no título) alterna entre os 90% e o **tamanho
+  mínimo permitido** (520×340). Maior que 90% só se a pessoa **esticar pelo canto**. No celular continua inteira.
+  Fotos 158–159.
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na

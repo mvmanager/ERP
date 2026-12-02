@@ -3298,7 +3298,7 @@ function abrirJanela(tp, item){
   el.style.left = (inicioX + (n % 6) * 34) + 'px'; el.style.top = (14 + (n % 6) * 30) + 'px';
   el.innerHTML = `<div class="jan-tit"><span class="i">${ico(item.ic)}</span><span class="tx"><b>${item.t}</b><span>${caminho}</span></span>
       <button class="jb" type="button" data-acao="min" aria-label="Minimizar ${item.t}" title="Minimizar">${IMIN}</button>
-      <button class="jb" type="button" data-acao="max" aria-label="Maximizar ${item.t}" title="Maximizar ou voltar ao tamanho anterior">${IMAX}</button>
+      <button class="jb" type="button" data-acao="max" aria-label="Reduzir ou voltar ao tamanho padrão ${item.t}" title="Reduzir ao tamanho mínimo">${IMAX}</button>
       <button class="jb x" type="button" data-acao="fechar" aria-label="Fechar ${item.t}" title="Fechar">${ICX}</button></div>
     <div class="jan-corpo">${item.tela ? '' : `<p style="margin:0;color:var(--muted)">${item.d}.</p>
       <div class="vazio"><b>Tela a desenhar</b><span>Aqui entra a tela de “${item.t}”. Vamos desenhar juntos.</span></div>`}</div>
@@ -3314,8 +3314,7 @@ function abrirJanela(tp, item){
   el.querySelector('.jan-tit').addEventListener('dblclick', (e) => { if (!e.target.closest('.jb')) alternarMax(jan); });
   arrastavel(jan); redimensionavel(jan);
   // padrão (usuário, 02/12): abre com 90% da área, centralizada; o botão de maximizar ainda ocupa tudo
-  { const W = mesa.clientWidth, H = mesa.clientHeight, w = Math.round(W * .9), h = Math.round(H * .9), d = (n % 6) * 24;
-    if (W > 700) { el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.left = Math.round((W - w) / 2 + d) + 'px'; el.style.top = Math.round((H - h) / 2 + d) + 'px'; } }
+  tamanhoJan(el, .9, (n % 6) * 24);
   focar(jan); desenharBarra();
 }
 function focar(jan){
@@ -3382,10 +3381,16 @@ function redimensionavel(jan){
   });
 }
 /* maximizar até a área do módulo e voltar ao tamanho anterior */
+/* Tamanho das janelas (usuário, 02/12): o padrão — e o maior pelo botão — é 90% da área. O botão alterna entre o
+   tamanho padrão e o MÍNIMO permitido. Maior que 90% só se a pessoa esticar pelo canto. */
+function tamanhoJan(el, frac, d = 0){
+  const W = mesa.clientWidth, H = mesa.clientHeight; if (W <= 700) return;
+  const w = frac ? Math.round(W * frac) : Math.min(MIN_W, W), h = frac ? Math.round(H * frac) : Math.min(MIN_H, H);
+  Object.assign(el.style, { width: w + 'px', height: h + 'px', left: Math.max(0, Math.round((W - w) / 2 + d)) + 'px', top: Math.max(0, Math.round((H - h) / 2 + d)) + 'px' });
+}
 function alternarMax(jan){
-  const st = jan.el.style;
-  if (jan.antes) { Object.assign(st, jan.antes); jan.antes = null; jan.el.classList.remove('maxi'); }
-  else { jan.antes = { left: st.left, top: st.top, width: st.width, height: st.height }; Object.assign(st, { left:'0px', top:'0px', width:'100%', height:'100%' }); jan.el.classList.add('maxi'); }
+  jan.pequena = !jan.pequena; tamanhoJan(jan.el, jan.pequena ? 0 : .9); jan.el.classList.remove('maxi');
+  const b = jan.el.querySelector('[data-acao="max"]'); if (b) b.title = jan.pequena ? 'Voltar ao tamanho padrão (90%)' : 'Reduzir ao tamanho mínimo';
   focar(jan);
 }
 
