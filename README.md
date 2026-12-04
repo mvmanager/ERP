@@ -784,7 +784,9 @@ do sistema (com IA) respeitando o que cada usuário pode acessar.
 - **Carteira de clientes:** só os dele; ficha resumida (compras, último pedido, crédito
   ok/atenção — sem valores de limite —, contatos, produtos que compra, últimos pedidos, avisos)
   e atalho "Solicitar orçamento" já com o cliente.
-- **Acompanhar pedidos:** cada pedido com a linha de etapas.
+- **Acompanhar pedidos:** **agrupado por cliente** (04/12): cada cliente numa linha com nº de pedidos, quantos em
+  andamento e a etapa do último; clicar abre os pedidos dele, **o mais recente em cima**, cada um com a linha de etapas;
+  "Abrir todos / Recolher todos".
 - **Agenda** e **Registrar visita ou contato** (vai para Vendas › Follow-up).
 - **Minhas comissões** (mês, por nota, pagamento dia 15, últimos meses) e **Vendas × meta**.
 
