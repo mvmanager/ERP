@@ -5429,7 +5429,13 @@ TELAS.custosFila = (box) => {
     if (t.dataset.foCob) { s.cob[t.dataset.foCob] = t.value; s.prodOk[t.dataset.foCob] = false; return desenha(); }
     if (t.dataset.foImp) { s.imp[t.dataset.foImp] = t.value; s.prodOk[t.dataset.foImp] = false; return desenha(); }
     if (t.dataset.foMk) { s.markup[t.dataset.foMk] = t.value; s.ajMk[t.dataset.foMk] = null; s.prodOk[t.dataset.foMk] = false; return desenha(); }
-    if (t.dataset.foAj) { const [n, k] = t.dataset.foAj.split('.'), base = s.ajMk[n] || { ...MOTOR.margens[s.markup[n] || 'A'] }; base[k] = Math.max(0, parseBR(t.value)); s.ajMk[n] = base; s.prodOk[n] = false; return desenha(); } });
+    if (t.dataset.foAj) { const [n, k] = t.dataset.foAj.split('.'), base = s.ajMk[n] || { ...MOTOR.margens[s.markup[n] || 'A'] }; base[k] = Math.max(0, parseBR(t.value) || 0); { const outros = ['adm','ind','com','lucro'].filter(x => x !== k).reduce((a, x) => a + base[x], 0); if (outros + base[k] > 60) { base[k] = Math.max(0, 60 - outros); toast('A soma do markup vai até 60%: ' + t.closest('label').querySelector('span').textContent.replace(' %','') + ' ficou em ' + n2(base[k], 2) + '%'); } } s.ajMk[n] = base; s.prodOk[n] = false; return desenha(); } });
+  /* percentuais do markup: o preço muda enquanto digita (antes só ao sair do campo) */
+  let tmAj = null;
+  box.addEventListener('input', (ev) => { const t = ev.target; if (!t.dataset.foAj) return; clearTimeout(tmAj);
+    tmAj = setTimeout(() => { if (!t.isConnected) return; const [n, k] = t.dataset.foAj.split('.'), cru = t.value, v = parseBR(cru); if (!(v >= 0) || cru.trim() === '') return;
+      t.blur(); /* o blur dispara o 'change' normal, que recalcula e redesenha */
+      const novo = box.querySelector(`[data-fo-aj="${n}.${k}"]`); if (novo) { if (parseBR(novo.value) === v) novo.value = cru; novo.focus(); const L = novo.value.length; try { novo.setSelectionRange(L, L); } catch {} } }, 450); });
   box.addEventListener('click', (ev) => {
     const q = (x) => ev.target.closest(x), r = q('[data-fo]');
     if (r) { box._sel = r.dataset.fo; const so = SOLICITACOES.find(x => x.p === box._sel); if (so.etapa === 0) { so.etapa = 1; so.resp = 'Central de orçamentos'; } return desenha(); }
