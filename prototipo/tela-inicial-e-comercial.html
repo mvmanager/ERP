@@ -717,7 +717,7 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-chips button{padding:2px 7px!important;font-size:11.5px!important}
 .sa-lin .sa-c>span{font-size:10px}
 .sa-onda{font-weight:500;color:var(--muted);font-size:10px}
-.sa-des{gap:2px 8px!important;display:grid!important;grid-template-columns:118px 1fr;align-items:center}
+.sa-des{gap:2px 6px!important;display:grid!important;grid-template-columns:92px 1fr;align-items:center}.sa-calc div{white-space:nowrap}
 .sa-des .sa-minav{grid-column:1/-1}
 .sa-desbox{min-height:0!important;padding:2px}
 .sa-desbox .sa-svg{max-height:64px}
@@ -800,6 +800,17 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-cheio .fo-ok{font-size:14px;padding:6px 14px}
 .sa-cheio .sa-vistas button{font-size:14px;padding:5px 12px}
 
+/* Central: conferência organizada em quadros (usuário, 07/12): 5 Produção · 6 Formação do preço · 7 Preço por quantidade · 8 Comparação e avisos */
+.fo-grupos{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4px}.fo-grupos>.fo-conj{grid-column:1/-1}
+.fo-gr{border:1px solid var(--line);border-radius:8px;padding:2px 8px 4px;background:var(--surface);min-width:0}
+.fo-conf.feito .fo-gr{background:color-mix(in srgb,var(--surface) 80%,var(--ok-soft))}
+.fo-lin{display:flex;flex-wrap:wrap;gap:3px 10px;align-items:end}
+.fo-info{font-size:11px;color:var(--muted);margin-top:2px}.fo-info b{color:var(--ink)}
+.fo-gr .fo-soma{font-size:11px}
+.fo-gr-tab{overflow-x:auto}.fo-gr-tab .fo-faixas{width:100%}
+.fo-gr-cmp .fo-l3{flex-direction:column;align-items:flex-start;gap:3px}
+.fo-grupos>.fo-gr-tab:last-child{grid-column:1/-1}
+.sa-cheio .fo-grupos{grid-template-columns:1fr 1fr;gap:8px}.sa-cheio .fo-gr{padding:6px 12px 8px}.sa-cheio .fo-info{font-size:13px}
 .fo-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .fo-exp{padding:2px 10px!important;font-size:12px!important;align-self:center}
 .fo-l2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end;padding:3px 0;border-top:1px dashed var(--line-2)}
@@ -5355,23 +5366,26 @@ TELAS.custosFila = (box) => {
       const faixas = faixasDe(it), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
       const cod = it.existente && !it.existente.alterado ? it.existente.cod : codProduto(it.conj ? 'KIT' : it.tipo, s.p + '|' + it.n), cadastrado = it.existente && !it.existente.alterado;
       return `<div class="fo-conf${ok ? ' feito' : ''}">
-        <div class="fo-l1"><span class="fo-tag">Conferência</span>${cadastrado ? '<span class="pill p-ok">produto cadastrado: confira só o preço</span>' : ''}<label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg}${it.tipo === 'CV' ? ` <small>(aberta ${it.c}×${it.l} + ${MOTOR.cv.refile} mm de refile${r.chapa.girada ? ', girada para enquadrar' : ''})</small>` : ''} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span>
+        <div class="fo-l1"><span class="fo-tag">Conferência</span>${cadastrado ? '<span class="pill p-ok">produto cadastrado: confira só o preço</span>' : ''}${exp}${chk}</div>
+        <div class="fo-grupos">
+        <div class="fo-gr"><div class="sa-gt">5 · Produção</div><div class="fo-lin"><label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label>
           ${r.viab.length ? `<label class="fo-mini"><span>Máquina${e.imp[it.n] ? ' (sua escolha)' : ' (sistema)'}</span><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${r.imp && v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? ' · R$ ' + pmN(v.custo, 0) : ' (não cabe)'}</option>`).join('')}</select></label>
           <span class="cl-txt">${r.col ? '› ' + esc(r.col.nome) : it.tipo === 'MN' && it.fech !== 'S/ F.' ? '› cola na impressora' : ''}${r.cvm ? ' › ' + esc(r.cvm.nome) : ''}</span>` : `<span class="cl-txt">onduladeira${r.cvm ? ' › ' + esc(r.cvm.nome) : ''}</span>`}
-          ${it.cores.length ? `<label class="fo-mini"><span>Tinta ${e.cob[it.n] ? '(alterada)' : '(padrão)'}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${op.cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></label>` : ''}
-${exp}${chk}</div>
-        <div class="fo-l2"><label class="fo-mini"><span>Markup base</span><select data-fo-mk="${it.n}">${['A','B','C'].map(m => `<option value="${m}"${mb === m ? ' selected' : ''}>${m} · ${n2(MOTOR.markups[m], 2)}%</option>`).join('')}</select></label>
+          ${it.cores.length ? `<label class="fo-mini"><span>Tinta ${e.cob[it.n] ? '(alterada)' : '(padrão)'}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${op.cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></label>` : ''}</div>
+          <div class="fo-info"><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg}${it.tipo === 'CV' ? ` <small>(aberta ${it.c}×${it.l} + ${MOTOR.cv.refile} mm de refile${r.chapa.girada ? ', girada para enquadrar' : ''})</small>` : ''} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span></div></div>
+        <div class="fo-gr"><div class="sa-gt">6 · Formação do preço</div><div class="fo-lin"><label class="fo-mini"><span>Markup base</span><select data-fo-mk="${it.n}">${['A','B','C'].map(m => `<option value="${m}"${mb === m ? ' selected' : ''}>${m} · ${n2(MOTOR.markups[m], 2)}%</option>`).join('')}</select></label>
           ${[['adm','Administrativa'],['ind','Indireta'],['com','Comissão'],['lucro','Lucro']].map(([k, t]) => `<label class="fo-mini${op.aj && op.aj[k] !== MOTOR.margens[mb][k] ? ' fo-mud' : ''}"><span>${t} %</span><input class="fo-pct" data-fo-aj="${it.n}.${k}" value="${n2(mg[k], 2)}" inputmode="decimal"></label>`).join('')}
-          <span class="fo-soma">= <b>${n2(mg.adm + mg.ind + mg.com + mg.lucro, 2)}%</b> + financeiro ${n2(MOTOR.finPor30 * prazoMedioDias(d.prazo) / 30, 2)}% · impostos fixos (ICMS ${n2(MOTOR.icms, 0)}% + PIS/COFINS ${n2(MOTOR.pisCofins, 2)}%)</span>
           ${ajustado ? `<span class="pill p-warn">ajustado · fica no histórico</span><button type="button" class="mini" data-fo-ajreset="${it.n}">Voltar ao ${mb}</button>` : ''}</div>
-        <table class="fo-faixas"><tr><th>Qtde</th>${faixas.map(q => `<th class="${q === it.qtd ? 'ped' : ''}">${un(q)}${q === it.qtd ? ' ●' : ''}</th>`).join('')}</tr>
+          <div class="fo-info"><span class="fo-soma">= <b>${n2(mg.adm + mg.ind + mg.com + mg.lucro, 2)}%</b> + financeiro ${n2(MOTOR.finPor30 * prazoMedioDias(d.prazo) / 30, 2)}% · impostos fixos (ICMS ${n2(MOTOR.icms, 0)}% + PIS/COFINS ${n2(MOTOR.pisCofins, 2)}%)</span></div></div>
+        <div class="fo-gr fo-gr-tab"><div class="sa-gt">7 · Preço por quantidade</div><table class="fo-faixas"><tr><th>Qtde</th>${faixas.map(q => `<th class="${q === it.qtd ? 'ped' : ''}">${un(q)}${q === it.qtd ? ' ●' : ''}</th>`).join('')}</tr>
           <tr><td>Preço un.</td>${faixas.map(q => { const rr = calcMotor(it, { ...op, qtd: q }); return `<td class="${q === it.qtd ? 'ped' : ''}"><b>${brl4(rr.preco)}</b></td>`; }).join('')}</tr>
           <tr><td>R$/kg</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl(calcMotor(it, { ...op, qtd: q }).rkg)}</td>`).join('')}</tr>
-          <tr class="fo-custo"><td>Custo un.</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl4(calcMotor(it, { ...op, qtd: q }).custoUn)}</td>`).join('')}</tr></table>
+          <tr class="fo-custo"><td>Custo un.</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl4(calcMotor(it, { ...op, qtd: q }).custoUn)}</td>`).join('')}</tr></table></div>
         ${r.conj ? `<table class="pd-tab fo-conj"><thead><tr><th>Conjunto · ${un(it.qtd)} un.</th><th>Medida / detalhe</th><th class="num">Qtde/conj.</th><th class="num">Preço un.</th><th class="num">Subtotal/conj.</th><th class="num">Peso/conj.</th></tr></thead><tbody>${r.conj.map(p => `<tr><td><b>${esc(p.nome)}</b></td><td class="cl-txt">${esc(p.ref || '')}</td><td class="num">${un(p.qtd)}</td><td class="num">${brl4(p.preco)}</td><td class="num">${brl4(p.preco * p.qtd)}</td><td class="num">${p.servico ? '—' : n2(p.peso * p.qtd * 1000, 0) + ' g'}</td></tr>`).join('')}<tr class="fo-conj-tot"><td colspan="4"><b>Total do conjunto</b> <small class="cl-txt">preço e peso = soma dos componentes</small></td><td class="num"><b>${brl4(r.preco)}</b></td><td class="num"><b>${n2(r.pesoUn * 1000, 0)} g</b></td></tr></tbody></table>` : ''}
-        ${conc || an || r.avisos.length || cadastrado ? `<div class="fo-l3">${cadastrado ? `<span>Último preço pago <b>${brl(it.existente.ultPreco)}</b>${it.existente.ultData !== '—' ? ' em ' + it.existente.ultData : ''} → novo <b>${brl4(r.preco)}</b> <b class="${r.preco > it.existente.ultPreco ? 'ruim' : 'ok'}">(${r.preco > it.existente.ultPreco ? '+' : ''}${n2((r.preco - it.existente.ultPreco) / it.existente.ultPreco * 100, 1)}%)</b></span>` : ''}${conc ? `<span>Concorrente ${brl(conc)}: nosso ${r.preco <= conc ? '<b class="ok">abaixo</b>' : `<b class="ruim">${n2((r.preco - conc) / conc * 100, 1)}% acima</b>`}</span>` : ''}
+        ${conc || an || r.avisos.length || cadastrado ? `<div class="fo-gr fo-gr-cmp"><div class="sa-gt">8 · Comparação e avisos</div><div class="fo-l3">${cadastrado ? `<span>Último preço pago <b>${brl(it.existente.ultPreco)}</b>${it.existente.ultData !== '—' ? ' em ' + it.existente.ultData : ''} → novo <b>${brl4(r.preco)}</b> <b class="${r.preco > it.existente.ultPreco ? 'ruim' : 'ok'}">(${r.preco > it.existente.ultPreco ? '+' : ''}${n2((r.preco - it.existente.ultPreco) / it.existente.ultPreco * 100, 1)}%)</b></span>` : ''}${conc ? `<span>Concorrente ${brl(conc)}: nosso ${r.preco <= conc ? '<b class="ok">abaixo</b>' : `<b class="ruim">${n2((r.preco - conc) / conc * 100, 1)}% acima</b>`}</span>` : ''}
           ${an ? (an.base.preco <= alvo ? `<span>Alvo ${brl(alvo)}: <b class="ok">já atende</b></span>` : `<span>Alvo ${brl(alvo)}: <b class="ruim">${n2(an.dif, 1)}% acima</b> · para chegar: ${an.caminhos.filter(c => c.chega).map(c => `<em>✓ ${esc(c.txt)} (${brl4(c.preco)})</em>`).join(' ') || '<em>nenhuma alavanca sozinha chega</em>'}</span>`) : ''}
-          ${r.avisos.length ? `<span class="fo-av">${IAVISO} ${esc(r.avisos.join(' '))}</span>` : ''}</div>` : ''}
+          ${r.avisos.length ? `<span class="fo-av">${IAVISO} ${esc(r.avisos.join(' '))}</span>` : ''}</div></div>` : ''}
+        </div>
       </div>`; };
     const falta = []; if (!cliOk) falta.push('pré-cadastro do cliente'); if (itensOk < d.itens.length) falta.push(`${d.itens.length - itensOk} item(ns) a conferir`);
     d.itens.forEach(it => { const r = calcMotor(it, {}); if (r.erros && r.erros.length && !r.chapa && !parseBR(e.ajuste[it.n])) falta.push(`preço manual do item ${it.n}`); });

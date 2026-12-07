@@ -1288,6 +1288,8 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 
 - **Mais compacto (07/12, foto 167):** o item ocupa só **duas linhas** — em cima 1 Medidas · 2 Material e acabamento · 3 Impressão; embaixo 4 Quantidade e preço e a Obs. do item ao lado. Campos mais baixos e estreitos e desenho menor, para caber mais itens na tela. Em "Ver item" continua grande.
 
+- **Parte do preço na Central também em quadros (07/12, foto 169):** a Conferência de cada item segue a numeração do item: **5 · Produção** (qtde a orçar, máquina, tinta; embaixo código, chapa e bobina) · **6 · Formação do preço** (markup base, administrativa, indireta, comissão, lucro; embaixo a soma, financeiro e impostos) · **7 · Preço por quantidade** (tabela) · **8 · Comparação e avisos** (último preço, concorrente, alvo, frete). "Item conferido" fica no alto, à direita. Na tela cheia, mesmos quadros em tamanho grande.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
