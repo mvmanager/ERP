@@ -1277,6 +1277,13 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   janelas ficam num creme bem claro (#fbf8f3) em vez do bege; a tela inicial continua como antes. Só no tema claro
   (o escuro não muda). Foto 164.
 
+### Item da solicitação de orçamento organizado por lógica (pedido do usuário, 07/12)
+- Os campos do item ficam em quadros numerados, na ordem em que se pensa a caixa: **1 · Medidas (mm)** (C, L, A) →
+  **2 · Material e acabamento** (qualidade com onda/gramatura, fechamento, faca) → **3 · Impressão** (cores, normal/
+  chapado, faces, clichê; na chapa: "Chapa impressa?") → **4 · Quantidade e preço** (quantidade, também cotar,
+  concorrente R$/un., alvo R$/un.) → **Obs. do item** na linha inteira. Desenho e área/peso continuam à direita.
+  Em "Ver item" (tela cheia) os mesmos quadros, maiores. Fotos 165–166.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
