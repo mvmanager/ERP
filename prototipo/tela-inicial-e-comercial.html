@@ -811,6 +811,28 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-gr-cmp .fo-l3{flex-direction:column;align-items:flex-start;gap:3px}
 .fo-grupos>.fo-gr-tab:last-child{grid-column:1/-1}
 .sa-cheio .fo-grupos{grid-template-columns:1fr 1fr;gap:8px}.sa-cheio .fo-gr{padding:6px 12px 8px}.sa-cheio .fo-info{font-size:13px}
+/* mais compacto (07/12): 3 colunas — 5 em cima do 6 · tabela 7 · 8 com o botão Item conferido */
+.fo-conf:has(.fo-grupos){padding:3px 6px}
+.fo-grupos{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(210px,.75fr)!important;gap:3px!important}
+.fo-grupos>.fo-gr:nth-child(1){grid-column:1;grid-row:1}
+.fo-grupos>.fo-gr:nth-child(2){grid-column:1;grid-row:2}
+.fo-grupos>.fo-gr-tab{grid-column:2!important;grid-row:1/3}
+.fo-grupos>.fo-gr-cmp{grid-column:3;grid-row:1/3}
+.fo-grupos>.fo-conj{grid-row:3}
+.fo-gr{padding:1px 6px 3px}
+.fo-grupos .fo-mini input,.fo-grupos .fo-mini select{min-height:22px;padding:1px 5px}
+.fo-grupos .fo-pct{width:54px}.fo-grupos .fo-qtd{width:72px}
+.fo-gt{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.fo-gt .fo-ok{margin-left:auto;font-size:11px;padding:2px 9px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.fo-gt .fo-ok.on{color:#fff}.fo-gt .pill,.fo-gt .fo-exp{text-transform:none;letter-spacing:0;font-size:10.5px!important}
+.fo-gr-tab .fo-faixas th,.fo-gr-tab .fo-faixas td{padding:1px 6px}
+.fo-gr-cmp .fo-l3{font-size:11.5px;gap:2px}
+.sa-cheio .fo-grupos{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(260px,.8fr)!important;gap:8px!important}
+.sa-cheio .fo-gt .fo-ok{font-size:14px}
+.fo-grupos .fo-lin .mini{padding:1px 8px;min-height:0;font-size:11px}
+.sa-cheio .fo-grupos .fo-mini input,.sa-cheio .fo-grupos .fo-mini select{min-height:34px;padding:4px 8px}
+.sa-cheio .fo-grupos .fo-pct{width:84px}.sa-cheio .fo-grupos .fo-qtd{width:100px}
+.sa-cheio .fo-gr-cmp .fo-l3{font-size:14.5px;gap:6px}.sa-cheio .fo-gr-tab .fo-faixas th,.sa-cheio .fo-gr-tab .fo-faixas td{padding:4px 10px}
+.sa-cheio .fo-grupos .fo-lin .mini{font-size:13px;padding:4px 10px}
 .fo-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .fo-exp{padding:2px 10px!important;font-size:12px!important;align-self:center}
 .fo-l2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end;padding:3px 0;border-top:1px dashed var(--line-2)}
@@ -5366,7 +5388,6 @@ TELAS.custosFila = (box) => {
       const faixas = faixasDe(it), alvo = parseBR(it.alvo), conc = parseBR(it.preco), an = alvo ? analisarAlvo(it, op, alvo) : null;
       const cod = it.existente && !it.existente.alterado ? it.existente.cod : codProduto(it.conj ? 'KIT' : it.tipo, s.p + '|' + it.n), cadastrado = it.existente && !it.existente.alterado;
       return `<div class="fo-conf${ok ? ' feito' : ''}">
-        <div class="fo-l1"><span class="fo-tag">Conferência</span>${cadastrado ? '<span class="pill p-ok">produto cadastrado: confira só o preço</span>' : ''}${exp}${chk}</div>
         <div class="fo-grupos">
         <div class="fo-gr"><div class="sa-gt">5 · Produção</div><div class="fo-lin"><label class="fo-mini${e.qtd[it.n] ? ' fo-mud' : ''}"><span>Qtde a orçar${e.qtd[it.n] ? ` (rep. pediu ${un(it0.qtd)})` : ''}</span><input class="fo-pct fo-qtd" data-fo-qtd="${it.n}" value="${un(it.qtd)}" inputmode="numeric"></label>
           ${r.viab.length ? `<label class="fo-mini"><span>Máquina${e.imp[it.n] ? ' (sua escolha)' : ' (sistema)'}</span><select data-fo-imp="${it.n}">${r.viab.map(v => `<option value="${v.m.id}"${r.imp && v.m.id === r.imp.id ? ' selected' : ''}${v.ok ? '' : ' disabled'}>${esc(v.m.nome)}${v.ok ? ' · R$ ' + pmN(v.custo, 0) : ' (não cabe)'}</option>`).join('')}</select></label>
@@ -5382,9 +5403,9 @@ TELAS.custosFila = (box) => {
           <tr><td>R$/kg</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl(calcMotor(it, { ...op, qtd: q }).rkg)}</td>`).join('')}</tr>
           <tr class="fo-custo"><td>Custo un.</td>${faixas.map(q => `<td class="${q === it.qtd ? 'ped' : ''}">${brl4(calcMotor(it, { ...op, qtd: q }).custoUn)}</td>`).join('')}</tr></table></div>
         ${r.conj ? `<table class="pd-tab fo-conj"><thead><tr><th>Conjunto · ${un(it.qtd)} un.</th><th>Medida / detalhe</th><th class="num">Qtde/conj.</th><th class="num">Preço un.</th><th class="num">Subtotal/conj.</th><th class="num">Peso/conj.</th></tr></thead><tbody>${r.conj.map(p => `<tr><td><b>${esc(p.nome)}</b></td><td class="cl-txt">${esc(p.ref || '')}</td><td class="num">${un(p.qtd)}</td><td class="num">${brl4(p.preco)}</td><td class="num">${brl4(p.preco * p.qtd)}</td><td class="num">${p.servico ? '—' : n2(p.peso * p.qtd * 1000, 0) + ' g'}</td></tr>`).join('')}<tr class="fo-conj-tot"><td colspan="4"><b>Total do conjunto</b> <small class="cl-txt">preço e peso = soma dos componentes</small></td><td class="num"><b>${brl4(r.preco)}</b></td><td class="num"><b>${n2(r.pesoUn * 1000, 0)} g</b></td></tr></tbody></table>` : ''}
-        ${conc || an || r.avisos.length || cadastrado ? `<div class="fo-gr fo-gr-cmp"><div class="sa-gt">8 · Comparação e avisos</div><div class="fo-l3">${cadastrado ? `<span>Último preço pago <b>${brl(it.existente.ultPreco)}</b>${it.existente.ultData !== '—' ? ' em ' + it.existente.ultData : ''} → novo <b>${brl4(r.preco)}</b> <b class="${r.preco > it.existente.ultPreco ? 'ruim' : 'ok'}">(${r.preco > it.existente.ultPreco ? '+' : ''}${n2((r.preco - it.existente.ultPreco) / it.existente.ultPreco * 100, 1)}%)</b></span>` : ''}${conc ? `<span>Concorrente ${brl(conc)}: nosso ${r.preco <= conc ? '<b class="ok">abaixo</b>' : `<b class="ruim">${n2((r.preco - conc) / conc * 100, 1)}% acima</b>`}</span>` : ''}
+        <div class="fo-gr fo-gr-cmp"><div class="sa-gt fo-gt">8 · Comparação e conferência${cadastrado ? '<span class="pill p-ok">cadastrado: confira só o preço</span>' : ''}${exp}${chk}</div>${conc || an || r.avisos.length || cadastrado ? `<div class="fo-l3">${cadastrado ? `<span>Último preço pago <b>${brl(it.existente.ultPreco)}</b>${it.existente.ultData !== '—' ? ' em ' + it.existente.ultData : ''} → novo <b>${brl4(r.preco)}</b> <b class="${r.preco > it.existente.ultPreco ? 'ruim' : 'ok'}">(${r.preco > it.existente.ultPreco ? '+' : ''}${n2((r.preco - it.existente.ultPreco) / it.existente.ultPreco * 100, 1)}%)</b></span>` : ''}${conc ? `<span>Concorrente ${brl(conc)}: nosso ${r.preco <= conc ? '<b class="ok">abaixo</b>' : `<b class="ruim">${n2((r.preco - conc) / conc * 100, 1)}% acima</b>`}</span>` : ''}
           ${an ? (an.base.preco <= alvo ? `<span>Alvo ${brl(alvo)}: <b class="ok">já atende</b></span>` : `<span>Alvo ${brl(alvo)}: <b class="ruim">${n2(an.dif, 1)}% acima</b> · para chegar: ${an.caminhos.filter(c => c.chega).map(c => `<em>✓ ${esc(c.txt)} (${brl4(c.preco)})</em>`).join(' ') || '<em>nenhuma alavanca sozinha chega</em>'}</span>`) : ''}
-          ${r.avisos.length ? `<span class="fo-av">${IAVISO} ${esc(r.avisos.join(' '))}</span>` : ''}</div></div>` : ''}
+          ${r.avisos.length ? `<span class="fo-av">${IAVISO} ${esc(r.avisos.join(' '))}</span>` : ''}</div>` : '<span class="cl-txt">sem concorrente, alvo ou aviso</span>'}</div>
         </div>
       </div>`; };
     const falta = []; if (!cliOk) falta.push('pré-cadastro do cliente'); if (itensOk < d.itens.length) falta.push(`${d.itens.length - itensOk} item(ns) a conferir`);
