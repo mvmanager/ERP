@@ -1284,6 +1284,8 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   concorrente R$/un., alvo R$/un.) → **Obs. do item** na linha inteira. Desenho e área/peso continuam à direita.
   Em "Ver item" (tela cheia) os mesmos quadros, maiores. Fotos 165–166.
 
+- **Mais compacto (07/12, foto 167):** o item ocupa só **duas linhas** — em cima 1 Medidas · 2 Material e acabamento · 3 Impressão; embaixo 4 Quantidade e preço e a Obs. do item ao lado. Campos mais baixos e estreitos e desenho menor, para caber mais itens na tela. Em "Ver item" continua grande.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
