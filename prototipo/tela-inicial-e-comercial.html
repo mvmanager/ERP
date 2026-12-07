@@ -698,7 +698,7 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-grupos{gap:4px!important}
 .sa-gr{padding:2px 7px 5px}
 .sa-gt{margin-bottom:1px}
-.sa-grupos .sa-w4{width:150px}.sa-grupos .sa-w3{width:100px}.sa-grupos .sa-w5{width:112px}
+.sa-grupos .sa-w4{width:170px}.sa-grupos .sa-c>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sa-grupos .sa-w3{width:100px}.sa-grupos .sa-w5{width:112px}
 .sa-grupos .sa-gr:nth-child(4) .sa-w3{width:108px}.sa-grupos .sa-w1{width:56px}
 .sa-grupos .sa-lin{gap:4px 6px}
 .sa-grupos .sa-c input,.sa-grupos .sa-c select{min-height:25px;padding:2px 6px}
@@ -2305,7 +2305,7 @@ function aplicarLetra(i, avisar){
   const [nome, z] = LETRAS[i]; document.body.style.zoom = z; document.body.style.setProperty('--z', z); document.body.dataset.letra = i;
   const b = document.getElementById('letraBtn'); if (b) b.title = 'Tamanho da letra: ' + nome + ' (clique para trocar)';
   try { localStorage.setItem('letra', i); } catch {}
-  JANELAS.forEach(j => { if (!j.pequena) tamanhoJan(j.el, .9); });
+  JANELAS.forEach(j => { if (j.tam !== 2) tamanhoJan(j.el, j.tam === 1 ? .65 : .9); });
   if (avisar) toast('Tamanho da letra: ' + nome);
 }
 document.getElementById('letraBtn').addEventListener('click', () => aplicarLetra(((+document.body.dataset.letra || 0) + 1) % LETRAS.length, true));
@@ -3348,7 +3348,7 @@ function abrirJanela(tp, item){
   el.style.left = (inicioX + (n % 6) * 34) + 'px'; el.style.top = (14 + (n % 6) * 30) + 'px';
   el.innerHTML = `<div class="jan-tit"><span class="i">${ico(item.ic)}</span><span class="tx"><b>${item.t}</b><span>${caminho}</span></span>
       <button class="jb" type="button" data-acao="min" aria-label="Minimizar ${item.t}" title="Minimizar">${IMIN}</button>
-      <button class="jb" type="button" data-acao="max" aria-label="Reduzir ou voltar ao tamanho padrão ${item.t}" title="Reduzir ao tamanho mínimo">${IMAX}</button>
+      <button class="jb" type="button" data-acao="max" aria-label="Trocar o tamanho da janela ${item.t}" title="Tamanho: Grande · clique para Médio">${IMAX}</button>
       <button class="jb x" type="button" data-acao="fechar" aria-label="Fechar ${item.t}" title="Fechar">${ICX}</button></div>
     <div class="jan-corpo">${item.tela ? '' : `<p style="margin:0;color:var(--muted)">${item.d}.</p>
       <div class="vazio"><b>Tela a desenhar</b><span>Aqui entra a tela de “${item.t}”. Vamos desenhar juntos.</span></div>`}</div>
@@ -3439,9 +3439,14 @@ function tamanhoJan(el, frac, d = 0){
   const w = frac ? Math.round(W * frac) : Math.min(MIN_W, W), h = frac ? Math.round(H * frac) : Math.min(MIN_H, H);
   Object.assign(el.style, { width: w + 'px', height: h + 'px', left: Math.max(0, Math.round((W - w) / 2 + d)) + 'px', top: Math.max(0, Math.round((H - h) / 2 + d)) + 'px' });
 }
+/* 3 tamanhos (usuário, 07/12): Grande 90% → Médio 65% → Pequeno (mínimo) → Grande… */
+const TAM_JAN = [['Grande', .9], ['Médio', .65], ['Pequeno', 0]];
 function alternarMax(jan){
-  jan.pequena = !jan.pequena; tamanhoJan(jan.el, jan.pequena ? 0 : .9); jan.el.classList.remove('maxi');
-  const b = jan.el.querySelector('[data-acao="max"]'); if (b) b.title = jan.pequena ? 'Voltar ao tamanho padrão (90%)' : 'Reduzir ao tamanho mínimo';
+  jan.tam = ((jan.tam || 0) + 1) % TAM_JAN.length; jan.pequena = jan.tam === 2;
+  tamanhoJan(jan.el, TAM_JAN[jan.tam][1]); jan.el.classList.remove('maxi');
+  const prox = TAM_JAN[(jan.tam + 1) % TAM_JAN.length][0];
+  const b = jan.el.querySelector('[data-acao="max"]'); if (b) b.title = 'Tamanho: ' + TAM_JAN[jan.tam][0] + ' · clique para ' + prox;
+  toast('Janela: ' + TAM_JAN[jan.tam][0]);
   focar(jan);
 }
 { let i = 0; try { const v = localStorage.getItem('letra'); if (v !== null && LETRAS[+v]) i = +v; } catch {} aplicarLetra(i); }

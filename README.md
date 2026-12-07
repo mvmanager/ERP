@@ -1268,6 +1268,8 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   mínimo permitido** (520×340). Maior que 90% só se a pessoa **esticar pelo canto**. No celular continua inteira.
   Fotos 158–159.
 
+- **Três tamanhos (07/12, foto 168):** o botão ao lado do X agora troca em ciclo **Grande (90%) → Médio (65%) → Pequeno (mínimo) → Grande**; aparece um aviso com o tamanho escolhido e a dica do botão diz qual vem depois. Esticar pela borda continua livre.
+
 ### Tamanho da letra (pedido do usuário, 07/12)
 - Telas mais compactas, parecidas com ERP de mesa: a tela inteira é reduzida (letra, campos e espaços juntos), cabendo
   mais informação sem rolar. Botão **"AA"** na barra de cima alterna **Pequena (82%, padrão) → Média (90%) → Grande
