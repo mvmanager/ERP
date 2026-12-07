@@ -43,6 +43,9 @@
 
 *{box-sizing:border-box}
 html,body{min-height:100%}
+/* Fundo mais claro dentro dos módulos e funcionalidades (usuário, 07/12); a tela inicial fica como está. Só no tema claro. */
+@media (prefers-color-scheme: light){ html:not([data-theme="dark"]) body.modo-modulo{ --paper:#fbf8f3; --paper-2:#f4eee5; --surface-2:#faf5ee } }
+html[data-theme="light"] body.modo-modulo{ --paper:#fbf8f3; --paper-2:#f4eee5; --surface-2:#faf5ee }
 @media print{ body{zoom:1!important;--z:1!important} } /* o tamanho da letra da tela não muda a impressão */
 body{background:var(--paper) var(--noise);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}

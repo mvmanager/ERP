@@ -1273,6 +1273,9 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   mais informação sem rolar. Botão **"AA"** na barra de cima alterna **Pequena (82%, padrão) → Média (90%) → Grande
   (100%)**; cada pessoa escolhe (no sistema real, guardado no cadastro dela). Janelas continuam com 90% da área,
   arrastar e esticar acompanham o mouse. **A impressão não muda** (sempre tamanho normal). Fotos 162–163.
+- **Fundo mais claro dentro dos módulos e funcionalidades** (usuário, 07/12): quando se entra num módulo, o fundo e as
+  janelas ficam num creme bem claro (#fbf8f3) em vez do bege; a tela inicial continua como antes. Só no tema claro
+  (o escuro não muda). Foto 164.
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
