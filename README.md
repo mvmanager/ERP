@@ -1272,7 +1272,7 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - Telas mais compactas, parecidas com ERP de mesa: a tela inteira é reduzida (letra, campos e espaços juntos), cabendo
   mais informação sem rolar. Botão **"AA"** na barra de cima alterna **Pequena (82%, padrão) → Média (90%) → Grande
   (100%)**; cada pessoa escolhe (no sistema real, guardado no cadastro dela). Janelas continuam com 90% da área,
-  arrastar e esticar acompanham o mouse. **A impressão não muda** (sempre tamanho normal). Fotos 160–161.
+  arrastar e esticar acompanham o mouse. **A impressão não muda** (sempre tamanho normal). Fotos 162–163.
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
