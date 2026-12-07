@@ -43,6 +43,7 @@
 
 *{box-sizing:border-box}
 html,body{min-height:100%}
+@media print{ body{zoom:1!important;--z:1!important} } /* o tamanho da letra da tela não muda a impressão */
 body{background:var(--paper) var(--noise);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
 .gut{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
@@ -99,7 +100,7 @@ body.modo-modulo .iconbtn .dotn{top:5px;right:6px;width:7px;height:7px}
 body.modo-modulo .avatar{padding:2px 9px 2px 2px;gap:7px}
 body.modo-modulo .avatar b{width:24px;height:24px;font-size:10.5px}
 body.modo-modulo .avatar span{font-size:12px}
-body.modo-modulo .mesa{min-height:calc(100vh - 46px)}
+body.modo-modulo .mesa{min-height:calc(100vh / var(--z, 1) - 46px)}
 .envpill{font-family:var(--f-mono);font-size:11px;padding:3px 8px;border-radius:99px;background:var(--kraft-soft);color:var(--kraft);border:1px solid var(--line-2)}
 .top .sp{flex:1}
 .iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid transparent;background:transparent;display:grid;place-items:center;cursor:pointer;position:relative;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
@@ -1139,14 +1140,14 @@ tr.fo-esc td{background:var(--ok-soft)}
 .mdrop .mgrp{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 12px 4px;border-top:1px solid var(--line);margin-top:4px}
 .mdrop .mgrp:first-child{border-top:0;margin-top:0;padding-top:6px}
 /* listas longas: duas colunas, para caber na tela sem rolar */
-.mdrop.larga{display:block;column-count:2;column-gap:4px;width:min(660px,calc(100vw - 32px))}
+.mdrop.larga{display:block;column-count:2;column-gap:4px;width:min(660px,calc(100vw / var(--z, 1) - 32px))}
 .mdrop.larga button{width:100%;break-inside:avoid;margin-bottom:2px}
 .mdrop.larga .msep{break-inside:avoid}
 @media (max-width:700px){ .mdrop.larga{column-count:1} }
-.mdrop{max-height:calc(100vh - 72px);overflow-y:auto}
+.mdrop{max-height:calc(100vh / var(--z, 1) - 72px);overflow-y:auto}
 .mais{margin-left:6px;font-size:12px;color:var(--muted);border:1px dashed var(--line-2);border-radius:99px;padding:4px 10px}
 /* mesa do módulo: vazia até a pessoa abrir algo */
-.mesa{position:relative;z-index:0;isolation:isolate;min-height:calc(100vh - 72px);overflow:hidden}
+.mesa{position:relative;z-index:0;isolation:isolate;min-height:calc(100vh / var(--z, 1) - 72px);overflow:hidden}
 .mesa .fundo{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;pointer-events:none;text-align:center;padding:20px}
 .mesa .fundo svg{width:min(260px,50vw);height:auto;opacity:.16}
 .mesa .fundo p{margin:0;color:var(--muted);font-size:14.5px}
@@ -1206,7 +1207,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .b.pri{border:0;color:#fff;background:linear-gradient(180deg,var(--kraft-hi),var(--kraft) 55%,var(--kraft-deep));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 14px -6px var(--kraft-deep)}
 .b.pri:hover{color:#fff;filter:brightness(1.06)}
 .trocar{position:relative}
-.trocar-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:25;width:min(420px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 26px 50px -20px var(--shadow);padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.trocar-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:25;width:min(420px,calc(100vw / var(--z, 1) - 32px));background:var(--surface);border:1px solid var(--line-2);border-radius:16px;box-shadow:0 26px 50px -20px var(--shadow);padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .trocar-pop button{border:0;background:transparent;border-radius:12px;padding:10px 4px;display:grid;justify-items:center;gap:6px;font-size:11.5px;cursor:pointer;text-align:center;line-height:1.2}
 .trocar-pop button:hover{background:var(--kraft-soft)}
 .trocar-pop .mi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--kraft-hi),var(--kraft) 48%,var(--kraft-deep))}
@@ -1890,6 +1891,7 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
     </div>
     <span class="sp"></span>
     <span class="clock" id="clock">14:32</span>
+    <button class="iconbtn" id="letraBtn" type="button" aria-label="Tamanho da letra" title="Tamanho da letra" style="font-weight:700;font-size:15px;width:auto;padding:0 8px;display:inline-flex;align-items:baseline;gap:1px">A<small style="font-size:11px">A</small></button>
     <button class="iconbtn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
     </button>
@@ -2259,6 +2261,19 @@ document.addEventListener('click', (e) => {
   const ck = () => document.getElementById('clock').textContent = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
   ck(); setInterval(ck, 30000);
 })();
+
+/* ── Tamanho da letra (usuário, 07/12): telas mais compactas, parecidas com ERP de mesa. A tela inteira é reduzida
+   (letra, campos e espaços juntos). Padrão: Pequena (82%). Cada pessoa escolhe; no protótipo fica guardado neste navegador. */
+const LETRAS = [['Pequena', .82], ['Média', .9], ['Grande', 1]];
+const zoomTela = () => parseFloat(document.body.style.zoom) || 1;
+function aplicarLetra(i, avisar){
+  const [nome, z] = LETRAS[i]; document.body.style.zoom = z; document.body.style.setProperty('--z', z); document.body.dataset.letra = i;
+  const b = document.getElementById('letraBtn'); if (b) b.title = 'Tamanho da letra: ' + nome + ' (clique para trocar)';
+  try { localStorage.setItem('letra', i); } catch {}
+  JANELAS.forEach(j => { if (!j.pequena) tamanhoJan(j.el, .9); });
+  if (avisar) toast('Tamanho da letra: ' + nome);
+}
+document.getElementById('letraBtn').addEventListener('click', () => aplicarLetra(((+document.body.dataset.letra || 0) + 1) % LETRAS.length, true));
 
 /* ── Tema ── */
 document.getElementById('themeBtn').addEventListener('click', () => {
@@ -3355,8 +3370,8 @@ function arrastavel(jan){
     const mover = (ev) => {
       // pode passar da lateral (fica cortada), mas sempre sobra um pedaço da barra para puxar de volta
       const x = Math.min(Math.max(ev.clientX - m.left - dx, -r0.width + 140), m.width - 140);
-      const y = Math.min(Math.max(ev.clientY - m.top - dy, 0), m.height - 52);
-      jan.el.style.left = x + 'px'; jan.el.style.top = y + 'px';
+      const y = Math.min(Math.max(ev.clientY - m.top - dy, 0), m.height - 52), Z = zoomTela();
+      jan.el.style.left = (x / Z) + 'px'; jan.el.style.top = (y / Z) + 'px';
     };
     const soltar = () => { tit.removeEventListener('pointermove', mover); tit.removeEventListener('pointerup', soltar); tit.removeEventListener('pointercancel', soltar); };
     tit.addEventListener('pointermove', mover); tit.addEventListener('pointerup', soltar); tit.addEventListener('pointercancel', soltar);
@@ -3372,8 +3387,9 @@ function redimensionavel(jan){
     const x0 = e.clientX, y0 = e.clientY; h.setPointerCapture(e.pointerId); jan.el.classList.add('redim');
     const mover = (ev) => {
       const maxW = m.width - (r0.left - m.left), maxH = m.height - (r0.top - m.top);
-      const w = Math.min(Math.max(r0.width + ev.clientX - x0, MIN_W), Math.max(MIN_W, maxW));
-      const hh = Math.min(Math.max(r0.height + ev.clientY - y0, MIN_H), Math.max(MIN_H, maxH));
+      const Z = zoomTela();
+      const w = Math.min(Math.max((r0.width + ev.clientX - x0) / Z, MIN_W), Math.max(MIN_W, maxW / Z));
+      const hh = Math.min(Math.max((r0.height + ev.clientY - y0) / Z, MIN_H), Math.max(MIN_H, maxH / Z));
       jan.el.style.width = w + 'px'; jan.el.style.height = hh + 'px';
     };
     const soltar = () => { jan.el.classList.remove('redim'); h.removeEventListener('pointermove', mover); h.removeEventListener('pointerup', soltar); h.removeEventListener('pointercancel', soltar); };
@@ -3393,6 +3409,7 @@ function alternarMax(jan){
   const b = jan.el.querySelector('[data-acao="max"]'); if (b) b.title = jan.pequena ? 'Voltar ao tamanho padrão (90%)' : 'Reduzir ao tamanho mínimo';
   focar(jan);
 }
+{ let i = 0; try { const v = localStorage.getItem('letra'); if (v !== null && LETRAS[+v]) i = +v; } catch {} aplicarLetra(i); }
 
 /* ════ Ajuda: chamados com print da tela ════
    Qualquer pessoa abre um chamado pelo botão "?" da barra de cima:
