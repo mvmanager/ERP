@@ -2369,7 +2369,7 @@ function aplicarLetra(i, avisar){
   const [nome, z] = LETRAS[i]; document.body.style.zoom = z; document.body.style.setProperty('--z', z); document.body.dataset.letra = i;
   const b = document.getElementById('letraBtn'); if (b) b.title = 'Tamanho da letra: ' + nome + ' (clique para trocar)';
   try { localStorage.setItem('letra', i); } catch {}
-  JANELAS.forEach(j => { if (j.tam !== 2) tamanhoJan(j.el, j.tam === 1 ? .65 : .9); });
+  JANELAS.forEach(j => { if (j.tam !== 2) tamanhoJan(j.el, j.tam === 1 ? .65 : 'g'); });
   if (avisar) toast('Tamanho da letra: ' + nome);
 }
 document.getElementById('letraBtn').addEventListener('click', () => aplicarLetra(((+document.body.dataset.letra || 0) + 1) % LETRAS.length, true));
@@ -3428,7 +3428,7 @@ function abrirJanela(tp, item){
   el.querySelector('.jan-tit').addEventListener('dblclick', (e) => { if (!e.target.closest('.jb')) alternarMax(jan); });
   arrastavel(jan); redimensionavel(jan);
   // padrão (usuário, 02/12): abre com 90% da área, centralizada; o botão de maximizar ainda ocupa tudo
-  tamanhoJan(el, .9, (n % 6) * 24);
+  tamanhoJan(el, 'g', (n % 6) * 24);
   focar(jan); desenharBarra();
 }
 function focar(jan){
@@ -3500,11 +3500,13 @@ function redimensionavel(jan){
    tamanho padrão e o MÍNIMO permitido. Maior que 90% só se a pessoa esticar pelo canto. */
 function tamanhoJan(el, frac, d = 0){
   const W = mesa.clientWidth, H = mesa.clientHeight; if (W <= 700) return;
-  const w = frac ? Math.round(W * frac) : Math.min(MIN_W, W), h = frac ? Math.round(H * frac) : Math.min(MIN_H, H);
+  /* Grande (usuário, 08/12): quase a tela toda, deixando só uma brecha (14 px nas laterais, 10 px em cima/embaixo) */
+  const g = frac === 'g', w = g ? W - 28 : frac ? Math.round(W * frac) : Math.min(MIN_W, W), h = g ? H - 20 : frac ? Math.round(H * frac) : Math.min(MIN_H, H);
+  if (g) d = Math.min(d, 0);
   Object.assign(el.style, { width: w + 'px', height: h + 'px', left: Math.max(0, Math.round((W - w) / 2 + d)) + 'px', top: Math.max(0, Math.round((H - h) / 2 + d)) + 'px' });
 }
 /* 3 tamanhos (usuário, 07/12): Grande 90% → Médio 65% → Pequeno (mínimo) → Grande… */
-const TAM_JAN = [['Grande', .9], ['Médio', .65], ['Pequeno', 0]];
+const TAM_JAN = [['Grande', 'g'], ['Médio', .65], ['Pequeno', 0]];
 function alternarMax(jan){
   jan.tam = ((jan.tam || 0) + 1) % TAM_JAN.length; jan.pequena = jan.tam === 2;
   tamanhoJan(jan.el, TAM_JAN[jan.tam][1]); jan.el.classList.remove('maxi');

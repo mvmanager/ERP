@@ -1269,6 +1269,7 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   Fotos 158–159.
 
 - **Três tamanhos (07/12, foto 168):** o botão ao lado do X agora troca em ciclo **Grande (90%) → Médio (65%) → Pequeno (mínimo) → Grande**; aparece um aviso com o tamanho escolhido e a dica do botão diz qual vem depois. Esticar pela borda continua livre.
+- **Grande maior (08/12, foto 174):** o tamanho Grande (e o de abertura) agora ocupa quase a tela toda, deixando só uma brecha de 14 px nas laterais e 10 px em cima e embaixo. Médio (65%) e Pequeno (mínimo) continuam iguais.
 
 ### Tamanho da letra (pedido do usuário, 07/12)
 - Telas mais compactas, parecidas com ERP de mesa: a tela inteira é reduzida (letra, campos e espaços juntos), cabendo
