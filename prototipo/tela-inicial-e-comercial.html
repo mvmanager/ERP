@@ -833,6 +833,15 @@ textarea.falta{border-color:var(--bad)!important}
 .sa-cheio .fo-grupos .fo-pct{width:84px}.sa-cheio .fo-grupos .fo-qtd{width:100px}
 .sa-cheio .fo-gr-cmp .fo-l3{font-size:14.5px;gap:6px}.sa-cheio .fo-gr-tab .fo-faixas th,.sa-cheio .fo-gr-tab .fo-faixas td{padding:4px 10px}
 .sa-cheio .fo-grupos .fo-lin .mini{font-size:13px;padding:4px 10px}
+.fo-dados{border:1px solid var(--line-2);border-radius:8px;background:var(--surface);margin-bottom:4px}
+.fo-dados>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:4px 10px;font-size:11.5px;color:var(--muted)}
+.fo-dados>summary::-webkit-details-marker{display:none}
+.fo-dados>summary b{color:var(--ink)}
+.fo-dados-t{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--kraft-deep)}
+.fo-dados-t::before{content:"▸ ";color:var(--kraft)}.fo-dados[open] .fo-dados-t::before{content:"▾ "}
+.fo-dados-p{font-family:var(--f-mono);color:var(--ink)}
+.fo-dados-v{margin-left:auto;color:var(--kraft-deep);font-weight:700;text-decoration:underline}.fo-dados[open] .fo-dados-v{display:none}
+.fo-dados[open]>.sa-top{padding:0 6px 6px}
 .fo-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .fo-exp{padding:2px 10px!important;font-size:12px!important;align-self:center}
 .fo-l2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end;padding:3px 0;border-top:1px dashed var(--line-2)}
@@ -5039,7 +5048,15 @@ function verSolicitacaoHTML(d, protocolo, extra = {}){
   el.querySelectorAll('.sa-seg button, .sa-chips button').forEach(x => { x.disabled = true; });
   (d.anexos || []).length || el.querySelector('.so-acoes-it') && el.querySelector('.so-acoes-it').remove();
   if (extra.mudou) marcarMudancas(el, extra.mudou);
-  if (extra.aposTopo) el.querySelector('.sa-top').insertAdjacentHTML('afterend', extra.aposTopo);
+  /* Central (usuário, 07/12): os dados de cliente/contato/entrega ocupavam a tela e os itens ficavam espremidos.
+     Viram uma linha de resumo que abre ao clicar; quem tem mais informação (os itens) fica com o espaço. */
+  if (extra.recolherTopo) { const top = el.querySelector('.sa-top'), tit = el.querySelector('.sa-tit'), so = el._so, mudouTopo = (extra.mudou || []).some(k => !/^it\d/.test(k));
+    const peso = tit && tit.querySelector('.sa-peso, .pill'); const pz = peso ? peso.textContent.trim() : '';
+    const res = [[so.nome || '—', [so.cnpj, so.cidade && so.cidade + (so.uf ? '/' + so.uf : ''), so.segmento].filter(Boolean).join(' · ')], ['Comprador', [so.comprador, so.email].filter(Boolean).join(' · ') || '—'], ['Entrega', [so.usarEnd ? 'no cliente' : (so.entrega || ''), so.dist ? so.dist + ' km' : '', so.frete, so.prazo, so.paletizado ? 'paletizado' : 'a granel'].filter(Boolean).join(' · ')]];
+    const det = document.createElement('details'); det.className = 'fo-dados'; det.dataset.foDados = ''; if (extra.topoAberto || mudouTopo) det.open = true;
+    det.innerHTML = `<summary><span class="fo-dados-t">Dados da solicitação</span>${res.map(([a, b]) => `<span><b>${esc(a)}</b> ${esc(b)}</span>`).join('')}${pz ? `<span class="fo-dados-p">${esc(pz)}</span>` : ''}<span class="fo-dados-v">ver tudo</span></summary>`;
+    if (tit) tit.remove(); top.replaceWith(det); det.appendChild(top); }
+  if (extra.aposTopo) (el.querySelector('.fo-dados') || el.querySelector('.sa-top')).insertAdjacentHTML('afterend', extra.aposTopo);
   if (extra.aposItem) el.querySelectorAll('.sa-item').forEach((sec, i) => { if (extra.recolher && extra.recolher(i)) sec.classList.add('fo-rec'); sec.insertAdjacentHTML('beforeend', extra.aposItem(i)); });
   return `<div class="sa-leitura">${el.innerHTML}</div>`;
 }
@@ -5413,11 +5430,12 @@ TELAS.custosFila = (box) => {
     box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-fo-volta>‹ Fila</button><div class="cl-nome"><b>${s.p} · ${esc(d.nome || s.cli)}</b><small>${esc(d.rep)} · recebida ${d.recebida} · ${d.itens.length} ${d.itens.length > 1 ? 'itens' : 'item'} · prazo ${esc(d.prazo)} · entrega a ${d.dist || '?'} km</small></div>
       <span class="pill ${cliOk ? 'p-ok' : 'p-warn'}">Cliente ${cliOk ? '✓' : 'pendente'}</span><span class="pill ${itensOk === d.itens.length ? 'p-ok' : 'p-warn'}">Itens ${itensOk}/${d.itens.length}</span>
       <span class="cl-acoes"><button class="btn2" type="button" data-fo-devolver>Devolver com pergunta</button></span></div>
-      <div class="pd-corpo">${verSolicitacaoHTML(d, s.p, { aposTopo: painelRev + topo, aposItem: confItem, mudou: dif.map(x => x.chave), recolher: (i) => e.prodOk[d.itens[i].n] && !e.aberto[d.itens[i].n] })}
+      <div class="pd-corpo">${verSolicitacaoHTML(d, s.p, { recolherTopo: true, topoAberto: box._dadosAbertos === box._sel, aposTopo: painelRev + topo, aposItem: confItem, mudou: dif.map(x => x.chave), recolher: (i) => e.prodOk[d.itens[i].n] && !e.aberto[d.itens[i].n] })}
       <div class="fo-conf fo-obsorc"><span class="fo-tag">Obs. do orçamento</span>${(s.obsLista || []).map(o => `<span class="pa-obs1"><i>${esc(o.sigla)}</i>${esc(o.txt)}</span>`).join('')}<label class="fo-mini" style="flex:1"><span>Nova observação (vai para o pedido) · sigla <b>${SIGLA_USUARIO}</b></span><input data-fo-obs placeholder="Ex.: preço com margem B por volume anual"></label><button class="btn2" type="button" data-fo-obsadd>Adicionar</button></div>
       <div class="fo-enviar"><span>${falta.length ? `<b class="so-erro">Falta:</b> ${falta.join(' · ')}` : `Tudo conferido. O representante <b>${esc(d.rep)}</b> recebe o aviso no sino e por e-mail, com o PDF (só preço). Entra no follow-up (5 dias).`}</span><button class="go" type="button" data-fo-enviar>Aprovar e enviar orçamento</button></div></div></div>`;
   };
   box._redesenha = desenha; box.dataset.poLista = '';
+  box.addEventListener('toggle', (ev) => { if (ev.target.matches && ev.target.matches('[data-fo-dados]')) box._dadosAbertos = ev.target.open ? box._sel : null; }, true);
   box.addEventListener('input', (ev) => { const t = ev.target, s = box._sel && estadoFila(box._sel); if (!s) return;
     if (t.dataset.foPre && t.tagName === 'INPUT') { s.pre[t.dataset.foPre] = t.value; t.closest('.fo-mini').classList.toggle('fo-falta', !t.value); }
     if (t.dataset.foManual) s.ajuste[t.dataset.foManual] = t.value; });
