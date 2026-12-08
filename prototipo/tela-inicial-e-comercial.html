@@ -5883,7 +5883,7 @@ function precoProntoHTML(s, box){
   const its = itensOrcDe(s), ac = box._ac && box._ac.p === s.p ? box._ac : null, rc = box._rc === s.p;
   const fu = s.follow ? `<div class="ps-follow">Follow-up: ${s.aceite ? '<b class="ok">fechado · ganho</b>' : s.recusa ? '<b class="ruim">fechado · perdido</b>' : `cobrar resposta do cliente até <b>${s.follow.cobrarEm}</b>${s.follow.rev ? ` · <span class="pill p-warn">recomeçou na Rev. ${s.follow.rev}</span>` : ''}`}</div>` : '';
   const revs = s.orc ? `<div class="ps-revs"><b>${orcN(s.orc)}</b>${(s.revs || []).map((r, i, a) => `<span class="${i === a.length - 1 && !s.revPend ? 'vig' : 'sub'}">Rev. ${r.n} · ${r.data} · ${esc(r.motivo)}${i === a.length - 1 && !s.revPend ? ' · <b>vigente</b>' : ' · substituída'}</span>`).join('')}${s.revPend ? `<span class="pend">Rev. ${s.revPend.n} · ${esc(s.revPend.motivo)} · em análise na Central</span>` : ''}</div>` : '';
-  const tabela = its.map(it => `<div class="ps-it"><b>Item ${it.n} · ${esc(it.ref)}</b><table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço unitário</th><th class="num">Total</th></tr></thead><tbody>${it.faixas.map(([q, v]) => `<tr${q === it.qtd ? ' class="fo-esc"' : ''}><td>${un(q)}${q === it.qtd ? ' <small>(pedida)</small>' : ''}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join('')}</tbody></table></div>`).join('');
+  const tabela = its.map(it => `<div class="ps-it"><b>Item ${it.n} · ${esc(it.ref)}</b>${it.faixas.length > 1 ? ' <small class="cl-txt">outras quantidades só para você · no PDF/impressão vai só a pedida</small>' : ''}<table class="pd-tab"><thead><tr><th>Quantidade</th><th class="num">Preço unitário</th><th class="num">Total</th></tr></thead><tbody>${it.faixas.map(([q, v]) => `<tr${q === it.qtd ? ' class="fo-esc"' : ''}><td>${un(q)}${q === it.qtd ? ' <small>(pedida)</small>' : ''}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join('')}</tbody></table></div>`).join('');
   let acoes = '';
   if (s.pedido) acoes = '';
   else if (s.aceite) acoes = `<section class="ps-aceito"><h4>✓ Aceite do cliente registrado · ${s.aceite.data}</h4>
@@ -6049,8 +6049,11 @@ function orcamentoDocHTML(s){
   const end = c ? `${esc(c.end.log)}, ${esc(c.end.num)}${c.end.comp ? ' · ' + esc(c.end.comp) : ''}` : `${esc(d.end || '—')}${d.num ? ', ' + esc(d.num) : ''}`;
   const end2 = c ? `${esc(c.end.bairro)} · ${esc(c.end.cidade)}/${c.end.uf} · ${c.end.cep}` : `${esc(d.bairro || '')}${d.bairro ? ' · ' : ''}${esc(d.cidade || '')}/${esc(d.uf || '')}${d.cep ? ' · ' + d.cep : ''}`;
   const its = itensOrcDe(s), obs = s.obsLista || [];
-  const linhas = its.map((it, n) => { const di = (d.itens || []).find(x => x.n === it.n) || {}, med = di.c ? [di.c, di.l, di.a].filter(Boolean).join('×') : '—';
-    return it.faixas.map(([q, v], j) => `<tr${j === 0 && n ? ' class="pa-sep"' : ''}>${j === 0 ? `<td rowspan="${it.faixas.length}">${n + 1}</td><td rowspan="${it.faixas.length}" class="mono">${esc(it.cod && it.cod !== '—' ? it.cod : '—')}</td><td rowspan="${it.faixas.length}"><b>${esc(it.ref)}</b>${it.desc && it.desc !== it.ref ? `<br><span class="cl-txt">${esc(it.desc)}</span>` : ''}</td><td rowspan="${it.faixas.length}">${med}${di.qual ? `<br><span class="cl-txt">${esc(di.qual)}</span>` : ''}</td>` : ''}<td class="num">${q === it.qtd ? '<b>' + un(q) + '</b>' : un(q)}</td><td class="num">${brl(v)}</td><td class="num">${brl(q * v)}</td></tr>`).join(''); }).join('');
+  /* Documento que vai ao cliente (Imprimir, Ver/Baixar PDF, e-mail): SÓ a quantidade solicitada (usuário, 08/12).
+     As outras faixas ficam só na tela do representante, para ele já saber o preço se o cliente mudar a quantidade. */
+  const faixaPedida = (it) => it.faixas.find(([q]) => q === it.qtd) || it.faixas.reduce((m, f) => Math.abs(f[0] - it.qtd) < Math.abs(m[0] - it.qtd) ? f : m, it.faixas[0]);
+  const linhas = its.map((it, n) => { const di = (d.itens || []).find(x => x.n === it.n) || {}, med = di.c ? [di.c, di.l, di.a].filter(Boolean).join('×') : '—', [q, v] = faixaPedida(it);
+    return `<tr${n ? ' class="pa-sep"' : ''}><td>${n + 1}</td><td class="mono">${esc(it.cod && it.cod !== '—' ? it.cod : '—')}</td><td><b>${esc(it.ref)}</b>${it.desc && it.desc !== it.ref ? `<br><span class="cl-txt">${esc(it.desc)}</span>` : ''}</td><td>${med}${di.qual ? `<br><span class="cl-txt">${esc(di.qual)}</span>` : ''}</td><td class="num">${un(q)}</td><td class="num">${brl(v)}</td><td class="num"><b>${brl(q * v)}</b></td></tr>`; }).join('');
   return `<div class="pa-folha">
     <div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
       <div class="pa-tit">ORÇAMENTO</div>
@@ -6063,7 +6066,7 @@ function orcamentoDocHTML(s){
     <table class="pa-tab"><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Quantidade</th><th class="num">Preço un.</th><th class="num">Total</th></tr></thead><tbody>${linhas}</tbody></table>
     <div class="pa-rod">
       <div><h4>Observações</h4>${obs.length ? `<div class="pa-obs">${obs.map(o => `<div><i>${esc(o.sigla)}</i>${esc(o.txt)}</div>`).join('')}</div>` : '<p class="cl-txt">Sem observações.</p>'}</div>
-      <div><p class="pa-nota">Preço unitário por quantidade, com ICMS incluso. IPI de ${n2(ipiPct(), 0)}% não incluso (destacado na nota fiscal). Em negrito, a quantidade solicitada. Sujeito à análise de crédito.</p></div>
+      <div><p class="pa-nota">Preço unitário para a quantidade solicitada, com ICMS incluso. IPI de ${n2(ipiPct(), 0)}% não incluso (destacado na nota fiscal). Outras quantidades: consulte o representante. Sujeito à análise de crédito.</p></div>
     </div>
     <div class="pa-ass"><div>Representante · ${esc(d.rep || s.rep || REP_LOGADO)}</div><div>Central de orçamentos</div></div>
   </div>`;

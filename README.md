@@ -999,6 +999,9 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 3. O orçamento pronto cai em **Portal › Solicitações › Meus orçamentos**: lista com filtros (Aguardando resposta,
    Aceitos, Recusados, Viraram pedido); em cada um: **Imprimir**, **Baixar PDF**, **Enviar por e-mail** ao comprador,
    Pedir alteração. Fotos 175–176.
+   - **PDF / impressão / e-mail levam só a quantidade solicitada** (usuário, 08/12; foto 180): uma linha por item com
+     quantidade, preço un. e total. As outras faixas de quantidade ficam só na tela do representante, para ele saber o
+     preço se o cliente mudar a quantidade.
 4. Cliente fechou → representante clica **Cliente aceitou**, marca os itens fechados, anexa o comprovante do cliente
    e envia → **Vendas › Pedidos › Orçamentos aprovados** → interno clica Gerar pedido.
 5. O pedido nasce na etapa **Aprovação** (nova 1ª etapa: Aprovação → Crédito → PCP → Produção → Expedição →
