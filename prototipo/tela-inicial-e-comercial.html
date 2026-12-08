@@ -6052,6 +6052,7 @@ function orcamentoDocHTML(s){
   /* Documento que vai ao cliente (Imprimir, Ver/Baixar PDF, e-mail): SÓ a quantidade solicitada (usuário, 08/12).
      As outras faixas ficam só na tela do representante, para ele já saber o preço se o cliente mudar a quantidade. */
   const faixaPedida = (it) => it.faixas.find(([q]) => q === it.qtd) || it.faixas.reduce((m, f) => Math.abs(f[0] - it.qtd) < Math.abs(m[0] - it.qtd) ? f : m, it.faixas[0]);
+  const totOrc = its.reduce((t, it) => { const [q, v] = faixaPedida(it); return t + q * v; }, 0), ipiOrc = totOrc * ipiPct() / 100;
   const linhas = its.map((it, n) => { const di = (d.itens || []).find(x => x.n === it.n) || {}, med = di.c ? [di.c, di.l, di.a].filter(Boolean).join('×') : '—', [q, v] = faixaPedida(it);
     return `<tr${n ? ' class="pa-sep"' : ''}><td>${n + 1}</td><td class="mono">${esc(it.cod && it.cod !== '—' ? it.cod : '—')}</td><td><b>${esc(it.ref)}</b>${it.desc && it.desc !== it.ref ? `<br><span class="cl-txt">${esc(it.desc)}</span>` : ''}</td><td>${med}${di.qual ? `<br><span class="cl-txt">${esc(di.qual)}</span>` : ''}</td><td class="num">${un(q)}</td><td class="num">${brl(v)}</td><td class="num"><b>${brl(q * v)}</b></td></tr>`; }).join('');
   return `<div class="pa-folha">
@@ -6066,7 +6067,7 @@ function orcamentoDocHTML(s){
     <table class="pa-tab"><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Quantidade</th><th class="num">Preço un.</th><th class="num">Total</th></tr></thead><tbody>${linhas}</tbody></table>
     <div class="pa-rod">
       <div><h4>Observações</h4>${obs.length ? `<div class="pa-obs">${obs.map(o => `<div><i>${esc(o.sigla)}</i>${esc(o.txt)}</div>`).join('')}</div>` : '<p class="cl-txt">Sem observações.</p>'}</div>
-      <div><p class="pa-nota">Preço unitário para a quantidade solicitada, com ICMS incluso. IPI de ${n2(ipiPct(), 0)}% não incluso (destacado na nota fiscal). Outras quantidades: consulte o representante. Sujeito à análise de crédito.</p></div>
+      <div><table class="pa-tot"><tr><td>Total</td><td class="num">${brl(totOrc)}</td></tr><tr><td>IPI ${n2(ipiPct(), 0)}%</td><td class="num">${brl(ipiOrc)}</td></tr><tr class="grande"><td>Total com IPI</td><td class="num">${brl(totOrc + ipiOrc)}</td></tr></table><p class="pa-nota">Preço unitário para a quantidade solicitada, com ICMS incluso; IPI de ${n2(ipiPct(), 0)}% somado no Total com IPI (destacado na nota fiscal). Outras quantidades: consulte o representante. Sujeito à análise de crédito.</p></div>
     </div>
     <div class="pa-ass"><div>Representante · ${esc(d.rep || s.rep || REP_LOGADO)}</div><div>Central de orçamentos</div></div>
   </div>`;
