@@ -1375,6 +1375,22 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Aprovação de pedidos** ganhou os botões *Minha equipe · Todos · Equipe X*. **Relatório de comissões** ganhou o quadro
   "Comissão dos supervisores". O campo Supervisor da ficha do Representante usa a lista deste cadastro.
 
+### Comercial › Vendas › Follow-up › Painel do supervisor (ideia aprovada pelo usuário, 08/12; fotos 199–204)
+- Tudo o que o supervisor precisa acompanhar da equipe numa tela só, em **quadradinhos com número** (vermelho = precisa de atenção).
+  Abre em **Minha equipe** (para quem é supervisor); dá para ver **Todas as equipes** (gerente) ou outra equipe e filtrar por representante.
+- **Orçamentos:** pendentes (sem resposta, do mais antigo), fechados e perdidos (taxa de fechamento e motivos de recusa),
+  vencendo (validade nos próximos 7 dias), pedidos de desconto (revisões de preço).
+- **Clientes:** sem comprar há X dias (padrão 60), comprando menos (queda de X% contra a média dos 3 meses, padrão 30%),
+  prospects parados (sem orçamento e sem contato há mais de 10 dias), com problema (título em atraso, bloqueio de crédito).
+- **Pedidos e entregas:** pedidos em andamento por situação (marca entrega atrasada) e entregas dos próximos 7 dias.
+- **Desempenho:** meta × real (quanto falta e quanto precisa por dia útil; some se a empresa não usa meta), comparativo
+  da equipe (faturado, orçamentos, taxa de fechamento, clientes ativos e sem comprar) e follow-up atrasado por representante.
+- Clicou no quadradinho → lista com **Imprimir lista** (com permissão), **Exportar planilha** e **ações rápidas**:
+  Cobrar o representante (aviso fica no histórico dele), Agendar contato (vai para a agenda do representante),
+  Transferir cliente (com a permissão "Transferir carteira"; registra no histórico do cliente) e Abrir o orçamento no Follow-up.
+- **Parâmetros de vendas › Painel do supervisor:** dias "sem comprar", % de queda, resumo semanal por e-mail (segunda de
+  manhã, só a equipe de cada supervisor) e aviso no sininho.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -1460,6 +1476,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
 | Vendas › Supervisores de vendas | Representantes (campo Supervisor), Aprovação de pedidos (filtro Minha equipe), Comissões (comissão dos supervisores) | equipe de cada supervisor e regra de comissão (% geral ou por representante) |
 | Faturamento (notas) | Supervisores de vendas | faturado de cada representante → comissão do supervisor e meta × real da equipe |
+| Follow-up, Pedidos, Faturamento, Crédito/Contas a receber, Prospects e clientes | Vendas › Painel do supervisor | orçamentos pendentes/fechados, pedidos e entregas, última compra e compras do mês, títulos em atraso e bloqueios |
+| Painel do supervisor (Cobrar / Agendar / Transferir) | Representante (avisos e agenda), Prospects e clientes (representante do cliente) | cobrança registrada, contato agendado, transferência com histórico |
+| Parâmetros de vendas › Painel do supervisor | Painel do supervisor, e-mail semanal, sininho | dias sem comprar, % de queda, resumo ligado/desligado |
 | Supervisores de vendas (também vende) | Vendas › Representantes | cadastro de Vendedor interno com código e carteira própria |
 | Supervisores de vendas (novo) | Suporte › Usuários e permissões | perfil da pessoa passa a "Supervisor de vendas" |
 | Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |

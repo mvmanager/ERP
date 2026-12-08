@@ -1516,6 +1516,14 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
 .sp-ch{display:flex;align-items:center;gap:8px}.sp-ch b{font-size:15px;margin-right:auto}.sp-eq{display:flex;flex-wrap:wrap;gap:4px}.sp-rep{font-size:11.5px;background:var(--info-soft);color:var(--info);border-radius:99px;padding:1px 8px}
 .sp-pct{width:64px;text-align:right;height:26px;border:1px solid var(--line-2);border-radius:6px;padding:0 6px;font:inherit}.sp-add{margin-top:6px}.sp-add select,[data-sp-passa]{height:28px;border:1px solid var(--line-2);border-radius:6px;font:inherit;font-size:12px;background:var(--surface)}.sp-eqp{display:flex;align-items:center;gap:8px;margin-top:6px}
 .apv-eqf{display:inline-flex;margin-left:8px}.sp-relh{margin:12px 0 4px;font-size:13px}
+.ps-topo{flex-wrap:wrap;gap:8px}.ps-f{flex-direction:row;align-items:center;gap:6px}.ps-f select{height:28px}.ps-res{font-size:12px}
+.ps-corpo{display:grid;gap:10px}.ps-grp h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ps-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ps-tile{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line-2);border-left:5px solid var(--kraft);border-radius:10px;background:var(--surface);padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer}
+.ps-tile:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}.ps-tile.al{border-left-color:#b3261e}.ps-tile.al .ps-n{color:#b3261e}
+.ps-n{font-family:var(--f-mono);font-size:26px;font-weight:700;min-width:44px;text-align:center}.ps-t{display:grid;gap:1px;min-width:0}.ps-t b{font-size:13.5px}.ps-t small{font-size:11.5px;color:var(--muted)}.ps-t em{font-style:normal;font-size:12px;color:var(--kraft-d,#7a4a1f);font-weight:600}
+.ps-cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ps-cab b{font-size:15px}.ps-kp{margin-bottom:8px}.ps-tab td .mini{margin-right:4px}.ps-sel{height:26px;border:1px solid var(--line-2);border-radius:6px;font:inherit;font-size:12px;background:var(--surface)}
+.ps-tab td{white-space:nowrap}.ps-bar{display:inline-block;width:80px;height:8px;border-radius:99px;background:var(--line);vertical-align:middle;overflow:hidden}.ps-bar i{display:block;height:100%}.ps-bar i.ok{background:#3f7d4e}.ps-bar i.med{background:#c9a227}.ps-bar i.bx{background:#b3261e}
 </style>
 </head>
 <body>
@@ -3352,6 +3360,23 @@ const TOPICOS = {
     { nome:'Follow-up', itens:[
       { ic:'agenda', t:'Follow-up', d:'Orçamentos enviados esperando resposta do cliente: fila por prioridade, registrar contato, próximo contato e desfecho por item', tela:'vendasFollow', chaves:'follow up followup cobrar cobranca retorno resposta cliente orcamento enviado prospeccao contato prazo final 24h 48h 72h' , subs: [ ['recem','Orçamentos recém enviados','menos de 1 dia útil','novos enviados hoje'], ['24','Orçamentos 24h úteis em aberto','primeira cobrança','24 horas'], ['48','Orçamentos 48h úteis em aberto','segunda cobrança','48 horas'], ['72','Orçamentos 72h úteis em aberto','terceira cobrança','72 horas'], ['prazo','Orçamentos no prazo final','até o 7º dia útil','prazo final urgente'], ['venc','Orçamentos vencidos','passou do prazo: aprove ou reprove','vencido atrasado sem resposta'], ['agend','Orçamentos agendados','retorno combinado com o cliente','retorno agendado proximo contato'], ['concluidos','Orçamentos concluídos','ganhos, parciais e perdidos','ganho perdido fechado'], ['relatorios','Relatórios do follow-up','por situação, por representante e total','relatorio conversao taxa motivos de perda'] ].map(([k, t, d, ch]) => ({ t, d: 'Follow-up · ' + d, chaves: ch + ' orcamento follow up', prep: (b) => { Object.assign(b._fu || (b._fu = {}), { view:k, orc:null, reg:null, dec:null }); } })) },
       { ic:'maleta', t:'Atividades dos representantes', d:'Visitas, contatos e tarefas de cada representante' },
+      { ic:'grafico', t:'Painel do supervisor', d:'Tudo da equipe num lugar: orçamentos pendentes, fechados e perdidos, clientes sem comprar ou comprando menos, prospects parados, pedidos, entregas, meta × real e follow-up atrasado, com ações rápidas', tela:'vendasPainelSup',
+        chaves:'painel supervisor equipe gerente acompanhamento relatorio dashboard resumo cliente sem comprar orcamentos pendentes fechados perdidos meta ranking cobrar representante',
+        subs: [
+          { t:'Orçamentos pendentes', d:'Painel do supervisor · quadradinho Orçamentos pendentes', chaves:'supervisor painel orcamentos pendentes sem resposta em aberto', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'pend', cob:{}, ag:{} }; } },
+          { t:'Orçamentos fechados e perdidos', d:'Painel do supervisor · quadradinho Orçamentos fechados e perdidos', chaves:'supervisor painel fechados perdidos ganhos taxa de fechamento motivo recusa conversao', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'fech', cob:{}, ag:{} }; } },
+          { t:'Orçamentos vencendo', d:'Painel do supervisor · quadradinho Orçamentos vencendo', chaves:'supervisor painel validade vencendo vence', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'venc', cob:{}, ag:{} }; } },
+          { t:'Pedidos de desconto', d:'Painel do supervisor · quadradinho Pedidos de desconto', chaves:'supervisor painel desconto revisao de preco cedendo', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'desc', cob:{}, ag:{} }; } },
+          { t:'Clientes sem comprar', d:'Painel do supervisor · quadradinho Clientes sem comprar', chaves:'supervisor painel cliente sem comprar parado nao compra ha tempo inativo esfriando ultima compra', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'sem', cob:{}, ag:{} }; } },
+          { t:'Clientes comprando menos', d:'Painel do supervisor · quadradinho Clientes comprando menos', chaves:'supervisor painel queda volume caindo comprando menos', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'caindo', cob:{}, ag:{} }; } },
+          { t:'Prospects parados', d:'Painel do supervisor · quadradinho Prospects parados', chaves:'supervisor painel prospect parado esquecido', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'prosp', cob:{}, ag:{} }; } },
+          { t:'Clientes com problema', d:'Painel do supervisor · quadradinho Clientes com problema', chaves:'supervisor painel atraso bloqueado credito titulo', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'prob', cob:{}, ag:{} }; } },
+          { t:'Pedidos da equipe', d:'Painel do supervisor · quadradinho Pedidos da equipe', chaves:'supervisor painel pedidos em andamento atrasados situacao', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'peds', cob:{}, ag:{} }; } },
+          { t:'Entregas da semana', d:'Painel do supervisor · quadradinho Entregas da semana', chaves:'supervisor painel entregas semana proximas', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'ent', cob:{}, ag:{} }; } },
+          { t:'Meta × real da equipe', d:'Painel do supervisor · quadradinho Meta × real da equipe', chaves:'supervisor painel meta real atingido falta', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'meta', cob:{}, ag:{} }; } },
+          { t:'Comparativo da equipe', d:'Painel do supervisor · quadradinho Comparativo da equipe', chaves:'supervisor painel ranking comparativo representantes', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'comp', cob:{}, ag:{} }; } },
+          { t:'Follow-up atrasado', d:'Painel do supervisor · quadradinho Follow-up atrasado', chaves:'supervisor painel follow up atrasado sem retorno', prep: (b) => { b._ps = { eq: (typeof supDoUsuario === 'function' && supDoUsuario((COMO.u || USUARIO).nome) || {}).nome || '', rep:'', q:'fuat', cob:{}, ag:{} }; } }
+        ] },
     ]},
     /* Comissões: 7 itens do sistema atual viraram 4. Fica em Vendas (pessoal interno),
        não na área Representantes (que é onde os próprios representantes trabalham). */
@@ -6475,11 +6500,20 @@ TELAS.vendasParam = (box) => {
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="cl-f"><span>Representante externo %</span><input data-pv-com="externo" value="${n2(st.cm.externo, 2)}" style="width:110px"></label><label class="cl-f"><span>Vendedor interno %</span><input data-pv-com="interno" value="${n2(st.cm.interno, 2)}" style="width:110px"></label>
         <span class="cl-txt" style="flex:1;min-width:220px">Interno costuma ter salário fixo (pela folha, no RH) e percentual menor. Externo recebe só comissão, paga na conta da empresa dele.</span><button class="go" type="button" data-pv-comsalvar>Salvar</button></div>
         <p class="cl-txt" style="margin:6px 0 0">${carimbo(['Parâmetros de vendas'], 'Comissão padrão', ['Carlos Prado', 'implantação'])}</p></section>
+      <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Painel do supervisor <small>alertas da equipe</small></h4>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="cl-f"><span>Cliente sem comprar há (dias)</span><input data-pv-ps="semComprar" value="${PV.painel ? PV.painel.semComprar : 60}" style="width:110px"></label><label class="cl-f"><span>Queda de compras (%)</span><input data-pv-ps="caiu" value="${PV.painel ? PV.painel.caiu : 30}" style="width:110px"></label>
+        <label class="pm-sn"><input type="checkbox" data-pv-psc="resumo"${PV.painel && PV.painel.resumo ? ' checked' : ''}> Resumo semanal por e-mail</label><label class="pm-sn"><input type="checkbox" data-pv-psc="sino"${PV.painel && PV.painel.sino ? ' checked' : ''}> Aviso no sininho</label><button class="go" type="button" data-pv-pssalvar>Salvar</button></div>
+        <p class="cl-txt" style="margin:6px 0 0">O resumo vai toda segunda de manhã para cada supervisor, só com a equipe dele (ex.: "5 clientes sem comprar há 60 dias, 8 orçamentos sem resposta").</p></section>
       <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Próximas partes desta tela</h4><p class="cl-txt">Atributos extras do cliente, validade do pedido, faixas de quantidade, prazos do follow-up (24/48/72h e prazo final).</p></section></div>`; };
   box._redesenha = () => { st.ed = { ...PV.metas }; st.cm = { ...PV.comissao }; desenha(); };
   box.addEventListener('input', (ev) => { const t = ev.target; if (t.dataset.pvCom) st.cm[t.dataset.pvCom] = parseBR(t.value) || 0; });
-  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.pvCom) return; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
+  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.pvCom || t.dataset.pvPs || t.dataset.pvPsc) return; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
   box.addEventListener('click', (ev) => { if (ev.target.closest('[data-pv-desf]')) { st.ed = { ...PV.metas }; return desenha(); }
+    if (ev.target.closest('[data-pv-pssalvar]')) { const mud = [], nm = { semComprar:'Cliente sem comprar há (dias)', caiu:'Queda de compras %', resumo:'Resumo semanal por e-mail', sino:'Aviso no sininho' };
+      box.querySelectorAll('[data-pv-ps]').forEach(i => { const k = i.dataset.pvPs, v = Math.round(parseBR(i.value)); if (v > 0 && v !== PV.painel[k]) { mud.push([nm[k], String(PV.painel[k]), String(v)]); PV.painel[k] = v; } });
+      box.querySelectorAll('[data-pv-psc]').forEach(i => { const k = i.dataset.pvPsc; if (i.checked !== PV.painel[k]) { mud.push([nm[k], PV.painel[k] ? 'ligado' : 'desligado', i.checked ? 'ligado' : 'desligado']); PV.painel[k] = i.checked; } });
+      if (!mud.length) return toast('Nada foi alterado'); registrar('Parâmetros de vendas', 'Painel do supervisor', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas');
+      document.querySelectorAll('.jan-corpo').forEach(b => b._ps && b._redesenha && b._redesenha()); desenha(); return toast('Parâmetros do painel salvos'); }
     if (ev.target.closest('[data-pv-comsalvar]')) { const mud = [['externo','Comissão padrão externo %'],['interno','Comissão padrão interno %']].filter(([k]) => st.cm[k] !== PV.comissao[k]).map(([k, t]) => [t, n2(PV.comissao[k], 2), n2(st.cm[k], 2)]);
       if (!mud.length) return toast('Nada foi alterado'); Object.assign(PV.comissao, st.cm); registrar('Parâmetros de vendas', 'Comissão padrão', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); desenha(); return toast('Comissão padrão salva (vale para os próximos cadastros)'); }
     if (ev.target.closest('[data-pv-salvar]')) { const nm = { valor:'valor total faturado (R$)', peso:'peso faturado (t)' }, mud = [];
@@ -7224,6 +7258,136 @@ TELAS.vendasSups = (box) => {
     if (q('[data-sp-imp]')) return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">SUPERVISORES E EQUIPES</div><div class="pa-num"><div>Emitida <b>08/12/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div></div></div>
       <table class="pa-tab"><thead><tr><th>Supervisor</th><th>Também vende</th><th>Equipe (cód. · representante)</th><th>Comissão sobre a equipe</th></tr></thead><tbody>${SUPS.filter(s => s.status === 'Ativo').map(s => { const v = s.vende && REPS.find(r => r.id === s.vende); return `<tr><td><b>${esc(s.nome)}</b></td><td>${v ? 'sim · Cód. ' + v.nArea : 'não'}</td><td>${equipeDe(s).map(r => String(r.nArea).padStart(2, '0') + ' · ' + esc(r.nome)).join('<br>')}</td><td>${s.comModo === 'nao' ? 'não recebe' : s.comModo === 'equipe' ? n2(s.comEq, 2) + '% sobre tudo' : equipeDe(s).map(r => esc(r.nome) + ': ' + n2(s.comPor[r.id] || 0, 2) + '%').join('<br>')}</td></tr>`; }).join('')}</tbody></table>
       <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 08/12/2026.</p></div>`, 'Supervisores e equipes');
+  });
+  desenha();
+};
+
+/* ════ Comercial › Vendas › Follow-up › Painel do supervisor (usuário aprovou a ideia, 08/12) ════
+   Tudo da equipe numa tela: quadradinhos com número → clicou, abre a lista (Imprimir / Exportar) com ações rápidas
+   (cobrar o representante, transferir cliente, agendar contato, abrir o orçamento). Abre na equipe de quem está usando
+   (se for supervisor); dá para ver "Todas as equipes" e filtrar por representante. Prazos (sem comprar há X dias,
+   queda de X%) e o resumo semanal por e-mail ficam em Parâmetros de vendas › Painel do supervisor.
+   No sistema de verdade os números vêm do servidor (faturamento, pedidos, follow-up), só da carteira que a pessoa pode ver. */
+PV.painel = { semComprar:60, caiu:30, resumo:true, sino:true };
+const PS_HOJE = '08/12/2026';
+const psData = (t) => { if (!t) return null; const p = t.split('/').map(Number); return new Date(p[2] < 100 ? 2000 + p[2] : (p[2] || 2026), p[1] - 1, p[0]); };
+const psDias = (t) => { const d = psData(t); return d ? Math.round((psData(PS_HOJE) - d) / 864e5) : null; };
+const psFat12 = (s) => { if (!s) return 0; const m = String(s).match(/([\d.,]+)\s*(mil|mi)?/); if (!m) return 0; const v = parseFloat(m[1].replace(/\./g, '').replace(',', '.')); return m[2] === 'mi' ? v * 1e6 : m[2] === 'mil' ? v * 1e3 : v; };
+/* compras dos últimos 4 meses (fictício): média dos 3 anteriores × último mês */
+const PS_QUEDA = { 'Serra Azul':0.6, 'Rio Claro Bebidas':0.66, 'Frutas do Vale':0.52, 'Granja Feliz':0.88 };
+const psMeses = (c) => { const base = psFat12(c.resumo && c.resumo.fat12) / 12, q = PS_QUEDA[c.fantasia] || 1.02; return [base * 1.04, base * 0.98, base, base * q]; };
+
+TELAS.vendasPainelSup = (box) => {
+  box.classList.add('cl-box');
+  const eu = () => (COMO.u || USUARIO).nome;
+  const st = box._ps || (box._ps = {});
+  if (st.eq === undefined) { const s = supDoUsuario(eu()); st.eq = s ? s.nome : ''; st.rep = ''; st.q = null; st.cob = {}; st.ag = {}; }
+  const ONDE = 'Comercial › Vendas › Follow-up › Painel do supervisor';
+  const fmtR = (v) => brl(Math.round(v)).replace(',00', '');
+  const mesmo = (a, b) => !!a && !!b && (a === b || a.split(' ')[0] === b.split(' ')[0]);
+  const reps = () => REPS.filter(r => r.status === 'Ativo' && (!st.eq || r.sup === st.eq) && (!st.rep || r.id === st.rep));
+  const doRep = (nome) => reps().find(r => mesmo(r.nome, nome));
+  const clis = () => CLIENTES.filter(c => c.status === 'Ativo' && doRep(c.rep));
+  const fus = () => FU.filter(o => doRep(o.rep));
+  const peds = () => PEDIDOS.filter(p => doRep(p.rep));
+  const ent1 = (p) => p.itens.flatMap(i => i.ents).map(e => e.data).sort((a, b) => psData(a) - psData(b))[0];
+  const venceEm = (o) => 30 - psDias(o.env + '/2026');
+  const btnCob = (key, rep, txt) => st.cob[key] ? `<span class="pill p-ok">✓ cobrado</span>` : `<button class="mini" type="button" data-ps-cob="${esc(key)}" data-rep="${esc(rep)}" data-txt="${esc(txt)}">Cobrar ${esc(rep.split(' ')[0])}</button>`;
+  const btnAg = (key, cli) => st.ag[key] ? `<span class="pill p-info">📅 ${st.ag[key]}</span>` : `<button class="mini" type="button" data-ps-ag="${esc(key)}" data-cli="${esc(cli)}">Agendar contato</button>`;
+  const btnTr = (c) => pode('transferirCarteira') ? `<select class="ps-sel" data-ps-tr="${c.id}"><option value="">Transferir…</option>${REPS.filter(r => r.status === 'Ativo' && !mesmo(r.nome, c.rep)).map(r => `<option value="${r.id}">${esc(r.nome)}</option>`).join('')}</select>` : '';
+  const btnFu = (o) => `<button class="mini" type="button" data-ps-fu="${esc(o.orc)}">Abrir</button>`;
+  const ultContato = (o) => o.contatos.length ? o.contatos[o.contatos.length - 1].slice(0, 2).join(' · ') : 'nenhum';
+
+  /* ── os quadradinhos ── cada um: grupo, título, dica, linhas(), colunas, linha(r), kpis() opcional, alerta(n) */
+  const Q = [
+    { k:'pend', g:'Orçamentos', t:'Orçamentos pendentes', d:'enviados, sem resposta do cliente',
+      rows: () => fus().filter(o => fuPend(o).length).sort((a, b) => b.du - a.du), cols:['Orçamento','Cliente','Representante','Enviado','Dias úteis','Valor pendente','Último contato',''],
+      tr: (o) => [`<b class="mono">${o.orc}</b>`, esc(o.cli) + (o.prospect ? ' <span class="pill p-info">prospect</span>' : ''), esc(o.rep), o.env, `<b>${o.du}</b>`, fmtR(fuValor(o)), esc(ultContato(o)), btnFu(o) + btnCob('pend' + o.orc, o.rep, 'cobrar retorno do orçamento ' + o.orc + ' (' + o.cli + ')')],
+      sub: (l) => fmtR(l.reduce((t, o) => t + fuValor(o), 0)) + ' em aberto', alerta: (l) => l.some(o => o.du > FU_REGRAS.prazo) },
+    { k:'fech', g:'Orçamentos', t:'Fechados e perdidos', d:'resultado dos orçamentos concluídos',
+      rows: () => fuConcluidos().filter(o => doRep(o.rep)), cols:['Orçamento','Cliente','Representante','Concluído','Resultado','Valor','Motivo da recusa'],
+      tr: (o) => [`<b class="mono">${o.orc}</b>`, esc(o.cli), esc(o.rep), o.fim, `<span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'Fechado' : o.res === 'parcial' ? 'Fechado em parte' : 'Perdido'}</span>`, fmtR(o.valor), esc(o.motivo || '—')],
+      sub: (l) => { const g = l.filter(o => o.res !== 'perdido').length; return l.length ? Math.round(g / l.length * 100) + '% de fechamento' : 'nenhum no período'; },
+      kpis: (l) => { const mot = {}; l.filter(o => o.res !== 'ganho').forEach(o => (o.motivo || '—').split(', ').forEach(m => { m = m.replace(/^1 item reprovado: /, ''); mot[m] = (mot[m] || 0) + 1; }));
+        return [['Fechados', l.filter(o => o.res === 'ganho').length], ['Em parte', l.filter(o => o.res === 'parcial').length], ['Perdidos', l.filter(o => o.res === 'perdido').length], ['Valor fechado', fmtR(l.filter(o => o.res !== 'perdido').reduce((t, o) => t + o.valor, 0))]].concat(Object.entries(mot).map(([m, n]) => ['Motivo: ' + m, n])); } },
+    { k:'venc', g:'Orçamentos', t:'Orçamentos vencendo', d:'validade acaba nos próximos 7 dias',
+      rows: () => fus().filter(o => fuPend(o).length && venceEm(o) <= 7).sort((a, b) => venceEm(a) - venceEm(b)), cols:['Orçamento','Cliente','Representante','Enviado','Vence em','Valor pendente',''],
+      tr: (o) => [`<b class="mono">${o.orc}</b>`, esc(o.cli), esc(o.rep), o.env, venceEm(o) < 0 ? '<span class="pill p-bad">vencido</span>' : `<b>${venceEm(o)} dia(s)</b>`, fmtR(fuValor(o)), btnFu(o) + btnCob('venc' + o.orc, o.rep, 'orçamento ' + o.orc + ' vence em ' + venceEm(o) + ' dia(s)')],
+      sub: (l) => 'validade de 30 dias', alerta: (l) => l.length > 0 },
+    { k:'desc', g:'Orçamentos', t:'Pedidos de desconto', d:'revisões de preço pedidas pelos clientes',
+      rows: () => [ ...SOLICITACOES.filter(s => s.revs && doRep(s.rep || REP_LOGADO)).flatMap(s => s.revs.filter(r => /desconto|pre[cç]o|menor/i.test(r.motivo)).map(r => ({ orc: s.orc + (r.n ? ' rev. ' + r.n : ''), cli: s.cli, rep: (doRep(s.rep || REP_LOGADO) || {}).nome, data: r.data, txt: r.motivo }))),
+        ...fus().flatMap(o => o.contatos.filter(c => /revis|desconto/i.test(c[3] + ' ' + c[4])).map(c => ({ orc: o.orc, cli: o.cli, rep: o.rep, data: c[0], txt: c[3] + (c[4] ? ': ' + c[4] : '') }))) ],
+      cols:['Orçamento','Cliente','Representante','Quando','O que o cliente pediu'], tr: (r) => [`<b class="mono">${esc(r.orc)}</b>`, esc(r.cli), esc(r.rep), r.data, esc(r.txt)], sub: () => 'quem está cedendo preço' },
+    { k:'sem', g:'Clientes', t:'Clientes sem comprar', d: () => `há ${PV.painel.semComprar} dias ou mais`,
+      rows: () => clis().filter(c => ehCli(c) && c.resumo && psDias(c.resumo.ultimo) >= PV.painel.semComprar).sort((a, b) => psDias(b.resumo.ultimo) - psDias(a.resumo.ultimo)),
+      cols:['Cliente','Representante','Última compra','Dias sem comprar','Comprava por mês','Faturado 12 meses',''],
+      tr: (c) => [`<b>${esc(nomeExib(c))}</b>`, esc(repDe(c)), c.resumo.ultimo, `<b>${psDias(c.resumo.ultimo)}</b>`, fmtR(psFat12(c.resumo.fat12) / 12), esc(c.resumo.fat12), btnCob('sem' + c.id, repDe(c), 'cliente ' + nomeExib(c) + ' sem comprar há ' + psDias(c.resumo.ultimo) + ' dias') + btnAg('sem' + c.id, nomeExib(c)) + btnTr(c)],
+      sub: (l) => fmtR(l.reduce((t, c) => t + psFat12(c.resumo.fat12) / 12, 0)) + '/mês deixando de entrar', alerta: (l) => l.length > 0 },
+    { k:'caindo', g:'Clientes', t:'Clientes comprando menos', d: () => `queda de ${PV.painel.caiu}% ou mais no último mês`,
+      rows: () => clis().filter(c => ehCli(c) && c.resumo && psFat12(c.resumo.fat12) && psDias(c.resumo.ultimo) < PV.painel.semComprar).map(c => { const m = psMeses(c), med = (m[0] + m[1] + m[2]) / 3; return { c, med, ult: m[3], q: (1 - m[3] / med) * 100 }; }).filter(x => x.q >= PV.painel.caiu).sort((a, b) => b.q - a.q),
+      cols:['Cliente','Representante','Média dos 3 meses','Último mês','Queda',''],
+      tr: (x) => [`<b>${esc(nomeExib(x.c))}</b>`, esc(repDe(x.c)), fmtR(x.med), fmtR(x.ult), `<span class="pill p-bad">−${Math.round(x.q)}%</span>`, btnCob('cai' + x.c.id, repDe(x.c), 'cliente ' + nomeExib(x.c) + ' comprou ' + Math.round(x.q) + '% menos no último mês') + btnAg('cai' + x.c.id, nomeExib(x.c))],
+      sub: () => 'avisa antes de o cliente parar', alerta: (l) => l.length > 0 },
+    { k:'prosp', g:'Clientes', t:'Prospects parados', d:'sem orçamento em andamento e sem contato há mais de 10 dias',
+      rows: () => clis().filter(c => !ehCli(c) && !fus().some(o => fuPend(o).length && norm(o.cli).includes(norm(c.fantasia || c.razao).split(' ')[0]))).map(c => ({ c, ult: (c.historico || []).map(h => h.data).sort((a, b) => psData(b + (b.length === 5 ? '/2026' : '')) - psData(a + (a.length === 5 ? '/2026' : '')))[0] })).filter(x => !x.ult || psDias(x.ult.length === 5 ? x.ult + '/2026' : x.ult) > 10),
+      cols:['Prospect','Representante','Último contato','Dias',''], tr: (x) => [`<b>${esc(nomeExib(x.c))}</b>`, esc(repDe(x.c)), x.ult || 'nenhum', x.ult ? psDias(x.ult.length === 5 ? x.ult + '/2026' : x.ult) : '—', btnCob('pr' + x.c.id, repDe(x.c), 'prospect ' + nomeExib(x.c) + ' parado') + btnAg('pr' + x.c.id, nomeExib(x.c))], sub: () => 'cadastrados e esquecidos' },
+    { k:'prob', g:'Clientes', t:'Clientes com problema', d:'título em atraso ou bloqueio de crédito',
+      rows: () => clis().filter(c => ehCli(c) && ((c.credito && c.credito.atraso) || c.bloqCredito)), cols:['Cliente','Representante','Problema','Valor em atraso',''],
+      tr: (c) => [`<b>${esc(nomeExib(c))}</b>`, esc(repDe(c)), [c.credito && c.credito.atraso ? '<span class="pill p-info">título em atraso</span>' : '', c.bloqCredito ? '<span class="pill p-bad">bloqueado pelo Crédito</span>' : ''].join(' '), c.credito && c.credito.atraso ? fmtR(c.credito.atraso) : '—', btnCob('pb' + c.id, repDe(c), 'cliente ' + nomeExib(c) + ' com pendência no Crédito')],
+      sub: () => 'o representante precisa saber antes de vender', alerta: (l) => l.length > 0 },
+    { k:'peds', g:'Pedidos e entregas', t:'Pedidos em andamento', d:'da aprovação até a entrega',
+      rows: () => peds().filter(p => p.etapa < 6).sort((a, b) => a.etapa - b.etapa), cols:['Pedido','Cliente','Representante','Situação','1ª entrega','Valor'],
+      tr: (p) => [`<b class="mono">${p.n}</b>`, esc(nomeExib(cliDe(p.cli))), esc(p.rep), pillEtapa(p) + (psDias(ent1(p)) > 0 && p.etapa < 5 ? ' <span class="pill p-bad">entrega atrasada</span>' : ''), ent1(p), fmtR(totalPed(p))],
+      sub: (l) => { const a = l.filter(p => psDias(ent1(p)) > 0 && p.etapa < 5).length; return a ? a + ' com entrega atrasada' : fmtR(l.reduce((t, p) => t + totalPed(p), 0)); },
+      kpis: (l) => ETAPAS.slice(0, 6).map((e, i) => [e, l.filter(p => p.etapa === i).length]), alerta: (l) => l.some(p => psDias(ent1(p)) > 0 && p.etapa < 5) },
+    { k:'ent', g:'Pedidos e entregas', t:'Entregas da semana', d:'próximos 7 dias',
+      rows: () => peds().filter(p => p.etapa < 6).flatMap(p => p.itens.flatMap(i => i.ents.filter(e => { const d = -psDias(e.data); return d >= 0 && d <= 7; }).map(e => ({ p, i, e })))).sort((a, b) => psData(a.e.data) - psData(b.e.data)),
+      cols:['Data','Pedido','Cliente','Representante','Produto','Quantidade','Situação'], tr: (x) => [`<b>${x.e.data.slice(0, 5)}</b>`, `<span class="mono">${x.p.n}</span>`, esc(nomeExib(cliDe(x.p.cli))), esc(x.p.rep), esc(prodDe(x.p.cli, x.i.cod).desc), un(x.e.qtd), pillEtapa(x.p)], sub: () => 'para avisar o cliente' },
+    { k:'meta', g:'Desempenho', t:'Meta × real', d:'cada representante no mês', hide: () => !PV.metas.ligado,
+      rows: () => reps().filter(r => r.meta), cols:['Representante','Meta','Faturado','Atingido','Falta','Precisa por dia útil'],
+      tr: (r) => { const p = r.fat / r.meta * 100, f = Math.max(0, r.meta - r.fat); return [`<b>${esc(r.nome)}</b>`, fmtR(r.meta), fmtR(r.fat), `<span class="ps-bar"><i style="width:${Math.min(100, p)}%" class="${p >= 100 ? 'ok' : p >= 80 ? 'med' : 'bx'}"></i></span> <b>${Math.round(p)}%</b>`, f ? fmtR(f) : '<span class="pill p-ok">bateu</span>', f ? fmtR(f / 16) : '—']; },
+      sub: (l) => { const m = l.reduce((t, r) => t + r.meta, 0), f = l.reduce((t, r) => t + r.fat, 0); return m ? 'equipe em ' + Math.round(f / m * 100) + '%' : '—'; } },
+    { k:'comp', g:'Desempenho', t:'Comparativo da equipe', d:'quem está vendendo e fechando mais',
+      rows: () => reps().map(r => { const fe = fuConcluidos().filter(o => mesmo(o.rep, r.nome)), ab = FU.filter(o => mesmo(o.rep, r.nome) && fuPend(o).length);
+        return { r, fat: r.fat, orc: fe.length + ab.length, tx: fe.length ? Math.round(fe.filter(o => o.res !== 'perdido').length / fe.length * 100) : null, cli: carteiraDe(r).filter(c => ehCli(c) && c.status === 'Ativo').length, sem: carteiraDe(r).filter(c => ehCli(c) && c.status === 'Ativo' && c.resumo && psDias(c.resumo.ultimo) >= PV.painel.semComprar).length }; }).sort((a, b) => b.fat - a.fat),
+      cols:['#','Representante','Faturado no mês','Orçamentos','Taxa de fechamento','Clientes ativos','Sem comprar'],
+      tr: (x, i) => [`<b>${i + 1}º</b>`, `<b>${esc(x.r.nome)}</b>`, fmtR(x.fat), x.orc, x.tx == null ? '—' : x.tx + '%', x.cli, x.sem ? `<span class="pill p-warn">${x.sem}</span>` : '0'], sub: (l) => l[0] ? '1º ' + l[0].r.nome.split(' ')[0] : '—' },
+    { k:'fuat', g:'Desempenho', t:'Follow-up atrasado', d:'representantes sem dar retorno aos clientes',
+      rows: () => reps().map(r => { const l = FU.filter(o => mesmo(o.rep, r.nome) && fuPend(o).length && ['venc', 'prazo'].includes(fuFaixa(o))); return { r, n: l.length, mais: Math.max(0, ...l.map(o => o.du)), sem: l.filter(o => !o.contatos.length).length }; }).filter(x => x.n),
+      cols:['Representante','Orçamentos atrasados','Mais antigo (dias úteis)','Sem nenhum contato',''], tr: (x) => [`<b>${esc(x.r.nome)}</b>`, `<b>${x.n}</b>`, x.mais, x.sem, btnCob('fu' + x.r.id, x.r.nome, x.n + ' orçamento(s) com follow-up atrasado')],
+      sub: (l) => l.length ? l.length + ' representante(s)' : 'todos em dia', alerta: (l) => l.length > 0 },
+  ];
+  const vis = () => Q.filter(q => !(q.hide && q.hide()));
+  const dTxt = (q) => typeof q.d === 'function' ? q.d() : q.d;
+  const tabela = (q, l) => `<table class="pd-tab ps-tab"><thead><tr>${q.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map((r, i) => `<tr>${q.tr(r, i).map(c => `<td>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${q.cols.length}" class="cl-txt">Nada aqui. 👍</td></tr>`}</tbody></table>`;
+  const desenha = () => { const sups = SUPS.filter(s => s.status === 'Ativo'), meu = supDoUsuario(eu());
+    const filtros = `<div class="cl-topo ps-topo"><span class="sa-seg">${meu ? `<button type="button" data-ps-eq="${esc(meu.nome)}" aria-pressed="${st.eq === meu.nome}">Minha equipe</button>` : ''}<button type="button" data-ps-eq="" aria-pressed="${!st.eq}">Todas as equipes</button>${sups.filter(s => s !== meu).map(s => `<button type="button" data-ps-eq="${esc(s.nome)}" aria-pressed="${st.eq === s.nome}">Equipe ${esc(s.nome.split(' ')[0])}</button>`).join('')}</span>
+      <label class="cl-f ps-f"><span>Representante</span><select data-ps-rep><option value="">Todos${st.eq ? ' da equipe' : ''}</option>${REPS.filter(r => r.status === 'Ativo' && (!st.eq || r.sup === st.eq)).map(r => `<option value="${r.id}"${st.rep === r.id ? ' selected' : ''}>${String(r.nArea).padStart(2, '0')} · ${esc(r.nome)}</option>`).join('')}</select></label>
+      <span class="sa-sp" style="flex:1"></span><span class="cl-txt ps-res">📧 Resumo semanal por e-mail: <b>${PV.painel.resumo ? 'ligado' : 'desligado'}</b> · 🔔 sininho: <b>${PV.painel.sino ? 'ligado' : 'desligado'}</b></span></div>`;
+    if (st.q) { const q = Q.find(x => x.k === st.q), l = q.rows(), kp = q.kpis ? q.kpis(l) : null;
+      box.innerHTML = filtros + `<div class="pd-corpo"><div class="ps-cab"><button class="voltar" type="button" data-ps-volta>‹ Painel</button><b>${q.t}</b><span class="cl-txt">${esc(dTxt(q))} · ${l.length} ${l.length === 1 ? 'linha' : 'linhas'}</span><span class="sa-sp" style="flex:1"></span>${pode('clientesImprimirLista') ? '<button class="mini" type="button" data-ps-imp>Imprimir lista</button>' : ''}<button class="mini" type="button" data-ps-xls>Exportar planilha</button></div>
+        ${kp ? `<div class="fu-rel-kpis ps-kp">${kp.map(([a, b]) => `<div>${esc(a)}<b>${b}</b></div>`).join('')}</div>` : ''}${tabela(q, l)}</div>`; return; }
+    const grupos = [...new Set(vis().map(q => q.g))];
+    box.innerHTML = filtros + `<div class="pd-corpo ps-corpo">${grupos.map(g => `<section class="ps-grp"><h4>${g}</h4><div class="ps-tiles">${vis().filter(q => q.g === g).map(q => { const l = q.rows(), al = q.alerta && q.alerta(l);
+      return `<button type="button" class="ps-tile${al ? ' al' : ''}" data-ps-q="${q.k}"><span class="ps-n">${l.length}</span><span class="ps-t"><b>${q.t}</b><small>${esc(dTxt(q))}</small><em>${esc(q.sub ? q.sub(l) : '')}</em></span></button>`; }).join('')}</div></section>`).join('')}</div>`;
+  };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const t = e.target;
+    if (t.matches('[data-ps-rep]')) { st.rep = t.value; return desenha(); }
+    if (t.dataset.psTr && t.value) { const c = cliDe(+t.dataset.psTr), r = REPS.find(x => x.id === t.value), a = repDe(c); c.rep = r.nome; c.sup = r.sup;
+      registrar('Cliente', nomeExib(c), 'Alterou', [['Representante', a, r.nome]], ONDE); desenha(); return toast(nomeExib(c) + ' transferido para ' + r.nome); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    const eq = q('[data-ps-eq]'); if (eq) { st.eq = eq.dataset.psEq; st.rep = ''; return desenha(); }
+    const tl = q('[data-ps-q]'); if (tl) { st.q = tl.dataset.psQ; return desenha(); }
+    if (q('[data-ps-volta]')) { st.q = null; return desenha(); }
+    const cb = q('[data-ps-cob]'); if (cb) { st.cob[cb.dataset.psCob] = true; desenha(); return toast('Aviso enviado para ' + cb.dataset.rep + ': ' + cb.dataset.txt + ' (fica no histórico dele)'); }
+    const ag = q('[data-ps-ag]'); if (ag) { st.ag[ag.dataset.psAg] = '11/12'; desenha(); return toast('Contato com ' + ag.dataset.cli + ' agendado para 11/12 · aparece na agenda do representante'); }
+    const fu = q('[data-ps-fu]'); if (fu) return irPara({ ctx:'comercial/vendas', tp:'Follow-up', t:'Follow-up' });
+    if (q('[data-ps-xls]')) return toast('Exportaria esta lista para planilha');
+    if (q('[data-ps-imp]')) { const qq = Q.find(x => x.k === st.q), l = qq.rows(), cols = qq.cols.filter(c => c), limpa = (h) => String(h).replace(/<(button|select)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">${esc(qq.t.toUpperCase())}</div><div class="pa-num"><div>Emitida <b>${PS_HOJE}</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div></div></div>
+        <p class="pa-nota">Filtros: ${st.eq ? 'equipe ' + esc(st.eq) : 'todas as equipes'}${st.rep ? ' · ' + esc(REPS.find(r => r.id === st.rep).nome) : ''} · ${esc(dTxt(qq))}</p>
+        <table class="pa-tab"><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${l.map((r, i) => `<tr>${qq.tr(r, i).slice(0, cols.length).map(c => `<td>${esc(limpa(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, qq.t); }
   });
   desenha();
 };
