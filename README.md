@@ -1349,6 +1349,12 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   Não autorizou o submódulo → todas as funcionalidades dele ficam não autorizadas ("🔒 N funcionalidade(s) não autorizada(s)
   junto com o submódulo"); autorizou → abre as funcionalidades para escolher uma a uma. Vale no **perfil** e também na
   **ficha do usuário** (exceção só daquela pessoa no módulo, submódulo ou funcionalidade, marcada em amarelo).
+- **Sempre atualizado sozinho (regra do usuário, 08/12; fotos 191–192):** os módulos e submódulos vêm da lista de módulos e
+  **as funcionalidades vêm do próprio menu** — os mesmos dados que a busca inteligente lê. Criou um módulo, submódulo ou
+  funcionalidade no menu → já aparece em Usuários e permissões (e na busca), sem trabalho extra. Cada funcionalidade é uma
+  etiqueta verde (✓ autoriza) ou vermelha (✕ não autoriza), agrupada pelo tópico do menu; clicar troca. Embaixo ficam as
+  **ações especiais** (botões dentro das telas, ex.: Aprovar pedidos), que são as únicas cadastradas à mão (lista ACOES).
+  No "Ver o sistema como", funcionalidade não autorizada não abre ("🔒 … não tem autorização para …").
 - No sistema de verdade as permissões são conferidas **no servidor** a cada leitura e gravação (não basta esconder botão).
 
 ## Integrações entre módulos (anotadas até agora)

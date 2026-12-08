@@ -1509,6 +1509,9 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
 .up-arv{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:8px;align-items:start}.up-modc{border:1px solid var(--line-2);border-radius:9px;padding:4px 8px 6px;background:var(--surface)}.up-modc.off{opacity:.75}
 .up-modh{display:flex;align-items:center;gap:8px;padding:3px 0 4px;border-bottom:1px solid var(--line-2)}.up-modh b{font-size:13.5px}.up-modh small{color:var(--muted);font-size:11px;margin-right:auto}.up-niv{font-style:normal;font-size:11.5px;font-weight:600}.up-niv.n1{color:var(--info)}.up-niv.n2{color:var(--ok)}
 .up-ar{font-weight:600}.up-ar.exc,.up-modh.exc{background:var(--warn-soft);border-radius:6px}.up-niv.n0{color:var(--bad)}.up-ar.n2 em{color:var(--ok)}.up-ar.n0 em{color:var(--bad)}.up-acs{padding-left:14px;border-left:2px solid var(--line);margin:0 0 2px 6px}.up-acs .up-ac{font-size:12px}.up-bloq{font-size:11px;color:var(--muted);padding:1px 6px 3px 20px}
+.up-fns{display:grid;gap:3px;margin:2px 0 4px}.up-tp{display:flex;flex-wrap:wrap;gap:3px;align-items:center}.up-tp>small{font-size:10.5px;color:var(--muted);min-width:96px;font-weight:600}
+.up-fn{border:1px solid var(--bad-soft);background:var(--bad-soft);color:var(--bad);border-radius:99px;padding:1px 8px;font:inherit;font-size:11.5px;line-height:18px;cursor:default;white-space:nowrap}.up-fn.on{border-color:var(--ok-soft);background:var(--ok-soft);color:var(--ok)}button.up-fn{cursor:pointer}button.up-fn:hover{border-color:currentColor}.up-fn.exc{outline:2px solid var(--warn);outline-offset:0}
+.up-esp>small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
 </style>
 </head>
 <body>
@@ -3423,7 +3426,9 @@ const IMAX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const IMIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg>';
 const daqui = (j) => atual && j.ctx === atual.ctx;
 
+const COMO = { u: null }; /* "Ver o sistema como" (Suporte › Usuários): bloqueia o que a pessoa não pode abrir */
 function abrirJanela(tp, item){
+  if (COMO.u && typeof funcOkU === 'function' && !funcOkU(COMO.u, atual.ctx + '|' + tp.nome + '|' + item.t)) { toast('🔒 ' + COMO.u.nome + ' não tem autorização para ' + item.t); return; }
   const ctx = atual.ctx, chave = ctx + '›' + tp.nome + '›' + item.t;
   const ja = JANELAS.find(j => j.chave === chave);
   if (ja) { restaurar(ja); return; }
@@ -6881,12 +6886,19 @@ const ACOES = [
   ['suporte/chamados','responderChamados','Responder chamados',''],
 ];
 const NIVEIS = ['Não vê','Vê','Edita'], CARTEIRAS = ['Só a própria carteira','Equipe (supervisor)','Todos os clientes'];
-const TODAS_AREAS = MODULOS.flatMap(m => m.areas.map(a => ({ k: m.k + '/' + a.k, mod: m.nome, nome: a.nome })));
+/* SEMPRE ATUALIZADO (regra do usuário, 08/12): módulos e submódulos vêm de MODULOS e as funcionalidades vêm do MENU (TOPICOS),
+   os mesmos dados que a busca inteligente lê. Criou módulo, submódulo ou funcionalidade no menu → aparece aqui sozinho.
+   Só as AÇÕES ESPECIAIS (botões dentro das telas, ex.: Aprovar pedidos) entram à mão na lista ACOES, com o submódulo dono. */
+const TODAS_AREAS = MODULOS.flatMap(m => m.areas.map(a => ({ k: m.slug + '/' + a.k, mod: m.nome, nome: a.nome })));
+const funcsDe = (ctx) => (TOPICOS[ctx] || []).flatMap(tp => (tp.itens || []).filter(it => it && it.t).map(it => ({ key: ctx + '|' + (tp.nome || '') + '|' + it.t, tp: tp.nome || '', t: it.t, d: String(it.d || '') })));
+const TODAS_FUNCS = () => TODAS_AREAS.flatMap(a => funcsDe(a.k).map(f => ({ ...f, area: a })));
+const funcOk = (prf, excF, key) => (excF && (key in excF)) ? !!excF[key] : !((prf.func || {})[key] === false);
+const funcOkU = (u, key) => areaOkU(u, key.split('|')[0]) && funcOk(perfilDeId(u.perfil), u.excF, key);
 /* perfil a partir de um texto curto: "comercial/*:1 comercial/vendas:2" e a lista de ações autorizadas */
 function perfilDe(id, nome, d, areas, acoes, cart, fa2){
   const ar = {}; areas.split(' ').filter(Boolean).forEach(tk => { const [k, n] = tk.split(':'); TODAS_AREAS.forEach(a => { if (k === '*' || a.k === k || (k.endsWith('/*') && a.k.startsWith(k.slice(0, -1)))) ar[a.k] = +n; }); });
   const ac = {}; ACOES.forEach(([, k]) => { ac[k] = acoes === '*' || acoes.split(' ').includes(k); });
-  return { id, nome, d, areas: ar, acoes: ac, cart, fa2: !!fa2, cria: ['Carlos Mendes', '01/12/2026'] };
+  return { id, nome, d, areas: ar, acoes: ac, func: {}, cart, fa2: !!fa2, cria: ['Carlos Mendes', '01/12/2026'] };
 }
 const PERFIS = [
   perfilDe('adm', 'Administrador', 'Vê e faz tudo, inclusive usuários e permissões', '*:2', '*', 2, true),
@@ -6896,7 +6908,7 @@ const PERFIS = [
   perfilDe('vint', 'Vendedor interno', 'Portal + consulta de Vendas, só a própria carteira', 'comercial/representantes:2 comercial/vendas:1', 'solicitarOrcamento registrarAceite clientesImprimirFicha', 0),
   perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:1 comercial/representantes:1', 'followupDecidir repsVerComissao repsImprimirLista clientesImprimirLista transferirCarteira', 1),
   perfilDe('cred', 'Crédito', 'Análise de crédito, limites e bloqueios', 'comercial/credito:2 comercial/vendas:1 financeiro/receber:1', 'liberarCredito alterarLimite bloquearCliente clientesImprimirFicha', 2),
-  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'industrial/pcp:2 industrial/reporte:1 industrial/expedicao:1 compras/materiais:1 comercial/vendas:1', 'programarProducao', 2),
+  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'industrial/pcp:2 industrial/reporte:1 industrial/expedicao:1 suprimentos/materiais:1 comercial/vendas:1', 'programarProducao', 2),
   perfilDe('eng', 'Engenharia de produto', 'Cadastro de produtos, fichas técnicas e desenhos', 'industrial/engprod:2 industrial/engind:1 comercial/vendas:1', 'criarProduto produtosImprimirLista', 2),
   perfilDe('cons', 'Só consulta', 'Vê as áreas comerciais e industriais, sem alterar nada', 'comercial/*:1 industrial/*:1', '', 2),
 ];
@@ -6920,26 +6932,27 @@ const acaoOk = (prf, k) => !!(prf.areas[areaDaAcao(k)] > 0 && prf.acoes[k]);
 const areaOkU = (u, k) => (u.excA && (k in u.excA)) ? !!u.excA[k] : (perfilDeId(u.perfil).areas[k] || 0) > 0;
 const autoriza = (u, k) => { const prf = perfilDeId(u.perfil); if (!areaOkU(u, areaDaAcao(k))) return false; return (k in (u.exc || {})) ? !!u.exc[k] : !!prf.acoes[k]; };
 const fa2De = (u) => u.fa2 || perfilDeId(u.perfil).fa2 || u.setor === 'TI';
-const nExc = (u) => Object.keys(u.exc || {}).filter(k => areaOkU(u, areaDaAcao(k)) && u.exc[k] !== !!perfilDeId(u.perfil).acoes[k]).length + Object.keys(u.excA || {}).filter(k => u.excA[k] !== ((perfilDeId(u.perfil).areas[k] || 0) > 0)).length;
+const nExc = (u) => Object.keys(u.exc || {}).filter(k => areaOkU(u, areaDaAcao(k)) && u.exc[k] !== !!perfilDeId(u.perfil).acoes[k]).length + Object.keys(u.excA || {}).filter(k => u.excA[k] !== ((perfilDeId(u.perfil).areas[k] || 0) > 0)).length + Object.keys(u.excF || {}).filter(k => u.excF[k] !== funcOk(perfilDeId(u.perfil), null, k)).length;
 const repDeUsu = (u) => u.rep ? REPS.find(r => r.id === u.rep) : null;
 const segPerm = (attr, val, ops) => `<span class="sa-seg up-seg">${ops.map(([v, t]) => `<button type="button" ${attr}="${v}" aria-pressed="${String(val) === String(v)}">${t}</button>`).join('')}</span>`;
 /* Árvore Módulo › Área › Ações (usuário, 08/12): liberar ou bloquear o MÓDULO inteiro, cada ÁREA e cada AÇÃO.
    Área (ou módulo) em "Não vê" = todas as ações de lá ficam não autorizadas, sem precisar desmarcar uma por uma.
    modo: 'pf' (editar perfil: módulo, área e ação) · 'us' (editar usuário: só exceção nas ações) · 'ver' (só leitura) */
-function arvoreHTML(prf, exc, modo, excA){
+function arvoreHTML(prf, exc, modo, excA, excF){
   const SN = [[2, '✓ Autoriza'], [0, '✕ Não autoriza']];
   const okA = (k) => excA && (k in excA) ? !!excA[k] : (prf.areas[k] || 0) > 0, exA = (k) => !!(excA && (k in excA) && excA[k] !== ((prf.areas[k] || 0) > 0));
   const acaoLinha = (k, t, d) => { const mod = !!prf.acoes[k], v = exc && (k in exc) ? !!exc[k] : mod, ex = exc && (k in exc) && exc[k] !== mod;
     const ctl = modo === 'pf' ? segPerm(`data-pf-ac="${k}" data-v`, mod ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]) : modo === 'us' ? segPerm(`data-us-ac="${k}" data-v`, v ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]) : `<em class="pill ${v ? 'p-ok' : 'p-bad'}">${v ? '✓ autoriza' : '✕ não autoriza'}</em>`;
     return `<div class="up-ac${v ? ' sim' : ''}${ex ? ' exc' : ''}"><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}${ex ? `<i class="up-exc">exceção · no perfil: ${mod ? 'autoriza' : 'não autoriza'}</i>` : ''}</span>${ctl}</div>`; };
   const edit = modo === 'pf' || modo === 'us', px = modo === 'pf' ? 'pf' : 'us';
-  return `<div class="up-arv">${MODULOS.map(m => { const ks = m.areas.map(a => m.k + '/' + a.k), on = ks.filter(okA).length, nm = on === 0 ? 0 : on === ks.length ? 2 : -1;
-    const nAc = ACOES.filter(a => a[0].startsWith(m.k + '/')), okAc = nAc.filter(a => okA(a[0]) && (exc && (a[1] in exc) ? exc[a[1]] : prf.acoes[a[1]])).length, exM = ks.some(exA);
-    return `<div class="up-modc${nm === 0 ? ' off' : ''}"><div class="up-modh${exM ? ' exc' : ''}"><b>${esc(m.nome)}</b><small>${nm === 0 ? 'não autorizado · tudo de lá bloqueado' : `${on} de ${ks.length} submódulos${nAc.length ? ` · ${okAc} de ${nAc.length} ações` : ''}${nm === -1 ? ' · parcial' : ''}`}</small>
-      ${edit ? segPerm(`data-${px}-mod="${m.k}" data-v`, nm, SN) : `<em class="up-niv n${nm === 0 ? 0 : 2}">${nm === -1 ? 'parcial' : nm === 0 ? 'Não autoriza' : 'Autoriza'}</em>`}</div>
-      ${nm === 0 ? '' : m.areas.map(a => { const k = m.k + '/' + a.k, ok = okA(k), acs = ACOES.filter(x => x[0] === k);
+  return `<div class="up-arv">${MODULOS.map(m => { const ks = m.areas.map(a => m.slug + '/' + a.k), on = ks.filter(okA).length, nm = on === 0 ? 0 : on === ks.length ? 2 : -1;
+    const fns = ks.flatMap(funcsDe), nAc = ACOES.filter(a => a[0].startsWith(m.slug + '/')), okAc = nAc.filter(a => okA(a[0]) && (exc && (a[1] in exc) ? exc[a[1]] : prf.acoes[a[1]])).length + fns.filter(f => okA(f.key.split('|')[0]) && funcOk(prf, excF, f.key)).length, exM = ks.some(exA);
+    return `<div class="up-modc${nm === 0 ? ' off' : ''}"><div class="up-modh${exM ? ' exc' : ''}"><b>${esc(m.nome)}</b><small>${nm === 0 ? 'não autorizado · tudo de lá bloqueado' : `${on} de ${ks.length} submódulos${nAc.length + fns.length ? ` · ${okAc} de ${nAc.length + fns.length} funcionalidades` : ''}${nm === -1 ? ' · parcial' : ''}`}</small>
+      ${edit ? segPerm(`data-${px}-mod="${m.slug}" data-v`, nm, SN) : `<em class="up-niv n${nm === 0 ? 0 : 2}">${nm === -1 ? 'parcial' : nm === 0 ? 'Não autoriza' : 'Autoriza'}</em>`}</div>
+      ${nm === 0 ? '' : m.areas.map(a => { const k = m.slug + '/' + a.k, ok = okA(k), acs = ACOES.filter(x => x[0] === k), fs = funcsDe(k), tps = [...new Set(fs.map(f => f.tp))];
         return `<div class="up-ar n${ok ? 2 : 0}${exA(k) ? ' exc' : ''}"><span>${esc(a.nome)}${exA(k) ? ` <i class="up-exc">exceção · no perfil: ${ok ? 'não autoriza' : 'autoriza'}</i>` : ''}</span>${edit ? segPerm(`data-${px}-area="${k}" data-v`, ok ? 2 : 0, SN) : `<em>${ok ? 'Autoriza' : 'Não autoriza'}</em>`}</div>
-          ${acs.length ? (!ok ? `<div class="up-bloq">🔒 ${acs.length} funcionalidade(s) não autorizada(s) junto com o submódulo</div>` : `<div class="up-acs">${acs.map(([, ak, t, d]) => acaoLinha(ak, t, d)).join('')}</div>`) : ''}`; }).join('')}</div>`; }).join('')}</div>`;
+          ${acs.length + fs.length ? (!ok ? `<div class="up-bloq">🔒 ${acs.length + fs.length} funcionalidade(s) não autorizada(s) junto com o submódulo</div>` : `<div class="up-acs">${fs.length ? `<div class="up-fns">${tps.map(tp => `<div class="up-tp"><small>${esc(tp)}</small>${fs.filter(f => f.tp === tp).map(f => { const base = funcOk(prf, null, f.key), v = funcOk(prf, excF, f.key), ex = v !== base;
+              return edit ? `<button type="button" class="up-fn${v ? ' on' : ''}${ex ? ' exc' : ''}" data-${px}-fn="${esc(f.key)}" title="${esc(f.d)}${ex ? ' · exceção (no perfil: ' + (base ? 'autoriza' : 'não autoriza') + ')' : ''}">${v ? '✓' : '✕'} ${esc(f.t)}</button>` : `<span class="up-fn${v ? ' on' : ''}${ex ? ' exc' : ''}" title="${esc(f.d)}">${v ? '✓' : '✕'} ${esc(f.t)}</span>`; }).join('')}</div>`).join('')}</div>` : ''}${acs.length ? `<div class="up-esp"><small>Ações especiais dentro das telas</small>${acs.map(([, ak, t, d]) => acaoLinha(ak, t, d)).join('')}</div>` : ''}</div>`) : ''}`; }).join('')}</div>`; }).join('')}</div>`;
 }
 const resumoAreas = (prf) => { const l = TODAS_AREAS.filter(a => prf.areas[a.k]); return l.length === TODAS_AREAS.length ? 'todas as áreas' : l.map(a => `${a.nome}${prf.areas[a.k] === 2 ? ' (edita)' : ''}`).join(' · ') || 'nenhuma área'; };
 
@@ -6958,7 +6971,7 @@ TELAS.usuarios = (box) => {
       ${novo ? '' : `<label class="calc-c"><span>2 etapas (código no celular)</span><select ${attr}="fa2"${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' disabled' : ''}><option value="não"${!o.fa2 ? ' selected' : ''}>não</option><option value="sim"${o.fa2 || perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' selected' : ''}>sim${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' (obrigatório)' : ''}</option></select></label>`}
     </div>`;
   const blocoPerm = (o, editavel) => { const prf = perfilDeId(o.perfil);
-    return `<section class="cl-bloco pr-hist"><h4>O que pode acessar e fazer <small>vem do perfil <b>${esc(prf.nome)}</b> · clientes: <b>${CARTEIRAS[prf.cart]}</b>${editavel ? ' · autorize ou não o módulo, o submódulo ou a funcionalidade só para esta pessoa (vira exceção)' : ''}</small>${editavel && (Object.keys(o.exc || {}).length || Object.keys(o.excA || {}).length) ? '<button class="mini" type="button" data-us-modelo style="margin-left:8px">Voltar ao modelo</button>' : ''}</h4>${arvoreHTML(prf, o.exc || {}, editavel ? 'us' : 'ver', o.excA || {})}</section>`; };
+    return `<section class="cl-bloco pr-hist"><h4>O que pode acessar e fazer <small>vem do perfil <b>${esc(prf.nome)}</b> · clientes: <b>${CARTEIRAS[prf.cart]}</b>${editavel ? ' · autorize ou não o módulo, o submódulo ou a funcionalidade só para esta pessoa (vira exceção)' : ''}</small>${editavel && (Object.keys(o.exc || {}).length || Object.keys(o.excA || {}).length || Object.keys(o.excF || {}).length) ? '<button class="mini" type="button" data-us-modelo style="margin-left:8px">Voltar ao modelo</button>' : ''}</h4>${arvoreHTML(prf, o.exc || {}, editavel ? 'us' : 'ver', o.excA || {}, o.excF || {})}</section>`; };
   const desenha = () => { const st = S();
     if (st.novo) { const n = st.novo, prf = perfilDeId(n.perfil);
       box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-us-volta>‹ Lista</button><div class="cl-nome"><b>Novo usuário</b><small>Escolha o perfil (modelo) e ajuste só o que for diferente. A senha provisória vai por e-mail.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-us-volta>Cancelar</button><button class="go" type="button" data-us-gravar>Criar usuário e enviar senha</button></span></div>
@@ -6998,7 +7011,7 @@ TELAS.usuarios = (box) => {
   box.addEventListener('change', (e) => { const t = e.target, st = S(); if (t.dataset.us) { st[t.dataset.us] = t.value; return desenha(); }
     const alvo = t.dataset.usn ? st.novo : t.dataset.use ? st.edit : null, k = t.dataset.usn || t.dataset.use; if (!alvo) return;
     alvo[k] = k === 'fa2' ? t.value === 'sim' : t.value;
-    if (k === 'perfil') { alvo.exc = {}; alvo.excA = {}; if (st.novo && !st.novo.setor) st.novo.setor = 'Vendas'; }
+    if (k === 'perfil') { alvo.exc = {}; alvo.excA = {}; alvo.excF = {}; if (st.novo && !st.novo.setor) st.novo.setor = 'Vendas'; }
     if (t.tagName === 'SELECT') desenha(); });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), st = S(), u = st.sel && USUARIOS.find(x => x.id === st.sel);
     if (q('[data-us-ok]')) { st.ver = true; return desenha(); }
@@ -7009,19 +7022,22 @@ TELAS.usuarios = (box) => {
     const ac = q('[data-us-ac]'); if (ac) { const o = st.novo || st.edit; if (!o) return; const k = ac.dataset.usAc, v = ac.dataset.v === '1', mod = !!perfilDeId(o.perfil).acoes[k];
       o.exc = { ...(o.exc || {}) }; if (v === mod) delete o.exc[k]; else o.exc[k] = v; return desenha(); }
     const usA = q('[data-us-area]'), usM = q('[data-us-mod]'); if (usA || usM) { const o = st.novo || st.edit; if (!o) return; const prf = perfilDeId(o.perfil), v = (usA || usM).dataset.v === '2';
-      const ks = usA ? [usA.dataset.usArea] : MODULOS.find(m => m.k === usM.dataset.usMod).areas.map(a => usM.dataset.usMod + '/' + a.k);
+      const ks = usA ? [usA.dataset.usArea] : MODULOS.find(m => m.slug === usM.dataset.usMod).areas.map(a => usM.dataset.usMod + '/' + a.k);
       o.excA = { ...(o.excA || {}) }; ks.forEach(k => { if (v === ((prf.areas[k] || 0) > 0)) delete o.excA[k]; else o.excA[k] = v; }); return desenha(); }
-    if (q('[data-us-modelo]')) { const o = st.novo || st.edit; if (o) { o.exc = {}; o.excA = {}; desenha(); } return; }
+    const usF = q('[data-us-fn]'); if (usF) { const o = st.novo || st.edit; if (!o) return; const k = usF.dataset.usFn, base = funcOk(perfilDeId(o.perfil), null, k), atual = funcOk(perfilDeId(o.perfil), o.excF, k);
+      o.excF = { ...(o.excF || {}) }; if (!atual === base) delete o.excF[k]; else o.excF[k] = !atual; return desenha(); }
+    if (q('[data-us-modelo]')) { const o = st.novo || st.edit; if (o) { o.exc = {}; o.excA = {}; o.excF = {}; desenha(); } return; }
     if (q('[data-us-gravar]')) { const n = st.novo; if (!(n.nome || '').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(n.email || '')) return toast('Preencha nome e um e-mail válido');
       if (USUARIOS.some(x => norm(x.email) === norm(n.email))) return toast('Já existe um usuário com este e-mail');
-      const novo = { id:'u' + Date.now(), nome: n.nome.trim(), email: n.email.trim().toLowerCase(), setor: n.setor || 'Vendas', cel: n.cel || '', perfil: n.perfil, exc: n.exc || {}, excA: n.excA || {}, rep: n.rep || '', status:'Ativo', ultimo:'nunca acessou', sigla: siglaDe(n.nome), fa2:false, senhaProv:'08/12/2026', cria:[USUARIO.nome, '08/12/2026'] };
+      const novo = { id:'u' + Date.now(), nome: n.nome.trim(), email: n.email.trim().toLowerCase(), setor: n.setor || 'Vendas', cel: n.cel || '', perfil: n.perfil, exc: n.exc || {}, excA: n.excA || {}, excF: n.excF || {}, rep: n.rep || '', status:'Ativo', ultimo:'nunca acessou', sigla: siglaDe(n.nome), fa2:false, senhaProv:'08/12/2026', cria:[USUARIO.nome, '08/12/2026'] };
       USUARIOS.push(novo); const prf = perfilDeId(novo.perfil);
       registrar('Permissão', novo.nome, 'Criou', [['Login', '', novo.email], ['Perfil', '', prf.nome], ['Setor', '', novo.setor], ...Object.keys(novo.exc).map(k => ['Exceção · ' + ACOES.find(a => a[1] === k)[2], prf.acoes[k] ? 'autoriza' : 'não autoriza', novo.exc[k] ? 'autoriza' : 'não autoriza']), ...Object.keys(novo.excA).map(k => ['Exceção · ' + TODAS_AREAS.find(a => a.k === k).nome, novo.excA[k] ? 'não autoriza' : 'autoriza', novo.excA[k] ? 'autoriza' : 'não autoriza']), ['Senha', '', 'provisória enviada por e-mail']], ONDE);
       st.novo = null; st.sel = novo.id; desenha(); return toast(`Usuário criado · senha provisória enviada para ${novo.email}`); }
-    if (q('[data-us-editar]') && u) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para mudar usuários'); st.edit = { ...u, exc: { ...u.exc }, excA: { ...(u.excA || {}) } }; return desenha(); }
+    if (q('[data-us-editar]') && u) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para mudar usuários'); st.edit = { ...u, exc: { ...u.exc }, excA: { ...(u.excA || {}) }, excF: { ...(u.excF || {}) } }; return desenha(); }
     if (q('[data-us-cancel]')) { st.edit = null; return desenha(); }
     if (q('[data-us-salvar]') && u) { const ed = st.edit, mud = [], txt = (o, k) => k === 'perfil' ? perfilDeId(o.perfil).nome : k === 'rep' ? (repDeUsu(o) ? repDeUsu(o).nome : '—') : k === 'fa2' ? (o.fa2 ? 'sim' : 'não') : String(o[k] ?? '');
       [['nome','Nome'],['email','Login'],['setor','Setor'],['cel','Celular'],['perfil','Perfil'],['rep','Representante'],['fa2','2 etapas']].forEach(([k, t]) => { if (txt(u, k) !== txt(ed, k)) mud.push([t, txt(u, k), txt(ed, k)]); });
+      TODAS_FUNCS().forEach(f => { const x = funcOkU(u, f.key), y = funcOkU(ed, f.key); if (x !== y && areaOkU(u, f.area.k) === areaOkU(ed, f.area.k)) mud.push([f.area.nome + ' › ' + f.t, x ? 'autoriza' : 'não autoriza', y ? 'autoriza' : 'não autoriza']); });
       TODAS_AREAS.forEach(a => { const x = areaOkU(u, a.k), y = areaOkU(ed, a.k); if (x !== y) mud.push([a.mod + ' › ' + a.nome, x ? 'autoriza' : 'não autoriza', y ? 'autoriza' : 'não autoriza']); });
       ACOES.forEach(([, k, t]) => { const a = autoriza(u, k), d = autoriza(ed, k); if (a !== d) mud.push([t, a ? 'autoriza' : 'não autoriza', d ? 'autoriza' : 'não autoriza']); });
       if (!mud.length) { st.edit = null; desenha(); return toast('Nada foi alterado'); }
@@ -7045,14 +7061,14 @@ TELAS.perfis = (box) => {
     const o = st.ed || p, ed = !!st.ed, us = usando(p.id);
     box.innerHTML = `<div class="up-pf">
       <aside class="up-lista"><div class="up-lt"><b>Perfis (modelos)</b><button class="mini" type="button" data-pf-novo>＋ Novo perfil</button></div>
-        ${PERFIS.map(x => `<button type="button" class="up-it${x.id === p.id ? ' on' : ''}" data-pf-sel="${x.id}"><b>${esc(x.nome)}</b><small>${usando(x.id).length} usuário(s) · ${ACOES.filter(a => acaoOk(x, a[1])).length} ações</small></button>`).join('')}</aside>
+        ${PERFIS.map(x => `<button type="button" class="up-it${x.id === p.id ? ' on' : ''}" data-pf-sel="${x.id}"><b>${esc(x.nome)}</b><small>${usando(x.id).length} usuário(s) · ${ACOES.filter(a => acaoOk(x, a[1])).length + TODAS_FUNCS().filter(f => (x.areas[f.area.k] || 0) > 0 && funcOk(x, null, f.key)).length} funcionalidades</small></button>`).join('')}</aside>
       <div class="up-ed">
         <div class="cl-cab"><div class="cl-nome">${ed ? `<input class="up-nome" data-pf-f="nome" value="${esc(o.nome)}">` : `<b>${esc(p.nome)}</b>`}<small>${ed ? `<input class="up-d" data-pf-f="d" value="${esc(o.d)}">` : esc(p.d)}</small><small class="cl-carimbo">${carimbo(['Permissão'], 'Perfil ' + p.nome, p.cria)}</small></div>
           <span class="cl-acoes">${ed ? '<button class="btn2" type="button" data-pf-cancel>Cancelar</button><button class="go" type="button" data-pf-salvar>Salvar perfil</button>' : '<button class="btn2" type="button" data-pf-copiar>Copiar como novo</button><button class="go" type="button" data-pf-editar>Editar</button>'}</span></div>
         <div class="pd-corpo">
           <div class="cl-res up-topo"><span><b>Clientes que enxerga:</b> ${ed ? segPerm('data-pf-cart', o.cart, CARTEIRAS.map((t, i) => [i, t])) : CARTEIRAS[o.cart]}</span><span><b>2 etapas:</b> ${ed ? segPerm('data-pf-fa2', o.fa2 ? 1 : 0, [[0, 'opcional'], [1, 'obrigatório']]) : o.fa2 ? 'obrigatório' : 'opcional'}</span>
             <span class="cl-txt">Usado por ${us.length ? us.map(u => `<b>${esc(u.nome)}</b>`).join(', ') : 'ninguém'}${us.length && ed ? ' · mudar aqui muda para todos eles' : ''}</span></div>
-          <section class="cl-bloco"><h4>Módulos, submódulos e funcionalidades <small>autoriza / não autoriza em cada nível: módulo (todos os submódulos de uma vez) → submódulo → funcionalidade. Não autorizou o módulo ou o submódulo = tudo de lá fica não autorizado</small></h4>${arvoreHTML(o, null, ed ? 'pf' : 'ver')}</section>
+          <section class="cl-bloco"><h4>Módulos, submódulos e funcionalidades <small>autoriza / não autoriza em cada nível: módulo (todos os submódulos de uma vez) → submódulo → funcionalidade. Não autorizou o módulo ou o submódulo = tudo de lá fica não autorizado</small></h4>${arvoreHTML(o, null, ed ? 'pf' : 'ver', null, null)}</section>
         </div></div></div>`;
   };
   box._redesenha = desenha;
@@ -7066,7 +7082,8 @@ TELAS.perfis = (box) => {
       const novo = { ...JSON.parse(JSON.stringify(base)), id: 'p' + Date.now(), nome: base.nome ? base.nome + ' (cópia)' : 'Novo perfil', d: base.d || 'Descreva para quem é este perfil', cria: [USUARIO.nome, '08/12/2026'] };
       PERFIS.push(novo); st.sel = novo.id; st.ed = { ...JSON.parse(JSON.stringify(novo)), novo: true }; return desenha(); }
     const ac = q('[data-pf-ac]'); if (ac && st.ed) { st.ed.acoes[ac.dataset.pfAc] = ac.dataset.v === '1'; return desenha(); }
-    const md = q('[data-pf-mod]'); if (md && st.ed) { const m = MODULOS.find(x => x.k === md.dataset.pfMod); m.areas.forEach(a => { st.ed.areas[m.k + '/' + a.k] = +md.dataset.v; }); return desenha(); }
+    const md = q('[data-pf-mod]'); if (md && st.ed) { const m = MODULOS.find(x => x.slug === md.dataset.pfMod); m.areas.forEach(a => { st.ed.areas[m.slug + '/' + a.k] = +md.dataset.v; }); return desenha(); }
+    const fn = q('[data-pf-fn]'); if (fn && st.ed) { const k = fn.dataset.pfFn; st.ed.func = { ...(st.ed.func || {}) }; if (funcOk(st.ed, null, k)) st.ed.func[k] = false; else delete st.ed.func[k]; return desenha(); }
     const ar = q('[data-pf-area]'); if (ar && st.ed) { st.ed.areas[ar.dataset.pfArea] = +ar.dataset.v; return desenha(); }
     const ct = q('[data-pf-cart]'); if (ct && st.ed) { st.ed.cart = +ct.dataset.pfCart; return desenha(); }
     const fa = q('[data-pf-fa2]'); if (fa && st.ed) { st.ed.fa2 = fa.dataset.pfFa2 === '1'; return desenha(); }
@@ -7077,6 +7094,7 @@ TELAS.perfis = (box) => {
       if (p.cart !== ed.cart) mud.push(['Clientes que enxerga', CARTEIRAS[p.cart], CARTEIRAS[ed.cart]]); if (p.fa2 !== ed.fa2) mud.push(['2 etapas', p.fa2 ? 'obrigatório' : 'opcional', ed.fa2 ? 'obrigatório' : 'opcional']);
       ACOES.forEach(([, k, t]) => { const x = acaoOk(p, k), y = acaoOk(ed, k); if (x !== y || (ed.novo && y)) mud.push([t, ed.novo ? '' : x ? 'autoriza' : 'não autoriza', y ? 'autoriza' : 'não autoriza']); });
       TODAS_AREAS.forEach(a => { const x = (p.areas[a.k] || 0) > 0, y = (ed.areas[a.k] || 0) > 0; if (x !== y || (ed.novo && y)) mud.push([a.mod + ' › ' + a.nome, ed.novo ? '' : x ? 'autoriza' : 'não autoriza', y ? 'autoriza' : 'não autoriza']); });
+      TODAS_FUNCS().forEach(f => { const x = funcOk(p, null, f.key), y = funcOk(ed, null, f.key); if (x !== y) mud.push([f.area.nome + ' › ' + f.t, x ? 'autoriza' : 'não autoriza', y ? 'autoriza' : 'não autoriza']); });
       const eraNovo = ed.novo; delete ed.novo; Object.assign(p, ed);
       if (mud.length) registrar('Permissão', 'Perfil ' + p.nome, eraNovo ? 'Criou' : 'Alterou', mud, ONDE);
       st.ed = null; desenha(); return toast(eraNovo ? 'Perfil criado' : mud.length ? `${mud.length} alteração(ões) salva(s) · vale para ${usando(p.id).length} usuário(s)` : 'Nada foi alterado'); }
@@ -7088,10 +7106,10 @@ TELAS.perfis = (box) => {
 PERMS.gerirUsuarios = true;
 const PERMS_ORIG = { ...PERMS }, USUARIO_ORIG = { ...USUARIO };
 function verComo(u){
-  ACOES.forEach(([, k]) => { PERMS[k] = autoriza(u, k); }); USUARIO.nome = u.nome; USUARIO.setor = u.setor;
+  ACOES.forEach(([, k]) => { PERMS[k] = autoriza(u, k); }); COMO.u = u; USUARIO.nome = u.nome; USUARIO.setor = u.setor;
   let b = document.querySelector('.up-como'); if (!b) { b = document.createElement('div'); b.className = 'up-como'; document.body.appendChild(b); }
   b.innerHTML = `👁 Vendo o sistema como <b>${esc(u.nome)}</b> · ${esc(perfilDeId(u.perfil).nome)} <button type="button">Voltar ao meu usuário</button>`;
-  b.querySelector('button').onclick = () => { Object.keys(PERMS).forEach(k => delete PERMS[k]); Object.assign(PERMS, PERMS_ORIG); Object.assign(USUARIO, USUARIO_ORIG); b.remove(); document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha()); toast('De volta ao seu usuário'); };
+  b.querySelector('button').onclick = () => { Object.keys(PERMS).forEach(k => delete PERMS[k]); Object.assign(PERMS, PERMS_ORIG); Object.assign(USUARIO, USUARIO_ORIG); COMO.u = null; b.remove(); document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha()); toast('De volta ao seu usuário'); };
   document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha());
   toast(`Agora você vê como ${u.nome}: botões sem permissão ficam bloqueados (ex.: Aprovar pedidos)`);
 }
