@@ -1357,6 +1357,24 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   No "Ver o sistema como", funcionalidade não autorizada não abre ("🔒 … não tem autorização para …").
 - No sistema de verdade as permissões são conferidas **no servidor** a cada leitura e gravação (não basta esconder botão).
 
+### Comercial › Vendas › Supervisores de vendas (usuário, 08/12; fotos 193–198)
+- **O que é:** pessoa **interna** que cuida de um grupo de representantes (a "equipe"). Cada representante tem **um só
+  supervisor**. O supervisor vê e mexe nas coisas da equipe (carteira, orçamentos, pedidos, follow-up) conforme o perfil
+  "Supervisor de vendas" em Usuários e permissões.
+- **Lista em quadros** (um por supervisor): equipe (códigos), faturado no mês, meta × real (se a meta estiver ligada),
+  orçamentos em aberto e comissão sobre a equipe (só com a permissão de ver comissão). Avisa se algum representante ficou
+  sem supervisor. Imprimir lista (A4 horizontal branca).
+- **Ficha:** tabela da equipe com **Passar para** outro supervisor e **＋ Colocar representante na equipe** (sai da equipe antiga);
+  **Comissão do supervisor — as duas opções**: *Não recebe* · *% sobre a equipe toda* · *% por representante* (digitado na
+  tabela), com o valor do mês; **Também atende clientes? — as duas opções**: *Não, só supervisiona* · *Sim, também vende*
+  (o sistema cria/liga um cadastro de **Vendedor interno** com código e carteira próprios; as comissões "como vendedor"
+  e "sobre a equipe" aparecem separadas); **Aprovação de pedidos**: pode aprovar de todos, mas a tela abre em "Minha equipe";
+  histórico (quem criou/alterou).
+- **Novo supervisor:** escolhe uma pessoa interna que já tem usuário; o perfil dela passa a "Supervisor de vendas".
+- Inativar só depois de passar a equipe para outro; voltar para "só supervisiona" só depois de transferir a carteira própria.
+- **Aprovação de pedidos** ganhou os botões *Minha equipe · Todos · Equipe X*. **Relatório de comissões** ganhou o quadro
+  "Comissão dos supervisores". O campo Supervisor da ficha do Representante usa a lista deste cadastro.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -1440,6 +1458,10 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Engenharia de produto › Produtos (Liberar) | PCP / Pedidos | produto liberado para produção |
 | Todas as telas que criam ou alteram cadastros (todos os módulos) | Suporte › Usuários e permissões › Painel de controle + a própria ficha | quem criou, quem alterou, quando, campo antes → depois |
 | Vendas › Representantes / Supervisores / Áreas de vendas | Prospects e clientes (filtros) | quem atende cada cliente; o representante só vê a carteira dele |
+| Vendas › Supervisores de vendas | Representantes (campo Supervisor), Aprovação de pedidos (filtro Minha equipe), Comissões (comissão dos supervisores) | equipe de cada supervisor e regra de comissão (% geral ou por representante) |
+| Faturamento (notas) | Supervisores de vendas | faturado de cada representante → comissão do supervisor e meta × real da equipe |
+| Supervisores de vendas (também vende) | Vendas › Representantes | cadastro de Vendedor interno com código e carteira própria |
+| Supervisores de vendas (novo) | Suporte › Usuários e permissões | perfil da pessoa passa a "Supervisor de vendas" |
 | Faturamento (notas) | Prospects e clientes (filtros e lista) | última compra e faturamento 12 meses |
 | Comercial › Crédito / Contas a receber | Prospects e clientes (filtros e lista) | título em atraso, bloqueado, limite usado |
 | Engenharia industrial › Máquinas (velocidade, acerto, limites, faca, equipe) | Política de preço (consulta) → motor de preço | o motor escolhe a máquina e calcula o tempo |

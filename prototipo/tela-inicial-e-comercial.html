@@ -1512,6 +1512,10 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
 .up-fns{display:grid;gap:3px;margin:2px 0 4px}.up-tp{display:flex;flex-wrap:wrap;gap:3px;align-items:center}.up-tp>small{font-size:10.5px;color:var(--muted);min-width:96px;font-weight:600}
 .up-fn{border:1px solid var(--bad-soft);background:var(--bad-soft);color:var(--bad);border-radius:99px;padding:1px 8px;font:inherit;font-size:11.5px;line-height:18px;cursor:default;white-space:nowrap}.up-fn.on{border-color:var(--ok-soft);background:var(--ok-soft);color:var(--ok)}button.up-fn{cursor:pointer}button.up-fn:hover{border-color:currentColor}.up-fn.exc{outline:2px solid var(--warn);outline-offset:0}
 .up-esp>small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.sp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:10px}.sp-card{text-align:left;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer;display:grid;gap:6px}.sp-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.sp-ch{display:flex;align-items:center;gap:8px}.sp-ch b{font-size:15px;margin-right:auto}.sp-eq{display:flex;flex-wrap:wrap;gap:4px}.sp-rep{font-size:11.5px;background:var(--info-soft);color:var(--info);border-radius:99px;padding:1px 8px}
+.sp-pct{width:64px;text-align:right;height:26px;border:1px solid var(--line-2);border-radius:6px;padding:0 6px;font:inherit}.sp-add{margin-top:6px}.sp-add select,[data-sp-passa]{height:28px;border:1px solid var(--line-2);border-radius:6px;font:inherit;font-size:12px;background:var(--surface)}.sp-eqp{display:flex;align-items:center;gap:8px;margin-top:6px}
+.apv-eqf{display:inline-flex;margin-left:8px}.sp-relh{margin:12px 0 4px;font-size:13px}
 </style>
 </head>
 <body>
@@ -3297,7 +3301,10 @@ const TOPICOS = {
         chaves:'codigo do representante cod 15 area de vendas areas numero regiao cadastrar cadastro de representante novo representante representante representantes vendedor vendedores cadastro cnpj cpf comissao carteira transferir clientes portal acesso supervisor area',
         subs: [ ['Código do representante (antiga área de vendas)', { sit:'Ativo' }, 'codigo cod numero area areas vendas regiao'], ['Representantes ativos', { sit:'Ativo' }, 'ativos'], ['Representantes inativos', { sit:'Inativo' }, 'inativos desligados'], ['Vendedores internos', { tipo:'Vendedor interno' }, 'interno funcionario'] ]
           .map(([t, f, ch]) => ({ t, d: 'Vendas › Cadastros › Representantes · lista filtrada', chaves: ch + ' representantes', prep: (b) => { Object.assign(b._rp || (b._rp = {}), { q:'', tipo:'', area:'', sup:'', sit:'', sel:null, edit:false, novo:null, transf:null, ver:true, ...f }); } })) },
-      { ic:'estrela', t:'Supervisores de vendas', d:'Quem supervisiona cada equipe' },
+      { ic:'estrela', t:'Supervisores de vendas', d:'Quem cuida de cada grupo de representantes (equipe), comissão do supervisor sobre a equipe (% geral ou por representante) e se ele também vende', tela:'vendasSups',
+        chaves:'supervisor supervisores equipe gerente coordenador time representantes da equipe comissao do supervisor sobre a equipe quem cuida',
+        subs: [ { t:'Novo supervisor', d:'Supervisores de vendas · tornar uma pessoa interna supervisora de uma equipe', chaves:'novo supervisor criar equipe', prep: (b) => { b._sp = { sel:null, novo:{} }; } },
+          ...[['s1','Beatriz Lima'],['s2','Marcos Vieira']].map(([id, nome]) => ({ t:'Equipe de ' + nome, d:'Supervisores de vendas · representantes, comissão e se também vende', chaves:'supervisor equipe ' + nome.toLowerCase(), prep: (b) => { b._sp = { sel:id, novo:null }; } })) ] },
       { ic:'alvo', t:'Metas de vendas', d:'Metas por representante e período' },
       { sep:true },
       { ic:'calendario', t:'Prazos de pagamento', d:'Condições de pagamento oferecidas' },
@@ -3576,7 +3583,7 @@ const AUDIT = [
   ['29/11/2026 11:30','Rafael','Cliente','Cosméticos Aurora','Alterou',[['E-mail do comprador','paula@aurora.exemplo','compras@aurora.exemplo']],'Comercial › Vendas › Prospects e clientes'],
   ['28/11/2026 16:20','Lucas Moreira','Produto','CX-01042 · Caixa congelados 5 kg','Alterou',[['Qualidade','BC-01','BC-02']],'Industrial › Engenharia de produto'],
 ].map(([quando, quem, tipo, registro, evento, campos, onde]) => ({ quando, quem, tipo, registro, evento, campos, onde }));
-const TIPOS_REG = ['Cliente','Prospect','Representante','Parâmetros de vendas','Produto','Material','Solicitação','Orçamento','Pedido','Política de preço','Permissão'];
+const TIPOS_REG = ['Cliente','Prospect','Representante','Supervisor','Parâmetros de vendas','Produto','Material','Solicitação','Orçamento','Pedido','Política de preço','Permissão'];
 function registrar(tipo, registro, evento, campos, onde){
   AUDIT.unshift({ quando: agoraTxt(), quem: USUARIO.nome, tipo, registro: registro || '—', evento, campos: campos || [], onde: onde || '' });
   document.querySelectorAll('[data-audit]').forEach(b => b._redesenha && b._redesenha());
@@ -4625,8 +4632,12 @@ TELAS.vendasAprovPed = (box) => {
     if (c && c.advert && c.advert.vendas) a.push(['warn', 'Aviso do cliente: ' + c.advert.vendas]);
     const semData = p.itens.some(i => i.ents.reduce((x, e) => x + e.qtd, 0) !== i.qtd); if (semData) a.push(['bad', 'Soma das entregas não bate com a quantidade']);
     return a; };
-  const lista = () => { const l = PEDIDOS.filter(p => p.etapa === 0).sort((a, b) => a.n.localeCompare(b.n));
-    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Pedidos gerados esperando aprovação do Comercial interno. Abra para revisar, corrigir, devolver ou <b>aprovar e liberar para o PCP</b>.</span><span class="pill ${l.length ? 'p-warn' : 'p-ok'}">${l.length} pendente${l.length === 1 ? '' : 's'}</span></div>
+  const lista = () => { const eu = (COMO.u || USUARIO).nome, meuSup = typeof supDoUsuario === 'function' && supDoUsuario(eu);
+    if (box._eq === undefined) box._eq = meuSup ? meuSup.nome : '';
+    const todos = PEDIDOS.filter(p => p.etapa === 0), naEq = (p) => { const r = REPS.find(x => x.nome === p.rep); return r && r.sup === box._eq; };
+    const l = todos.filter(p => !box._eq || naEq(p)).sort((a, b) => a.n.localeCompare(b.n));
+    const eqSel = typeof SUPS !== 'undefined' ? `<span class="sa-seg apv-eqf">${meuSup ? `<button type="button" data-apv-eq="${esc(meuSup.nome)}" aria-pressed="${box._eq === meuSup.nome}">Minha equipe</button>` : ''}<button type="button" data-apv-eq="" aria-pressed="${!box._eq}">Todos</button>${SUPS.filter(x => x.status === 'Ativo' && x !== meuSup).map(x => `<button type="button" data-apv-eq="${esc(x.nome)}" aria-pressed="${box._eq === x.nome}">Equipe ${esc(x.nome.split(' ')[0])}</button>`).join('')}</span>` : '';
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Pedidos gerados esperando aprovação do Comercial interno. Abra para revisar, corrigir, devolver ou <b>aprovar e liberar para o PCP</b>.</span>${eqSel}<span class="sa-sp" style="flex:1"></span><span class="pill ${l.length ? 'p-warn' : 'p-ok'}">${l.length} pendente${l.length === 1 ? '' : 's'}${l.length !== todos.length ? ' de ' + todos.length : ''}</span></div>
       <div class="pd-linhas">${l.length ? `<table class="pd-tab"><thead><tr><th>Pedido</th><th>Cliente</th><th>Representante</th><th>Origem</th><th>Gerado em</th><th>1ª entrega</th><th class="num">Valor</th><th>Alertas</th></tr></thead><tbody>${l.map(p => { const c = cliDe(p.cli), a = alertas(p);
         return `<tr data-apv="${p.n}"><td class="mono">${p.n}</td><td><b>${esc(nomeExib(c))}</b>${c && !ehCli(c) ? ' <span class="pill p-info">prospect</span>' : ''}</td><td>${esc(p.rep)}</td><td class="mono">${p.orc ? orcN(p.orc) : 'lançado à mão'}</td><td>${p.data.slice(0, 5)}</td><td>${p.itens[0].ents[0].data.slice(0, 5)}</td><td class="num">${brl(totalPed(p))}</td><td>${a.length ? a.map(([k, t]) => `<span class="pill p-${k}" title="${esc(t)}">${esc(t.split(':')[0])}</span>`).join(' ') : '<span class="cl-txt">—</span>'}</td></tr>`; }).join('')}</tbody></table>`
         : '<div class="vazio"><b>Nenhum pedido esperando aprovação</b><span>Os pedidos gerados em Orçamentos aprovados ou lançados à mão aparecem aqui.</span></div>'}</div>`; };
@@ -4653,6 +4664,7 @@ TELAS.vendasAprovPed = (box) => {
   box._redesenha = desenha;
   box.addEventListener('input', (e) => { if (box._edit && e.target.matches('[data-qtd],[data-preco],[data-eqtd],[data-edata]')) recalcNovo(box); });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), p = box._sel && PEDIDOS.find(x => x.n === box._sel);
+    const eqb = q('[data-apv-eq]'); if (eqb) { box._eq = eqb.dataset.apvEq; return desenha(); }
     const r = q('[data-apv]'); if (r) { box._sel = r.dataset.apv; box._edit = false; box._dev = false; return desenha(); }
     if (q('[data-apv-volta]')) { box._sel = null; box._edit = false; return desenha(); }
     if (!p) return;
@@ -4814,7 +4826,11 @@ TELAS.comRelatorio = (box) => {
     <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Representante</th>${MESES_COM.map(m => `<th class="num">${m}</th>`).join('')}<th class="num">Total</th><th>Tendência</th></tr></thead><tbody>
     ${Object.entries(HIST_COM).map(([r, v]) => `<tr><td><b>${esc(r)}</b></td>${v.map(x => `<td class="num">${brl(x)}</td>`).join('')}<td class="num"><b>${brl(v.reduce((a, b) => a + b, 0))}</b></td>
       <td><span class="rel-barras">${v.map(x => `<i style="height:${Math.max(4, Math.round(x / Math.max(...v) * 22))}px"></i>`).join('')}</span></td></tr>`).join('')}
-    </tbody></table></div>`;
+    </tbody></table>
+    ${typeof SUPS !== 'undefined' ? `<h4 class="sp-relh">Comissão dos supervisores (mês atual) <small class="cl-txt">sobre o que a equipe vende · regra em Vendas › Cadastros › Supervisores de vendas</small></h4>
+    <table class="pd-tab"><thead><tr><th>Supervisor</th><th>Regra</th><th class="num">Faturado da equipe</th><th class="num">Comissão s/ equipe</th><th class="num">Como vendedor</th><th class="num">Total</th></tr></thead><tbody>
+    ${SUPS.filter(x => x.status === 'Ativo').map(x => { const fat = equipeDe(x).reduce((t, r) => t + r.fat, 0), cs = comSupMes(x), v = x.vende && REPS.find(r => r.id === x.vende), cv = v ? v.fat * v.com / 100 : 0;
+      return `<tr><td><b>${esc(x.nome)}</b></td><td>${x.comModo === 'nao' ? 'não recebe' : x.comModo === 'equipe' ? n2(x.comEq, 2) + '% sobre a equipe' : '% por representante'}</td><td class="num">${brl(fat)}</td><td class="num">${brl(cs)}</td><td class="num">${v ? brl(cv) : '—'}</td><td class="num"><b>${brl(cs + cv)}</b></td></tr>`; }).join('')}</tbody></table>` : ''}</div>`;
   box.addEventListener('click', (e) => { if (e.target.closest('[data-rel-xls]')) toast('Exportaria para planilha'); });
 };
 
@@ -6489,7 +6505,7 @@ TELAS.vendasReps = (box) => {
   const pct = (r) => PV.metas.ligado && metaDe(r) ? Math.round(realDe(r) / metaDe(r) * 100) : null;
   const fmtT = (t) => n2(t, 1).replace(/,0$/, '') + ' t', fmtR = (v) => brl(v).replace(',00', ''), fmtMeta = (v) => v ? (peso ? fmtT(v) : fmtR(v)) : '—';
   const CAMPOS = [['nArea','Código'],['nome','Nome'],['sigla','Sigla'],['tipo','Tipo',['Representante','Vendedor interno']],['doc','CPF / CNPJ'],['razao','Razão social (empresa)'],['tel','Telefone'],['cel','Celular'],['email','E-mail'],['cidade','Cidade-base'],
-    ['area','Região',() => [...new Set(REPS.map(r => r.area))].sort()],['sup','Supervisor',() => [...new Set(REPS.map(r => r.sup))].sort()],['ufs','Estados que atende'],['segs','Segmentos'],['com','Comissão padrão %'],['banco','Conta para a comissão'],['usuario','Usuário do Portal']];
+    ['area','Região',() => [...new Set(REPS.map(r => r.area))].sort()],['sup','Supervisor',() => SUPS.filter(x => x.status === 'Ativo').map(x => x.nome)],['ufs','Estados que atende'],['segs','Segmentos'],['com','Comissão padrão %'],['banco','Conta para a comissão'],['usuario','Usuário do Portal']];
   const ficha = (r) => { const cart = carteiraDe(r), fu = FU.filter(o => o.rep === r.nome && fuPend(o).length), conc = fuConcluidos().filter(o => o.rep === r.nome), g = conc.filter(o => o.res !== 'perdido');
     const kv = (pares) => `<div class="pa-kv">${pares.map(([k, v]) => `<span>${k}</span><b>${v === '' || v == null ? '—' : esc(String(v))}</b>`).join('')}</div>`;
     const inp = (k, t, op) => { if (typeof op === 'function') op = op(); return `<label class="calc-c"><span>${t}</span>${op ? `<select data-rpf="${k}">${op.map(o => `<option${String(st.edit[k]) === o ? ' selected' : ''}>${o}</option>`).join('')}</select>` : `<input data-rpf="${k}" value="${esc(String(st.edit[k] ?? ''))}">`}</label>`; };
@@ -6906,7 +6922,7 @@ const PERFIS = [
   perfilDe('cent', 'Central de orçamentos', 'Confere a solicitação, revisa o preço calculado e envia o orçamento', 'comercial/vendas:2 comercial/representantes:1 controladoria/custos:1 industrial/engprod:1', 'enviarOrcamento alterarMarkup verCusto clientesImprimirFicha', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
   perfilDe('vint', 'Vendedor interno', 'Portal + consulta de Vendas, só a própria carteira', 'comercial/representantes:2 comercial/vendas:1', 'solicitarOrcamento registrarAceite clientesImprimirFicha', 0),
-  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:1 comercial/representantes:1', 'followupDecidir repsVerComissao repsImprimirLista clientesImprimirLista transferirCarteira', 1),
+  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:1 comercial/representantes:1', 'followupDecidir aprovarPedidos repsVerComissao repsImprimirLista clientesImprimirLista transferirCarteira', 1),
   perfilDe('cred', 'Crédito', 'Análise de crédito, limites e bloqueios', 'comercial/credito:2 comercial/vendas:1 financeiro/receber:1', 'liberarCredito alterarLimite bloquearCliente clientesImprimirFicha', 2),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'industrial/pcp:2 industrial/reporte:1 industrial/expedicao:1 suprimentos/materiais:1 comercial/vendas:1', 'programarProducao', 2),
   perfilDe('eng', 'Engenharia de produto', 'Cadastro de produtos, fichas técnicas e desenhos', 'industrial/engprod:2 industrial/engind:1 comercial/vendas:1', 'criarProduto produtosImprimirLista', 2),
@@ -7113,6 +7129,104 @@ function verComo(u){
   document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha());
   toast(`Agora você vê como ${u.nome}: botões sem permissão ficam bloqueados (ex.: Aprovar pedidos)`);
 }
+
+/* ════ Comercial › Vendas › Cadastros › Supervisores de vendas (usuário, 08/12) ════
+   Supervisor = pessoa INTERNA que cuida de um grupo de representantes (cada representante tem UM supervisor).
+   · Vê e pode mexer nas coisas da equipe (carteira, orçamentos, pedidos, follow-up) conforme o perfil "Supervisor de vendas".
+   · Comissão sobre a equipe, as DUAS opções: um % sobre tudo que a equipe vende OU um % diferente por representante (ou não recebe).
+   · Pode também VENDER (ter clientes próprios): aí ganha um cadastro de Vendedor interno com código, e as duas comissões
+     aparecem separadas ("como vendedor" e "sobre a equipe").
+   · Aprova pedidos de TODOS, mas a Aprovação de pedidos abre filtrada em "Minha equipe". */
+REPS.push({ id:'mvi', nArea:40, nome:'Marcos Vieira', tipo:'Vendedor interno', sup:'Marcos Vieira', sigla:'MAR', status:'Ativo', doc:'321.654.987-00', razao:'', tel:'(19) 3232-4040', cel:'(19) 99800-9090', email:'marcos@fabrica.exemplo', cidade:'Campinas/SP', area:'SP Capital', ufs:'SP', segs:'Todos', com:1.5, portal:false, usuario:'', banco:'', meta:120000, fat:96500, desde:'02/2020', cria:['Carlos Mendes','02/2020'], fatT:15.6, metaT:19 });
+USUARIOS.push({ id:'u11', nome:'Marcos Vieira', email:'marcos@fabrica.exemplo', setor:'Vendas', cel:'(19) 99800-9090', perfil:'sup', exc:{}, excA:{}, excF:{}, rep:'mvi', status:'Ativo', ultimo:'08/12/2026 08:12', sigla:'MAR', fa2:false, cria:['Carlos Mendes','01/12/2026'] });
+const SUPS = [
+  { id:'s1', nome:'Beatriz Lima', usuario:'u2', vende:null, comModo:'equipe', comEq:1, comPor:{}, status:'Ativo', cria:['Carlos Mendes','01/12/2026'] },
+  { id:'s2', nome:'Marcos Vieira', usuario:'u11', vende:'mvi', comModo:'porRep', comEq:0.8, comPor:{ gus:1, lar:0.5, thi:1 }, status:'Ativo', cria:['Carlos Mendes','01/12/2026'] },
+];
+const COM_MODOS = [['nao','Não recebe'],['equipe','% sobre a equipe toda'],['porRep','% por representante']];
+const equipeDe = (s) => REPS.filter(r => r.sup === s.nome && r.id !== s.vende && r.status === 'Ativo');
+const supDoUsuario = (nome) => SUPS.find(s => s.status === 'Ativo' && s.nome === nome);
+const pctSup = (s, r) => s.comModo === 'equipe' ? s.comEq : s.comModo === 'porRep' ? (s.comPor[r.id] || 0) : 0;
+const comSupMes = (s) => equipeDe(s).reduce((t, r) => t + r.fat * pctSup(s, r) / 100, 0);
+const fuAbertosRep = (r) => (typeof FU !== 'undefined' ? FU.filter(o => o.rep === r.nome && fuPend(o).length).length : 0);
+
+TELAS.vendasSups = (box) => {
+  box.classList.add('cl-box'); box.dataset.audit = '';
+  const S = () => box._sp || (box._sp = { sel:null, novo:null });
+  const ONDE = 'Comercial › Vendas › Cadastros › Supervisores de vendas';
+  const fmtR = (v) => brl(v).replace(',00', '');
+  const card = (s) => { const eq = equipeDe(s), fat = eq.reduce((t, r) => t + r.fat, 0), meta = eq.reduce((t, r) => t + (r.meta || 0), 0), ab = eq.reduce((t, r) => t + fuAbertosRep(r), 0), v = s.vende && REPS.find(r => r.id === s.vende);
+    return `<button type="button" class="sp-card" data-sp-abre="${s.id}"><div class="sp-ch"><span class="au-sig">${esc(siglaDe(s.nome))}</span><b>${esc(s.nome)}</b><span class="pill ${s.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${s.status}</span></div>
+      <small class="cl-txt">${v ? `também vende · Cód. ${String(v.nArea).padStart(2, '0')}` : 'só supervisiona'} · comissão: ${s.comModo === 'nao' ? 'não recebe' : s.comModo === 'equipe' ? n2(s.comEq, 2) + '% sobre a equipe' : '% por representante'}</small>
+      <div class="sp-eq">${eq.map(r => `<span class="sp-rep">${String(r.nArea).padStart(2, '0')} · ${esc(r.nome)}</span>`).join('') || '<span class="cl-txt">sem representantes</span>'}</div>
+      <div class="fu-rel-kpis"><div>Equipe<b>${eq.length}</b></div><div>Faturado no mês<b>${fmtR(fat)}</b></div>${PV.metas.ligado ? `<div>Meta × real<b>${meta ? Math.round(fat / meta * 100) + '%' : '—'}</b></div>` : ''}<div>Orçamentos em aberto<b>${ab}</b></div>${pode('repsVerComissao') ? `<div>Comissão s/ equipe<b>${fmtR(comSupMes(s))}</b></div>` : ''}</div></button>`; };
+  const ficha = (s) => { const eq = equipeDe(s), v = s.vende && REPS.find(r => r.id === s.vende), u = USUARIOS.find(x => x.id === s.usuario), outros = SUPS.filter(x => x !== s && x.status === 'Ativo');
+    const livres = REPS.filter(r => r.status === 'Ativo' && r.sup !== s.nome && !SUPS.some(x => x.vende === r.id));
+    const pedEq = PEDIDOS.filter(p => p.etapa === 0 && eq.some(r => r.nome === p.rep)).length, hist = AUDIT.filter(a => a.tipo === 'Supervisor' && a.registro === s.nome);
+    const verCom = pode('repsVerComissao');
+    return `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-sp-volta>‹ Lista</button><span class="av grande">${esc(siglaDe(s.nome))}</span>
+      <div class="cl-nome"><b>${esc(s.nome)}</b><small>Supervisor de vendas · ${eq.length} representante(s)${u ? ' · usuário ' + esc(u.email) : ''}${v ? ' · também vende (Cód. ' + String(v.nArea).padStart(2, '0') + ')' : ''}</small><small class="cl-carimbo">${carimbo(['Supervisor'], s.nome, s.cria)}</small></div>
+      <span class="pill ${s.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${s.status}</span><span class="cl-acoes"><button class="btn2" type="button" data-sp-sit>${s.status === 'Ativo' ? 'Inativar' : 'Reativar'}</button></span></div>
+      <div class="pd-corpo pr-grid">
+        <section class="cl-bloco pr-hist"><h4>Equipe <small>cada representante tem um só supervisor · o supervisor vê e mexe nas coisas deles conforme o perfil dele</small></h4>
+          <table class="pd-tab"><thead><tr><th>Cód.</th><th>Representante</th><th>Tipo</th><th class="num">Carteira</th><th class="num">Faturado no mês</th>${PV.metas.ligado ? '<th class="num">Meta</th>' : ''}<th class="num">Orç. em aberto</th>${verCom && s.comModo === 'porRep' ? '<th class="num">Comissão do supervisor %</th>' : ''}${verCom && s.comModo !== 'nao' ? '<th class="num">Comissão no mês</th>' : ''}<th>Passar para</th></tr></thead><tbody>
+          ${eq.map(r => `<tr><td class="mono"><b>${String(r.nArea).padStart(2, '0')}</b></td><td><b>${esc(r.nome)}</b><small class="cl-txt"> ${esc(r.area)}</small></td><td>${esc(r.tipo)}</td><td class="num">${carteiraDe(r).length}</td><td class="num">${fmtR(r.fat)}</td>${PV.metas.ligado ? `<td class="num">${r.meta ? Math.round(r.fat / r.meta * 100) + '%' : '—'}</td>` : ''}<td class="num">${fuAbertosRep(r)}</td>
+            ${verCom && s.comModo === 'porRep' ? `<td class="num"><input class="sp-pct" data-sp-por="${r.id}" value="${n2(s.comPor[r.id] || 0, 2)}"></td>` : ''}${verCom && s.comModo !== 'nao' ? `<td class="num">${fmtR(r.fat * pctSup(s, r) / 100)}</td>` : ''}
+            <td><select data-sp-passa="${r.id}"><option value="">—</option>${outros.map(x => `<option>${esc(x.nome)}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="9" class="cl-txt">Nenhum representante nesta equipe.</td></tr>'}</tbody></table>
+          <div class="sp-add"><select data-sp-add><option value="">＋ Colocar representante na equipe…</option>${livres.map(r => `<option value="${r.id}">${String(r.nArea).padStart(2, '0')} · ${esc(r.nome)}${r.sup ? ' (hoje com ' + esc(r.sup) + ')' : ''}</option>`).join('')}</select></div></section>
+        <section class="cl-bloco"><h4>Comissão do supervisor <small>sobre o que a equipe vende</small></h4>${verCom ? `
+          ${segPerm('data-sp-modo', s.comModo, COM_MODOS)}
+          ${s.comModo === 'equipe' ? `<label class="cl-f sp-eqp"><span>% sobre tudo que a equipe vende</span><input class="sp-pct" data-sp-eq value="${n2(s.comEq, 2)}"></label>` : s.comModo === 'porRep' ? '<p class="cl-txt">Digite o % de cada representante na tabela da equipe.</p>' : '<p class="cl-txt">Este supervisor não recebe comissão sobre a equipe.</p>'}
+          <div class="fu-rel-kpis" style="margin-top:6px"><div>Comissão s/ equipe no mês<b>${fmtR(comSupMes(s))}</b></div>${v ? `<div>Como vendedor (${n2(v.com, 2)}%)<b>${fmtR(v.fat * v.com / 100)}</b></div>` : ''}</div>
+          <p class="cl-txt">Aparece em Comissões junto com a dos representantes; cada um vê só a sua.</p>` : '<p class="cl-txt">🔒 sem permissão para ver comissão</p>'}</section>
+        <section class="cl-bloco"><h4>Também atende clientes? <small>supervisor que também vende</small></h4>
+          ${segPerm('data-sp-vende', v ? 1 : 0, [[0, 'Não, só supervisiona'], [1, 'Sim, também vende']])}
+          ${v ? `<div class="pa-kv" style="margin-top:6px"><span>Cadastro de vendedor</span><b>Cód. ${String(v.nArea).padStart(2, '0')} · ${esc(v.tipo)}</b><span>Carteira própria</span><b>${carteiraDe(v).length} cliente(s)</b><span>Comissão própria</span><b>${n2(v.com, 2)}% sobre as vendas dele</b><span>Faturado no mês</span><b>${fmtR(v.fat)}</b></div><p class="cl-txt">Os clientes próprios ficam na carteira dele como os de qualquer representante (Vendas › Representantes).</p>`
+            : '<p class="cl-txt">Se ele passar a atender clientes, marque "Sim": o sistema cria o cadastro de Vendedor interno com código próprio.</p>'}</section>
+        <section class="cl-bloco"><h4>Aprovação de pedidos</h4><div class="pa-kv"><span>Pode aprovar</span><b>${u && autoriza(u, 'aprovarPedidos') ? 'pedidos de todos' : 'não (veja o perfil dele em Usuários e permissões)'}</b><span>Foco</span><b>a tela abre em "Minha equipe"</b><span>Da equipe esperando</span><b>${pedEq} pedido(s)</b></div></section>
+        <section class="cl-bloco pr-hist"><h4>Quem criou e quem alterou</h4>${hist.length ? `<table class="pd-tab"><thead><tr><th>Quando</th><th>Quem</th><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead><tbody>${hist.map(a => a.campos.map((cp, i) => `<tr>${i ? '<td></td><td></td>' : `<td class="mono">${a.quando}</td><td><b>${esc(a.quem)}</b></td>`}<td>${esc(cp[0])}</td><td class="cl-txt">${esc(cp[1] || '—')}</td><td>${esc(cp[2] || '—')}</td></tr>`).join('')).join('')}</tbody></table>` : `<p class="cl-txt">${carimbo(['Supervisor'], s.nome, s.cria)} · sem alterações registradas.</p>`}</section>
+      </div></div>`; };
+  const desenha = () => { const st = S();
+    if (st.novo) { const cand = USUARIOS.filter(u => u.status === 'Ativo' && u.setor !== 'Representante' && !SUPS.some(s => s.nome === u.nome));
+      box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-sp-volta>‹ Lista</button><div class="cl-nome"><b>Novo supervisor</b><small>Escolha uma pessoa interna que já tem usuário. Depois coloque os representantes na equipe.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-sp-volta>Cancelar</button><button class="go" type="button" data-sp-gravar>Gravar</button></span></div>
+        <div class="pd-corpo"><section class="cl-bloco"><label class="cl-f"><span>Pessoa (usuário interno) *</span><select data-sp-nu><option value="">Escolha…</option>${cand.map(u => `<option value="${u.id}">${esc(u.nome)} · ${esc(u.setor)}</option>`).join('')}</select></label>
+        <p class="cl-txt">O perfil dela passa a ser "Supervisor de vendas" (vê a equipe; pode ajustar em Usuários e permissões). Não tem usuário ainda? Crie em Suporte › Usuários e permissões › Usuários.</p></section></div></div>`; return; }
+    if (st.sel) { const s = SUPS.find(x => x.id === st.sel); if (s) { box.innerHTML = ficha(s); return; } st.sel = null; }
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Quem cuida de cada grupo de representantes. Cada representante tem um só supervisor.</span><span class="sa-sp" style="flex:1"></span>${pode('repsImprimirLista') ? '<button class="mini" type="button" data-sp-imp>Imprimir lista</button>' : ''}<button class="btn2 cl-novo" type="button" data-sp-novo>＋ Novo supervisor</button></div>
+      <div class="pd-corpo"><div class="sp-grid">${SUPS.map(card).join('')}</div>
+      ${(() => { const sem = REPS.filter(r => r.status === 'Ativo' && !SUPS.some(s => s.status === 'Ativo' && (s.nome === r.sup))); return sem.length ? `<div class="cl-aviso apv-warn" style="margin-top:8px">${IAVISO}<span>${sem.length} representante(s) sem supervisor: ${sem.map(r => esc(r.nome)).join(', ')}</span></div>` : ''; })()}</div>`;
+  };
+  box._redesenha = desenha;
+  const sAt = () => SUPS.find(x => x.id === S().sel);
+  box.addEventListener('change', (e) => { const t = e.target, s = sAt();
+    if (t.matches('[data-sp-add]') && s && t.value) { const r = REPS.find(x => x.id === t.value), antes = r.sup || '—'; r.sup = s.nome; registrar('Supervisor', s.nome, 'Alterou', [['Equipe', '', '+ ' + r.nome + ' (antes com ' + antes + ')']], ONDE); registrar('Representante', r.nome, 'Alterou', [['Supervisor', antes, s.nome]], ONDE); desenha(); return toast(r.nome + ' entrou na equipe de ' + s.nome); }
+    if (t.dataset.spPassa && s && t.value) { const r = REPS.find(x => x.id === t.dataset.spPassa); r.sup = t.value; registrar('Supervisor', s.nome, 'Alterou', [['Equipe', r.nome, '— (passou para ' + t.value + ')']], ONDE); registrar('Representante', r.nome, 'Alterou', [['Supervisor', s.nome, t.value]], ONDE); desenha(); return toast(r.nome + ' passou para a equipe de ' + t.value); }
+    if (t.matches('[data-sp-eq]') && s) { const v = parseBR(t.value); if (!(v >= 0 && v <= 20)) { toast('Use um % entre 0 e 20'); return desenha(); } registrar('Supervisor', s.nome, 'Alterou', [['Comissão % sobre a equipe', n2(s.comEq, 2), n2(v, 2)]], ONDE); s.comEq = v; return desenha(); }
+    if (t.dataset.spPor && s) { const v = parseBR(t.value), r = REPS.find(x => x.id === t.dataset.spPor); if (!(v >= 0 && v <= 20)) { toast('Use um % entre 0 e 20'); return desenha(); } registrar('Supervisor', s.nome, 'Alterou', [['Comissão % sobre ' + r.nome, n2(s.comPor[r.id] || 0, 2), n2(v, 2)]], ONDE); s.comPor[r.id] = v; return desenha(); }
+  });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), st = S(), s = sAt();
+    const ab = q('[data-sp-abre]'); if (ab) { st.sel = ab.dataset.spAbre; return desenha(); }
+    if (q('[data-sp-volta]')) { st.sel = null; st.novo = null; return desenha(); }
+    if (q('[data-sp-novo]')) { st.novo = {}; return desenha(); }
+    if (q('[data-sp-gravar]')) { const id = box.querySelector('[data-sp-nu]').value; if (!id) return toast('Escolha a pessoa'); const u = USUARIOS.find(x => x.id === id), antes = perfilDeId(u.perfil).nome;
+      const novo = { id:'s' + Date.now(), nome: u.nome, usuario: u.id, vende:null, comModo:'nao', comEq:0, comPor:{}, status:'Ativo', cria:[USUARIO.nome, '08/12/2026'] }; SUPS.push(novo);
+      if (u.perfil !== 'sup') { u.perfil = 'sup'; u.exc = {}; u.excA = {}; u.excF = {}; registrar('Permissão', u.nome, 'Alterou', [['Perfil', antes, 'Supervisor de vendas']], ONDE); }
+      registrar('Supervisor', novo.nome, 'Criou', [['Supervisor', '', novo.nome]], ONDE); st.novo = null; st.sel = novo.id; desenha(); return toast(novo.nome + ' agora é supervisor: coloque os representantes na equipe'); }
+    const md = q('[data-sp-modo]'); if (md && s) { const m = md.dataset.spModo; if (m === s.comModo) return; registrar('Supervisor', s.nome, 'Alterou', [['Comissão', COM_MODOS.find(x => x[0] === s.comModo)[1], COM_MODOS.find(x => x[0] === m)[1]]], ONDE); if (m === 'porRep') equipeDe(s).forEach(r => { if (!(r.id in s.comPor)) s.comPor[r.id] = s.comEq; }); if (m === 'equipe' && !s.comEq) s.comEq = 1; s.comModo = m; return desenha(); }
+    const vd = q('[data-sp-vende]'); if (vd && s) { const sim = vd.dataset.spVende === '1';
+      if (sim && !s.vende) { const ex = REPS.find(r => r.nome === s.nome); let r = ex;
+        if (!r) { r = { id:'r' + Date.now(), nArea: Math.max(...REPS.map(x => x.nArea)) + 1, nome: s.nome, tipo:'Vendedor interno', sup: s.nome, sigla: siglaDe(s.nome), status:'Ativo', doc:'', razao:'', tel:'', cel:'', email:(USUARIOS.find(x => x.id === s.usuario) || {}).email || '', cidade:'', area:'', ufs:'', segs:'Todos', com: PV.comissao.interno, portal:false, usuario:'', banco:'', meta:0, fat:0, fatT:0, metaT:0, desde:'12/2026', cria:[USUARIO.nome, '08/12/2026'] }; REPS.push(r);
+          registrar('Representante', r.nome, 'Criou', [['Código', '', String(r.nArea)], ['Tipo', '', 'Vendedor interno'], ['Origem', '', 'supervisor que também vende']], ONDE); }
+        s.vende = r.id; registrar('Supervisor', s.nome, 'Alterou', [['Também vende', 'não', 'sim · Cód. ' + r.nArea]], ONDE); desenha(); return toast('Cadastro de Vendedor interno Cód. ' + r.nArea + ' ligado a ' + s.nome); }
+      if (!sim && s.vende) { const r = REPS.find(x => x.id === s.vende); if (r && carteiraDe(r).length) return toast('Antes, transfira a carteira própria dele em Vendas › Representantes'); if (r) r.status = 'Inativo'; s.vende = null; registrar('Supervisor', s.nome, 'Alterou', [['Também vende', 'sim', 'não']], ONDE); desenha(); return toast('Agora só supervisiona'); }
+      return; }
+    if (q('[data-sp-sit]') && s) { if (s.status === 'Ativo' && equipeDe(s).length) return toast('Antes de inativar, passe os ' + equipeDe(s).length + ' representante(s) para outro supervisor'); const a = s.status; s.status = a === 'Ativo' ? 'Inativo' : 'Ativo'; registrar('Supervisor', s.nome, 'Alterou', [['Situação', a, s.status]], ONDE); desenha(); return toast('Supervisor ' + s.status.toLowerCase()); }
+    if (q('[data-sp-imp]')) return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">SUPERVISORES E EQUIPES</div><div class="pa-num"><div>Emitida <b>08/12/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div></div></div>
+      <table class="pa-tab"><thead><tr><th>Supervisor</th><th>Também vende</th><th>Equipe (cód. · representante)</th><th>Comissão sobre a equipe</th></tr></thead><tbody>${SUPS.filter(s => s.status === 'Ativo').map(s => { const v = s.vende && REPS.find(r => r.id === s.vende); return `<tr><td><b>${esc(s.nome)}</b></td><td>${v ? 'sim · Cód. ' + v.nArea : 'não'}</td><td>${equipeDe(s).map(r => String(r.nArea).padStart(2, '0') + ' · ' + esc(r.nome)).join('<br>')}</td><td>${s.comModo === 'nao' ? 'não recebe' : s.comModo === 'equipe' ? n2(s.comEq, 2) + '% sobre tudo' : equipeDe(s).map(r => esc(r.nome) + ': ' + n2(s.comPor[r.id] || 0, 2) + '%').join('<br>')}</td></tr>`; }).join('')}</tbody></table>
+      <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 08/12/2026.</p></div>`, 'Supervisores e equipes');
+  });
+  desenha();
+};
 
 mostrarTela();
 </script>
