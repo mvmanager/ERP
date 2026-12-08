@@ -6067,7 +6067,7 @@ function orcamentoDocHTML(s){
     <table class="pa-tab"><thead><tr><th>#</th><th>Código</th><th>Descrição</th><th>Medidas (mm)</th><th class="num">Quantidade</th><th class="num">Preço un.</th><th class="num">Total</th></tr></thead><tbody>${linhas}</tbody></table>
     <div class="pa-rod">
       <div><h4>Observações</h4>${obs.length ? `<div class="pa-obs">${obs.map(o => `<div><i>${esc(o.sigla)}</i>${esc(o.txt)}</div>`).join('')}</div>` : '<p class="cl-txt">Sem observações.</p>'}</div>
-      <div><table class="pa-tot"><tr><td>Total</td><td class="num">${brl(totOrc)}</td></tr><tr><td>IPI ${n2(ipiPct(), 0)}%</td><td class="num">${brl(ipiOrc)}</td></tr><tr class="grande"><td>Total com IPI</td><td class="num">${brl(totOrc + ipiOrc)}</td></tr></table><p class="pa-nota">Preço unitário para a quantidade solicitada, com ICMS incluso; IPI de ${n2(ipiPct(), 0)}% somado no Total com IPI (destacado na nota fiscal). Outras quantidades: consulte o representante. Sujeito à análise de crédito.</p></div>
+      <div><table class="pa-tot"><tr><td>Total</td><td class="num">${brl(totOrc)}</td></tr><tr><td>IPI ${n2(ipiPct(), 0)}%</td><td class="num">${brl(ipiOrc)}</td></tr><tr class="grande"><td>Total com IPI</td><td class="num">${brl(totOrc + ipiOrc)}</td></tr></table></div>
     </div>
     <div class="pa-ass"><div>Representante · ${esc(d.rep || s.rep || REP_LOGADO)}</div><div>Central de orçamentos</div></div>
   </div>`;
