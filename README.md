@@ -1339,6 +1339,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   - Ficha: Editar, Redefinir senha, Desativar/Reativar (não apaga o histórico) e **Ver o sistema como** a pessoa (no
     protótipo aplica as permissões dela para testar, ex.: sem "Aprovar pedidos"; faixa embaixo "Voltar ao meu usuário").
   - Tudo vai para o histórico (tipo **Permissão**, antes → depois) e para o Painel de controle.
+- **Por módulo também (usuário, 08/12; foto 188):** as permissões viraram uma árvore **Módulo › Área › Ações**. Cada módulo tem
+  **Não acessa / Vê tudo / Edita tudo** (muda todas as áreas de uma vez) e cada área **Não vê / Vê / Edita**. Se o módulo ou a
+  área fica sem acesso, **todas as ações de lá ficam não autorizadas automaticamente** (aparece "🔒 N ações não autorizadas
+  porque a área está em Não vê"), inclusive exceções da pessoa. Ex.: tirar a Engenharia de produto → "Criar e alterar
+  produto" e "Imprimir lista de produtos" ficam não autorizados. Módulo sem acesso fica recolhido numa linha.
 - No sistema de verdade as permissões são conferidas **no servidor** a cada leitura e gravação (não basta esconder botão).
 
 ## Integrações entre módulos (anotadas até agora)

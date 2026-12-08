@@ -1506,6 +1506,9 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
 .up-campos{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.up-senha{margin:8px 0 2px}
 .up-como{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:9999;background:#5b3a1e;color:#fff;border-radius:99px;padding:6px 8px 6px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}.up-como button{border:0;border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
 @media (max-width:700px){.up-pf{grid-template-columns:1fr}.up-lista{border-right:0;border-bottom:1px solid var(--line)}.up-acoes{grid-template-columns:1fr}}
+.up-arv{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:8px;align-items:start}.up-modc{border:1px solid var(--line-2);border-radius:9px;padding:4px 8px 6px;background:var(--surface)}.up-modc.off{opacity:.75}
+.up-modh{display:flex;align-items:center;gap:8px;padding:3px 0 4px;border-bottom:1px solid var(--line-2)}.up-modh b{font-size:13.5px}.up-modh small{color:var(--muted);font-size:11px;margin-right:auto}.up-niv{font-style:normal;font-size:11.5px;font-weight:600}.up-niv.n1{color:var(--info)}.up-niv.n2{color:var(--ok)}
+.up-ar{font-weight:600}.up-acs{padding-left:14px;border-left:2px solid var(--line);margin:0 0 2px 6px}.up-acs .up-ac{font-size:12px}.up-bloq{font-size:11px;color:var(--muted);padding:1px 6px 3px 20px}
 </style>
 </head>
 <body>
@@ -6851,31 +6854,31 @@ TELAS.portalMeta = (box) => {
    No usuário dá para abrir EXCEÇÃO numa ação (autorizar ou tirar só daquela pessoa) sem mexer no modelo.
    Tudo fica no histórico (tipo "Permissão"). No sistema de verdade: conferido NO SERVIDOR a cada leitura e gravação. */
 const ACOES = [
-  ['Comercial › Vendas','gerarPedido','Gerar pedido','Transformar orçamento aprovado em pedido'],
-  ['Comercial › Vendas','aprovarPedidos','Aprovar pedidos','Aprovar e liberar pedidos para o PCP (ou Crédito)'],
-  ['Comercial › Vendas','corrigirPedido','Corrigir pedido na aprovação','Mudar quantidade, preço e entregas antes de aprovar'],
-  ['Comercial › Vendas','enviarOrcamento','Conferir e enviar orçamento','Central de orçamentos'],
-  ['Comercial › Vendas','alterarMarkup','Alterar markup na Central','Mudar as margens do preço calculado'],
-  ['Comercial › Vendas','verCusto','Ver custo e margem','Representante nunca vê custo'],
-  ['Comercial › Vendas','followupDecidir','Aprovar / reprovar no Follow-up','Fechar itens do orçamento como ganho ou perdido'],
-  ['Comercial › Vendas','clientesImprimirLista','Imprimir lista de clientes',''],
-  ['Comercial › Vendas','clientesImprimirFicha','Imprimir ficha do cliente',''],
-  ['Comercial › Vendas','repsVerComissao','Ver comissão dos representantes',''],
-  ['Comercial › Vendas','repsImprimirLista','Imprimir lista de representantes',''],
-  ['Comercial › Vendas','transferirCarteira','Transferir carteira','Passar clientes de um representante para outro'],
-  ['Comercial › Portal','solicitarOrcamento','Pedir orçamento, amostra e clichê','Portal do representante'],
-  ['Comercial › Portal','registrarAceite','Registrar aceite do cliente','Itens fechados + comprovante'],
-  ['Comercial › Crédito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
-  ['Comercial › Crédito','alterarLimite','Alterar limite de crédito',''],
-  ['Comercial › Crédito','bloquearCliente','Bloquear / desbloquear cliente',''],
-  ['Industrial','criarProduto','Criar e alterar produto','Engenharia de produto'],
-  ['Industrial','produtosImprimirLista','Imprimir lista de produtos',''],
-  ['Industrial','programarProducao','Programar produção','PCP'],
-  ['Controladoria','editarPolitica','Editar Política de preço','Custos de tudo e regras de preço'],
-  ['Suporte','auditoriaVer','Ver Painel de controle','Histórico de todos os cadastros'],
-  ['Suporte','auditoriaExportar','Exportar histórico',''],
-  ['Suporte','gerirUsuarios','Criar usuários e mudar permissões','Esta tela'],
-  ['Suporte','responderChamados','Responder chamados',''],
+  ['comercial/vendas','gerarPedido','Gerar pedido','Transformar orçamento aprovado em pedido'],
+  ['comercial/vendas','aprovarPedidos','Aprovar pedidos','Aprovar e liberar pedidos para o PCP (ou Crédito)'],
+  ['comercial/vendas','corrigirPedido','Corrigir pedido na aprovação','Mudar quantidade, preço e entregas antes de aprovar'],
+  ['comercial/vendas','enviarOrcamento','Conferir e enviar orçamento','Central de orçamentos'],
+  ['comercial/vendas','alterarMarkup','Alterar markup na Central','Mudar as margens do preço calculado'],
+  ['comercial/vendas','verCusto','Ver custo e margem','Representante nunca vê custo'],
+  ['comercial/vendas','followupDecidir','Aprovar / reprovar no Follow-up','Fechar itens do orçamento como ganho ou perdido'],
+  ['comercial/vendas','clientesImprimirLista','Imprimir lista de clientes',''],
+  ['comercial/vendas','clientesImprimirFicha','Imprimir ficha do cliente',''],
+  ['comercial/vendas','repsVerComissao','Ver comissão dos representantes',''],
+  ['comercial/vendas','repsImprimirLista','Imprimir lista de representantes',''],
+  ['comercial/vendas','transferirCarteira','Transferir carteira','Passar clientes de um representante para outro'],
+  ['comercial/representantes','solicitarOrcamento','Pedir orçamento, amostra e clichê','Portal do representante'],
+  ['comercial/representantes','registrarAceite','Registrar aceite do cliente','Itens fechados + comprovante'],
+  ['comercial/credito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
+  ['comercial/credito','alterarLimite','Alterar limite de crédito',''],
+  ['comercial/credito','bloquearCliente','Bloquear / desbloquear cliente',''],
+  ['industrial/engprod','criarProduto','Criar e alterar produto','Engenharia de produto'],
+  ['industrial/engprod','produtosImprimirLista','Imprimir lista de produtos',''],
+  ['industrial/pcp','programarProducao','Programar produção','PCP'],
+  ['controladoria/custos','editarPolitica','Editar Política de preço','Custos de tudo e regras de preço'],
+  ['suporte/usuarios','auditoriaVer','Ver Painel de controle','Histórico de todos os cadastros'],
+  ['suporte/usuarios','auditoriaExportar','Exportar histórico',''],
+  ['suporte/usuarios','gerirUsuarios','Criar usuários e mudar permissões','Esta tela'],
+  ['suporte/chamados','responderChamados','Responder chamados',''],
 ];
 const NIVEIS = ['Não vê','Vê','Edita'], CARTEIRAS = ['Só a própria carteira','Equipe (supervisor)','Todos os clientes'];
 const TODAS_AREAS = MODULOS.flatMap(m => m.areas.map(a => ({ k: m.k + '/' + a.k, mod: m.nome, nome: a.nome })));
@@ -6910,23 +6913,29 @@ const USUARIOS = [
   ['u10','Sônia Castro','sonia@fabrica.exemplo','Vendas','(19) 99800-8080','cons',{},'','Inativo','02/10/2026 09:15'],
 ].map(([id, nome, email, setor, cel, perfil, exc, rep, status, ultimo]) => ({ id, nome, email, setor, cel, perfil, exc, rep, status, ultimo, sigla: siglaDe(nome), fa2: false, cria: ['Carlos Mendes', '01/12/2026'] }));
 const perfilDeId = (id) => PERFIS.find(p => p.id === id) || PERFIS[PERFIS.length - 1];
-const autoriza = (u, k) => (k in (u.exc || {})) ? !!u.exc[k] : !!perfilDeId(u.perfil).acoes[k];
+/* ação só vale se a ÁREA dela estiver liberada (Vê ou Edita): área ou módulo em "Não vê" = tudo de lá não autorizado */
+const areaDaAcao = (k) => (ACOES.find(a => a[1] === k) || [])[0];
+const acaoOk = (prf, k) => !!(prf.areas[areaDaAcao(k)] > 0 && prf.acoes[k]);
+const autoriza = (u, k) => { const prf = perfilDeId(u.perfil); if (!(prf.areas[areaDaAcao(k)] > 0)) return false; return (k in (u.exc || {})) ? !!u.exc[k] : !!prf.acoes[k]; };
 const fa2De = (u) => u.fa2 || perfilDeId(u.perfil).fa2 || u.setor === 'TI';
-const nExc = (u) => Object.keys(u.exc || {}).filter(k => u.exc[k] !== !!perfilDeId(u.perfil).acoes[k]).length;
+const nExc = (u) => Object.keys(u.exc || {}).filter(k => perfilDeId(u.perfil).areas[areaDaAcao(k)] > 0 && u.exc[k] !== !!perfilDeId(u.perfil).acoes[k]).length;
 const repDeUsu = (u) => u.rep ? REPS.find(r => r.id === u.rep) : null;
 const segPerm = (attr, val, ops) => `<span class="sa-seg up-seg">${ops.map(([v, t]) => `<button type="button" ${attr}="${v}" aria-pressed="${String(val) === String(v)}">${t}</button>`).join('')}</span>`;
-/* quadro das ações (autoriza / não autoriza), agrupado por módulo; marca a exceção quando difere do modelo */
-function acoesHTML(prf, exc, editavel, attrPfx){
-  const grupos = [...new Set(ACOES.map(a => a[0]))];
-  return `<div class="up-acoes">${grupos.map(g => `<div class="up-grupo"><h5>${esc(g)}</h5>${ACOES.filter(a => a[0] === g).map(([, k, t, d]) => {
-    const mod = !!prf.acoes[k], v = exc && (k in exc) ? !!exc[k] : mod, ex = exc && (k in exc) && exc[k] !== mod;
-    return `<div class="up-ac${v ? ' sim' : ''}${ex ? ' exc' : ''}"><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}${ex ? `<i class="up-exc" title="Diferente do perfil ${esc(prf.nome)}">exceção · no perfil: ${mod ? 'autoriza' : 'não autoriza'}</i>` : ''}</span>
-      ${editavel ? segPerm(`data-${attrPfx}="${k}" data-v`, v ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]).replace(/data-v="/g, 'data-v="') : `<em class="pill ${v ? 'p-ok' : 'p-bad'}">${v ? '✓ autoriza' : '✕ não autoriza'}</em>`}</div>`; }).join('')}</div>`).join('')}</div>`;
-}
-/* quadro das áreas (não vê / vê / edita) */
-function areasHTML(prf, editavel){
-  return `<div class="up-areas">${MODULOS.map(m => `<div class="up-mod"><h5>${esc(m.nome)}</h5>${m.areas.map(a => { const k = m.k + '/' + a.k, n = prf.areas[k] || 0;
-    return `<div class="up-ar n${n}"><span>${esc(a.nome)}</span>${editavel ? segPerm(`data-pf-area="${k}" data-v`, n, NIVEIS.map((t, i) => [i, t])) : `<em>${NIVEIS[n]}</em>`}</div>`; }).join('')}</div>`).join('')}</div>`;
+/* Árvore Módulo › Área › Ações (usuário, 08/12): liberar ou bloquear o MÓDULO inteiro, cada ÁREA e cada AÇÃO.
+   Área (ou módulo) em "Não vê" = todas as ações de lá ficam não autorizadas, sem precisar desmarcar uma por uma.
+   modo: 'pf' (editar perfil: módulo, área e ação) · 'us' (editar usuário: só exceção nas ações) · 'ver' (só leitura) */
+function arvoreHTML(prf, exc, modo){
+  const nivMod = (m) => { const ns = [...new Set(m.areas.map(a => prf.areas[m.k + '/' + a.k] || 0))]; return ns.length === 1 ? ns[0] : -1; };
+  const acaoLinha = (k, t, d, bloq) => { const mod = !!prf.acoes[k], v = !bloq && (exc && (k in exc) ? !!exc[k] : mod), ex = !bloq && exc && (k in exc) && exc[k] !== mod;
+    const ctl = bloq ? '' : modo === 'pf' ? segPerm(`data-pf-ac="${k}" data-v`, mod ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]) : modo === 'us' ? segPerm(`data-us-ac="${k}" data-v`, v ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]) : `<em class="pill ${v ? 'p-ok' : 'p-bad'}">${v ? '✓ autoriza' : '✕ não autoriza'}</em>`;
+    return `<div class="up-ac${v ? ' sim' : ''}${ex ? ' exc' : ''}"><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}${ex ? `<i class="up-exc">exceção · no perfil: ${mod ? 'autoriza' : 'não autoriza'}</i>` : ''}</span>${ctl}</div>`; };
+  return `<div class="up-arv">${MODULOS.map(m => { const nm = nivMod(m), nAc = ACOES.filter(a => a[0].startsWith(m.k + '/')), okAc = nAc.filter(a => (prf.areas[a[0]] || 0) > 0 && (exc && (a[1] in exc) ? exc[a[1]] : prf.acoes[a[1]])).length;
+    const fechado = nm === 0;
+    return `<div class="up-modc${fechado ? ' off' : ''}"><div class="up-modh"><b>${esc(m.nome)}</b><small>${fechado ? 'sem acesso · tudo não autorizado' : `${m.areas.filter(a => prf.areas[m.k + '/' + a.k] > 0).length} de ${m.areas.length} áreas${nAc.length ? ` · ${okAc} de ${nAc.length} ações` : ''}`}</small>
+      ${modo === 'pf' ? segPerm(`data-pf-mod="${m.k}" data-v`, nm, NIVEIS.map((t, i) => [i, i === 0 ? 'Não acessa' : i === 1 ? 'Vê tudo' : 'Edita tudo'])) : `<em class="up-niv n${Math.max(nm, 1)}">${nm === -1 ? 'parcial' : nm === 0 ? 'Não acessa' : nm === 1 ? 'Vê' : 'Edita'}</em>`}</div>
+      ${fechado ? '' : m.areas.map(a => { const k = m.k + '/' + a.k, n = prf.areas[k] || 0, acs = ACOES.filter(x => x[0] === k);
+        return `<div class="up-ar n${n}"><span>${esc(a.nome)}</span>${modo === 'pf' ? segPerm(`data-pf-area="${k}" data-v`, n, NIVEIS.map((t, i) => [i, t])) : `<em>${NIVEIS[n]}</em>`}</div>
+          ${acs.length ? (n === 0 ? `<div class="up-bloq">🔒 ${acs.length} ação(ões) não autorizada(s) porque a área está em "Não vê"</div>` : `<div class="up-acs">${acs.map(([, ak, t, d]) => acaoLinha(ak, t, d, false)).join('')}</div>`) : ''}`; }).join('')}</div>`; }).join('')}</div>`;
 }
 const resumoAreas = (prf) => { const l = TODAS_AREAS.filter(a => prf.areas[a.k]); return l.length === TODAS_AREAS.length ? 'todas as áreas' : l.map(a => `${a.nome}${prf.areas[a.k] === 2 ? ' (edita)' : ''}`).join(' · ') || 'nenhuma área'; };
 
@@ -6945,8 +6954,7 @@ TELAS.usuarios = (box) => {
       ${novo ? '' : `<label class="calc-c"><span>2 etapas (código no celular)</span><select ${attr}="fa2"${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' disabled' : ''}><option value="não"${!o.fa2 ? ' selected' : ''}>não</option><option value="sim"${o.fa2 || perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' selected' : ''}>sim${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' (obrigatório)' : ''}</option></select></label>`}
     </div>`;
   const blocoPerm = (o, editavel) => { const prf = perfilDeId(o.perfil);
-    return `<section class="cl-bloco pr-hist"><h4>O que pode fazer <small>vem do perfil <b>${esc(prf.nome)}</b>${editavel ? ' · mude só o que for diferente para esta pessoa (vira exceção)' : ''}</small>${editavel && Object.keys(o.exc || {}).length ? '<button class="mini" type="button" data-us-modelo style="margin-left:8px">Voltar ao modelo</button>' : ''}</h4>${acoesHTML(prf, o.exc || {}, editavel, 'us-ac')}</section>
-      <section class="cl-bloco pr-hist"><h4>O que vê <small>áreas do perfil · clientes: <b>${CARTEIRAS[prf.cart]}</b> · para mudar, troque o perfil ou ajuste em Perfis e permissões</small></h4>${areasHTML(prf, false)}</section>`; };
+    return `<section class="cl-bloco pr-hist"><h4>O que pode acessar e fazer <small>vem do perfil <b>${esc(prf.nome)}</b> · clientes: <b>${CARTEIRAS[prf.cart]}</b>${editavel ? ' · mude só a ação que for diferente para esta pessoa (vira exceção); módulos e áreas vêm do perfil' : ''}</small>${editavel && Object.keys(o.exc || {}).length ? '<button class="mini" type="button" data-us-modelo style="margin-left:8px">Voltar ao modelo</button>' : ''}</h4>${arvoreHTML(prf, o.exc || {}, editavel ? 'us' : 'ver')}</section>`; };
   const desenha = () => { const st = S();
     if (st.novo) { const n = st.novo, prf = perfilDeId(n.perfil);
       box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-us-volta>‹ Lista</button><div class="cl-nome"><b>Novo usuário</b><small>Escolha o perfil (modelo) e ajuste só o que for diferente. A senha provisória vai por e-mail.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-us-volta>Cancelar</button><button class="go" type="button" data-us-gravar>Criar usuário e enviar senha</button></span></div>
@@ -7029,15 +7037,14 @@ TELAS.perfis = (box) => {
     const o = st.ed || p, ed = !!st.ed, us = usando(p.id);
     box.innerHTML = `<div class="up-pf">
       <aside class="up-lista"><div class="up-lt"><b>Perfis (modelos)</b><button class="mini" type="button" data-pf-novo>＋ Novo perfil</button></div>
-        ${PERFIS.map(x => `<button type="button" class="up-it${x.id === p.id ? ' on' : ''}" data-pf-sel="${x.id}"><b>${esc(x.nome)}</b><small>${usando(x.id).length} usuário(s) · ${Object.values(x.acoes).filter(Boolean).length} ações</small></button>`).join('')}</aside>
+        ${PERFIS.map(x => `<button type="button" class="up-it${x.id === p.id ? ' on' : ''}" data-pf-sel="${x.id}"><b>${esc(x.nome)}</b><small>${usando(x.id).length} usuário(s) · ${ACOES.filter(a => acaoOk(x, a[1])).length} ações</small></button>`).join('')}</aside>
       <div class="up-ed">
         <div class="cl-cab"><div class="cl-nome">${ed ? `<input class="up-nome" data-pf-f="nome" value="${esc(o.nome)}">` : `<b>${esc(p.nome)}</b>`}<small>${ed ? `<input class="up-d" data-pf-f="d" value="${esc(o.d)}">` : esc(p.d)}</small><small class="cl-carimbo">${carimbo(['Permissão'], 'Perfil ' + p.nome, p.cria)}</small></div>
           <span class="cl-acoes">${ed ? '<button class="btn2" type="button" data-pf-cancel>Cancelar</button><button class="go" type="button" data-pf-salvar>Salvar perfil</button>' : '<button class="btn2" type="button" data-pf-copiar>Copiar como novo</button><button class="go" type="button" data-pf-editar>Editar</button>'}</span></div>
         <div class="pd-corpo">
           <div class="cl-res up-topo"><span><b>Clientes que enxerga:</b> ${ed ? segPerm('data-pf-cart', o.cart, CARTEIRAS.map((t, i) => [i, t])) : CARTEIRAS[o.cart]}</span><span><b>2 etapas:</b> ${ed ? segPerm('data-pf-fa2', o.fa2 ? 1 : 0, [[0, 'opcional'], [1, 'obrigatório']]) : o.fa2 ? 'obrigatório' : 'opcional'}</span>
             <span class="cl-txt">Usado por ${us.length ? us.map(u => `<b>${esc(u.nome)}</b>`).join(', ') : 'ninguém'}${us.length && ed ? ' · mudar aqui muda para todos eles' : ''}</span></div>
-          <section class="cl-bloco"><h4>O que pode fazer <small>autoriza / não autoriza cada ação</small></h4>${acoesHTML(o, null, ed, 'pf-ac')}</section>
-          <section class="cl-bloco"><h4>O que vê <small>cada área: não vê · vê (só consulta) · edita</small></h4>${areasHTML(o, ed)}</section>
+          <section class="cl-bloco"><h4>Módulos, áreas e ações <small>módulo inteiro: não acessa · vê tudo · edita tudo — ou área por área (não vê · vê · edita); ações: autoriza / não autoriza. Área em "Não vê" = tudo de lá não autorizado</small></h4>${arvoreHTML(o, null, ed ? 'pf' : 'ver')}</section>
         </div></div></div>`;
   };
   box._redesenha = desenha;
@@ -7051,6 +7058,7 @@ TELAS.perfis = (box) => {
       const novo = { ...JSON.parse(JSON.stringify(base)), id: 'p' + Date.now(), nome: base.nome ? base.nome + ' (cópia)' : 'Novo perfil', d: base.d || 'Descreva para quem é este perfil', cria: [USUARIO.nome, '08/12/2026'] };
       PERFIS.push(novo); st.sel = novo.id; st.ed = { ...JSON.parse(JSON.stringify(novo)), novo: true }; return desenha(); }
     const ac = q('[data-pf-ac]'); if (ac && st.ed) { st.ed.acoes[ac.dataset.pfAc] = ac.dataset.v === '1'; return desenha(); }
+    const md = q('[data-pf-mod]'); if (md && st.ed) { const m = MODULOS.find(x => x.k === md.dataset.pfMod); m.areas.forEach(a => { st.ed.areas[m.k + '/' + a.k] = +md.dataset.v; }); return desenha(); }
     const ar = q('[data-pf-area]'); if (ar && st.ed) { st.ed.areas[ar.dataset.pfArea] = +ar.dataset.v; return desenha(); }
     const ct = q('[data-pf-cart]'); if (ct && st.ed) { st.ed.cart = +ct.dataset.pfCart; return desenha(); }
     const fa = q('[data-pf-fa2]'); if (fa && st.ed) { st.ed.fa2 = fa.dataset.pfFa2 === '1'; return desenha(); }
@@ -7059,7 +7067,7 @@ TELAS.perfis = (box) => {
       const mud = []; if (ed.novo) mud.push(['Perfil', '', ed.nome]);
       else { if (p.nome !== ed.nome) mud.push(['Nome', p.nome, ed.nome]); if (p.d !== ed.d) mud.push(['Descrição', p.d, ed.d]); }
       if (p.cart !== ed.cart) mud.push(['Clientes que enxerga', CARTEIRAS[p.cart], CARTEIRAS[ed.cart]]); if (p.fa2 !== ed.fa2) mud.push(['2 etapas', p.fa2 ? 'obrigatório' : 'opcional', ed.fa2 ? 'obrigatório' : 'opcional']);
-      ACOES.forEach(([, k, t]) => { if (!!p.acoes[k] !== !!ed.acoes[k] || (ed.novo && ed.acoes[k])) mud.push([t, ed.novo ? '' : p.acoes[k] ? 'autoriza' : 'não autoriza', ed.acoes[k] ? 'autoriza' : 'não autoriza']); });
+      ACOES.forEach(([, k, t]) => { const x = acaoOk(p, k), y = acaoOk(ed, k); if (x !== y || (ed.novo && y)) mud.push([t, ed.novo ? '' : x ? 'autoriza' : 'não autoriza', y ? 'autoriza' : 'não autoriza']); });
       TODAS_AREAS.forEach(a => { const x = p.areas[a.k] || 0, y = ed.areas[a.k] || 0; if (x !== y || (ed.novo && y)) mud.push([a.mod + ' › ' + a.nome, ed.novo ? '' : NIVEIS[x], NIVEIS[y]]); });
       const eraNovo = ed.novo; delete ed.novo; Object.assign(p, ed);
       if (mud.length) registrar('Permissão', 'Perfil ' + p.nome, eraNovo ? 'Criou' : 'Alterou', mud, ONDE);
