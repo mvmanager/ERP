@@ -1293,6 +1293,7 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Correção (07/12):** na Formação do preço, o preço agora muda **enquanto se digita** o percentual (administrativa, indireta, comissão, lucro) — antes só mudava ao sair do campo e parecia que o markup não fazia efeito. A soma do markup vai até **60%** (acima disso o preço sairia negativo); o sistema avisa e segura no limite.
 - **Espaço para quem tem mais informação (07/12, foto 171):** na Central, os quadros Cliente · Contato · Entrega viram **uma linha de resumo** ("▸ Dados da solicitação": razão social, CNPJ, cidade, segmento, comprador, entrega, frete, prazo, embalagem, peso total); clique em **ver tudo** para abrir os quadros completos. Abre sozinho quando uma revisão mudou algum desses dados. Assim os itens e a conferência de preço ficam com a maior parte da tela.
 - **Espaço proporcional dentro do item (07/12, foto 172):** Medidas, Material e acabamento e Quantidade e preço ficam mais largos (os campos esticam); **Impressão** e **Obs. do item** ocupam só o necessário. Vale para a Solicitação (Portal) e para a Central.
+- **Informação centralizada (07/12, foto 173):** títulos, rótulos e valores ficam centralizados dentro de cada quadro (1 a 8), inclusive a tabela de preço por quantidade e a comparação.
 
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
