@@ -1344,6 +1344,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   área fica sem acesso, **todas as ações de lá ficam não autorizadas automaticamente** (aparece "🔒 N ações não autorizadas
   porque a área está em Não vê"), inclusive exceções da pessoa. Ex.: tirar a Engenharia de produto → "Criar e alterar
   produto" e "Imprimir lista de produtos" ficam não autorizados. Módulo sem acesso fica recolhido numa linha.
+- **Autoriza / Não autoriza em todos os níveis (usuário, 08/12; fotos 189–190):** módulo (ex.: Comercial) → submódulo (Vendas,
+  Portal do representante, Crédito…) → funcionalidade, sempre com **✓ Autoriza / ✕ Não autoriza** (saiu o "Não vê / Vê / Edita").
+  Não autorizou o submódulo → todas as funcionalidades dele ficam não autorizadas ("🔒 N funcionalidade(s) não autorizada(s)
+  junto com o submódulo"); autorizou → abre as funcionalidades para escolher uma a uma. Vale no **perfil** e também na
+  **ficha do usuário** (exceção só daquela pessoa no módulo, submódulo ou funcionalidade, marcada em amarelo).
 - No sistema de verdade as permissões são conferidas **no servidor** a cada leitura e gravação (não basta esconder botão).
 
 ## Integrações entre módulos (anotadas até agora)
