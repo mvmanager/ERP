@@ -1494,6 +1494,18 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} .tile{transform:none!important} }
+.up-seg{display:inline-flex!important;flex-wrap:nowrap!important;flex-direction:row!important}.up-seg button{display:inline-block!important;width:auto!important;padding:2px 8px;min-height:22px;font-size:11.5px}.up-seg button+button{border-left:1px solid var(--line)!important;border-top:0!important}.up-seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.up-acoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:6px 14px}.up-grupo h5,.up-mod h5{margin:4px 0 2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.up-ac{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px;min-height:30px;border-bottom:1px solid var(--line);font-size:12.5px}.up-ac>span{display:grid}.up-ac small{color:var(--muted);font-size:11px}.up-ac.sim>span>b{color:var(--ok)}
+.up-ac.exc{background:var(--warn-soft);border-radius:6px}.up-exc{font-style:normal;font-size:10.5px;color:var(--warn);font-weight:600}.up-ac em.pill{font-style:normal}
+.up-areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 14px}.up-ar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 6px;border-bottom:1px solid var(--line);font-size:12.5px}
+.up-ar em{font-style:normal;font-size:11.5px;font-weight:600}.up-ar.n0{color:var(--muted)}.up-ar.n0 em{color:var(--muted);font-weight:400}.up-ar.n1 em{color:var(--info)}.up-ar.n2 em{color:var(--ok)}
+.up-pf{display:grid;grid-template-columns:230px 1fr;min-height:100%}.up-lista{border-right:1px solid var(--line);padding:8px;display:grid;align-content:start;gap:3px}.up-lt{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.up-it{text-align:left;border:1px solid transparent;background:transparent;border-radius:8px;padding:5px 8px;font:inherit;cursor:pointer;display:grid;color:var(--ink)}.up-it small{color:var(--muted);font-size:11px}.up-it:hover{background:var(--surface-2,rgba(0,0,0,.04))}.up-it.on{background:var(--surface);border-color:var(--line-2);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.up-ed{min-width:0}.up-topo{flex-wrap:wrap;gap:6px 18px}.up-nome{font:inherit;font-weight:700;font-size:16px;border:1px solid var(--line-2);border-radius:6px;padding:2px 6px}.up-d{font:inherit;font-size:12px;width:min(520px,100%);border:1px solid var(--line-2);border-radius:6px;padding:2px 6px}
+.up-campos{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.up-senha{margin:8px 0 2px}
+.up-como{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:9999;background:#5b3a1e;color:#fff;border-radius:99px;padding:6px 8px 6px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center}.up-como button{border:0;border-radius:99px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+@media (max-width:700px){.up-pf{grid-template-columns:1fr}.up-lista{border-right:0;border-bottom:1px solid var(--line)}.up-acoes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3809,8 +3821,14 @@ TOPICOS['suporte/usuarios'] = [
         .map(([t, f, ch]) => ({ t, d: 'Painel de controle · filtro pronto', chaves: ch + ' historico quem criou alterou', prep: (b) => { b._au = { q:'', quem:'', tipo:'', ev:'', per:'', abre:null, ...f, quem: f.quem === '__eu' ? USUARIO.nome : '' }; } })) },
   ]},
   { nome:'Usuários', itens:[
-    { ic:'pessoa', t:'Usuários', d:'Criar usuários, ativar e desativar acessos' },
-    { ic:'cadeado', t:'Perfis e permissões', d:'O que cada perfil vê e pode fazer (ex.: aprovar no follow-up, imprimir lista de clientes)' },
+    { ic:'pessoa', t:'Usuários', d:'Criar usuário com senha provisória, escolher o perfil (modelo) e autorizar ou não cada ação; desativar, redefinir senha, ver o sistema como a pessoa', tela:'usuarios',
+      chaves:'usuario login senha acesso criar usuario novo usuario desativar bloquear redefinir senha 2fa duas etapas exceção permissão pessoa quem acessa ver como',
+      subs: [ { t:'Novo usuário', d:'Usuários · criar com senha provisória', chaves:'criar usuario novo login senha cadastrar pessoa', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'', ver:false, sel:null, edit:null, novo:{ perfil:'cint', setor:'Vendas', exc:{}, rep:'' } }; } },
+        { t:'Usuários inativos', d:'Usuários · filtro pronto', chaves:'inativos desativados bloqueados', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'Inativo', ver:true, sel:null, edit:null, novo:null }; } },
+        { t:'Representantes com acesso', d:'Usuários · filtro pronto', chaves:'representantes portal acesso login', prep: (b) => { b._us = { q:'', perfil:'rext', setor:'', sit:'', ver:true, sel:null, edit:null, novo:null }; } } ] },
+    { ic:'cadeado', t:'Perfis e permissões', d:'Modelos de acesso (Comercial interno, Representante, Crédito, PCP…): o que cada perfil vê (não vê / vê / edita) e pode fazer (autoriza / não autoriza), ex.: Aprovar pedidos', tela:'perfis',
+      chaves:'perfil perfis modelo permissao permissoes autorizar nao autorizar aprovar pedidos acesso area modulo papel funcao grupo alçada',
+      subs: [['adm','Administrador'],['cint','Comercial interno'],['cent','Central de orçamentos'],['rext','Representante externo'],['vint','Vendedor interno'],['sup','Supervisor de vendas'],['cred','Crédito'],['pcp','PCP'],['eng','Engenharia de produto'],['cons','Só consulta']].map(([id, nome]) => ({ t:'Perfil ' + nome, d:'Perfis e permissões · o que este perfil vê e pode fazer', chaves:'perfil ' + nome.toLowerCase() + ' permissoes modelo acesso', prep: (b) => { b._pf = { sel: id, ed: null }; } })) },
   ]},
 ];
 TOPICOS['suporte/chamados'] = [
@@ -6823,6 +6841,244 @@ TELAS.portalMeta = (box) => {
     <div class="cl-credito"><div><span>Atingido</span><b>${pct}%</b></div><div class="meta"><i style="width:${pct}%"></i></div><small>Faltam 3 dias úteis no mês</small></div>
     <section class="cl-bloco"><h4>Por cliente</h4><table class="pd-tab"><tbody><tr><td><b>Horizonte</b></td><td class="num">${brl(128500)}</td></tr><tr><td><b>Serra Azul</b></td><td class="num">${brl(57700)}</td></tr></tbody></table></section></div>`;
 };
+
+/* ════ Suporte › Usuários e permissões (pedido do usuário, 08/12) ════
+   Cada pessoa tem um USUÁRIO (login = e-mail, senha provisória enviada por e-mail e trocada no 1º acesso) e um PERFIL
+   (modelo pronto: Comercial interno, Representante externo, Crédito, PCP…). O perfil diz:
+   · o que a pessoa VÊ: cada área de cada módulo em Não vê / Vê / Edita;
+   · o que ela PODE FAZER: cada ação especial em Autoriza / Não autoriza (ex.: "Aprovar pedidos" = Comercial interno);
+   · de quem são os clientes que ela enxerga: só a própria carteira, a equipe (supervisor) ou todos.
+   No usuário dá para abrir EXCEÇÃO numa ação (autorizar ou tirar só daquela pessoa) sem mexer no modelo.
+   Tudo fica no histórico (tipo "Permissão"). No sistema de verdade: conferido NO SERVIDOR a cada leitura e gravação. */
+const ACOES = [
+  ['Comercial › Vendas','gerarPedido','Gerar pedido','Transformar orçamento aprovado em pedido'],
+  ['Comercial › Vendas','aprovarPedidos','Aprovar pedidos','Aprovar e liberar pedidos para o PCP (ou Crédito)'],
+  ['Comercial › Vendas','corrigirPedido','Corrigir pedido na aprovação','Mudar quantidade, preço e entregas antes de aprovar'],
+  ['Comercial › Vendas','enviarOrcamento','Conferir e enviar orçamento','Central de orçamentos'],
+  ['Comercial › Vendas','alterarMarkup','Alterar markup na Central','Mudar as margens do preço calculado'],
+  ['Comercial › Vendas','verCusto','Ver custo e margem','Representante nunca vê custo'],
+  ['Comercial › Vendas','followupDecidir','Aprovar / reprovar no Follow-up','Fechar itens do orçamento como ganho ou perdido'],
+  ['Comercial › Vendas','clientesImprimirLista','Imprimir lista de clientes',''],
+  ['Comercial › Vendas','clientesImprimirFicha','Imprimir ficha do cliente',''],
+  ['Comercial › Vendas','repsVerComissao','Ver comissão dos representantes',''],
+  ['Comercial › Vendas','repsImprimirLista','Imprimir lista de representantes',''],
+  ['Comercial › Vendas','transferirCarteira','Transferir carteira','Passar clientes de um representante para outro'],
+  ['Comercial › Portal','solicitarOrcamento','Pedir orçamento, amostra e clichê','Portal do representante'],
+  ['Comercial › Portal','registrarAceite','Registrar aceite do cliente','Itens fechados + comprovante'],
+  ['Comercial › Crédito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
+  ['Comercial › Crédito','alterarLimite','Alterar limite de crédito',''],
+  ['Comercial › Crédito','bloquearCliente','Bloquear / desbloquear cliente',''],
+  ['Industrial','criarProduto','Criar e alterar produto','Engenharia de produto'],
+  ['Industrial','produtosImprimirLista','Imprimir lista de produtos',''],
+  ['Industrial','programarProducao','Programar produção','PCP'],
+  ['Controladoria','editarPolitica','Editar Política de preço','Custos de tudo e regras de preço'],
+  ['Suporte','auditoriaVer','Ver Painel de controle','Histórico de todos os cadastros'],
+  ['Suporte','auditoriaExportar','Exportar histórico',''],
+  ['Suporte','gerirUsuarios','Criar usuários e mudar permissões','Esta tela'],
+  ['Suporte','responderChamados','Responder chamados',''],
+];
+const NIVEIS = ['Não vê','Vê','Edita'], CARTEIRAS = ['Só a própria carteira','Equipe (supervisor)','Todos os clientes'];
+const TODAS_AREAS = MODULOS.flatMap(m => m.areas.map(a => ({ k: m.k + '/' + a.k, mod: m.nome, nome: a.nome })));
+/* perfil a partir de um texto curto: "comercial/*:1 comercial/vendas:2" e a lista de ações autorizadas */
+function perfilDe(id, nome, d, areas, acoes, cart, fa2){
+  const ar = {}; areas.split(' ').filter(Boolean).forEach(tk => { const [k, n] = tk.split(':'); TODAS_AREAS.forEach(a => { if (k === '*' || a.k === k || (k.endsWith('/*') && a.k.startsWith(k.slice(0, -1)))) ar[a.k] = +n; }); });
+  const ac = {}; ACOES.forEach(([, k]) => { ac[k] = acoes === '*' || acoes.split(' ').includes(k); });
+  return { id, nome, d, areas: ar, acoes: ac, cart, fa2: !!fa2, cria: ['Carlos Mendes', '01/12/2026'] };
+}
+const PERFIS = [
+  perfilDe('adm', 'Administrador', 'Vê e faz tudo, inclusive usuários e permissões', '*:2', '*', 2, true),
+  perfilDe('cint', 'Comercial interno', 'Gera, corrige e aprova pedidos; cuida dos clientes e do follow-up', 'comercial/vendas:2 comercial/representantes:1 comercial/credito:1 comercial/faturamento:1 industrial/expedicao:1 industrial/pcp:1', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha registrarAceite repsImprimirLista', 2),
+  perfilDe('cent', 'Central de orçamentos', 'Confere a solicitação, revisa o preço calculado e envia o orçamento', 'comercial/vendas:2 comercial/representantes:1 controladoria/custos:1 industrial/engprod:1', 'enviarOrcamento alterarMarkup verCusto clientesImprimirFicha', 2),
+  perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
+  perfilDe('vint', 'Vendedor interno', 'Portal + consulta de Vendas, só a própria carteira', 'comercial/representantes:2 comercial/vendas:1', 'solicitarOrcamento registrarAceite clientesImprimirFicha', 0),
+  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:1 comercial/representantes:1', 'followupDecidir repsVerComissao repsImprimirLista clientesImprimirLista transferirCarteira', 1),
+  perfilDe('cred', 'Crédito', 'Análise de crédito, limites e bloqueios', 'comercial/credito:2 comercial/vendas:1 financeiro/receber:1', 'liberarCredito alterarLimite bloquearCliente clientesImprimirFicha', 2),
+  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'industrial/pcp:2 industrial/reporte:1 industrial/expedicao:1 compras/materiais:1 comercial/vendas:1', 'programarProducao', 2),
+  perfilDe('eng', 'Engenharia de produto', 'Cadastro de produtos, fichas técnicas e desenhos', 'industrial/engprod:2 industrial/engind:1 comercial/vendas:1', 'criarProduto produtosImprimirLista', 2),
+  perfilDe('cons', 'Só consulta', 'Vê as áreas comerciais e industriais, sem alterar nada', 'comercial/*:1 industrial/*:1', '', 2),
+];
+const USUARIOS = [
+  ['u1','Rafael','rafael@fabrica.exemplo','Vendas','(19) 99800-1010','cint',{ solicitarOrcamento:true, gerirUsuarios:true },'mat','Ativo','08/12/2026 07:58'],
+  ['u2','Beatriz Lima','beatriz@fabrica.exemplo','Vendas','(19) 99800-2020','sup',{},'','Ativo','08/12/2026 08:31'],
+  ['u3','Eduardo Nunes','eduardo@nunesrep.exemplo','Representante','(19) 99711-2200','rext',{},'san','Ativo','07/12/2026 17:12'],
+  ['u4','Camila Duarte','camila@cdrep.exemplo','Representante','(41) 99622-4400','rext',{},'jul','Ativo','07/12/2026 15:40'],
+  ['u5','Paula Ramos','paula@fabrica.exemplo','Central de orçamentos','(19) 99800-3030','cent',{},'','Ativo','08/12/2026 07:45'],
+  ['u6','Joana Prado','joana@fabrica.exemplo','Crédito','(19) 99800-4040','cred',{},'','Ativo','05/12/2026 10:02'],
+  ['u7','Tiago Alves','tiago@fabrica.exemplo','PCP','(19) 99800-5050','pcp',{ aprovarPedidos:false },'','Ativo','08/12/2026 06:50'],
+  ['u8','Lucas Moreira','lucas@fabrica.exemplo','Engenharia','(19) 99800-6060','eng',{},'','Ativo','04/12/2026 14:22'],
+  ['u9','Carlos Mendes','carlos@fabrica.exemplo','TI','(19) 99800-7070','adm',{},'','Ativo','08/12/2026 08:05'],
+  ['u10','Sônia Castro','sonia@fabrica.exemplo','Vendas','(19) 99800-8080','cons',{},'','Inativo','02/10/2026 09:15'],
+].map(([id, nome, email, setor, cel, perfil, exc, rep, status, ultimo]) => ({ id, nome, email, setor, cel, perfil, exc, rep, status, ultimo, sigla: siglaDe(nome), fa2: false, cria: ['Carlos Mendes', '01/12/2026'] }));
+const perfilDeId = (id) => PERFIS.find(p => p.id === id) || PERFIS[PERFIS.length - 1];
+const autoriza = (u, k) => (k in (u.exc || {})) ? !!u.exc[k] : !!perfilDeId(u.perfil).acoes[k];
+const fa2De = (u) => u.fa2 || perfilDeId(u.perfil).fa2 || u.setor === 'TI';
+const nExc = (u) => Object.keys(u.exc || {}).filter(k => u.exc[k] !== !!perfilDeId(u.perfil).acoes[k]).length;
+const repDeUsu = (u) => u.rep ? REPS.find(r => r.id === u.rep) : null;
+const segPerm = (attr, val, ops) => `<span class="sa-seg up-seg">${ops.map(([v, t]) => `<button type="button" ${attr}="${v}" aria-pressed="${String(val) === String(v)}">${t}</button>`).join('')}</span>`;
+/* quadro das ações (autoriza / não autoriza), agrupado por módulo; marca a exceção quando difere do modelo */
+function acoesHTML(prf, exc, editavel, attrPfx){
+  const grupos = [...new Set(ACOES.map(a => a[0]))];
+  return `<div class="up-acoes">${grupos.map(g => `<div class="up-grupo"><h5>${esc(g)}</h5>${ACOES.filter(a => a[0] === g).map(([, k, t, d]) => {
+    const mod = !!prf.acoes[k], v = exc && (k in exc) ? !!exc[k] : mod, ex = exc && (k in exc) && exc[k] !== mod;
+    return `<div class="up-ac${v ? ' sim' : ''}${ex ? ' exc' : ''}"><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}${ex ? `<i class="up-exc" title="Diferente do perfil ${esc(prf.nome)}">exceção · no perfil: ${mod ? 'autoriza' : 'não autoriza'}</i>` : ''}</span>
+      ${editavel ? segPerm(`data-${attrPfx}="${k}" data-v`, v ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]).replace(/data-v="/g, 'data-v="') : `<em class="pill ${v ? 'p-ok' : 'p-bad'}">${v ? '✓ autoriza' : '✕ não autoriza'}</em>`}</div>`; }).join('')}</div>`).join('')}</div>`;
+}
+/* quadro das áreas (não vê / vê / edita) */
+function areasHTML(prf, editavel){
+  return `<div class="up-areas">${MODULOS.map(m => `<div class="up-mod"><h5>${esc(m.nome)}</h5>${m.areas.map(a => { const k = m.k + '/' + a.k, n = prf.areas[k] || 0;
+    return `<div class="up-ar n${n}"><span>${esc(a.nome)}</span>${editavel ? segPerm(`data-pf-area="${k}" data-v`, n, NIVEIS.map((t, i) => [i, t])) : `<em>${NIVEIS[n]}</em>`}</div>`; }).join('')}</div>`).join('')}</div>`;
+}
+const resumoAreas = (prf) => { const l = TODAS_AREAS.filter(a => prf.areas[a.k]); return l.length === TODAS_AREAS.length ? 'todas as áreas' : l.map(a => `${a.nome}${prf.areas[a.k] === 2 ? ' (edita)' : ''}`).join(' · ') || 'nenhuma área'; };
+
+TELAS.usuarios = (box) => {
+  box.classList.add('cl-box'); box.dataset.audit = '';
+  const S = () => box._us || (box._us = { q:'', perfil:'', setor:'', sit:'', ver:false, sel:null, edit:null, novo:null, senha:null });
+  const lista = () => { const st = S(), n = norm(st.q || ''); return USUARIOS.filter(u => (!st.perfil || u.perfil === st.perfil) && (!st.setor || u.setor === st.setor) && (!st.sit || u.status === st.sit)
+    && (!n || norm(u.nome + ' ' + u.email + ' ' + u.sigla + ' ' + u.setor + ' ' + perfilDeId(u.perfil).nome).includes(n))); };
+  const campos = (o, attr, novo) => `<div class="calc-g up-campos">
+      <label class="calc-c"><span>Nome *</span><input ${attr}="nome" value="${esc(o.nome || '')}"></label>
+      <label class="calc-c"><span>E-mail (login) *</span><input ${attr}="email" value="${esc(o.email || '')}"></label>
+      <label class="calc-c"><span>Setor</span><select ${attr}="setor">${['Vendas','Representante','Central de orçamentos','Crédito','PCP','Engenharia','Financeiro','TI','Diretoria'].map(s => `<option${o.setor === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
+      <label class="calc-c"><span>Celular</span><input ${attr}="cel" value="${esc(o.cel || '')}"></label>
+      <label class="calc-c"><span>Perfil (modelo) *</span><select ${attr}="perfil">${PERFIS.map(p => `<option value="${p.id}"${o.perfil === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
+      <label class="calc-c"><span>Representante vinculado</span><select ${attr}="rep"><option value="">— nenhum —</option>${REPS.map(r => `<option value="${r.id}"${o.rep === r.id ? ' selected' : ''}>${String(r.nArea).padStart(2, '0')} · ${esc(r.nome)}</option>`).join('')}</select></label>
+      ${novo ? '' : `<label class="calc-c"><span>2 etapas (código no celular)</span><select ${attr}="fa2"${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' disabled' : ''}><option value="não"${!o.fa2 ? ' selected' : ''}>não</option><option value="sim"${o.fa2 || perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' selected' : ''}>sim${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' (obrigatório)' : ''}</option></select></label>`}
+    </div>`;
+  const blocoPerm = (o, editavel) => { const prf = perfilDeId(o.perfil);
+    return `<section class="cl-bloco pr-hist"><h4>O que pode fazer <small>vem do perfil <b>${esc(prf.nome)}</b>${editavel ? ' · mude só o que for diferente para esta pessoa (vira exceção)' : ''}</small>${editavel && Object.keys(o.exc || {}).length ? '<button class="mini" type="button" data-us-modelo style="margin-left:8px">Voltar ao modelo</button>' : ''}</h4>${acoesHTML(prf, o.exc || {}, editavel, 'us-ac')}</section>
+      <section class="cl-bloco pr-hist"><h4>O que vê <small>áreas do perfil · clientes: <b>${CARTEIRAS[prf.cart]}</b> · para mudar, troque o perfil ou ajuste em Perfis e permissões</small></h4>${areasHTML(prf, false)}</section>`; };
+  const desenha = () => { const st = S();
+    if (st.novo) { const n = st.novo, prf = perfilDeId(n.perfil);
+      box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-us-volta>‹ Lista</button><div class="cl-nome"><b>Novo usuário</b><small>Escolha o perfil (modelo) e ajuste só o que for diferente. A senha provisória vai por e-mail.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-us-volta>Cancelar</button><button class="go" type="button" data-us-gravar>Criar usuário e enviar senha</button></span></div>
+        <div class="pd-corpo pr-grid"><section class="cl-bloco pr-hist"><h4>Dados e acesso</h4>${campos(n, 'data-usn', true)}
+          <p class="cl-txt up-senha">🔑 <b>Senha:</b> o sistema gera uma <b>senha provisória</b> e envia para o e-mail acima; no primeiro acesso a pessoa cria a senha dela (mínimo 10 caracteres). Ninguém vê a senha, nem o administrador.${prf.fa2 ? ' <b>2 etapas obrigatório</b> neste perfil.' : ''}</p>
+          <p class="cl-txt"><b>${esc(prf.nome)}:</b> ${esc(prf.d)} · clientes: ${CARTEIRAS[prf.cart]}</p></section>
+          ${blocoPerm(n, true)}</div></div>`; return; }
+    if (st.sel) { const u = USUARIOS.find(x => x.id === st.sel); if (u) { const o = st.edit || u, prf = perfilDeId(o.perfil), rep = repDeUsu(u), hist = AUDIT.filter(a => a.tipo === 'Permissão' && a.registro === u.nome);
+      box.innerHTML = `<div class="cl-ficha${st.edit ? ' editando' : ''}"><div class="cl-cab"><button class="voltar" type="button" data-us-volta>‹ Lista</button><span class="av grande">${esc(u.sigla)}</span>
+        <div class="cl-nome"><b>${esc(u.nome)}</b><small>${esc(prf.nome)} · ${esc(u.setor)} · ${esc(u.email)}${rep ? ' · representante cód. ' + String(rep.nArea).padStart(2, '0') : ''}</small><small class="cl-carimbo">${carimbo(['Permissão'], u.nome, u.cria)}</small></div>
+        <span class="pill ${u.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${u.status}</span>
+        <span class="cl-acoes">${st.edit ? '<button class="btn2" type="button" data-us-cancel>Cancelar</button><button class="go" type="button" data-us-salvar>Salvar</button>' : `${u.status === 'Ativo' ? '<button class="btn2" type="button" data-us-como>Ver o sistema como ' + esc(u.nome.split(' ')[0]) + '</button><button class="btn2" type="button" data-us-senha>Redefinir senha</button>' : ''}<button class="btn2" type="button" data-us-sit>${u.status === 'Ativo' ? 'Desativar' : 'Reativar'}</button><button class="go" type="button" data-us-editar>Editar</button>`}</span></div>
+        <div class="pd-corpo pr-grid">
+          ${st.edit ? `<section class="cl-bloco pr-hist"><h4>Dados e acesso <small>cada mudança fica no histórico (antes → depois)</small></h4>${campos(o, 'data-use', false)}</section>` : `
+          <section class="cl-bloco"><h4>Dados</h4><div class="pa-kv"><span>Nome</span><b>${esc(u.nome)}</b><span>Sigla</span><b>${esc(u.sigla)}</b><span>Login</span><b>${esc(u.email)}</b><span>Setor</span><b>${esc(u.setor)}</b><span>Celular</span><b>${esc(u.cel || '—')}</b><span>Representante</span><b>${rep ? String(rep.nArea).padStart(2, '0') + ' · ' + esc(rep.nome) : '—'}</b></div></section>
+          <section class="cl-bloco"><h4>Senha e segurança</h4><div class="pa-kv"><span>Senha</span><b>${u.senhaProv ? 'provisória enviada em ' + u.senhaProv + ' · troca no 1º acesso' : 'definida pela própria pessoa'}</b><span>2 etapas</span><b>${fa2De(u) ? '✓ ligado' + (prf.fa2 || u.setor === 'TI' ? ' (obrigatório)' : '') : 'desligado'}</b><span>Último acesso</span><b>${esc(u.ultimo || '—')}</b><span>Tentativas</span><b>bloqueia após 5 senhas erradas</b></div></section>
+          <section class="cl-bloco"><h4>Perfil</h4><div class="pa-kv"><span>Modelo</span><b>${esc(prf.nome)}</b><span>Resumo</span><b>${esc(prf.d)}</b><span>Clientes</span><b>${CARTEIRAS[prf.cart]}</b><span>Exceções</span><b>${nExc(u) ? nExc(u) + ' ação(ões) diferente(s) do modelo' : 'nenhuma: igual ao modelo'}</b></div></section>`}
+          ${blocoPerm(o, !!st.edit)}
+          <section class="cl-bloco pr-hist"><h4>Quem criou e quem alterou</h4>${hist.length ? `<table class="pd-tab"><thead><tr><th>Quando</th><th>Quem</th><th>O que</th><th>Campo</th><th>Antes</th><th>Depois</th></tr></thead><tbody>${hist.map(a => a.campos.map((cp, i) => `<tr>${i ? '<td></td><td></td><td></td>' : `<td class="mono">${a.quando}</td><td><b>${esc(a.quem)}</b></td><td>${a.evento === 'Criou' ? 'criou' : 'alterou'}</td>`}<td>${esc(cp[0])}</td><td class="cl-txt">${esc(cp[1] || '—')}</td><td>${esc(cp[2] || '—')}</td></tr>`).join('')).join('')}</tbody></table>` : `<p class="cl-txt">${carimbo(['Permissão'], u.nome, u.cria)} · sem alterações registradas.</p>`}</section>
+        </div></div>`; return; } st.sel = null; }
+    const mostrar = st.ver || !!(st.q || '').trim(), l = mostrar ? lista() : [];
+    box.innerHTML = `<div class="cl-topo cl-filtros">
+        <label class="srch cl-busca">${LUPA}<input data-us-q placeholder="Nome, e-mail, sigla, setor, perfil…" value="${esc(st.q)}"></label>
+        <label class="cl-f"><span>Perfil</span><select data-us="perfil"><option value="">Todos</option>${PERFIS.map(p => `<option value="${p.id}"${st.perfil === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Setor</span><select data-us="setor"><option value="">Todos</option>${[...new Set(USUARIOS.map(u => u.setor))].sort().map(s => `<option${st.setor === s ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Situação</span><select data-us="sit">${[['', 'Todas'], ['Ativo', 'Ativos'], ['Inativo', 'Inativos']].map(([v, t]) => `<option value="${v}"${st.sit === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <button class="go" type="button" data-us-ok>Filtrar</button><button class="btn2 cl-novo" type="button" data-us-novo>＋ Novo usuário</button></div>
+      <div class="pd-corpo">${!mostrar ? `<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Ou digite um nome, e-mail ou perfil na busca. ${USUARIOS.filter(u => u.status === 'Ativo').length} usuários ativos · ${PERFIS.length} perfis.</span></div>` : `<div class="cl-res"><span><b>${l.length}</b> usuário(s)</span><button class="mini" type="button" data-us-limpar>Limpar filtros</button><span class="sa-sp" style="flex:1"></span>${l.length ? (pode('gerirUsuarios') ? '<button class="mini" type="button" data-us-imp>Imprimir lista</button>' : '<button class="mini" type="button" disabled>🔒 Imprimir lista</button>') : ''}</div>
+      <table class="pd-tab cl-tab"><thead><tr><th>Usuário</th><th>Perfil</th><th>Setor</th><th>Representante</th><th class="num">Exceções</th><th>2 etapas</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>
+      ${l.map(u => { const rep = repDeUsu(u), ne = nExc(u); return `<tr data-us-abre="${u.id}"><td><span class="au-sig">${esc(u.sigla)}</span><b>${esc(u.nome)}</b><small>${esc(u.email)}</small></td><td>${esc(perfilDeId(u.perfil).nome)}</td><td>${esc(u.setor)}</td><td>${rep ? String(rep.nArea).padStart(2, '0') + ' · ' + esc(rep.nome) : '—'}</td><td class="num">${ne ? `<span class="pill p-warn">${ne}</span>` : '—'}</td><td>${fa2De(u) ? '✓' : '—'}</td><td class="mono">${esc(u.ultimo || '—')}</td><td><span class="pill ${u.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${u.status}</span></td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum usuário com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
+  };
+  box._redesenha = desenha;
+  const ONDE = 'Suporte › Usuários e permissões › Usuários';
+  box.addEventListener('input', (e) => { const t = e.target, st = S();
+    if (t.matches('[data-us-q]')) { st.q = t.value; const pos = t.selectionStart; desenha(); const i = box.querySelector('[data-us-q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
+    if (t.dataset.usn && st.novo && t.tagName === 'INPUT') st.novo[t.dataset.usn] = t.value; if (t.dataset.use && st.edit && t.tagName === 'INPUT') st.edit[t.dataset.use] = t.value; });
+  box.addEventListener('change', (e) => { const t = e.target, st = S(); if (t.dataset.us) { st[t.dataset.us] = t.value; return desenha(); }
+    const alvo = t.dataset.usn ? st.novo : t.dataset.use ? st.edit : null, k = t.dataset.usn || t.dataset.use; if (!alvo) return;
+    alvo[k] = k === 'fa2' ? t.value === 'sim' : t.value;
+    if (k === 'perfil') { alvo.exc = {}; if (st.novo && !st.novo.setor) st.novo.setor = 'Vendas'; }
+    if (t.tagName === 'SELECT') desenha(); });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), st = S(), u = st.sel && USUARIOS.find(x => x.id === st.sel);
+    if (q('[data-us-ok]')) { st.ver = true; return desenha(); }
+    if (q('[data-us-limpar]')) { Object.assign(st, { q:'', perfil:'', setor:'', sit:'', ver:false }); return desenha(); }
+    const ab = q('[data-us-abre]'); if (ab) { st.sel = ab.dataset.usAbre; st.edit = null; return desenha(); }
+    if (q('[data-us-volta]')) { st.sel = null; st.novo = null; st.edit = null; return desenha(); }
+    if (q('[data-us-novo]')) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para criar usuários'); st.novo = { perfil:'cint', setor:'Vendas', exc:{}, rep:'' }; return desenha(); }
+    const ac = q('[data-us-ac]'); if (ac) { const o = st.novo || st.edit; if (!o) return; const k = ac.dataset.usAc, v = ac.dataset.v === '1', mod = !!perfilDeId(o.perfil).acoes[k];
+      o.exc = { ...(o.exc || {}) }; if (v === mod) delete o.exc[k]; else o.exc[k] = v; return desenha(); }
+    if (q('[data-us-modelo]')) { const o = st.novo || st.edit; if (o) { o.exc = {}; desenha(); } return; }
+    if (q('[data-us-gravar]')) { const n = st.novo; if (!(n.nome || '').trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(n.email || '')) return toast('Preencha nome e um e-mail válido');
+      if (USUARIOS.some(x => norm(x.email) === norm(n.email))) return toast('Já existe um usuário com este e-mail');
+      const novo = { id:'u' + Date.now(), nome: n.nome.trim(), email: n.email.trim().toLowerCase(), setor: n.setor || 'Vendas', cel: n.cel || '', perfil: n.perfil, exc: n.exc || {}, rep: n.rep || '', status:'Ativo', ultimo:'nunca acessou', sigla: siglaDe(n.nome), fa2:false, senhaProv:'08/12/2026', cria:[USUARIO.nome, '08/12/2026'] };
+      USUARIOS.push(novo); const prf = perfilDeId(novo.perfil);
+      registrar('Permissão', novo.nome, 'Criou', [['Login', '', novo.email], ['Perfil', '', prf.nome], ['Setor', '', novo.setor], ...Object.keys(novo.exc).map(k => ['Exceção · ' + ACOES.find(a => a[1] === k)[2], prf.acoes[k] ? 'autoriza' : 'não autoriza', novo.exc[k] ? 'autoriza' : 'não autoriza']), ['Senha', '', 'provisória enviada por e-mail']], ONDE);
+      st.novo = null; st.sel = novo.id; desenha(); return toast(`Usuário criado · senha provisória enviada para ${novo.email}`); }
+    if (q('[data-us-editar]') && u) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para mudar usuários'); st.edit = { ...u, exc: { ...u.exc } }; return desenha(); }
+    if (q('[data-us-cancel]')) { st.edit = null; return desenha(); }
+    if (q('[data-us-salvar]') && u) { const ed = st.edit, mud = [], txt = (o, k) => k === 'perfil' ? perfilDeId(o.perfil).nome : k === 'rep' ? (repDeUsu(o) ? repDeUsu(o).nome : '—') : k === 'fa2' ? (o.fa2 ? 'sim' : 'não') : String(o[k] ?? '');
+      [['nome','Nome'],['email','Login'],['setor','Setor'],['cel','Celular'],['perfil','Perfil'],['rep','Representante'],['fa2','2 etapas']].forEach(([k, t]) => { if (txt(u, k) !== txt(ed, k)) mud.push([t, txt(u, k), txt(ed, k)]); });
+      ACOES.forEach(([, k, t]) => { const a = autoriza(u, k), d = autoriza(ed, k); if (a !== d) mud.push([t, a ? 'autoriza' : 'não autoriza', d ? 'autoriza' : 'não autoriza']); });
+      if (!mud.length) { st.edit = null; desenha(); return toast('Nada foi alterado'); }
+      Object.assign(u, ed, { sigla: siglaDe(ed.nome) }); registrar('Permissão', u.nome, 'Alterou', mud, ONDE); st.edit = null; desenha(); return toast(`${mud.length} alteração(ões) salva(s) no histórico`); }
+    if (q('[data-us-senha]') && u) { u.senhaProv = '08/12/2026'; registrar('Permissão', u.nome, 'Alterou', [['Senha', 'definida pela pessoa', 'provisória enviada por e-mail']], ONDE); desenha(); return toast(`Nova senha provisória enviada para ${u.email}`); }
+    if (q('[data-us-sit]') && u) { const antes = u.status; u.status = antes === 'Ativo' ? 'Inativo' : 'Ativo'; registrar('Permissão', u.nome, 'Alterou', [['Situação', antes, u.status]], ONDE); desenha(); return toast(u.status === 'Inativo' ? 'Usuário desativado: não entra mais no sistema (o histórico fica)' : 'Usuário reativado'); }
+    if (q('[data-us-como]') && u) return verComo(u);
+    if (q('[data-us-imp]')) { const l = lista(), filtros = [st.perfil ? 'Perfil: ' + perfilDeId(st.perfil).nome : 'Todos os perfis', st.setor ? 'Setor: ' + st.setor : '', st.sit ? 'Situação: ' + st.sit : '', st.q ? 'Busca: "' + st.q + '"' : ''].filter(Boolean).join(' · ');
+      return imprimirDoc(`<div class="pa-folha"><div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">USUÁRIOS</div><div class="pa-num"><div>Emitida <b>08/12/2026</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div><div><b>${l.length}</b> usuário(s)</div></div></div><p class="pa-nota"><b>Filtros:</b> ${esc(filtros)}</p>
+        <table class="pa-tab"><thead><tr><th>Usuário</th><th>Login</th><th>Perfil</th><th>Setor</th><th class="num">Exceções</th><th>2 etapas</th><th>Último acesso</th><th>Situação</th></tr></thead><tbody>${l.map(u => `<tr><td><b>${esc(u.nome)}</b> (${esc(u.sigla)})</td><td>${esc(u.email)}</td><td>${esc(perfilDeId(u.perfil).nome)}</td><td>${esc(u.setor)}</td><td class="num">${nExc(u) || '—'}</td><td>${fa2De(u) ? 'sim' : 'não'}</td><td>${esc(u.ultimo)}</td><td>${u.status}</td></tr>`).join('')}</tbody></table>
+        <p class="pa-nota">Documento interno · impresso por ${esc(USUARIO.nome)} em 08/12/2026.</p></div>`, 'Lista de usuários'); }
+  });
+  desenha();
+};
+
+TELAS.perfis = (box) => {
+  box.classList.add('cl-box'); box.dataset.audit = '';
+  const S = () => box._pf || (box._pf = { sel: PERFIS[1].id, ed: null });
+  const usando = (id) => USUARIOS.filter(u => u.perfil === id && u.status === 'Ativo');
+  const desenha = () => { const st = S(); let p = PERFIS.find(x => x.id === st.sel); if (!p) { p = PERFIS[0]; st.sel = p.id; }
+    const o = st.ed || p, ed = !!st.ed, us = usando(p.id);
+    box.innerHTML = `<div class="up-pf">
+      <aside class="up-lista"><div class="up-lt"><b>Perfis (modelos)</b><button class="mini" type="button" data-pf-novo>＋ Novo perfil</button></div>
+        ${PERFIS.map(x => `<button type="button" class="up-it${x.id === p.id ? ' on' : ''}" data-pf-sel="${x.id}"><b>${esc(x.nome)}</b><small>${usando(x.id).length} usuário(s) · ${Object.values(x.acoes).filter(Boolean).length} ações</small></button>`).join('')}</aside>
+      <div class="up-ed">
+        <div class="cl-cab"><div class="cl-nome">${ed ? `<input class="up-nome" data-pf-f="nome" value="${esc(o.nome)}">` : `<b>${esc(p.nome)}</b>`}<small>${ed ? `<input class="up-d" data-pf-f="d" value="${esc(o.d)}">` : esc(p.d)}</small><small class="cl-carimbo">${carimbo(['Permissão'], 'Perfil ' + p.nome, p.cria)}</small></div>
+          <span class="cl-acoes">${ed ? '<button class="btn2" type="button" data-pf-cancel>Cancelar</button><button class="go" type="button" data-pf-salvar>Salvar perfil</button>' : '<button class="btn2" type="button" data-pf-copiar>Copiar como novo</button><button class="go" type="button" data-pf-editar>Editar</button>'}</span></div>
+        <div class="pd-corpo">
+          <div class="cl-res up-topo"><span><b>Clientes que enxerga:</b> ${ed ? segPerm('data-pf-cart', o.cart, CARTEIRAS.map((t, i) => [i, t])) : CARTEIRAS[o.cart]}</span><span><b>2 etapas:</b> ${ed ? segPerm('data-pf-fa2', o.fa2 ? 1 : 0, [[0, 'opcional'], [1, 'obrigatório']]) : o.fa2 ? 'obrigatório' : 'opcional'}</span>
+            <span class="cl-txt">Usado por ${us.length ? us.map(u => `<b>${esc(u.nome)}</b>`).join(', ') : 'ninguém'}${us.length && ed ? ' · mudar aqui muda para todos eles' : ''}</span></div>
+          <section class="cl-bloco"><h4>O que pode fazer <small>autoriza / não autoriza cada ação</small></h4>${acoesHTML(o, null, ed, 'pf-ac')}</section>
+          <section class="cl-bloco"><h4>O que vê <small>cada área: não vê · vê (só consulta) · edita</small></h4>${areasHTML(o, ed)}</section>
+        </div></div></div>`;
+  };
+  box._redesenha = desenha;
+  const ONDE = 'Suporte › Usuários e permissões › Perfis e permissões';
+  box.addEventListener('input', (e) => { const t = e.target, st = S(); if (t.dataset.pfF && st.ed) st.ed[t.dataset.pfF] = t.value; });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), st = S(), p = PERFIS.find(x => x.id === st.sel);
+    const s = q('[data-pf-sel]'); if (s) { if (st.ed) return toast('Salve ou cancele a edição antes de trocar de perfil'); st.sel = s.dataset.pfSel; return desenha(); }
+    if (q('[data-pf-editar]')) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para mudar perfis'); st.ed = JSON.parse(JSON.stringify(p)); return desenha(); }
+    if (q('[data-pf-cancel]')) { if (st.ed && st.ed.novo) { PERFIS.splice(PERFIS.indexOf(p), 1); st.sel = PERFIS[0].id; } st.ed = null; return desenha(); }
+    if (q('[data-pf-novo]') || q('[data-pf-copiar]')) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para criar perfis'); const base = q('[data-pf-copiar]') ? p : perfilDe('', '', '', '', '', 0);
+      const novo = { ...JSON.parse(JSON.stringify(base)), id: 'p' + Date.now(), nome: base.nome ? base.nome + ' (cópia)' : 'Novo perfil', d: base.d || 'Descreva para quem é este perfil', cria: [USUARIO.nome, '08/12/2026'] };
+      PERFIS.push(novo); st.sel = novo.id; st.ed = { ...JSON.parse(JSON.stringify(novo)), novo: true }; return desenha(); }
+    const ac = q('[data-pf-ac]'); if (ac && st.ed) { st.ed.acoes[ac.dataset.pfAc] = ac.dataset.v === '1'; return desenha(); }
+    const ar = q('[data-pf-area]'); if (ar && st.ed) { st.ed.areas[ar.dataset.pfArea] = +ar.dataset.v; return desenha(); }
+    const ct = q('[data-pf-cart]'); if (ct && st.ed) { st.ed.cart = +ct.dataset.pfCart; return desenha(); }
+    const fa = q('[data-pf-fa2]'); if (fa && st.ed) { st.ed.fa2 = fa.dataset.pfFa2 === '1'; return desenha(); }
+    if (q('[data-pf-salvar]') && st.ed) { const ed = st.ed; if (!(ed.nome || '').trim()) return toast('Dê um nome ao perfil');
+      if (PERFIS.some(x => x !== p && norm(x.nome) === norm(ed.nome))) return toast('Já existe um perfil com este nome');
+      const mud = []; if (ed.novo) mud.push(['Perfil', '', ed.nome]);
+      else { if (p.nome !== ed.nome) mud.push(['Nome', p.nome, ed.nome]); if (p.d !== ed.d) mud.push(['Descrição', p.d, ed.d]); }
+      if (p.cart !== ed.cart) mud.push(['Clientes que enxerga', CARTEIRAS[p.cart], CARTEIRAS[ed.cart]]); if (p.fa2 !== ed.fa2) mud.push(['2 etapas', p.fa2 ? 'obrigatório' : 'opcional', ed.fa2 ? 'obrigatório' : 'opcional']);
+      ACOES.forEach(([, k, t]) => { if (!!p.acoes[k] !== !!ed.acoes[k] || (ed.novo && ed.acoes[k])) mud.push([t, ed.novo ? '' : p.acoes[k] ? 'autoriza' : 'não autoriza', ed.acoes[k] ? 'autoriza' : 'não autoriza']); });
+      TODAS_AREAS.forEach(a => { const x = p.areas[a.k] || 0, y = ed.areas[a.k] || 0; if (x !== y || (ed.novo && y)) mud.push([a.mod + ' › ' + a.nome, ed.novo ? '' : NIVEIS[x], NIVEIS[y]]); });
+      const eraNovo = ed.novo; delete ed.novo; Object.assign(p, ed);
+      if (mud.length) registrar('Permissão', 'Perfil ' + p.nome, eraNovo ? 'Criou' : 'Alterou', mud, ONDE);
+      st.ed = null; desenha(); return toast(eraNovo ? 'Perfil criado' : mud.length ? `${mud.length} alteração(ões) salva(s) · vale para ${usando(p.id).length} usuário(s)` : 'Nada foi alterado'); }
+  });
+  desenha();
+};
+
+/* "Ver o sistema como": aplica as permissões daquele usuário no protótipo para testar (no sistema real, quem decide é o servidor). */
+PERMS.gerirUsuarios = true;
+const PERMS_ORIG = { ...PERMS }, USUARIO_ORIG = { ...USUARIO };
+function verComo(u){
+  ACOES.forEach(([, k]) => { PERMS[k] = autoriza(u, k); }); USUARIO.nome = u.nome; USUARIO.setor = u.setor;
+  let b = document.querySelector('.up-como'); if (!b) { b = document.createElement('div'); b.className = 'up-como'; document.body.appendChild(b); }
+  b.innerHTML = `👁 Vendo o sistema como <b>${esc(u.nome)}</b> · ${esc(perfilDeId(u.perfil).nome)} <button type="button">Voltar ao meu usuário</button>`;
+  b.querySelector('button').onclick = () => { Object.keys(PERMS).forEach(k => delete PERMS[k]); Object.assign(PERMS, PERMS_ORIG); Object.assign(USUARIO, USUARIO_ORIG); b.remove(); document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha()); toast('De volta ao seu usuário'); };
+  document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha());
+  toast(`Agora você vê como ${u.nome}: botões sem permissão ficam bloqueados (ex.: Aprovar pedidos)`);
+}
 
 mostrarTela();
 </script>

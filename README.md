@@ -1321,6 +1321,26 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Espaço proporcional dentro do item (07/12, foto 172):** Medidas, Material e acabamento e Quantidade e preço ficam mais largos (os campos esticam); **Impressão** e **Obs. do item** ocupam só o necessário. Vale para a Solicitação (Portal) e para a Central.
 - **Informação centralizada (07/12, foto 173):** títulos, rótulos e valores ficam centralizados dentro de cada quadro (1 a 8), inclusive a tabela de preço por quantidade e a comparação.
 
+### Suporte › Usuários e permissões (pedido do usuário, 08/12; fotos 182–187)
+- **Perfis e permissões** = os **modelos** (Administrador, Comercial interno, Central de orçamentos, Representante externo,
+  Vendedor interno, Supervisor de vendas, Crédito, PCP, Engenharia de produto, Só consulta). Cada perfil define:
+  - **O que pode fazer:** cada ação especial com **✓ Autoriza / ✕ Não autoriza** (ex.: Aprovar pedidos, Corrigir pedido na
+    aprovação, Gerar pedido, Alterar markup, Ver custo, Imprimir listas, Liberar crédito, Editar Política de preço,
+    Criar usuários…), agrupadas por módulo;
+  - **O que vê:** cada área de cada módulo em **Não vê / Vê (só consulta) / Edita**;
+  - **Clientes que enxerga:** só a própria carteira (representante), equipe (supervisor) ou todos;
+  - **2 etapas** (código no celular) opcional ou obrigatório (obrigatório para Administrador e TI).
+  - Editar um perfil muda para todos que o usam (a tela mostra quem); "Copiar como novo" cria outro a partir dele.
+- **Usuários:** lista com filtros (começa vazia → Filtrar; Imprimir lista). **Novo usuário**: nome, e-mail (= login),
+  setor, celular, perfil, representante vinculado (código). A **senha provisória** é gerada e enviada por e-mail; no
+  1º acesso a pessoa cria a dela (mín. 10 caracteres); ninguém vê a senha, nem o administrador. Bloqueia após 5 senhas erradas.
+  - **Exceção por pessoa:** na ficha/novo usuário, as ações vêm do perfil e dá para autorizar ou tirar só daquela pessoa
+    (fica marcada "exceção · no perfil: …"; botão Voltar ao modelo). As áreas vêm só do perfil.
+  - Ficha: Editar, Redefinir senha, Desativar/Reativar (não apaga o histórico) e **Ver o sistema como** a pessoa (no
+    protótipo aplica as permissões dela para testar, ex.: sem "Aprovar pedidos"; faixa embaixo "Voltar ao meu usuário").
+  - Tudo vai para o histórico (tipo **Permissão**, antes → depois) e para o Painel de controle.
+- No sistema de verdade as permissões são conferidas **no servidor** a cada leitura e gravação (não basta esconder botão).
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
@@ -1338,6 +1358,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Aprovação de pedidos (aprovado) | PCP (cliente ativo) ou Crédito (prospect/bloqueado) | pedido liberado |
 | Aprovação de pedidos (devolvido) | Representante / Vendas | motivo da correção |
 | Suporte › Usuários e permissões | Aprovação de pedidos | quem pode aprovar (permissão "Aprovar pedidos") |
+| Suporte › Usuários e permissões | Todos os módulos | o que cada usuário vê (áreas) e pode fazer (ações), carteira que enxerga |
+| Vendas › Representantes | Usuários | representante vinculado ao usuário (código) → carteira própria |
+| Usuários e permissões | Painel de controle | histórico de criação/alteração de usuários e perfis (tipo Permissão) |
 | Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |
 | Vendas › Representantes (código) | Prospects e clientes, relatórios, comissões | código do representante do cliente vem do representante |
 | Vendas › Representantes (transferir carteira) | Ficha do cliente / histórico | troca do representante do cliente, com motivo |
