@@ -990,6 +990,26 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
   Financeiro acompanham pela própria área.
 - Comercial › Crédito: "Análise de crédito" (prospects antes do 1º pedido, revisões de limite,
   bloquear/desbloquear) e "Liberação de pedidos" só com prospects e bloqueados.
+- **Mudança (08/12):** todo pedido passa antes pela **Aprovação de pedidos** do Comercial interno (abaixo). Só
+  depois de aprovado é que o prospect/bloqueado vai para o Crédito; o cliente ativo vai direto para o PCP.
+
+### Fluxo do orçamento ao PCP (decisão do usuário, 08/12)
+1. **Representante** cria a Solicitação de orçamento no Portal (Minhas solicitações mostra só o que está em análise).
+2. **Interno (Central de orçamentos)** confere e revisa os preços gerados e envia.
+3. O orçamento pronto cai em **Portal › Solicitações › Meus orçamentos**: lista com filtros (Aguardando resposta,
+   Aceitos, Recusados, Viraram pedido); em cada um: **Imprimir**, **Baixar PDF**, **Enviar por e-mail** ao comprador,
+   Pedir alteração. Fotos 175–176.
+4. Cliente fechou → representante clica **Cliente aceitou**, marca os itens fechados, anexa o comprovante do cliente
+   e envia → **Vendas › Pedidos › Orçamentos aprovados** → interno clica Gerar pedido.
+5. O pedido nasce na etapa **Aprovação** (nova 1ª etapa: Aprovação → Crédito → PCP → Produção → Expedição →
+   Faturado → Entregue) e fica pendente em **Vendas › Pedidos › Aprovação de pedidos** (substitui "Liberação de
+   pedidos" de Vendas). Lá o Comercial interno pode **Corrigir** (OC, local, prazo, frete, quantidade, preço,
+   entregas — tudo vai para o histórico com antes → depois), **Devolver p/ correção** (motivo obrigatório) ou
+   **Aprovar e liberar** → PCP (ou Crédito, se prospect/bloqueado). Avisos na lista: devolvido, prospect, bloqueado,
+   título em atraso, aviso do cliente, soma das entregas. Fotos 177–179.
+6. Quem aprova: permissão **"Aprovar pedidos"**, dada em Suporte › Usuários e permissões (próxima tela).
+- Padrões adotados: o e-mail ao cliente é escolha do representante (botão Enviar por e-mail); o interno ainda pode
+  registrar aceite pelo Follow-up quando o cliente responde direto à fábrica.
 
 ### Pedido: formato (pedido do usuário, 28/11 — 3 modelos para aprovar)
 O pedido tem layout próprio (diferente do de Vendas): **dados cadastrais do cliente** (razão, CNPJ, IE,
@@ -1308,6 +1328,12 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Custos (motor de precificação) | Vendas › Orçamentos | orçamento com faixas de preço |
 | Vendas › Orçamentos (aprovado) | Pedidos | faixas de preço por cliente + produto |
 | Portal (amostra, clichê, desenvolvimento) | Industrial › Engenharia de produto | solicitações |
+| Central de orçamentos (enviado) | Portal › Meus orçamentos | orçamento pronto para imprimir, baixar PDF, enviar por e-mail |
+| Portal › Meus orçamentos (Cliente aceitou) | Vendas › Pedidos › Orçamentos aprovados | itens fechados + comprovante |
+| Vendas › Pedidos (Gerar pedido / Novo pedido) | Vendas › Pedidos › Aprovação de pedidos | pedido na etapa Aprovação |
+| Aprovação de pedidos (aprovado) | PCP (cliente ativo) ou Crédito (prospect/bloqueado) | pedido liberado |
+| Aprovação de pedidos (devolvido) | Representante / Vendas | motivo da correção |
+| Suporte › Usuários e permissões | Aprovação de pedidos | quem pode aprovar (permissão "Aprovar pedidos") |
 | Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |
 | Vendas › Representantes (código) | Prospects e clientes, relatórios, comissões | código do representante do cliente vem do representante |
 | Vendas › Representantes (transferir carteira) | Ficha do cliente / histórico | troca do representante do cliente, com motivo |

@@ -864,6 +864,12 @@ textarea.falta{border-color:var(--bad)!important}
 .fo-dados-p{font-family:var(--f-mono);color:var(--ink)}
 .fo-dados-v{margin-left:auto;color:var(--kraft-deep);font-weight:700;text-decoration:underline}.fo-dados[open] .fo-dados-v{display:none}
 .fo-dados[open]>.sa-top{padding:0 6px 6px}
+.apv-alertas{display:grid;gap:3px;margin:4px 0}.apv-alertas .cl-aviso{margin:0}
+.apv-bad{background:var(--bad-soft)!important;border-color:var(--bad)!important}.apv-info{background:var(--info-soft)!important}
+.apv-ok{color:var(--ok)!important;font-weight:600;margin:4px 0}
+.apv-grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 10px}.apv-grade .apv-obs{grid-column:1/-1}
+.apv-grade input,.apv-grade select{width:100%;padding:4px 7px;min-height:28px;border:1px solid var(--line-2);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-size:12.5px}
+.apv-dev{display:flex;gap:8px;align-items:end;margin:4px 0}
 .fo-resumo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .fo-exp{padding:2px 10px!important;font-size:12px!important;align-self:center}
 .fo-l2{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:end;padding:3px 0;border-top:1px dashed var(--line-2)}
@@ -2733,10 +2739,11 @@ const TOPICOS = {
   'comercial/representantes': [
     { nome:'Solicitações', itens:[
       { ic:'etiqueta', t:'Solicitar orçamento', d:'Com os dados do cliente e do produto; Custos calcula o preço', tela:'portalOrcamento' },
+      { ic:'doc', t:'Meus orçamentos', d:'Todos os orçamentos prontos: imprimir, baixar PDF, enviar por e-mail; cliente aceitou (itens + comprovante), recusou ou pediu alteração', tela:'portalOrcamentos', chaves:'orcamentos prontos preco pdf baixar imprimir enviar email cliente aceitou fechou comprovante recusou alteracao revisao' },
       { ic:'caixa', t:'Pedir amostra', d:'Amostra de caixa para o cliente aprovar', tela:'portalAmostra' },
       { ic:'impr', t:'Pedir clichê', d:'Clichê novo ou alteração de arte', tela:'portalCliche' },
       { ic:'regua', t:'Pedir desenvolvimento de produto', d:'Faca, caixa nova ou mudança de projeto', tela:'portalDesenv' },
-      { ic:'lupa', t:'Minhas solicitações', d:'Acompanhar todas: em análise, aprovada, virou pedido', tela:'portalSolicitacoes' },
+      { ic:'lupa', t:'Minhas solicitações', d:'O que ainda está em análise: orçamento na Central, amostra, clichê, desenvolvimento', tela:'portalSolicitacoes' },
     ]},
     { nome:'Meus clientes', itens:[
       { ic:'pessoa', t:'Carteira de clientes', d:'Só os clientes dele, com resumo e últimas compras', tela:'portalCarteira' },
@@ -3312,7 +3319,7 @@ const TOPICOS = {
       { ic:'check', t:'Orçamentos aprovados', d:'Aceitos pelo cliente, com a confirmação anexada: converter em pedido', tela:'vendasAprovados' },
       { ic:'doc', t:'Pedidos', d:'Lançar, consultar e imprimir pedidos', tela:'pedidos' },
       { ic:'lapis', t:'Alterar pedido', d:'Datas, quantidades, preço, prazo, endereços, frete e mais' },
-      { ic:'check', t:'Liberação de pedidos', d:'Liberar pedidos para produção' },
+      { ic:'check', t:'Aprovação de pedidos', d:'Pedidos gerados esperando o Comercial interno: revisar, corrigir, devolver ou aprovar e liberar para o PCP', tela:'vendasAprovPed', chaves:'aprovar pedido liberar pedido liberacao pcp producao pendente corrigir revisar devolver pedido novo autorizar' },
       { ic:'xcirc', t:'Cancelar item ou entrega', d:'Cancelar um item ou uma entrega do pedido' },
     ]},
     /* Follow-up: funcionalidade própria (será criada do zero), junto com as atividades
@@ -3526,7 +3533,7 @@ function alternarMax(jan){
 const USUARIO = { nome:'Rafael', setor:'Vendedor' };
 /* Permissões do usuário logado (protótipo). No sistema de verdade vêm de Suporte › Usuários e permissões e são
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
-const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true };
+const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Suporte › Usuários e permissões) */
 const pode = (k) => !!PERMS[k];
 PERMS.followupDecidir = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
@@ -4316,7 +4323,8 @@ function novoProspect(box){
    Lista + pedido aberto numa tela só, compacta. O pedido mostra em que ETAPA está.
    Novo pedido puxa do cliente: local de entrega, cobrança, prazo, frete, transportadora,
    produtos que ele já compra e o último preço. Confere o crédito na hora. Dados fictícios. */
-const ETAPAS = ['Lançado','Crédito','PCP','Produção','Expedição','Faturado','Entregue'];
+/* 08/12 (usuário): todo pedido novo passa pela Aprovação do Comercial interno (pode ser corrigido antes) → Crédito (só prospect/bloqueado) → PCP */
+const ETAPAS = ['Aprovação','Crédito','PCP','Produção','Expedição','Faturado','Entregue'];
 /* Regra de crédito (decisão do usuário, 28/11): o Crédito só barra o PROSPECT (primeiro pedido: análise
    de crédito obrigatória) ou o cliente BLOQUEADO manualmente pela área de Crédito. Cliente ativo NÃO é
    barrado por limite: o pedido segue direto para o PCP; atraso/limite aparecem só como informação
@@ -4347,6 +4355,12 @@ const PEDIDOS = [
   { n:'4530', cli:2, data:'26/11/2026', oc:'', etapa:2, rep:'Rafael', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'28 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-01041', qtd:4000, preco:2.34, ents:[ { data:'10/12/2026', qtd:4000 } ] } ],
     hist:[ ['26/11 16:02','Pedido lançado','Rafael'], ['26/11 16:02','Cliente ativo: segue direto para o PCP','Sistema'] ] },
+  { n:'4533', cli:1, data:'07/12/2026', oc:'OC-78105', orc:'O-918', obsLista:[ { sigla:'RAF', txt:'Cliente pediu entrega em duas datas.' } ], etapa:0, rep:'Rafael', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
+    itens:[ { cod:'CX-01042', qtd:12000, preco:2.85, manual:true, ents:[ { data:'18/12/2026', qtd:8000 }, { data:'08/01/2027', qtd:4000 } ] }, { cod:'CX-01043', qtd:5000, preco:3.92, manual:true, ents:[ { data:'18/12/2026', qtd:5000 } ] } ],
+    hist:[ ['07/12 15:40','Pedido gerado do orçamento O-918 Rev. 0','Vendas'], ['07/12 15:40','Aguardando aprovação do Comercial interno','Sistema'] ] },
+  { n:'4534', cli:2, data:'07/12/2026', oc:'PC 3398', orc:'O-921', etapa:0, rep:'Eduardo Nunes', entrega:'Planta Araraquara', cobranca:'Contas a pagar', prazo:'30-60 DD', frete:'CIF', transp:'—', obs:'',
+    itens:[ { cod:'CX-01040', qtd:6000, preco:4.71, manual:true, ents:[ { data:'15/12/2026', qtd:6000 } ] } ],
+    hist:[ ['07/12 17:10','Pedido gerado do orçamento O-921 Rev. 1','Vendas'], ['07/12 17:10','Aguardando aprovação do Comercial interno','Sistema'] ] },
   { n:'4430', cli:1, data:'30/10/2026', oc:'OC-77210', etapa:6, rep:'Rafael', entrega:'Fábrica Campinas', cobranca:'Financeiro matriz', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
     itens:[ { cod:'CX-01042', qtd:18000, preco:2.79, ents:[ { data:'14/11/2026', qtd:18000 } ] } ],
     hist:[ ['30/10','Pedido lançado','Rafael'], ['13/11','Faturado · NF 88102','Faturamento'], ['14/11','Entregue','Expedição'] ] },
@@ -4401,7 +4415,7 @@ const rkg = (pr, i) => pr.peso ? i.preco / pr.peso : 0;
 const pesoPed = (cli, itens) => itens.reduce((a, i) => a + i.qtd * (prodDe(cli, i.cod).peso || 0), 0);
 const totalPed = (p) => p.itens.reduce((a, i) => a + i.qtd * i.preco, 0);
 const cliDe = (id) => CLIENTES.find(c => c.id === id);
-const pillEtapa = (p) => p.bloqueio ? '<span class="pill p-bad">Bloqueado</span>'
+const pillEtapa = (p) => p.etapa === 0 ? `<span class="pill p-warn">${p.devolvido ? 'Devolvido p/ correção' : 'Aguardando aprovação'}</span>` : p.bloqueio ? '<span class="pill p-bad">Bloqueado</span>'
   : `<span class="pill ${p.etapa >= 6 ? 'p-ok' : p.etapa >= 3 ? 'p-warn' : 'p-info'}">${ETAPAS[p.etapa]}</span>`;
 
 TELAS.pedidos = (box) => {
@@ -4415,7 +4429,7 @@ TELAS.pedidos = (box) => {
   box.addEventListener('change', (e) => { if (e.target.matches('#pdCli')) montarNovo(box, +e.target.value); });
   if (box._abrirNovo) novoPedido(box, box._abrirNovo); else listaPedidos(box);
 };
-const FILTROS_PD = [ ['abertos','Em aberto', p => p.etapa < 5], ['credito','No crédito', p => p.etapa <= 1 || p.bloqueio], ['producao','Em produção', p => p.etapa >= 2 && p.etapa <= 4], ['faturados','Faturados', p => p.etapa >= 5], ['todos','Todos', () => true] ];
+const FILTROS_PD = [ ['abertos','Em aberto', p => p.etapa < 5], ['aprov','Aguardando aprovação', p => p.etapa === 0], ['credito','No crédito', p => p.etapa === 1 || (p.bloqueio && p.etapa > 0)], ['producao','Em produção', p => p.etapa >= 2 && p.etapa <= 4], ['faturados','Faturados', p => p.etapa >= 5], ['todos','Todos', () => true] ];
 function listaPedidos(box, soLinhas){
   const n = norm(box._busca).trim(), fl = FILTROS_PD.find(x => x[0] === box._filtro);
   const l = PEDIDOS.filter(fl[2]).filter(p => { const c = cliDe(p.cli); return !n || norm(p.n + ' ' + p.oc + ' ' + c.razao + ' ' + c.fantasia).includes(n); })
@@ -4463,6 +4477,7 @@ function abrirPedido(box){
       <span class="cl-acoes"><button class="btn2" type="button" data-imprimir>Imprimir</button><button class="btn2" type="button" data-enviar-cli>Enviar ao cliente</button>${p.etapa < 5 ? '<button class="go" type="button" data-alterar>Alterar</button>' : ''}</span>
     </div>
     ${etapasHTML(p)}
+    ${p.etapa === 0 ? `<div class="cl-aviso">${IAVISO}<span><b>${p.devolvido ? 'Devolvido para correção' : 'Aguardando aprovação do Comercial interno'}</b>${p.devolvido ? ': ' + esc(p.devolvido) : ''} · revise, corrija e aprove em <b>Vendas › Pedidos › Aprovação de pedidos</b>. Só depois vai ao PCP.</span></div>` : ''}
     ${p.bloqueio ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Bloqueado:</b> ${esc(p.bloqueio)}</span></div>` : ''}
     ${c.advert.vendas ? `<div class="cl-aviso">${IAVISO}<span><b>Aviso do cliente:</b> ${esc(c.advert.vendas)}</span></div>` : ''}
     <div class="pd-corpo">
@@ -4526,7 +4541,7 @@ function recalcNovo(box, redesenhar){
   } else alvo.innerHTML = nv.itens.length ? itensHTML(nv.cli, nv.itens, true) + totaisHTML(nv.cli, nv.itens) : '<p class="cl-txt">Clique num produto acima para incluir.</p>';
   const c = cliDe(nv.cli), barra = creditoBarra(c);
   box.querySelector('#pdCredito').innerHTML = !nv.itens.length ? '' : barra
-    ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Crédito:</b> ${c.bloqCredito ? 'cliente bloqueado pela área de Crédito' : 'primeiro pedido de prospect'}: ao gravar, vai para análise do Crédito.</span></div>`
+    ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Crédito:</b> ${c.bloqCredito ? 'cliente bloqueado pela área de Crédito' : 'primeiro pedido de prospect'}: depois da aprovação do Comercial, passa pela análise do Crédito.</span></div>`
     : c.credito.atraso ? `<p class="cl-txt pd-cr-info">ⓘ Cliente com título em atraso: o Financeiro acompanha. O pedido segue normalmente.</p>` : '';
 }
 function cliquePedidos(box, e){
@@ -4558,10 +4573,9 @@ function cliquePedidos(box, e){
     if (ruim) return toast('A soma das entregas precisa bater com a quantidade de ' + prodDe(nv.cli, ruim.cod).desc);
     const c = cliDe(nv.cli), estoura = creditoBarra(c);
     const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
-    PEDIDOS.push({ n, cli: nv.cli, data:'27/11/2026', oc: box.querySelector('#pdResto input[placeholder^="Número"]').value, etapa: estoura ? 1 : 2, rep: USUARIO.nome,
+    PEDIDOS.push({ n, cli: nv.cli, data:'27/11/2026', oc: box.querySelector('#pdResto input[placeholder^="Número"]').value, etapa: 0, cred: estoura, rep: USUARIO.nome,
       entrega: (c.entregas[0] || {}).nome || '—', cobranca: (c.cobrancas[0] || {}).nome || '—', prazo:'28/42/56 dias', frete:'CIF', transp:'Transportes Rápido Sul', obs:'',
-      itens: nv.itens.map(i => ({ ...i, ents: i.ents.map(e => ({ ...e })) })), hist: [ ['agora','Pedido lançado', USUARIO.nome], estoura ? ['agora','Aguardando análise de crédito','Sistema'] : ['agora','Cliente ativo: segue direto para o PCP','Sistema'] ],
-      bloqueio: estoura ? 'Crédito: aguardando análise.' : undefined });
+      itens: nv.itens.map(i => ({ ...i, ents: i.ents.map(e => ({ ...e })) })), hist: [ ['agora','Pedido lançado', USUARIO.nome], ['agora','Aguardando aprovação do Comercial interno','Sistema'] ] });
     box._sel = n; box._novo = null; abrirPedido(box);
     return toast(`Pedido ${n} gravado`);
   }
@@ -4570,6 +4584,85 @@ function cliquePedidos(box, e){
   if (t('[data-enviar-cli]')) return toast('Enviaria o pedido por e-mail ao contato de compras do cliente');
 }
 
+/* ════ Aprovação de pedidos (Comercial › Vendas › Pedidos; usuário, 08/12) ════
+   Todo pedido gerado (de Orçamentos aprovados ou lançado à mão) fica aqui até o Comercial interno aprovar.
+   Antes de aprovar dá para CORRIGIR (quantidade, preço, entregas, OC, local de entrega, prazo, frete, observação) — tudo
+   vai para o histórico do pedido — ou DEVOLVER para correção com motivo. Aprovar exige a permissão "Aprovar pedidos"
+   (Suporte › Usuários e permissões). Aprovado: prospect / cliente bloqueado → Crédito; os demais → PCP. */
+TELAS.vendasAprovPed = (box) => {
+  box.classList.add('cl-box'); box._sel = null; box._edit = false; box._dev = false;
+  const alertas = (p) => { const c = cliDe(p.cli), a = [];
+    if (p.devolvido) a.push(['warn', 'Devolvido para correção: ' + p.devolvido]);
+    if (c && !ehCli(c)) a.push(['bad', 'Primeiro pedido de prospect: depois de aprovado vai para a análise do Crédito']);
+    else if (c && c.bloqCredito) a.push(['bad', 'Cliente bloqueado pelo Crédito: depois de aprovado aguarda o Crédito']);
+    if (c && c.credito && c.credito.atraso) a.push(['info', 'Título em atraso: o Financeiro acompanha (não impede)']);
+    if (c && c.advert && c.advert.vendas) a.push(['warn', 'Aviso do cliente: ' + c.advert.vendas]);
+    const semData = p.itens.some(i => i.ents.reduce((x, e) => x + e.qtd, 0) !== i.qtd); if (semData) a.push(['bad', 'Soma das entregas não bate com a quantidade']);
+    return a; };
+  const lista = () => { const l = PEDIDOS.filter(p => p.etapa === 0).sort((a, b) => a.n.localeCompare(b.n));
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Pedidos gerados esperando aprovação do Comercial interno. Abra para revisar, corrigir, devolver ou <b>aprovar e liberar para o PCP</b>.</span><span class="pill ${l.length ? 'p-warn' : 'p-ok'}">${l.length} pendente${l.length === 1 ? '' : 's'}</span></div>
+      <div class="pd-linhas">${l.length ? `<table class="pd-tab"><thead><tr><th>Pedido</th><th>Cliente</th><th>Representante</th><th>Origem</th><th>Gerado em</th><th>1ª entrega</th><th class="num">Valor</th><th>Alertas</th></tr></thead><tbody>${l.map(p => { const c = cliDe(p.cli), a = alertas(p);
+        return `<tr data-apv="${p.n}"><td class="mono">${p.n}</td><td><b>${esc(nomeExib(c))}</b>${c && !ehCli(c) ? ' <span class="pill p-info">prospect</span>' : ''}</td><td>${esc(p.rep)}</td><td class="mono">${p.orc ? orcN(p.orc) : 'lançado à mão'}</td><td>${p.data.slice(0, 5)}</td><td>${p.itens[0].ents[0].data.slice(0, 5)}</td><td class="num">${brl(totalPed(p))}</td><td>${a.length ? a.map(([k, t]) => `<span class="pill p-${k}" title="${esc(t)}">${esc(t.split(':')[0])}</span>`).join(' ') : '<span class="cl-txt">—</span>'}</td></tr>`; }).join('')}</tbody></table>`
+        : '<div class="vazio"><b>Nenhum pedido esperando aprovação</b><span>Os pedidos gerados em Orçamentos aprovados ou lançados à mão aparecem aqui.</span></div>'}</div>`; };
+  const ficha = () => { const p = PEDIDOS.find(x => x.n === box._sel), c = cliDe(p.cli), a = alertas(p), pode = PERMS.aprovarPedidos !== false;
+    const edit = box._edit;
+    const cab = `<div class="cl-cab"><button class="voltar" type="button" data-apv-volta>‹ Lista</button><div class="cl-nome"><b>Pedido ${p.n} · aprovação</b><small>${esc(nomeExib(c))} · rep. ${esc(p.rep)} · ${p.orc ? 'do orçamento ' + orcN(p.orc) : 'lançado à mão'} · gerado em ${p.data}</small></div>${pillEtapa(p)}
+      <span class="cl-acoes">${edit ? '<button class="btn2" type="button" data-apv-cancel>Cancelar correção</button><button class="go" type="button" data-apv-salvar>Salvar correção</button>'
+        : `<button class="btn2" type="button" data-apv-impr>Imprimir</button><button class="btn2" type="button" data-apv-corrigir>Corrigir</button><button class="btn2" type="button" data-apv-dev>Devolver p/ correção</button><button class="go" type="button" data-apv-ok${pode ? '' : ' disabled title="Sem a permissão Aprovar pedidos"'}>Aprovar e liberar ${p.cred || (c && !ehCli(c)) || (c && c.bloqCredito) ? '(→ Crédito)' : 'para o PCP'}</button>`}</span></div>`;
+    const avs = a.length ? `<div class="apv-alertas">${a.map(([k, t]) => `<div class="cl-aviso apv-${k}">${IAVISO}<span>${esc(t)}</span></div>`).join('')}</div>` : '<p class="cl-txt apv-ok">✓ Sem alertas: confira os dados e aprove.</p>';
+    const dev = box._dev ? `<div class="fu-reg fu-barra apv-dev"><label class="cl-f" style="flex:1"><span>Motivo da devolução *</span><input data-apv-mot placeholder="Ex.: confirmar a data de entrega com o cliente"></label><button class="btn2" type="button" data-apv-devcancel>Cancelar</button><button class="go" type="button" data-apv-devok>Devolver</button></div>` : '';
+    let corpo;
+    if (edit) { const nv = box._novo;
+      corpo = `<section class="cl-bloco"><h4>Condições <small>corrija o que for preciso · tudo fica no histórico do pedido</small></h4><div class="apv-grade">
+          <label class="cl-f"><span>OC do cliente</span><input data-apv-f="oc" value="${esc(nv.oc || '')}"></label>
+          <label class="cl-f"><span>Local de entrega</span><select data-apv-f="entrega">${[...new Set([nv.entrega, ...(c.entregas || []).map(x => x.nome)])].filter(Boolean).map(x => `<option${x === nv.entrega ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+          <label class="cl-f"><span>Prazo de pagamento</span><input data-apv-f="prazo" value="${esc(nv.prazo || '')}"></label>
+          <label class="cl-f"><span>Frete</span><select data-apv-f="frete">${['CIF','FOB'].map(x => `<option${x === nv.frete ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+          <label class="cl-f apv-obs"><span>Observação da aprovação · sigla <b>${SIGLA_USUARIO}</b></span><input data-apv-f="obsAprov" value="${esc(nv.obsAprov || '')}" placeholder="Ex.: quantidade ajustada a pedido do cliente"></label></div></section>
+        <section class="cl-bloco"><h4>Itens <small>quantidade, preço e entregas</small></h4><div id="pdItens"></div></section><div id="pdCredito"></div>`; }
+    else corpo = pedidoDocHTML(p) + `<section class="cl-bloco"><h4>Andamento</h4><ul class="cl-tempo">${p.hist.map(h => `<li><span class="mono">${h[0]}</span><div>${esc(h[1])}<small>${esc(h[2])}</small></div></li>`).join('')}</ul></section>`;
+    box.innerHTML = `<div class="cl-ficha${edit ? ' editando' : ''}">${cab}${etapasHTML(p)}${avs}${dev}<div class="pd-corpo">${corpo}</div></div>`;
+    if (edit) recalcNovo(box, true); };
+  const desenha = () => box._sel ? ficha() : lista();
+  box._redesenha = desenha;
+  box.addEventListener('input', (e) => { if (box._edit && e.target.matches('[data-qtd],[data-preco],[data-eqtd],[data-edata]')) recalcNovo(box); });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), p = box._sel && PEDIDOS.find(x => x.n === box._sel);
+    const r = q('[data-apv]'); if (r) { box._sel = r.dataset.apv; box._edit = false; box._dev = false; return desenha(); }
+    if (q('[data-apv-volta]')) { box._sel = null; box._edit = false; return desenha(); }
+    if (!p) return;
+    if (q('[data-apv-impr]')) return imprimirDoc(pedidoDocHTML(p), 'Pedido ' + p.n);
+    if (q('[data-apv-corrigir]')) { box._novo = { cli: p.cli, oc: p.oc, entrega: p.entrega, prazo: p.prazo, frete: p.frete, obsAprov: '', itens: p.itens.map(i => ({ ...i, manual: true, ents: i.ents.map(x => ({ ...x })) })) }; box._edit = true; box._dev = false; return desenha(); }
+    if (q('[data-apv-cancel]')) { box._edit = false; box._novo = null; return desenha(); }
+    if (q('[data-eadd]')) { lerNovo(box); const it = box._novo.itens[+q('[data-eadd]').dataset.eadd]; it.ents.push({ data:'30/12/2026', qtd: Math.max(0, it.qtd - it.ents.reduce((x, y) => x + y.qtd, 0)) }); return recalcNovo(box, true); }
+    if (q('[data-erm]')) { lerNovo(box); const [k, x] = q('[data-erm]').dataset.erm.split('.'); box._novo.itens[k].ents.splice(+x, 1); return recalcNovo(box, true); }
+    if (q('[data-apv-salvar]')) { const nv = box._novo; lerNovo(box); box.querySelectorAll('[data-apv-f]').forEach(el => { nv[el.dataset.apvF] = el.value.trim(); });
+      const ruim = nv.itens.find(i => i.ents.reduce((x, y) => x + y.qtd, 0) !== i.qtd); if (ruim) return toast('A soma das entregas precisa bater com a quantidade de ' + prodDe(p.cli, ruim.cod).desc);
+      const mud = []; ['oc','entrega','prazo','frete'].forEach(k => { if ((p[k] || '') !== (nv[k] || '')) mud.push([{ oc:'OC', entrega:'Local de entrega', prazo:'Prazo', frete:'Frete' }[k], p[k] || '—', nv[k] || '—']); });
+      nv.itens.forEach((it, k) => { const o = p.itens[k], nm = prodDe(p.cli, it.cod).desc;
+        if (o.qtd !== it.qtd) mud.push([nm + ' · quantidade', un(o.qtd), un(it.qtd)]); if (Math.abs(o.preco - it.preco) > 1e-4) mud.push([nm + ' · preço', brl4(o.preco), brl4(it.preco)]);
+        const fe = (l) => l.map(x => x.data.slice(0, 5) + ' ' + un(x.qtd)).join(' + '); if (fe(o.ents) !== fe(it.ents)) mud.push([nm + ' · entregas', fe(o.ents), fe(it.ents)]); });
+      if (!mud.length && !nv.obsAprov) { box._edit = false; desenha(); return toast('Nada mudou'); }
+      Object.assign(p, { oc: nv.oc, entrega: nv.entrega, prazo: nv.prazo, frete: nv.frete, itens: nv.itens.map(i => ({ ...i, ents: i.ents.map(x => ({ ...x })) })) });
+      if (nv.obsAprov) (p.obsLista = p.obsLista || []).push({ sigla: SIGLA_USUARIO, txt: nv.obsAprov });
+      p.hist.push(['agora', 'Corrigido na aprovação' + (mud.length ? ': ' + mud.map(m => m[0]).join(', ') : ''), USUARIO.nome]); p.devolvido = null;
+      if (mud.length) registrar('Pedido', 'Pedido ' + p.n, 'Alterou', mud, 'Comercial › Vendas › Pedidos › Aprovação de pedidos');
+      box._edit = false; box._novo = null; desenha(); return toast(`Pedido ${p.n} corrigido · ${mud.length} alteração(ões) no histórico`); }
+    if (q('[data-apv-dev]')) { box._dev = true; desenha(); const i = box.querySelector('[data-apv-mot]'); if (i) i.focus(); return; }
+    if (q('[data-apv-devcancel]')) { box._dev = false; return desenha(); }
+    if (q('[data-apv-devok]')) { const m = (box.querySelector('[data-apv-mot]') || {}).value || ''; if (!m.trim()) return toast('Informe o motivo da devolução');
+      p.devolvido = m.trim(); p.hist.push(['agora', 'Devolvido para correção: ' + p.devolvido, USUARIO.nome]); registrar('Pedido', 'Pedido ' + p.n, 'Alterou', [['Aprovação', 'pendente', 'devolvido: ' + p.devolvido]], 'Comercial › Vendas › Pedidos › Aprovação de pedidos');
+      box._dev = false; desenha(); return toast('Pedido devolvido para correção'); }
+    if (q('[data-apv-ok]')) { if (PERMS.aprovarPedidos === false) return toast('Sem a permissão "Aprovar pedidos"');
+      if (alertas(p).some(([k, t]) => /Soma das entregas/.test(t))) return toast('Corrija as entregas antes de aprovar');
+      const c = cliDe(p.cli), cr = p.cred || !ehCli(c) || !!c.bloqCredito;
+      p.etapa = cr ? 1 : 2; p.devolvido = null; if (cr) p.bloqueio = 'Crédito: aguardando análise' + (!ehCli(c) ? ' (primeiro pedido de prospect).' : ' (cliente bloqueado).');
+      p.hist.push(['agora', `Aprovado pelo Comercial interno (${USUARIO.nome})`, 'Vendas'], cr ? ['agora', 'Aguardando análise do Crédito', 'Sistema'] : ['agora', 'Liberado para o PCP planejar', 'Sistema']);
+      registrar('Pedido', 'Pedido ' + p.n, 'Alterou', [['Situação', 'aguardando aprovação', cr ? 'aprovado · no Crédito' : 'aprovado · liberado para o PCP']], 'Comercial › Vendas › Pedidos › Aprovação de pedidos');
+      box._sel = null; desenha(); document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
+      return toast(`Pedido ${p.n} aprovado · ${cr ? 'foi para o Crédito' : 'liberado para o PCP'}`); }
+  });
+  desenha();
+};
 /* ════ Comissões (Comercial › Vendas › Comissões) ════
    Regras de comissão · Notas de crédito · Acerto do período · Relatório. Compacto. Dados fictícios.
    Integrações: base vem do Faturamento (notas) e do Contas a receber (recebimentos); o acerto
@@ -5184,6 +5277,10 @@ TELAS.portalCliche = telaPedidoSimples('Clichê', 'O que é (arte nova, alteraç
 TELAS.portalDesenv = telaPedidoSimples('Desenvolvimento', 'O que precisa ser desenvolvido', 'a Engenharia de produto');
 
 /* ── Minhas solicitações ── */
+/* Portal › Meus orçamentos (usuário, 08/12): área própria do representante com todos os orçamentos com preço.
+   Imprimir · Baixar PDF · Enviar por e-mail · Cliente aceitou (itens + comprovante) → interno gera o pedido. */
+const FILTROS_ORC = [ ['todos','Todos', () => true], ['aguard','Aguardando resposta', s => !s.aceite && !s.recusa && !s.pedido], ['aceito','Aceitos', s => !!s.aceite && !s.pedido], ['recusado','Recusados', s => !!s.recusa], ['pedido','Viraram pedido', s => !!s.pedido] ];
+TELAS.portalOrcamentos = (box) => { box._modo = 'orc'; TELAS.portalSolicitacoes(box); };
 TELAS.portalSolicitacoes = (box) => {
   box.classList.add('cl-box'); box.dataset.poLista = ''; box._sel = box._abrir || null;
   const desenha = () => {
@@ -5199,12 +5296,20 @@ TELAS.portalSolicitacoes = (box) => {
           <section class="cl-bloco"><h4>Conversa</h4><div class="so-edicao-sempre cl-novo-reg"><input placeholder="Escreva uma dúvida ou complemento para ${esc(s.resp)}…"><button class="mini" type="button" data-ps-msg>Enviar</button></div></section>
         </div></div>`; return;
     }
-    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Tudo que você pediu, e em que pé está.</span></div><div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Tipo</th><th>Cliente</th><th>Produto</th><th>Enviada</th><th>Com quem</th><th>Situação</th></tr></thead><tbody>
-      ${SOLICITACOES.filter(s => (s.rep || REP_LOGADO) === REP_LOGADO).map(s => `<tr data-ps="${s.p}"><td class="mono">${s.p}</td><td>${s.tipo}</td><td><b>${esc(s.cli)}</b>${s.novo ? ' <span class="pill p-info">novo</span>' : ''}</td><td>${esc(s.prod)}</td><td>${s.data}</td><td>${esc(s.resp)}</td><td>${pillSol(s)}</td></tr>`).join('')}</tbody></table></div>`;
+    const meu = (s) => (s.rep || REP_LOGADO) === REP_LOGADO, pronto = (s) => s.tipo === 'Orçamento' && !!(s.faixas || s.itensOrc);
+    if (box._modo === 'orc') { const f = box._fOrc || 'todos', l = SOLICITACOES.filter(s => meu(s) && pronto(s)), fl = l.filter(FILTROS_ORC.find(x => x[0] === f)[2]);
+      box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Seus orçamentos com preço. Abra para imprimir, baixar o PDF, enviar ao cliente ou informar a resposta dele.</span>${FILTROS_ORC.map(([k, t, fn]) => `<button class="flt" type="button" data-fo-orc="${k}" aria-pressed="${f === k}">${t} · ${l.filter(fn).length}</button>`).join('')}</div>
+        <div class="pd-linhas">${fl.length ? `<table class="pd-tab"><thead><tr><th>Orçamento</th><th>Cliente</th><th>Produto</th><th>Pedida em</th><th>Validade</th><th>Situação</th></tr></thead><tbody>${fl.map(s => `<tr data-ps="${s.p}"><td class="mono">${orcN(s.orc || s.p)}${s.revPend ? ' <span class="pill p-warn">revisão em análise</span>' : ''}</td><td><b>${esc(s.cli)}</b>${s.novo ? ' <span class="pill p-info">novo</span>' : ''}</td><td>${esc(s.prod)}</td><td>${s.data}</td><td>${s.validade || '15 dias'}</td><td>${pillSol(s)}</td></tr>`).join('')}</tbody></table>` : '<div class="vazio"><b>Nenhum orçamento aqui</b><span>Os orçamentos aprovados pela Central aparecem nesta lista.</span></div>'}</div>`; return; }
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">O que ainda está em análise. Orçamentos com preço pronto ficam em <b>Meus orçamentos</b>.</span><button class="btn2" type="button" data-ir-orcs>Abrir Meus orçamentos</button></div><div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Tipo</th><th>Cliente</th><th>Produto</th><th>Enviada</th><th>Com quem</th><th>Situação</th></tr></thead><tbody>
+      ${SOLICITACOES.filter(s => meu(s) && !pronto(s)).map(s => `<tr data-ps="${s.p}"><td class="mono">${s.p}</td><td>${s.tipo}</td><td><b>${esc(s.cli)}</b>${s.novo ? ' <span class="pill p-info">novo</span>' : ''}</td><td>${esc(s.prod)}</td><td>${s.data}</td><td>${esc(s.resp)}</td><td>${pillSol(s)}</td></tr>`).join('')}</tbody></table></div>`;
   };
   box._redesenha = desenha; eventosAceite(box);
   box.addEventListener('click', (e) => {
     const r = e.target.closest('[data-ps]'); if (r) { box._sel = r.dataset.ps; return desenha(); }
+    const fo = e.target.closest('[data-fo-orc]'); if (fo) { box._fOrc = fo.dataset.foOrc; return desenha(); }
+    if (e.target.closest('[data-ir-orcs]')) return abrirTelaPortal('portalOrcamentos');
+    if (e.target.closest('[data-ps-impr]')) { const so = SOLICITACOES.find(x => x.p === box._sel); return imprimirDoc(orcamentoDocHTML(so), 'Orçamento ' + so.orc); }
+    if (e.target.closest('[data-ps-baixar]')) { const so = SOLICITACOES.find(x => x.p === box._sel); return toast(`PDF baixado: ${orcN(so.orc)}-${norm(so.cli).split(' ')[0]}.pdf (só preço, sem custo)`); }
     if (e.target.closest('[data-ps-volta]')) { box._sel = null; return desenha(); }
     if (e.target.closest('[data-ps-alt]')) { const p = box._sel; return abrirTelaPortal('portalOrcamento', (n) => { n._revDe = p; }); }
     if (e.target.closest('[data-ps-ver]')) { const so = SOLICITACOES.find(x => x.p === box._sel); return imprimirDoc(orcamentoDocHTML(so), 'Orçamento ' + so.orc); }
@@ -5799,7 +5904,7 @@ function precoProntoHTML(s, box){
       <div class="fo-linha"><span class="so-erro" data-ac-falta></span><span><button class="btn2" type="button" data-ac-cancelar>Cancelar</button> <button class="go" type="button" data-ac-confirmar>Confirmar aceite</button></span></div></section>`;
   else if (rc) acoes = `<section class="ps-aceite ps-rc"><h4>Cliente recusou</h4><div class="ps-ac-l"><label class="fo-mini fo-falta"><span>Motivo *</span><select data-rc-mot><option value="">Escolha…</option>${MOTIVOS_RECUSA.map(m => `<option>${m}</option>`).join('')}</select></label><label class="fo-mini" style="flex:1"><span>Observação</span><input data-rc-obs placeholder="Ex.: concorrente fez R$ 9,20"></label></div>
       <div class="fo-linha"><span class="cl-txt">O follow-up fecha como perdido e o motivo vai para o relatório de ganhos e perdas.</span><span><button class="btn2" type="button" data-rc-cancelar>Cancelar</button> <button class="go" type="button" data-rc-confirmar>Confirmar recusa</button></span></div></section>`;
-  else acoes = `<div class="ps-pdf"><button class="go" type="button" data-ps-aceito${s.revPend ? ' disabled title="Aguarde a revisão em análise"' : ''}>Cliente aceitou</button><button class="btn2" type="button" data-ps-recusou>Cliente recusou</button><button class="btn2" type="button" data-ps-alt>Pedir alteração</button><span>Enviar PDF ao comprador:</span><input data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar PDF</button><button class="mini" type="button" data-ps-ver>Ver PDF</button></div>${s.pdfEnviado ? `<div class="cl-txt">✓ PDF enviado para ${esc(s.pdfEnviado)}</div>` : ''}`;
+  else acoes = `<div class="ps-pdf"><button class="go" type="button" data-ps-aceito${s.revPend ? ' disabled title="Aguarde a revisão em análise"' : ''}>Cliente aceitou</button><button class="btn2" type="button" data-ps-recusou>Cliente recusou</button><button class="btn2" type="button" data-ps-alt>Pedir alteração</button><span>Enviar PDF ao comprador:</span><input data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar por e-mail</button><button class="mini" type="button" data-ps-ver>Ver PDF</button><button class="mini" type="button" data-ps-impr>Imprimir</button><button class="mini" type="button" data-ps-baixar>Baixar PDF</button></div>${s.pdfEnviado ? `<div class="cl-txt">✓ PDF enviado para ${esc(s.pdfEnviado)}</div>` : ''}`;
   return `<section class="cl-bloco"><h4>Preço pronto <small>preço unitário por quantidade · válido 30 dias</small></h4>${revs}${fu}<div class="ps-its">${tabela}</div>${acoes}</section>`;
 }
 function eventosAceite(box){
@@ -5880,7 +5985,7 @@ function psAcoesHTML(s, box){
     <div class="ps-ac-l"><span class="so-erro" data-ac-falta>Em cada item acima: ✓ Aprovado (com a quantidade) ou ✗ Reprovado.</span><span><button class="btn2" type="button" data-ac-cancelar>Cancelar</button> <button class="go" type="button" data-ac-confirmar>Confirmar aceite</button></span></div></div>`;
   if (rc) return `<div class="fo-enviar ps-bar"><div class="ps-ac-l"><b>Cliente recusou</b><label class="fo-mini fo-falta"><span>Motivo *</span><select data-rc-mot><option value="">Escolha…</option>${MOTIVOS_RECUSA.map(m => `<option>${m}</option>`).join('')}</select></label><label class="fo-mini" style="flex:1"><span>Observação</span><input data-rc-obs placeholder="Ex.: concorrente fez R$ 9,20"></label></div><span><button class="btn2" type="button" data-rc-cancelar>Cancelar</button> <button class="go" type="button" data-rc-confirmar>Confirmar recusa</button></span></div>`;
   return `<div class="fo-enviar ps-bar"><div class="ps-ac-l"><button class="go" type="button" data-ps-aceito${s.revPend ? ' disabled title="Aguarde a revisão em análise"' : ''}>Cliente aceitou</button><button class="btn2" type="button" data-ps-recusou>Cliente recusou</button><button class="btn2" type="button" data-ps-alt>Pedir alteração</button></div>
-    <div class="ps-ac-l"><span class="cl-txt">PDF ao comprador:</span><input class="ps-mail" data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar PDF</button><button class="mini" type="button" data-ps-ver>Ver PDF</button>${s.pdfEnviado ? `<span class="cl-txt">✓ enviado para ${esc(s.pdfEnviado)}</span>` : ''}</div></div>`;
+    <div class="ps-ac-l"><span class="cl-txt">PDF ao comprador:</span><input class="ps-mail" data-ps-email value="${esc(s.email || '')}" placeholder="email do comprador"><button class="btn2" type="button" data-ps-pdf>Enviar por e-mail</button><button class="mini" type="button" data-ps-ver>Ver PDF</button><button class="mini" type="button" data-ps-impr>Imprimir</button><button class="mini" type="button" data-ps-baixar>Baixar PDF</button>${s.pdfEnviado ? `<span class="cl-txt">✓ enviado para ${esc(s.pdfEnviado)}</span>` : ''}</div></div>`;
 }
 function orcamentoMesmoLayoutHTML(s, box){
   const d = DADOS_SOL[s.p];
@@ -6595,12 +6700,12 @@ TELAS.vendasAprovados = (box) => {
         registrar('Produto', i.cod + ' · ' + (i.desc || i.ref), 'Criou', [['Medidas', '', `${it.c}×${it.l}${it.a ? '×' + it.a : ''}`], ['Qualidade', '', it.qual || '—'], ['Cliente', '', nomeExib(c)], ['Origem', '', so.orc]], 'Comercial › Vendas › Orçamentos aprovados'); } });
       const n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
       const barraCr = creditoBarra(c); registrar('Pedido', 'Pedido ' + n, 'Criou', [['Origem', '', so.orc], ['Cliente', '', nomeExib(c)], ['Itens', '', String(so.aceite.itens.length)]], 'Comercial › Vendas › Pedidos');
-      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: barraCr ? 1 : 2, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', orc: so.orc, obsLista: (so.obsLista || []).slice(), obs:'',
+      PEDIDOS.unshift({ n, cli: c.id, data:'28/11/2026', oc: so.aceite.oc || '—', etapa: 0, cred: barraCr, rep: d.rep || REP_LOGADO, entrega: (c.entregas[0] || {}).nome, cobranca: (c.cobrancas[0] || {}).nome, prazo: d.prazo, frete: d.frete || 'CIF', transp:'—', orc: so.orc, obsLista: (so.obsLista || []).slice(), obs:'',
         itens: so.aceite.itens.map(i => ({ cod: i.cod, qtd: i.qtd, preco: i.preco, ents:[{ data: box._ent[i.n] || '15/12/2026', qtd: i.qtd }] })),
-        hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ], barraCr ? ['28/11 agora','Aguardando análise de crédito','Sistema'] : ['28/11 agora','Cliente ativo: segue direto para o PCP','Sistema']] });
+        hist:[[ '28/11 agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}`, 'Vendas' ], ['28/11 agora','Aguardando aprovação do Comercial interno (Vendas › Pedidos › Aprovação de pedidos)','Sistema']] });
       so.pedido = n; so.etapa = 4; so.resp = 'Vendas';
       document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
-      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${orcN(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Já está em Vendas › Pedidos e ${creditoBarra(cliDe((DADOS_SOL[so.p] || {}).cliId)) ? 'vai para análise do Crédito' : 'segue direto para o PCP (cliente ativo)'}. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div><div class="pd-corpo">${pedidoDocHTML(PEDIDOS.find(x => x.n === n))}</div>`;
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido <b class="proto">${n}</b> gerado do <b>${orcN(so.orc)} Rev. ${so.aceite.rev}</b> · ${brl(so.aceite.itens.reduce((x, i) => x + i.qtd * i.preco, 0))}.<br>Está em <b>Vendas › Pedidos › Aprovação de pedidos</b>: pode ser revisado e corrigido; depois de aprovado pelo Comercial interno ${creditoBarra(cliDe((DADOS_SOL[so.p] || {}).cliId)) ? 'passa pela análise do Crédito (prospect) e então vai ao PCP' : 'é liberado para o PCP'}. O representante vê "Virou pedido ${n}".</span></div><div><button class="btn2" type="button" data-ap-volta>Voltar à lista</button></div></div><div class="pd-corpo">${pedidoDocHTML(PEDIDOS.find(x => x.n === n))}</div>`;
       box._sel = null; }
   });
   desenha();

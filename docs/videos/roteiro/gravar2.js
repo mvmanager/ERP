@@ -57,7 +57,7 @@ const ROT = JSON.parse(fs.readFileSync('roteiro2.json')); const DUR = JSON.parse
     await clicar('[data-fu-ir="recem"]', 900); await clicar(pg.locator('[data-fu-orc-abre]', { hasText: 'Boa Colheita' }).first(), 1300); await rolar(260); });
   await cena(11, '1 · Representante consulta o preço', async () => {
     await fechar(); const so = await pg.evaluate(() => SOLICITACOES[0].p); await pg.evaluate(() => { location.hash = 'comercial/representantes'; }); await w(900);
-    await menu('Solicitações', 'Minhas solicitações'); await clicar(`[data-ps="${so}"]`, 1100); await mover('.ps-topo, .fo-faixas'); await rolar(500); await w(800);
+    await menu('Solicitações', 'Meus orçamentos'); await clicar(`[data-ps="${so}"]`, 1100); await mover('.ps-topo, .fo-faixas'); await rolar(500); await w(800);
     await clicar(pg.locator('[data-ps-ver]').first(), 1800); await clicar('[data-a4-fechar]', 500); });
   await cena(12, '4 · Cliente aceitou', async () => {
     const orc = await pg.evaluate(() => SOLICITACOES[0].orc); await clicar('[data-ps-aceito]', 700); await digitar('[data-ac-num]', orc.replace('O-', ''), 90);
