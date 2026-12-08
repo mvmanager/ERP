@@ -2369,7 +2369,7 @@ function aplicarLetra(i, avisar){
   const [nome, z] = LETRAS[i]; document.body.style.zoom = z; document.body.style.setProperty('--z', z); document.body.dataset.letra = i;
   const b = document.getElementById('letraBtn'); if (b) b.title = 'Tamanho da letra: ' + nome + ' (clique para trocar)';
   try { localStorage.setItem('letra', i); } catch {}
-  JANELAS.forEach(j => { if (j.tam !== 2) tamanhoJan(j.el, j.tam === 1 ? .65 : 'g'); });
+  JANELAS.forEach(j => tamanhoJan(j.el, TAM_JAN[j.tam || 0][1]));
   if (avisar) toast('Tamanho da letra: ' + nome);
 }
 document.getElementById('letraBtn').addEventListener('click', () => aplicarLetra(((+document.body.dataset.letra || 0) + 1) % LETRAS.length, true));
@@ -3506,7 +3506,7 @@ function tamanhoJan(el, frac, d = 0){
   Object.assign(el.style, { width: w + 'px', height: h + 'px', left: Math.max(0, Math.round((W - w) / 2 + d)) + 'px', top: Math.max(0, Math.round((H - h) / 2 + d)) + 'px' });
 }
 /* 3 tamanhos (usuário, 07/12): Grande 90% → Médio 65% → Pequeno (mínimo) → Grande… */
-const TAM_JAN = [['Grande', 'g'], ['Médio', .65], ['Pequeno', 0]];
+const TAM_JAN = [['Grande', 'g'], ['Médio', .78], ['Pequeno', .55]]; /* 08/12: médio e pequeno um pouco maiores */
 function alternarMax(jan){
   jan.tam = ((jan.tam || 0) + 1) % TAM_JAN.length; jan.pequena = jan.tam === 2;
   tamanhoJan(jan.el, TAM_JAN[jan.tam][1]); jan.el.classList.remove('maxi');
