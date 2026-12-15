@@ -16,7 +16,7 @@ Decisões do usuário (15/12/2026):
 |---|---|
 | Comercial: Vendas, Portal do representante, Crédito, Faturamento, NFe, Expedição | Controladoria › **Contabilidade** (o primeiro cliente usa a dele, por fora) |
 | Industrial: Engenharia de produto, Engenharia industrial, PCP, Reporte de produção, Pesagem, Manutenção, Segurança (EPI) | **Recursos Humanos**: Folha de pagamento, Treinamento e o restante do RH |
-| Suprimentos: Compras, Materiais | **Ativo imobilizado** (depreciação, parte da contabilidade; sugestão, falta o usuário confirmar) |
+| Suprimentos: Compras, Materiais | **Ativo imobilizado** (depreciação; vai junto com a Contabilidade, confirmado 15/12) |
 | Qualidade: Laboratório, Qualidade, RNC, FSC | |
 | Financeiro: Administração financeira, Contas a pagar, Contas a receber | |
 | Controladoria: Fiscal, Custos | |
@@ -97,8 +97,17 @@ quando chegar a fase dela.
 - Importação de dados testada com uma planilha de exemplo.
 - Lado do negócio: preço do sistema (ex.: mensalidade), contrato e registro no INPI (com advogado), apresentação.
 
+## Como o primeiro cliente começa a usar (decisão do usuário, 15/12)
+- **Entrega por partes.** A empresa **começa a usar quando a Fase 1 (Vender) ficar pronta**, junto com o
+  sistema que ela já tem; cada fase seguinte (2 a 7) entra em uso quando ficar pronta.
+- Por isso a **Fase 0 + Fase 1 precisam estar "de verdade"** antes do resto: login, permissões, cadastros,
+  importação dos clientes e produtos da empresa, segurança, backup e o sistema no ar.
+- Enquanto só Vendas estiver no sistema novo, o pedido aprovado precisa **sair para o sistema antigo** da empresa
+  (produção, faturamento): planilha/arquivo de exportação do pedido ou digitação lá, a combinar com a empresa.
+- **Contabilidade, RH completo e Ativo imobilizado** só depois, antes do lançamento no mercado.
+
 ## Perguntas para o usuário
-1. **Ativo imobilizado** fica junto com a Contabilidade (antes do mercado, fora da entrega do primeiro cliente)? (sugestão: sim)
-2. A **ordem das fases** está boa?
-3. (Respondida 15/12: o piloto é o próprio primeiro cliente.) Quer entregar ao primeiro cliente **por partes**
-   (ex.: começar a usar Vendas quando a Fase 1 ficar pronta) ou **tudo de uma vez** no fim da Fase 7?
+1. (Respondida 15/12: Ativo imobilizado vai junto com a Contabilidade.)
+2. (Respondida 15/12: entrega por partes, começando quando a Fase 1 ficar pronta.)
+3. Enquanto só Vendas estiver no sistema novo, como o pedido chega ao sistema antigo da empresa (produção e
+   faturamento)? Arquivo/planilha para importar lá, ou alguém digita?
