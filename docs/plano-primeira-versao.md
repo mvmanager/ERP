@@ -1,29 +1,37 @@
-# Plano da primeira versão (para vender)
+# Plano da primeira versão
 
-Decisão do usuário (15/12/2026): **a primeira versão leva todos os módulos, menos Contabilidade e RH**
-(Folha de pagamento e Treinamento), que ficam para a versão 2. Sem urgência: a ordem abaixo segue o caminho
-natural da fábrica (um módulo precisa do outro), não pressa.
+Decisões do usuário (15/12/2026):
+- **Duas entregas.** (1) **Primeiro cliente** = a empresa onde o usuário trabalha, que já usa contabilidade e RH
+  por fora: recebe **todos os módulos, menos Contabilidade e a Folha/Treinamento do RH**. (2) **Lançamento no
+  mercado**: só depois de **concluir também a Contabilidade e o RH completo**. Nada fica "para nunca": antes de ir
+  para o mercado, tudo está pronto.
+- **RH começa já na entrega do primeiro cliente com Cargos e salários** (cargos, faixas salariais, funcionários),
+  construído **depois que o restante estiver pronto** (última parte antes de entregar ao primeiro cliente).
+  Isso também alimenta Custos (hora homem / mão de obra).
+- Sem urgência: a ordem abaixo segue o caminho natural da fábrica (um módulo precisa do outro), não pressa.
 
 ## O que entra e o que fica para depois
 
-| Entra na versão 1 | Fica para a versão 2 |
+| Entrega 1 · primeiro cliente | Só antes do lançamento no mercado |
 |---|---|
-| Comercial: Vendas, Portal do representante, Crédito, Faturamento, NFe, Expedição | Controladoria › **Contabilidade** |
-| Industrial: Engenharia de produto, Engenharia industrial, PCP, Reporte de produção, Pesagem, Manutenção, Segurança (EPI) | **Recursos Humanos**: Folha de pagamento, Treinamento |
-| Suprimentos: Compras, Materiais | (sugestão, falta o usuário decidir) **Ativo imobilizado**: é parte da contabilidade (depreciação) |
+| Comercial: Vendas, Portal do representante, Crédito, Faturamento, NFe, Expedição | Controladoria › **Contabilidade** (o primeiro cliente usa a dele, por fora) |
+| Industrial: Engenharia de produto, Engenharia industrial, PCP, Reporte de produção, Pesagem, Manutenção, Segurança (EPI) | **Recursos Humanos**: Folha de pagamento, Treinamento e o restante do RH |
+| Suprimentos: Compras, Materiais | **Ativo imobilizado** (depreciação, parte da contabilidade; sugestão, falta o usuário confirmar) |
 | Qualidade: Laboratório, Qualidade, RNC, FSC | |
 | Financeiro: Administração financeira, Contas a pagar, Contas a receber | |
 | Controladoria: Fiscal, Custos | |
 | Gerencial (indicadores) e Suporte (Chamados, Usuários e permissões) | |
+| **RH › Cargos e salários** (feito por último, depois do restante) | |
 
 **Sem a Contabilidade, o contador do cliente faz a contabilidade por fora.** Por isso a versão 1 precisa
 **exportar para o contador**: XML das notas, livros fiscais, arquivos do SPED Fiscal (EFD ICMS/IPI e
 EFD-Contribuições, que são do Fiscal e entram) e uma planilha de lançamentos (contas a pagar, a receber e banco).
-O SPED Contábil (ECD) e a ECF ficam com a Contabilidade, na versão 2.
+O SPED Contábil (ECD) e a ECF ficam com a Contabilidade, antes do lançamento no mercado.
 
-**Sem o RH:** a lista de funcionários (nome, função, turno e equipe) entra como cadastro simples, porque o PCP
-(turnos), o Reporte (quem apontou), a Segurança (EPI por funcionário) e a Manutenção precisam dela.
-A folha de pagamento continua no sistema que o cliente já usa.
+**RH no primeiro cliente:** entra **Cargos e salários** (funcionários com função, cargo, salário, turno e equipe),
+porque o PCP (turnos), o Reporte (quem apontou), a Segurança (EPI por funcionário), a Manutenção e Custos (hora
+homem) precisam dela. Até lá, um cadastro simples de funcionários. A folha de pagamento continua no sistema que o
+cliente já usa.
 
 ## As fases (cada uma termina com algo funcionando)
 
@@ -61,12 +69,28 @@ automáticos → o usuário usa no ambiente de testes com dados fictícios.
 - Laboratório, Qualidade, RNC, FSC, Manutenção, Segurança (EPI), Custos completos (custo padrão, pós-cálculo,
   margem), Gerencial (indicadores), Suporte › Chamados.
 
+**Fase 7 · RH › Cargos e salários** (por último, depois do restante pronto)
+- Cargos, faixas salariais, funcionários; liga em Custos (hora homem), PCP, Reporte, Segurança e Manutenção.
+- **Aqui termina a entrega ao primeiro cliente.**
+
+**Fase 8 · Contabilidade** e **Fase 9 · RH completo** (Folha de pagamento, Treinamento) — e Ativo imobilizado
+- Concluídas **antes do lançamento no mercado**.
+
 ## Áreas que ainda precisam ser definidas com o usuário
 Pesagem, apontamentos do Reporte de produção, RNC e FSC (estão "a definir" no mapa). Cada uma é definida
 quando chegar a fase dela.
 
-## Antes de vender ("pronto para vender")
-- Todas as fases acima prontas e usadas no ambiente de testes.
+## Antes de entregar ao primeiro cliente (a empresa onde o usuário trabalha)
+- Fases 0 a 7 prontas e usadas no ambiente de testes com dados fictícios.
+- **Combinar por escrito antes** (orientação já dada em 30/11): advogado (Lei 9.609/98, art. 4º), registro no INPI
+  e proposta como **fornecedor** (licença de uso, não venda do código), deixando claro que é um produto próprio,
+  feito fora do horário e no equipamento pessoal, sem nada do CRM Salute.
+- Os dados reais da empresa entram **só no sistema dela no ar** (servidor, com a tranca por empresa), nunca no
+  protótipo nem no repositório. Importação dos dados dela (clientes, produtos, materiais) pela ferramenta de planilha.
+- Treinamento por setor e período de uso junto com o sistema antigo.
+
+## Antes do lançamento no mercado ("pronto para vender")
+- Fases 0 a 9 prontas (com Contabilidade e RH completos) e o primeiro cliente usando.
 - Checagem de segurança completa (documento `docs/seguranca/`), backup automático com teste de restauração.
 - Sistema no Google Cloud (São Paulo).
 - Manual do usuário e material de treinamento por setor.
@@ -74,7 +98,7 @@ quando chegar a fase dela.
 - Lado do negócio: preço do sistema (ex.: mensalidade), contrato e registro no INPI (com advogado), apresentação.
 
 ## Perguntas para o usuário
-1. **Ativo imobilizado** vai para a versão 2 junto com a Contabilidade? (sugestão: sim)
+1. **Ativo imobilizado** fica junto com a Contabilidade (antes do mercado, fora da entrega do primeiro cliente)? (sugestão: sim)
 2. A **ordem das fases** está boa?
-3. Quando a Fase 1 estiver pronta, vale ter uma **fábrica piloto** usando só a parte de vendas, ao lado do sistema
-   que ela já tem, para receber opinião real? (opcional, sem urgência)
+3. (Respondida 15/12: o piloto é o próprio primeiro cliente.) Quer entregar ao primeiro cliente **por partes**
+   (ex.: começar a usar Vendas quando a Fase 1 ficar pronta) ou **tudo de uma vez** no fim da Fase 7?

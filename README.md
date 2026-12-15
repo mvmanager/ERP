@@ -1391,10 +1391,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Parâmetros de vendas › Painel do supervisor:** dias "sem comprar", % de queda, resumo semanal por e-mail (segunda de
   manhã, só a equipe de cada supervisor) e aviso no sininho.
 
-### Escopo da primeira versão (decisão do usuário, 15/12)
-- Versão 1 = **todos os módulos, menos Contabilidade e RH** (Folha de pagamento e Treinamento), que ficam para a versão 2.
-- Sem Contabilidade: a versão 1 **exporta para o contador** (XML, livros fiscais, SPED Fiscal, lançamentos financeiros).
-- Sem RH: **cadastro simples de funcionários** (função, turno, equipe) para PCP, Reporte, Segurança e Manutenção.
+### Escopo das entregas (decisão do usuário, 15/12)
+- **Entrega 1 · primeiro cliente** (a empresa onde o usuário trabalha, que usa contabilidade e RH por fora): todos os
+  módulos, menos Contabilidade e Folha/Treinamento. **RH › Cargos e salários entra**, feito por último.
+- Sem Contabilidade nessa entrega: o sistema **exporta para o contador** (XML, livros fiscais, SPED Fiscal, lançamentos financeiros).
+- **Lançamento no mercado:** só depois de concluir **Contabilidade e RH completo** (e Ativo imobilizado).
 - Construção em fases, na ordem do caminho da fábrica: plano completo em `docs/plano-primeira-versao.md`.
 
 ## Integrações entre módulos (anotadas até agora)
