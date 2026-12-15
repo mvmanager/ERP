@@ -1391,6 +1391,12 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Parâmetros de vendas › Painel do supervisor:** dias "sem comprar", % de queda, resumo semanal por e-mail (segunda de
   manhã, só a equipe de cada supervisor) e aviso no sininho.
 
+### Escopo da primeira versão (decisão do usuário, 15/12)
+- Versão 1 = **todos os módulos, menos Contabilidade e RH** (Folha de pagamento e Treinamento), que ficam para a versão 2.
+- Sem Contabilidade: a versão 1 **exporta para o contador** (XML, livros fiscais, SPED Fiscal, lançamentos financeiros).
+- Sem RH: **cadastro simples de funcionários** (função, turno, equipe) para PCP, Reporte, Segurança e Manutenção.
+- Construção em fases, na ordem do caminho da fábrica: plano completo em `docs/plano-primeira-versao.md`.
+
 ## Integrações entre módulos (anotadas até agora)
 **Regra:** ao desenhar ou construir qualquer tela, as integrações dela são anotadas aqui **na
 mesma hora**. Lista viva: cada tela desenhada acrescenta aqui o que recebe e entrega. Quando todos os
