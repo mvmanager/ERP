@@ -1,0 +1,172 @@
+<title>Hospedagem do sistema</title>
+<meta name="claude:search" content="Página explicativa sobre como funciona a hospedagem de um sistema de gestão: onde ficam o código e os dados, o que é preciso para colocar no ar, segurança e LGPD. Traz um desenho do caminho de uma pessoa até o banco de dados, uma comparação entre provedores (Render, Google Cloud, AWS, Azure, nuvens brasileiras) e uma recomendação. Guia, explicador, comparativo de nuvem.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#101114,#ecedef);--mut:light-dark(#5b5f66,#a3a7ae);--line:light-dark(#c9ccd1,#33363b);--or:#ff4f00;--or2:light-dark(#fff0e8,#3a1f12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:600;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 4px;font-weight:600}
+p{margin:0 0 10px;max-width:70ch}.mut{color:var(--mut)}small{font-size:13px}
+.lead{font-size:18px;max-width:62ch}
+.rec{border-left:4px solid var(--or);background:var(--card);padding:14px 18px;border-radius:8px;margin-top:16px;max-width:820px}
+.rec b{color:var(--ink)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:12px 0 0}.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;background:var(--card)}.scroll a:hover{border-color:var(--or)}
+/* desenho do caminho */
+.mapa{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(14px,3vw,28px)}
+.trilho{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.trilho::before{content:"";position:absolute;left:8%;right:8%;top:38px;height:3px;background:var(--line)}
+.est{position:relative;text-align:center;padding:0 6px}
+.est .ic{width:78px;height:78px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);display:grid;place-items:center;position:relative;z-index:1}
+.est.or .ic{border-color:var(--or)}
+.est svg{width:38px;height:38px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.est.or svg{stroke:var(--or)}
+.est b{display:block;font-size:15px}.est span{display:block;font-size:13px;color:var(--mut);line-height:1.35}
+.lado{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;border-top:1px dashed var(--line);padding-top:16px}
+.lado div{font-size:14px}.lado b{display:block}
+@media(max-width:720px){.trilho{grid-template-columns:minmax(0,1fr);gap:14px}.trilho::before{left:38px;right:auto;top:10px;bottom:10px;width:3px;height:auto}.est{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;text-align:left;align-items:center}.est .ic{margin:0}.lado{grid-template-columns:minmax(0,1fr)}}
+/* peças */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:14px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pc .q{font-size:13px;color:var(--or);font-weight:600}
+.pc p{font-size:15px;margin:4px 0 0}
+/* ambientes */
+.amb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.amb .pc b{font-size:18px}
+@media(max-width:720px){.amb{grid-template-columns:minmax(0,1fr)}}
+/* passos */
+.passos{counter-reset:p;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;max-width:900px}
+.passos li{counter-increment:p;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px 10px 56px;position:relative}
+.passos li::before{content:counter(p);position:absolute;left:14px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}
+.passos li b{display:block}
+/* comparação */
+.tw{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--mut);font-weight:500}
+tr.best td{background:var(--or2)}tr.best td:first-child{box-shadow:inset 4px 0 0 var(--or)}
+.bar{display:flex;gap:3px}.bar i{width:14px;height:8px;border-radius:2px;background:var(--line)}.bar i.on{background:var(--ink)}tr.best .bar i.on{background:var(--or)}
+/* segurança */
+.seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:14px}
+.seg .pc h3{display:flex;gap:8px;align-items:baseline}
+.seg .pc h3 em{font-style:normal;font-size:13px;color:var(--or);font-weight:600}
+.seg ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.dec{background:var(--ink);color:var(--bg)}.dec h2{color:var(--bg)}.dec .pc{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent);color:var(--bg)}.dec .mut{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.dec .pc .q{color:var(--or)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band"><div class="in">
+  <h1>Hospedagem do sistema</h1>
+  <p class="lead">Hospedar é <b>alugar um computador que fica ligado 24 horas</b> num prédio seguro, com internet, energia e vigilância, onde o sistema roda e os dados ficam guardados. Quem usa só abre o navegador e digita o endereço.</p>
+  <div class="rec"><b>Recomendação:</b> colocar <b>teste e produção no Google Cloud, em São Paulo, desde já</b>, numa conta <b>em seu nome</b>. Como a empresa começa a usar logo na Fase 1, isso evita mudar dados reais de lugar depois. A Render fica como plano B, só para testes com dados fictícios.</div>
+  <nav class="scroll" aria-label="Seções"><a href="#caminho">O caminho</a><a href="#pecas">As peças</a><a href="#ambientes">3 ambientes</a><a href="#ar">Para ir ao ar</a><a href="#opcoes">Onde hospedar</a><a href="#seguranca">Segurança</a><a href="#lgpd">LGPD</a><a href="#decisao">Decisão</a></nav>
+
+  <div class="mapa" id="caminho">
+    <h3>O caminho de um clique, do vendedor até o dado</h3>
+    <p class="mut" style="font-size:14px">O representante clica em "Enviar orçamento". Em menos de um segundo, isto acontece:</p>
+    <div class="trilho">
+      <div class="est"><div class="ic"><svg viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="20" rx="2"/><path d="M14 33h12M20 28v5"/></svg></div><div><b>1 · Navegador</b><span>computador ou celular de quem usa. Não guarda nada importante.</span></div></div>
+      <div class="est or"><div class="ic"><svg viewBox="0 0 40 40"><rect x="10" y="18" width="20" height="15" rx="2"/><path d="M14 18v-5a6 6 0 0 1 12 0v5"/><circle cx="20" cy="25.5" r="2"/></svg></div><div><b>2 · Internet com cadeado</b><span>HTTPS: tudo viaja embaralhado. Quem espiar no caminho só vê lixo.</span></div></div>
+      <div class="est"><div class="ic"><svg viewBox="0 0 40 40"><rect x="8" y="6" width="24" height="10" rx="2"/><rect x="8" y="20" width="24" height="10" rx="2"/><path d="M13 11h2M13 25h2M8 34h24"/></svg></div><div><b>3 · Servidor</b><span>roda o sistema: confere quem é a pessoa, se ela pode fazer isso, calcula o preço.</span></div></div>
+      <div class="est or"><div class="ic"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="10" rx="11" ry="4"/><path d="M9 10v20c0 2.2 4.9 4 11 4s11-1.8 11-4V10M9 20c0 2.2 4.9 4 11 4s11-1.8 11-4"/></svg></div><div><b>4 · Banco de dados</b><span>o arquivo da empresa: clientes, orçamentos, pedidos. Tem tranca própria por empresa.</span></div></div>
+      <div class="est"><div class="ic"><svg viewBox="0 0 40 40"><path d="M12 30h17a6 6 0 0 0 0-12 9 9 0 0 0-17-2 7 7 0 0 0 0 14z"/><path d="M20 19v8M17 24l3 3 3-3"/></svg></div><div><b>5 · Cópias de segurança</b><span>backup automático todo dia, guardado em outro lugar.</span></div></div>
+    </div>
+    <div class="lado">
+      <div><b>Código (a receita)</b><span class="mut">fica no GitHub, guardado e com histórico de cada mudança. Vai para o servidor sozinho quando passa nos testes.</span></div>
+      <div><b>Cofre de segredos</b><span class="mut">certificado da NF-e, senha do banco, chaves do e-mail. Nunca dentro do código.</span></div>
+      <div><b>Arquivos</b><span class="mut">PDFs, XML das notas, anexos e fotos ficam num depósito separado do banco.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="pecas" style="padding-top:0"><div class="in">
+  <h2>As peças, comparadas com a fábrica</h2>
+  <div class="grid">
+    <div class="pc"><span class="q">Código = a receita</span><h3>Fica no GitHub</h3><p>É o "como fazer" do sistema. Não tem nenhum dado de cliente. Hoje está em <b>mvmanager/erp</b>. Confira se essa conta do GitHub é sua, e não da empresa.</p></div>
+    <div class="pc"><span class="q">Servidor = a máquina</span><h3>Executa a receita</h3><p>É o computador alugado que roda o sistema. Se ficar mais cheio, aumenta sozinho. Pode ter mais de uma cópia ligada para não parar.</p></div>
+    <div class="pc"><span class="q">Banco de dados = o almoxarifado</span><h3>Onde os dados moram</h3><p>PostgreSQL. Cada linha tem a empresa dona e o próprio banco só entrega o que é daquela empresa (a "tranca" RLS que você pediu).</p></div>
+    <div class="pc"><span class="q">Domínio = o endereço</span><h3>Ex.: sistema.suamarca.com.br</h3><p>Registrado no registro.br em seu nome (cerca de R$ 40 por ano). O cadeado do HTTPS é gratuito e renova sozinho.</p></div>
+    <div class="pc"><span class="q">Cofre = a chave do cofre</span><h3>Segredos à parte</h3><p>O certificado digital da NF-e de cada cliente e as senhas ficam num cofre do provedor. Só o servidor consegue abrir, nem quem programa vê.</p></div>
+    <div class="pc"><span class="q">Backup = o seguro</span><h3>Cópia de tudo, todo dia</h3><p>O provedor faz cópias automáticas e permite voltar a qualquer minuto dos últimos dias. Uma vez por mês testamos se a volta funciona.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="ambientes" style="padding-top:0"><div class="in">
+  <h2>Três ambientes, como protótipo, teste e linha de produção</h2>
+  <div class="amb">
+    <div class="pc"><span class="q">1</span><br><b>Desenvolvimento</b><p>Onde eu construo. Dados fictícios. Pode quebrar à vontade.</p></div>
+    <div class="pc"><span class="q">2</span><br><b>Testes</b><p>Igual à produção, mas com <b>dados fictícios</b>. É aqui que você aprova antes de liberar. Os testes automáticos e a varredura de segurança da noite rodam aqui.</p></div>
+    <div class="pc"><span class="q">3</span><br><b>Produção</b><p>O sistema que a empresa usa, com <b>dados reais</b>. Só recebe o que passou no teste. Ninguém mexe direto aqui.</p></div>
+  </div>
+  <p class="mut" style="margin-top:10px">Regra: dado real nunca desce para teste ou desenvolvimento. Se precisar reproduzir um problema, usamos uma cópia com nomes e documentos trocados.</p>
+</div></section>
+
+<section class="band" id="ar" style="padding-top:0"><div class="in">
+  <h2>O que é preciso para o sistema ir ao ar</h2>
+  <ol class="passos">
+    <li><b>Conta no provedor em seu nome</b>(ou da sua empresa, se abrir um CNPJ), com 2 etapas no login e alerta de gasto por e-mail.</li>
+    <li><b>Domínio no registro.br</b>o endereço que as pessoas vão digitar.</li>
+    <li><b>Ambientes de teste e produção criados</b>cada um com seu servidor, banco e cofre, separados.</li>
+    <li><b>Caminho automático do código</b>mudança no GitHub → testes e varredura de segurança → publica no teste → você aprova → publica na produção.</li>
+    <li><b>Banco com backup e cópia em outra região</b>e o teste mensal de restauração.</li>
+    <li><b>E-mail do sistema</b>para senha provisória, orçamento em PDF, resumo semanal do supervisor.</li>
+    <li><b>Monitoramento</b>se o sistema cair ou ficar lento, aviso no celular. Registro de erros para eu corrigir.</li>
+    <li><b>Importação dos dados da empresa</b>clientes e produtos por planilha, direto na produção, nunca pelo repositório.</li>
+  </ol>
+</div></section>
+
+<section class="band" id="opcoes" style="padding-top:0"><div class="in">
+  <h2>Onde hospedar: as opções</h2>
+  <p class="mut">Custos de um começo pequeno (um cliente, poucos usuários), aproximados; os preços mudam, conferimos na hora de contratar.</p>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Provedor</th><th>Dados ficam em</th><th>Facilidade</th><th>Custo para começar</th><th>Observação</th></tr></thead>
+    <tbody>
+      <tr class="best"><td><b>Google Cloud</b></td><td>São Paulo</td><td><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></td><td>cerca de US$ 50 a 120 por mês (teste + produção)</td><td>Já era o plano. Dados no Brasil, cresce sem trocar de casa, cofre e backup prontos.</td></tr>
+      <tr><td><b>Render</b></td><td>EUA ou Europa (sem região no Brasil)</td><td><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></td><td>cerca de US$ 30 a 60 por mês</td><td>A mais simples. Mas dados fora do Brasil exigem cuidado extra de LGPD e depois teríamos que mudar os dados reais de lugar.</td></tr>
+      <tr><td><b>AWS (Amazon)</b></td><td>São Paulo</td><td><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></td><td>parecido com o Google, um pouco mais</td><td>A maior e mais completa, mas a mais complicada de configurar e de entender a conta.</td></tr>
+      <tr><td><b>Azure (Microsoft)</b></td><td>São Paulo</td><td><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></td><td>parecido com o Google</td><td>Boa se o cliente já for "Microsoft". Sem vantagem clara para nós.</td></tr>
+      <tr><td><b>Nuvens brasileiras</b> (ex.: Magalu Cloud, Locaweb)</td><td>Brasil</td><td><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></td><td>em reais, às vezes mais barato</td><td>Cobram em reais, mas têm menos serviços prontos (cofre, backup automático, banco gerenciado), e sobra mais trabalho para nós.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="mut" style="margin-top:8px"><small>Por que o custo de começo é pequeno: o servidor do teste pode "dormir" quando ninguém usa e só o banco fica sempre ligado. O custo cresce junto com o número de clientes, e cada cliente novo paga a mensalidade.</small></p>
+</div></section>
+
+<section class="band" id="seguranca" style="padding-top:0"><div class="in">
+  <h2>Segurança: cada risco e a tranca dele</h2>
+  <div class="seg">
+    <div class="pc"><h3>Roubo de senha <em>o mais comum</em></h3><ul><li>2 etapas (código no celular), obrigatório para administrador e TI</li><li>Bloqueio depois de várias tentativas erradas</li><li>Senha guardada embaralhada, nem nós conseguimos ler</li></ul></div>
+    <div class="pc"><h3>Uma empresa ver dado da outra</h3><ul><li>Tranca no próprio banco (RLS), além do sistema</li><li>Teste automático "empresa A não vê B" a cada mudança: falhou, não publica</li></ul></div>
+    <div class="pc"><h3>Funcionário ver o que não deve</h3><ul><li>Permissões conferidas no servidor, não só escondendo botão</li><li>Representante só recebe a carteira dele; custo e margem nunca saem do servidor</li></ul></div>
+    <div class="pc"><h3>Vazamento de segredo</h3><ul><li>Certificado e senhas no cofre, nunca no código</li><li>Gitleaks barra qualquer senha que tente entrar no GitHub</li></ul></div>
+    <div class="pc"><h3>Perder dados</h3><ul><li>Backup automático + volta a qualquer minuto dos últimos dias</li><li>Cópia em outra região (se São Paulo inteira cair)</li><li>Teste de restauração todo mês</li></ul></div>
+    <div class="pc"><h3>Invasão por falha no sistema</h3><ul><li>Varredura automática a cada mudança e toda noite (Opengrep, ZAP)</li><li>Bibliotecas atualizadas, aviso quando uma tiver falha</li><li>Checagem completa do documento antes de cada versão</li></ul></div>
+    <div class="pc"><h3>Acesso de quem administra</h3><ul><li>Conta do provedor e do GitHub com 2 etapas</li><li>Ninguém entra direto no banco da produção; manutenção registrada</li></ul></div>
+    <div class="pc"><h3>Saber o que aconteceu</h3><ul><li>Histórico de cada cadastro (já desenhado)</li><li>Registro de acessos e de ações sensíveis: preço, crédito, comissão, permissões</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="lgpd" style="padding-top:0"><div class="in">
+  <h2>LGPD: quem responde pelo quê</h2>
+  <div class="grid">
+    <div class="pc"><span class="q">A empresa cliente</span><h3>É a "controladora"</h3><p>Os dados são dela: clientes, contatos, funcionários, salários. Ela decide o que guardar.</p></div>
+    <div class="pc"><span class="q">Você</span><h3>É o "operador"</h3><p>Guarda e processa em nome dela. Precisa de um <b>contrato de tratamento de dados</b> dizendo o que pode e o que não pode, junto com a licença de uso. Esse é mais um item para o advogado.</p></div>
+    <div class="pc"><span class="q">Dados no Brasil</span><h3>Simplifica a vida</h3><p>Servidor fora do Brasil é "transferência internacional" e pede cláusulas especiais (regra da ANPD de 2024). Em São Paulo, esse problema não existe.</p></div>
+    <div class="pc"><span class="q">Se vazar</span><h3>Plano escrito</h3><p>A lei pede avisar a empresa e a ANPD. Deixamos pronto: quem avisa, em quanto tempo e o que fazer.</p></div>
+  </div>
+  <p class="mut" style="margin-top:10px"><small>Isto é orientação geral para entender o conceito. O contrato e os detalhes legais ficam com o advogado.</small></p>
+</div></section>
+
+<section class="band dec" id="decisao"><div class="in">
+  <h2>A decisão para você tomar</h2>
+  <div class="grid">
+    <div class="pc"><span class="q">Recomendado</span><h3>Google Cloud, São Paulo, desde já</h3><p class="mut">Teste e produção no mesmo lugar e sem mudança depois. Dados no Brasil e pronto para crescer. Custo de começo de cerca de US$ 50 a 120 por mês.</p></div>
+    <div class="pc"><span class="q">Alternativa</span><h3>Render para testes, Google para produção</h3><p class="mut">Teste um pouco mais barato e simples, mas são dois lugares para cuidar e a produção nasce já no Google.</p></div>
+    <div class="pc"><span class="q">Em qualquer caso</span><h3>Tudo em seu nome</h3><p class="mut">Conta do provedor, GitHub, domínio e cartão: seus (ou do seu CNPJ), nunca da empresa onde você trabalha.</p></div>
+  </div>
+</div></section>
