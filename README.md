@@ -1543,10 +1543,12 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
   obrigatória para administrador e TI, auditoria, backup criptografado com teste de restauração.
 
 ## Hospedagem (plano)
-- **Durante a construção:** Render, na mesma conta já usada, com dados fictícios.
-- **Quando estiver pronto:** migrar para o **Google Cloud, região São Paulo**
-  (Cloud Run + Cloud SQL), usando os 3 meses de teste grátis para os testes finais e
-  o primeiro cliente piloto. Só abrir a conta do Google Cloud na hora da migração,
-  porque os 90 dias contam a partir do cadastro.
-- Com o primeiro contrato: ligar alta disponibilidade do banco, Cloud Armor e
-  ambiente de testes separado; o custo entra no preço do contrato.
+- **Decisão do usuário (15/12/2026): Supabase (banco e arquivos) + Vercel (site), região São Paulo**, na mesma
+  conta do outro sistema do usuário (mv-everton), como projetos separados. Substitui o plano anterior
+  (Render na construção → Google Cloud na produção).
+- **Custo a mais do ERP:** ~R$ 60/mês na construção; ~R$ 150–400/mês com o primeiro cliente usando;
+  ~R$ 900–1.500/mês no lançamento no mercado (banco maior + backup minuto a minuto), dividido entre os clientes.
+- Travas de gasto ligadas (limite no Supabase e na Vercel), 2 etapas nas contas, segredos (certificado NF-e,
+  SEFAZ) no cofre de segredos. Tarefas longas (NF-e, relatórios pesados) podem pedir um "trabalhador" à parte.
+- Construído sem prender ao fornecedor (PostgreSQL comum, configurações fora do código), para poder mudar
+  no futuro se o sistema crescer.

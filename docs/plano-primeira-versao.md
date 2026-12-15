@@ -92,7 +92,7 @@ quando chegar a fase dela.
 ## Antes do lançamento no mercado ("pronto para vender")
 - Fases 0 a 9 prontas (com Contabilidade e RH completos) e o primeiro cliente usando.
 - Checagem de segurança completa (documento `docs/seguranca/`), backup automático com teste de restauração.
-- Sistema no Google Cloud (São Paulo).
+- Sistema no Supabase + Vercel (São Paulo), com banco maior e backup minuto a minuto (decisão 15/12).
 - Manual do usuário e material de treinamento por setor.
 - Importação de dados testada com uma planilha de exemplo.
 - Lado do negócio: preço do sistema (ex.: mensalidade), contrato e registro no INPI (com advogado), apresentação.
