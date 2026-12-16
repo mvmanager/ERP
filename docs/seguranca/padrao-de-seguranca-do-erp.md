@@ -129,7 +129,29 @@ tinha senhas de teste que só uma versão nova do Gitleaks pegou.*
 - Apagar código de modelo/demonstração que não é usado (menos bibliotecas = menos falhas).
 - OWASP ZAP toda noite no ambiente de teste (quando o ERP tiver ambiente de teste no ar).
 
-## 9–11. Desempenho, manutenção, publicação e recuperação
+## 9. Desempenho (com anos de dados, não só no primeiro dia)
+*Aprendido (área 9 do mv-everton, 16/12): com o banco cheio (4 contas × 2.000 clientes, 25 mil pedidos, 12 mil
+tarefas, 40 mil registros de histórico) a agenda buscava a história inteira para mostrar uma semana, o histórico
+mandava 9 MB ao navegador, "Pedidos › Todos" mandava 14 MB, a lista completa de clientes era baixada em toda página
+e nenhuma tabela grande tinha índice pela empresa. Na Vercel, resposta acima de 4,5 MB **quebra a tela**. E o aviso de
+orçamento vencido usava o número do representante como se fosse número de usuário: ia para gente de OUTRA conta.*
+- **Índice em toda coluna de empresa e em toda coluna de ligação** (cliente, produto, pedido, usuário), mais
+  (empresa, data) nas tabelas que crescem (pedidos, histórico, agenda, ocorrências). PostgreSQL não cria sozinho.
+- **Filtro e período vão para o banco**, nunca "busca tudo e separa no servidor". Tela de agenda pede a semana;
+  relatório pede o período; histórico pede o período.
+- **Toda lista que cresce para sempre tem teto** (ex.: 2.000 linhas) **e a tela avisa** "mostrando os mais recentes,
+  use os filtros". Listas de consulta do ERP já começam vazias (regra do protótipo) — manter.
+- **Caixas de escolha usam lista leve** (só id e nome), nunca a ficha completa de todos os cadastros.
+- **Nada de uma consulta por linha** (N+1): buscar em lote (`inArray`) e agrupar com mapa; gravar em lote.
+- Rotina disparada ao abrir a tela (ex.: conferir vencidos) roda **em lote, com teto e à prova de duas abas**
+  (`on conflict do nothing`); de preferência vira tarefa agendada no servidor.
+- **Respostas comprimidas** (gzip) e **telas baixadas só quando abertas** (o primeiro acesso baixa ~40% menos).
+- **Número de cadastro nunca é trocado por outro tipo** (representante ≠ usuário): aviso e e-mail vão para o usuário
+  ligado, conferido como da mesma empresa e ativo.
+- **Teste de carga na checagem automática**: enche o banco com anos de dados de várias empresas, chama todas as
+  consultas e falha se alguma passar de 1,5 s; o relatório mostra tempo e tamanho de cada uma.
+
+## 10–11. Manutenção, publicação e recuperação
 *(A auditoria do mv-everton ainda vai passar por estas áreas; o que for aprendido entra aqui.)*
 Já decidido: backup automático criptografado com **teste de restauração**, limite de gasto ligado (Supabase e Vercel),
 2 etapas nas contas, ambiente de teste separado da produção.
@@ -146,4 +168,5 @@ Já decidido: backup automático criptografado com **teste de restauração**, l
 - [ ] Exportação de planilha protegida contra fórmula.
 - [ ] Nenhum dado pessoal no registro de erros.
 - [ ] Rota incluída no teste de invasão entre fábricas (banco real) e passando.
+- [ ] Consulta com filtro/período no banco, índice nas colunas usadas, lista com teto e aviso, sem consulta por linha.
 - [ ] Busca e Usuários e permissões atualizados (regras do ERP).
