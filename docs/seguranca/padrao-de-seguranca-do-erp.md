@@ -151,8 +151,25 @@ orçamento vencido usava o número do representante como se fosse número de usu
 - **Teste de carga na checagem automática**: enche o banco com anos de dados de várias empresas, chama todas as
   consultas e falha se alguma passar de 1,5 s; o relatório mostra tempo e tamanho de cada uma.
 
-## 10–11. Manutenção, publicação e recuperação
-*(A auditoria do mv-everton ainda vai passar por estas áreas; o que for aprendido entra aqui.)*
+## 10. Manutenção (código que dá para mexer sem quebrar)
+*Aprendido (área 10 do mv-everton, 16/12): o site publicado na Manus levava um script de 367 KB do editor visual da
+Manus que aceitava ordens de QUALQUER site, inclusive "grave este cookie"; com isso um site de fora conseguiu trocar a
+sessão da vítima pela de outra conta (ela continuava trabalhando, mas dentro da conta do atacante). Também havia 55
+arquivos e 33 bibliotecas sem uso, 83 restos de código e linhas de até 2.300 caracteres.*
+- **Nenhum script de terceiros no site publicado.** Ferramenta de edição/depuração só no modo de desenvolvimento.
+  Conferir a cada versão: o HTML publicado só carrega os nossos arquivos.
+- **Sessão com dois cookies de sessão não vale** (truque de "plantar" um segundo cookie com caminho mais específico).
+  No ERP, cookie de sessão com prefixo `__Host-` (só HTTPS, caminho `/`, sem domínio) desde o início.
+- Nada de código, tela ou biblioteca sem uso: a checagem roda `knip` de tempos em tempos e o revisor automático
+  (ESLint) barra **erro de React (hook fora de ordem)** e **import sem uso**.
+- Código formatado sempre (Prettier) e linhas curtas: telas escritas em uma linha só não dão para revisar.
+- Cada versão do sistema numa base só (o mv-everton tem duas, MySQL e PostgreSQL, e toda correção é feita duas
+  vezes): no ERP, um ramo principal e um ambiente de teste, nunca duas versões vivas.
+- Regras de manutenção escritas no próprio repositório (`CLAUDE.md`) para quem mexer depois.
+- Medir quanto o teste cobre: no mv-everton, 65% do servidor roda nos testes com banco real; no ERP, meta ≥ 70%.
+
+## 11. Publicação e recuperação
+*(A auditoria do mv-everton ainda vai passar por esta área; o que for aprendido entra aqui.)*
 Já decidido: backup automático criptografado com **teste de restauração**, limite de gasto ligado (Supabase e Vercel),
 2 etapas nas contas, ambiente de teste separado da produção.
 
@@ -169,4 +186,5 @@ Já decidido: backup automático criptografado com **teste de restauração**, l
 - [ ] Nenhum dado pessoal no registro de erros.
 - [ ] Rota incluída no teste de invasão entre fábricas (banco real) e passando.
 - [ ] Consulta com filtro/período no banco, índice nas colunas usadas, lista com teto e aviso, sem consulta por linha.
+- [ ] `pnpm lint` sem erro; nenhum script de terceiros no site publicado.
 - [ ] Busca e Usuários e permissões atualizados (regras do ERP).
