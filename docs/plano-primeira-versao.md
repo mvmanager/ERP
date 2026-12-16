@@ -43,7 +43,8 @@ automáticos → o usuário usa no ambiente de testes com dados fictícios.
   como desenhado, histórico de cada cadastro.
 - Cadastros-base: empresa, clientes, fornecedores, funcionários (simples), produtos, materiais, máquinas.
 - Importar planilhas (clientes, produtos, materiais, preços): toda fábrica nova começa assim.
-- Segurança automática ligada desde o primeiro dia; sistema no ar na Render (ambiente de testes).
+- Segurança automática ligada desde o primeiro dia, seguindo `docs/seguranca/padrao-de-seguranca-do-erp.md`
+  (tudo o que foi feito no mv-everton); sistema no ar na Vercel + Supabase São Paulo (ambiente de testes separado).
 
 **Fase 1 · Vender**
 - Vendas, Central de orçamentos, motor de preço e Política de preço (Custos), Portal do representante,

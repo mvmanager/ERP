@@ -1,0 +1,135 @@
+# Padrão de segurança do ERP (obrigatório desde a primeira linha de código)
+
+> Decisão do usuário (16/12/2026): **toda a proteção que fizemos no mv-everton vale para o ERP**, desde o
+> início da construção. Este documento é a lista do que o ERP precisa ter. Nada aqui é "para depois".
+> Ele nasce da auditoria de segurança do mv-everton (11 áreas). **A cada área nova da auditoria, o que for
+> aprendido entra aqui no mesmo dia.**
+>
+> Como usar: cada tela, rota ou cadastro novo só está **pronto** quando cumpre a lista "Definição de pronto"
+> (no fim) e tem os testes da seção 8.
+
+Papéis no ERP:
+- **Fábrica assinante (empresa)** = o cliente do usuário. É como o "Gestor" do mv-everton, e a separação é total.
+- **Usuários da fábrica** = funcionários dela, com perfis (Usuários e permissões, já desenhado).
+- **Master/suporte da plataforma** = o usuário (dono do produto).
+- **Representante** = vê só a carteira dele, nunca custo.
+
+---
+
+## 1. Login, sessão e permissões
+*Aprendido no mv-everton: trava de tentativas no banco, senha nova derruba os outros aparelhos, sessão parada cai sozinha.*
+- Senha só embaralhada (bcrypt, custo ≥ 12, ou argon2). Senha mínima forte com o mesmo aviso na tela e no servidor.
+- **Trava de tentativas no banco** (não na memória do servidor: na Vercel cada pedido pode cair num servidor
+  diferente). Bloqueia por usuário e por IP, com espera crescente.
+- Mensagem de login sempre igual ("Usuário ou senha inválidos"): não revela se o usuário existe.
+- Toda sessão é registrada no banco (aparelho, cidade, última atividade). **Trocar a senha derruba os outros
+  aparelhos**. Botão "desconectar todos" na ficha do usuário. **Sessão parada há 7 dias cai sozinha.**
+- Cookie de sessão: `HttpOnly`, `Secure`, `SameSite`; segredo de assinatura (JWT_SECRET) com 32+ caracteres
+  (o sistema avisa se for curto).
+- **2 etapas obrigatório** para Master, administrador da fábrica e TI.
+- Primeiro acesso e senha redefinida: **troca obrigatória** da senha.
+- Permissão conferida **no servidor em toda leitura e gravação** (módulo, submódulo, funcionalidade, ação,
+  carteira do representante). Esconder botão não conta.
+- "Ver o sistema como" (já desenhado no ERP): **só leitura**, vence sozinho (1 h) e fica registrado.
+- O Gestor/administrador da fábrica só administra usuários **da própria fábrica**, nunca de outra, e nunca o Master.
+
+## 2. Separação total entre fábricas (o mais importante)
+*Aprendido: no código antigo do mv-everton 7 de 10 tentativas de invasão entre contas passavam; cadastro "sem dono" aparecia para todas as contas.*
+- **Toda tabela de dados tem a coluna da empresa dona, obrigatória (NOT NULL)**. Não existe cadastro "sem dono"
+  nem "compartilhado". O que é da plataforma (catálogo geral) fica em tabela própria, só de leitura para as fábricas.
+- Todo acesso por número (ID) filtra **pelo número E pela empresa** ao mesmo tempo. Se não for da empresa,
+  responde "não encontrado" (nunca "proibido", que revela que existe).
+- Ao gravar algo que aponta para outro cadastro (pedido → cliente, produto, comprador, fornecedor, representante,
+  endereço), o servidor confere que **cada um** é da mesma empresa. Foi assim que o mv-everton deixava fazer pedido
+  com produto de outra conta.
+- **RLS no PostgreSQL** em todas as tabelas (segunda tranca), aplicado sozinho a cada publicação, com os papéis
+  públicos do Supabase (anon/authenticated) sem acesso nenhum.
+- Mensagens de "já existe" não revelam dado de outra empresa (ex.: nome repetido só conta dentro da própria empresa).
+- Nomes reservados da plataforma (ex.: conta de demonstração) não podem ser usados por uma fábrica.
+- **Dentro da fábrica, liberdade total**: a separação é só entre fábricas (o usuário reforçou: o cliente precisa de
+  autonomia para alterar o que é dele).
+
+## 3. Segredos e configuração
+*Aprendido: senha fixa do admin escrita no código, rota de tarefas sem senha, variáveis do banco valendo no ambiente de teste.*
+- Nenhum segredo no código, no repositório, no navegador ou no chat: certificado digital da NF-e, senha da SEFAZ,
+  banco, e-mail, chaves de API ficam só nas variáveis da Vercel/Supabase.
+- **Gitleaks** antes de cada envio e na checagem automática do GitHub.
+- Nada secreto vai para a tela: conferir que o pacote do navegador não leva chave nenhuma (só a pública do Supabase,
+  que sem RLS liberado não abre nada).
+- Senha inicial do Master vem de variável (ou é sorteada e aparece uma vez), com troca obrigatória.
+- Rotas de tarefas agendadas só com senha própria (CRON_SECRET) comparada com segurança, sem mostrar erro.
+- **Só a produção mexe no banco de produção**: o ambiente de teste (Preview) tem banco próprio.
+- Cabeçalhos de segurança em todas as respostas (HSTS, nosniff, anti-clickjacking, CSP), sem anunciar a tecnologia.
+
+## 4. Validação do que entra
+*Aprendido: texto maior que a coluna do banco dava erro mostrando o comando SQL na tela; planilha exportada podia carregar fórmula maliciosa.*
+- Todo campo validado no servidor (tipo, tamanho máximo igual ao da coluna, faixa de números, datas).
+- Erro do banco por culpa do que foi digitado vira **aviso de formulário em português**, nunca o comando do banco.
+- Toda exportação para planilha (CSV/Excel) protege contra fórmula (`=`, `+`, `-`, `@`, tab no início da célula).
+- Arquivos enviados: tipo e tamanho conferidos no servidor, nome limpo, pasta por cadastro, nunca abrir arquivo
+  pelo caminho que o usuário mandou. Download só por **link temporário (15 min)**, nunca endereço público.
+- XML de NF-e e arquivos de banco (retorno de boleto, OFX) lidos com leitor seguro (sem entidades externas).
+
+## 5. Integridade dos dados
+*Aprendido: pedido com erro no meio ficava gravado sem itens; banco sem nenhuma ligação entre tabelas.*
+- **Toda alteração grava tudo ou nada** (transação automática em toda gravação; o login fica fora para a tentativa
+  errada ficar registrada).
+- **Ligações entre tabelas no banco (chaves estrangeiras) desde o primeiro dia**, com a regra do que acontece ao
+  apagar (impedir, ou deixar de apontar).
+- Números que não podem repetir (nº do pedido, nº do orçamento, nº da NF) garantidos pelo banco, por empresa.
+- Valores em dinheiro em tipo decimal exato, nunca número "quebrado".
+- Mudanças do banco só **acrescentam**, são testadas localmente e aplicadas sozinhas a cada publicação.
+
+## 6. LGPD
+*Aprendido: não havia como entregar nem apagar os dados de um cliente que sai; registros de acesso e arquivos ficavam para sempre.*
+- Papéis: a fábrica é **controladora** dos dados que cadastra; a plataforma é **operadora**. Contrato com o
+  **acordo de tratamento de dados** (modelo em `mv-everton/docs/lgpd`, adaptar com o advogado).
+- **"Baixar dados"** (cópia completa da empresa, sem senhas) e **"Apagar todos os dados"** (fim de contrato,
+  só com a empresa inativa e digitando o nome; apaga inclusive arquivos) no painel do Master.
+- Arquivo apagado no sistema é apagado também do armazenamento.
+- Prazos de guarda automáticos: registro de acesso 12 meses (Marco Civil pede 6), sessões encerradas 30 dias,
+  avisos lidos 12 meses, erros 90 dias. **Exceção fiscal**: NF-e/XML e livros fiscais 5 anos (lei), mesmo após o
+  fim do contrato, guardados à parte e explicados no contrato.
+- Política de privacidade e lista de fornecedores que tocam nos dados (Supabase, Vercel, SEFAZ, bancos, e-mail).
+- Não pedir dado sensível sem necessidade. **RH (Folha, Fase 9) tem CPF, salário, saúde**: tranca extra por
+  perfil, registro de quem abriu, e mais cuidado no "ver como".
+- Avaliar mostrar à fábrica quando o suporte da plataforma entrou na conta dela (pergunta em aberto no mv-everton).
+
+## 7. Erros e registros
+*Aprendido: tela de erro mostrava o código do programa; registro guardava nome e e-mail de cliente; ninguém era avisado.*
+- Tela de erro em português, sem detalhe técnico ("Algo deu errado nesta tela. Recarregue…").
+- API responde frase curta, nunca a página técnica do servidor; erro inesperado vira "Não foi possível concluir
+  agora", e o detalhe vai só para o registro.
+- **Registro nunca guarda o que foi digitado** (só o tipo de erro, o código e onde aconteceu).
+- **Acesso negado fica anotado** (quem, de qual empresa, onde).
+- **"Erros recentes" no painel do Master** desde o início (agrupado, contagem, "Resolvido", 90 dias, teto por minuto).
+- **Histórico de cada cadastro** (regra do ERP já existente) e auditoria de ações sensíveis: preço, custo, limite de
+  crédito, comissão, permissões, NF-e emitida/cancelada.
+
+## 8. Testes automáticos (barram a mudança se falharem)
+*Aprendido: o teste com banco de verdade achou o que os testes simulados não achavam.*
+- **Teste de invasão com banco de verdade** (PostgreSQL): cria duas fábricas e, logado na A, tenta ler, alterar e
+  apagar dados da B por todos os caminhos. **Toda rota nova entra neste teste.**
+- Representante não vê cliente de outro nem custo; usuário sem permissão recebe recusa no servidor.
+- Testes de "tudo ou nada", campo grande demais, exportação de planilha, apagar empresa inteira sem tocar nas outras.
+- Checagem automática no GitHub a cada mudança: testes, Gitleaks, Opengrep, auditoria de bibliotecas
+  (ver `checagem-de-seguranca.md`). OWASP ZAP toda noite no ambiente de teste.
+
+## 9–11. Desempenho, manutenção, publicação e recuperação
+*(A auditoria do mv-everton ainda vai passar por estas áreas; o que for aprendido entra aqui.)*
+Já decidido: backup automático criptografado com **teste de restauração**, limite de gasto ligado (Supabase e Vercel),
+2 etapas nas contas, ambiente de teste separado da produção.
+
+---
+
+## Definição de pronto (vale para cada tela/rota/cadastro do ERP)
+- [ ] Toda leitura e gravação filtra pela empresa e confere a permissão no servidor.
+- [ ] Todo cadastro ligado que chega na gravação é conferido como sendo da mesma empresa.
+- [ ] Campos validados no servidor com o mesmo tamanho do banco; erro vira aviso em português.
+- [ ] Gravação em "tudo ou nada"; ligações entre tabelas criadas no banco.
+- [ ] Cria/altera → `registrar(...)` no histórico; ação sensível → auditoria.
+- [ ] Arquivos: tipo/tamanho conferidos, link temporário, apagado junto com o registro.
+- [ ] Exportação de planilha protegida contra fórmula.
+- [ ] Nenhum dado pessoal no registro de erros.
+- [ ] Rota incluída no teste de invasão entre fábricas (banco real) e passando.
+- [ ] Busca e Usuários e permissões atualizados (regras do ERP).
