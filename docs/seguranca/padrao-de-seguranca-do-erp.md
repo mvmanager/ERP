@@ -107,13 +107,27 @@ Papéis no ERP:
   crédito, comissão, permissões, NF-e emitida/cancelada.
 
 ## 8. Testes automáticos (barram a mudança se falharem)
-*Aprendido: o teste com banco de verdade achou o que os testes simulados não achavam.*
+*Aprendido (área 8 do mv-everton, 16/12): 80 de 97 rotas que recebem número de cadastro não estavam no teste de
+invasão; as bibliotecas do site tinham 2 falhas críticas e 26 graves conhecidas; o histórico antigo do repositório
+tinha senhas de teste que só uma versão nova do Gitleaks pegou.*
 - **Teste de invasão com banco de verdade** (PostgreSQL): cria duas fábricas e, logado na A, tenta ler, alterar e
-  apagar dados da B por todos os caminhos. **Toda rota nova entra neste teste.**
+  apagar dados da B por todos os caminhos.
+- **Varredura automática de TODAS as funções do servidor**: o teste lê a lista de rotas do próprio sistema, monta os
+  dados de entrada a partir da validação de cada uma (todo campo que é número de cadastro recebe um número da fábrica
+  B) e chama cada função logado na A. Passa só se nenhuma resposta ou erro contiver o dado marcado da B e se a B
+  continuar idêntica (foto antes/depois). Assim **rota nova entra no teste sozinha** — ninguém precisa lembrar.
 - Representante não vê cliente de outro nem custo; usuário sem permissão recebe recusa no servidor.
 - Testes de "tudo ou nada", campo grande demais, exportação de planilha, apagar empresa inteira sem tocar nas outras.
-- Checagem automática no GitHub a cada mudança: testes, Gitleaks, Opengrep, auditoria de bibliotecas
-  (ver `checagem-de-seguranca.md`). OWASP ZAP toda noite no ambiente de teste.
+- **Checagem no GitHub a cada mudança e toda semana** (`.github/workflows/verificacao.yml`), com 4 trabalhos:
+  1. testes + conferência de tipos + montagem do site;
+  2. invasão entre empresas com PostgreSQL de verdade (inclui a varredura);
+  3. Gitleaks no **histórico inteiro** (versão fixada; falso alarme só por impressão digital em `.gitleaksignore`,
+     com o motivo anotado) + `pnpm audit --prod --audit-level high` (biblioteca do site com falha grave barra);
+  4. revisão de código (Semgrep/Opengrep com regras abertas, gravidade ERROR barra).
+- **Dependabot** semanal (bibliotecas, em grupos) e mensal (ações do GitHub); atualizar logo, não acumular.
+- Correção de biblioteca indireta por `overrides` no `package.json` com versão mínima, nunca versão travada antiga.
+- Apagar código de modelo/demonstração que não é usado (menos bibliotecas = menos falhas).
+- OWASP ZAP toda noite no ambiente de teste (quando o ERP tiver ambiente de teste no ar).
 
 ## 9–11. Desempenho, manutenção, publicação e recuperação
 *(A auditoria do mv-everton ainda vai passar por estas áreas; o que for aprendido entra aqui.)*
