@@ -169,9 +169,31 @@ arquivos e 33 bibliotecas sem uso, 83 restos de código e linhas de até 2.300 c
 - Medir quanto o teste cobre: no mv-everton, 65% do servidor roda nos testes com banco real; no ERP, meta ≥ 70%.
 
 ## 11. Publicação e recuperação
-*(A auditoria do mv-everton ainda vai passar por esta área; o que for aprendido entra aqui.)*
-Já decidido: backup automático criptografado com **teste de restauração**, limite de gasto ligado (Supabase e Vercel),
-2 etapas nas contas, ambiente de teste separado da produção.
+Aprendido no mv-everton (16/12/2026; plano completo lá em `docs/seguranca/plano-de-recuperacao.md`):
+- **Portão na publicação:** a Vercel publica assim que recebe o código, sem esperar a checagem do GitHub. Por isso a
+  própria publicação roda tipos + testes **antes** de tocar o banco; falhou, o site no ar não muda. Os testes rodam
+  sem nenhuma senha do banco (nunca encostam na produção).
+- **Banco só acrescenta** (tabela, campo opcional ou com padrão, índice). Um conferidor barra na publicação o que
+  apaga, renomeia, troca tipo, exige campo novo sem padrão ou mexe em registros; só passa com aprovação escrita no
+  arquivo ("-- aprovado: quem, data, cópia feita"). Mudança já publicada nunca é editada nem apagada (lista com a
+  impressão digital de cada uma). Assim **voltar à versão anterior (Instant Rollback da Vercel, 1 min) é sempre
+  seguro** — o programa volta, o banco não precisa voltar.
+- **Testes que apagam o banco** só aceitam banco local (o endereço do Supabase é recusado antes de qualquer comando).
+- **Tarefas com hora marcada** no agendador da Vercel (com senha `CRON_SECRET`), nunca dependendo do servidor
+  "ligar": no mv-everton os lembretes da agenda simplesmente não sairiam na Vercel (ninguém chamava a rota) e a
+  faxina da LGPD só rodava quando o servidor ligava.
+- **Vigia de saúde** `/api/saude` (site + banco, sem detalhe, sem cache) + monitor externo gratuito (UptimeRobot)
+  que avisa o dono antes do cliente.
+- **Cópias:** Supabase Pro (diária, 7 dias) + PITR no lançamento; **as cópias do Supabase não levam os arquivos
+  (anexos)** nem sobrevivem à perda da conta → cópia independente **criptografada** (age; chave secreta só com o
+  dono, fora do sistema), restauração **só em banco novo e vazio**, tudo ou nada, conferência de registros tabela
+  por tabela e `ANALYZE` depois. Ensaio de restauração a cada 3 meses (no mv-everton: 617.874 registros copiados
+  em 4 s e restaurados em 3 s, sistema aberto igual).
+- **Plano escrito** para: versão quebrada (rollback), site fora (saúde → status Vercel/Supabase), dado apagado
+  (histórico → cópia em banco novo), suspeita de invasão (trocar senha do banco, `JWT_SECRET` derruba todas as
+  sessões, `CRON_SECRET`, chaves; avisar advogado/ANPD se vazou dado pessoal).
+- Já decidido: limite de gasto ligado (Supabase e Vercel), 2 etapas nas contas, ambiente de teste separado.
+- **No ERP**, as notas fiscais (XML) têm guarda obrigatória de 5 anos: entram na cópia independente desde o início.
 
 ---
 
@@ -187,4 +209,5 @@ Já decidido: backup automático criptografado com **teste de restauração**, l
 - [ ] Rota incluída no teste de invasão entre fábricas (banco real) e passando.
 - [ ] Consulta com filtro/período no banco, índice nas colunas usadas, lista com teto e aviso, sem consulta por linha.
 - [ ] `pnpm lint` sem erro; nenhum script de terceiros no site publicado.
+- [ ] Mudança no banco só acrescenta (conferidor passando); tarefa com hora marcada no agendador; cabe na cópia.
 - [ ] Busca e Usuários e permissões atualizados (regras do ERP).
