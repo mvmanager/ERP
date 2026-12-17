@@ -211,3 +211,12 @@ Aprendido no mv-everton (16/12/2026; plano completo lá em `docs/seguranca/plano
 - [ ] `pnpm lint` sem erro; nenhum script de terceiros no site publicado.
 - [ ] Mudança no banco só acrescenta (conferidor passando); tarefa com hora marcada no agendador; cabe na cópia.
 - [ ] Busca e Usuários e permissões atualizados (regras do ERP).
+
+## Alarme de tentativa de invasão (aprendido no mv-everton, 17/12)
+
+- O painel do administrador da plataforma mostra uma **faixa vermelha** quando, na última hora, passar do normal:
+  muitas senhas erradas (ex.: 20 no total ou 10 no mesmo usuário) ou muitas funções tentadas sem permissão
+  (20 no total ou 10 da mesma pessoa). Mostra quem foi tentado, usuários que não existem (robô), bloqueios, aparelhos e cidades.
+- O alarme **não bloqueia** nada (o bloqueio já é do login); serve para avisar. "Ciente" fica anotado na auditoria e o
+  alarme só volta com tentativas **depois** do ciente (comparar com "depois de", não "a partir de": hora pode vir sem fração).
+- Os limites são números fáceis de ajustar e ficam testados (teste puro + prova no banco de verdade).
