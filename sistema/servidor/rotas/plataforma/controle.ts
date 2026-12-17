@@ -4,6 +4,7 @@ import { acoesDaPlataforma, ajustesDaPlataforma, chamados, comunicados, empresas
 import { doMaster, roteador } from "../../trpc";
 import type { Tx } from "../../banco/conexao";
 import { anotarAcao, DIA_MS, hojeISO } from "./comum";
+import { conferirSeparacao } from "./separacao";
 
 /** Limites do alarme de tentativa de invasão (última hora). Fáceis de ajustar e testados. */
 export const ALARME = { senhasErradasTotal: 20, senhasErradasMesmoUsuario: 10, negadosTotal: 20, negadosMesmaPessoa: 10 };
@@ -99,7 +100,8 @@ export const rotasDeControle = roteador({
     await ctx.tx.execute(sql`select 1`);
     const bancoMs = Math.round((performance.now() - inicio) * 10) / 10;
     const alarme = await situacaoDoAlarme(ctx.tx);
-    return { fabricas: f, usuarios: u, mensalidades: m, erros: e, entradasErradas24h: t.erradas24h, alteracoesHoje: h.hoje, chamados: c, comunicadosAtivos: co.ativos, bancoMs, alarme };
+    const separacao = await conferirSeparacao(ctx.tx);
+    return { separacao: { tudoCerto: separacao.tudoCerto, problemas: separacao.itens.filter(i => !i.ok).length, itens: separacao.itens.length }, fabricas: f, usuarios: u, mensalidades: m, erros: e, entradasErradas24h: t.erradas24h, alteracoesHoje: h.hoje, chamados: c, comunicadosAtivos: co.ativos, bancoMs, alarme };
   }),
 
   /** Registro de ações: o que as pessoas criaram e alteraram, em todas as fábricas, com filtros. */

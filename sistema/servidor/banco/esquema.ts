@@ -4,11 +4,13 @@ import {
   boolean,
   check,
   date,
+  foreignKey,
   index,
   integer,
   jsonb,
   numeric,
   pgTable,
+  unique,
   serial,
   timestamp,
   uniqueIndex,
@@ -66,6 +68,8 @@ export const usuarios = pgTable(
   t => [
     uniqueIndex("usuarios_usuario_unico").on(sql`lower(${t.usuario})`),
     index("usuarios_empresa").on(t.empresaId),
+    // Alvo das ligações "da mesma fábrica" (ver comunicados_lidos): o banco garante que a pessoa é da fábrica.
+    unique("usuarios_id_empresa").on(t.id, t.empresaId),
     check("usuarios_papel_valido", sql`${t.papel} in ('master', 'admin', 'usuario')`),
     // Só o Master fica sem fábrica; ninguém de fábrica vira Master.
     check(
@@ -244,7 +248,12 @@ export const comunicadosLidos = pgTable(
       .references(() => comunicados.id, { onDelete: "cascade" }),
     lidoEm: quando("lido_em").notNull().defaultNow(),
   },
-  t => [uniqueIndex("comunicados_lidos_unico").on(t.usuarioId, t.comunicadoId), index("comunicados_lidos_empresa").on(t.empresaId)],
+  t => [
+    uniqueIndex("comunicados_lidos_unico").on(t.usuarioId, t.comunicadoId),
+    index("comunicados_lidos_empresa").on(t.empresaId),
+    // A pessoa precisa ser da MESMA fábrica da linha: o banco recusa ligação entre fábricas.
+    foreignKey({ name: "comunicados_lidos_mesma_fabrica", columns: [t.usuarioId, t.empresaId], foreignColumns: [usuarios.id, usuarios.empresaId] }).onDelete("cascade"),
+  ],
 );
 
 /** Chamados de suporte abertos pelas fábricas (Suporte › Chamados); o Master responde no centro de controle. */
@@ -267,6 +276,7 @@ export const chamados = pgTable(
   },
   t => [
     uniqueIndex("chamados_numero_por_empresa").on(t.empresaId, t.numero),
+    unique("chamados_id_empresa").on(t.id, t.empresaId),
     index("chamados_empresa_situacao").on(t.empresaId, t.situacao),
     check("chamados_situacao_valida", sql`${t.situacao} in ('aberto', 'em_andamento', 'resolvido')`),
   ],
@@ -287,7 +297,11 @@ export const mensagensDeChamado = pgTable(
     texto: varchar("texto", { length: 4000 }).notNull(),
     quando: quando("quando").notNull().defaultNow(),
   },
-  t => [index("mensagens_chamado").on(t.chamadoId)],
+  t => [
+    index("mensagens_chamado").on(t.chamadoId),
+    // A mensagem precisa ser da MESMA fábrica do chamado: o banco recusa ligação entre fábricas.
+    foreignKey({ name: "mensagens_mesma_fabrica", columns: [t.chamadoId, t.empresaId], foreignColumns: [chamados.id, chamados.empresaId] }).onDelete("cascade"),
+  ],
 );
 
 /** Ajustes da plataforma (ex.: quando o Master marcou "Ciente" no alarme de invasão). */

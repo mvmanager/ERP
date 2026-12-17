@@ -14,6 +14,7 @@ const ICONE: Record<string, ReactNode> = {
   chamados: <><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9h8M8 12h5" /></>,
   comunicados: <><path d="M4 10v4h3l6 4V6L7 10z" /><path d="M17 9a4 4 0 0 1 0 6" /></>,
   saude: <path d="M3 12h4l2-5 4 10 2-5h6" />,
+  separacao: <><rect x="3" y="4" width="7" height="16" rx="1.5" /><rect x="14" y="4" width="7" height="16" rx="1.5" /><path d="M12 3v18" strokeDasharray="2 2" /></>,
   entradas: <><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>,
 };
 
@@ -64,6 +65,8 @@ export function Centro({ nome }: { nome: string }) {
               detalhe={d.erros.pendentes ? "Do servidor e da tela das pessoas, registrados sozinhos" : "Nenhum erro pendente"} quente={d.erros.pendentes > 0} />
             <Quadradinho chave="seguranca" href="/plataforma/seguranca" nome="Segurança" numero={d.alarme.tocando ? <span className="alerta">Alarme</span> : <>OK</>}
               detalhe={<>{d.entradasErradas24h} senha(s) errada(s) e {d.erros.negados24h} acesso(s) negado(s) em 24 h</>} quente={d.alarme.tocando} />
+            <Quadradinho chave="separacao" href="/plataforma/separacao" nome="Separação dos assinantes" numero={d.separacao.tudoCerto ? <>OK</> : <span className="alerta">{d.separacao.problemas} problema(s)</span>}
+              detalhe={d.separacao.tudoCerto ? `${d.separacao.itens} conferências no banco, todas certas` : "Abra para ver o que está fora do lugar"} quente={!d.separacao.tudoCerto} />
             <Quadradinho chave="entradas" href="/plataforma/entradas" nome="Entradas e aparelhos" numero={<>{d.usuarios.agora}<small>conectados</small></>} detalhe={<>{d.usuarios.ativos} usuários ativos nas fábricas · seus acessos</>} />
             <Quadradinho chave="comunicados" href="/plataforma/comunicados" nome="Comunicados" numero={<>{d.comunicadosAtivos}<small>no ar</small></>} detalhe="Avisos para todas as fábricas ou uma só" />
             <Quadradinho chave="saude" href="/plataforma/saude" nome="Saúde do sistema" numero={<>{d.bancoMs.toLocaleString("pt-BR")}<small>ms o banco</small></>} detalhe="No ar, tamanho dos dados, versão publicada" />

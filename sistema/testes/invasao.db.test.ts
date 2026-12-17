@@ -4,6 +4,8 @@ import { z } from "zod";
 import { fecharBanco, naEmpresa, naPlataforma } from "../servidor/banco/conexao";
 import { chamados, empresas, historico, mensagensDeChamado, sessoes, usuarios } from "../servidor/banco/esquema";
 import { rotas } from "../servidor/rotas";
+import { TABELAS_DA_PLATAFORMA } from "../servidor/banco/tranca";
+import { conferirSeparacao } from "../servidor/rotas/plataforma/separacao";
 import { criarMaster } from "../scripts/criar-master";
 import { prepararBancoDeTeste, temBancoDeTeste } from "./bancoDeTeste";
 import { navegador, type Navegador } from "./ajudantes";
@@ -112,6 +114,32 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
     expect(alterados).toHaveLength(0);
   });
 
+  it("tabelas da plataforma (contrato, mensalidades, sessões, erros…) não abrem para nenhuma fábrica", async () => {
+    for (const tabela of TABELAS_DA_PLATAFORMA) {
+      const [{ n }] = (await naEmpresa(fabricaA, tx => tx.execute(sql.raw(`select count(*)::int as n from "${tabela}"`)))) as unknown as { n: number }[];
+      expect(n, tabela).toBe(0);
+    }
+  });
+
+  it("o banco recusa ligar um dado a outra fábrica (mensagem no chamado da B gravada como da A)", async () => {
+    const [cB] = await naPlataforma(tx => tx.select({ id: chamados.id }).from(chamados).where(eq(chamados.empresaId, fabricaB)));
+    await expect(
+      naPlataforma(tx => tx.insert(mensagensDeChamado).values({ empresaId: fabricaA, chamadoId: cB.id, autorNome: "x", texto: "x" })),
+    ).rejects.toThrow();
+  });
+
+  it("a conferência ao vivo do centro de controle dá tudo certo, e acusa um dado plantado na fábrica errada", async () => {
+    expect((await naPlataforma(conferirSeparacao)).tudoCerto).toBe(true);
+    const [deB] = await naPlataforma(tx => tx.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.empresaId, fabricaB)));
+    const [plantado] = await naPlataforma(tx =>
+      tx.insert(historico).values({ empresaId: fabricaA, usuarioId: deB.id, usuarioNome: "x", tipo: "x", registroId: "1", acao: "Criou" }).returning({ id: historico.id }),
+    );
+    const r = await naPlataforma(conferirSeparacao);
+    expect(r.tudoCerto).toBe(false);
+    expect(r.itens.find(i => !i.ok)?.item).toMatch(/fábrica errada/);
+    await naPlataforma(tx => tx.delete(historico).where(eq(historico.id, plantado.id)));
+  });
+
   it("sem fábrica escolhida, o banco não mostra nenhuma linha de fábrica", async () => {
     const visto = await naEmpresa(null, tx => tx.select({ id: usuarios.id }).from(usuarios));
     expect(visto).toHaveLength(0);
@@ -140,6 +168,9 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
         }
         expect(resposta, `${caminho} com número ${numero} mostrou dado da fábrica B`).not.toContain(MARCA_B);
         expect(resposta).not.toMatch(/admin\.b/);
+        // Nenhuma resposta leva senha embaralhada nem a impressão digital de sessão.
+        expect(resposta, `${caminho} devolveu senha embaralhada`).not.toMatch(/\$2[aby]\$\d\d\$/);
+        expect(resposta, `${caminho} devolveu dado de sessão`).not.toMatch(/"digital"/);
       }
     }
     expect(await fotoDaFabricaB(fabricaB)).toEqual(antes);

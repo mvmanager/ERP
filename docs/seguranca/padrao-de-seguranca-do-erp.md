@@ -254,3 +254,16 @@ Com os dados reais, as telas ficavam "Carregando…" para sempre. Três causas, 
 - **Medir clique a clique** (tempo até a tela mudar e até a gravação confirmar), conferindo a tela a cada quadro de
   imagem — o "esperar aparecer" do Playwright confere em intervalos de até 1 s e engana a medida.
 - **Medir no ar com dados reais** (conta provisória, apagada depois) e guardar o antes/depois.
+
+## Separação conferida por dentro (aprendido no ERP, 17/12)
+
+- **Tabela da plataforma é da plataforma mesmo tendo `empresa_id`.** Erros e sessões guardam a fábrica para o dono
+  filtrar, mas a regra do banco precisa ser "só modo plataforma" — antes, por terem a coluna, a fábrica conseguiria ler
+  os resumos técnicos dos erros e as sessões (inclusive IP/aparelho do dono quando ele entrava nela).
+- **Ligação entre cadastros carrega a fábrica:** chave estrangeira composta `(cadastro_id, empresa_id)` →
+  `(id, empresa_id)`. O banco recusa, por exemplo, mensagem da fábrica A num chamado da fábrica B.
+- **Modo plataforma contado:** um teste lista os arquivos que podem usá-lo e quantas vezes; uso novo barra a mudança.
+- **Conferência ao vivo** no centro de controle (RLS em toda tabela, tabelas da plataforma fechadas, papel do sistema
+  sem poderes, acesso público do Supabase fechado, nenhum dado ligado à fábrica errada) — com teste que planta um dado
+  na fábrica errada e prova que a conferência acusa.
+- A varredura de invasão também confere que **nenhuma resposta** leva senha embaralhada ou dado de sessão.

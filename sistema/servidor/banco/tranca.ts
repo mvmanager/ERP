@@ -12,8 +12,12 @@
 
 export const PAPEL_DO_SISTEMA = "erp_app";
 
-/** Tabelas que não pertencem a uma fábrica: só abrem no modo plataforma. */
+/**
+ * Tabelas que não pertencem a uma fábrica: só abrem no modo plataforma — MESMO que tenham uma coluna
+ * `empresa_id` (ex.: erros e sessões guardam a fábrica para o Master filtrar, mas a fábrica não os vê).
+ */
 export const TABELAS_DA_PLATAFORMA = [
+  "sessoes",
   "tentativas_de_entrada",
   "erros_do_sistema",
   "assinaturas",
@@ -76,6 +80,7 @@ export function comandosDaTranca(tabelas: { nome: string; temEmpresa: boolean }[
     c.push(`drop policy if exists tranca on public."${nome}"`);
     let regra: string;
     if (nome === "empresas") regra = `id = ${EMPRESA_ATUAL} or ${MODO_PLATAFORMA}`;
+    else if ((TABELAS_DA_PLATAFORMA as readonly string[]).includes(nome)) regra = MODO_PLATAFORMA;
     else if (temEmpresa) regra = `empresa_id = ${EMPRESA_ATUAL} or ${MODO_PLATAFORMA}`;
     else regra = MODO_PLATAFORMA;
     c.push(
