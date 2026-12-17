@@ -1,0 +1,99 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { useQueryClient } from "@tanstack/react-query";
+import { api } from "./api";
+import { Logo } from "./visual/Desenhos";
+
+type Pessoa = { nome: string; papel: string; empresaId: number | null; empresaNome: string | null };
+
+const PAPEL: Record<string, string> = { master: "Plataforma", admin: "Administrador", usuario: "Usuário" };
+
+function alternarTema() {
+  const raiz = document.documentElement;
+  const escuroAgora =
+    raiz.dataset.theme === "dark" || (!raiz.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  raiz.dataset.theme = escuroAgora ? "light" : "dark";
+  try {
+    localStorage.setItem("tema", raiz.dataset.theme);
+  } catch {
+    /* sem armazenamento: vale só nesta visita */
+  }
+}
+
+export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
+  const [, navegar] = useLocation();
+  const consultas = useQueryClient();
+  const [aberto, setAberto] = useState(false);
+  const caixa = useRef<HTMLDivElement>(null);
+  const recomecar = async () => {
+    await consultas.resetQueries();
+    navegar("/");
+  };
+  const sair = api.entrada.sair.useMutation({ onSuccess: recomecar });
+  const voltar = api.plataforma.voltarAoPainel.useMutation({ onSuccess: recomecar });
+
+  useEffect(() => {
+    const fechar = (e: PointerEvent) => {
+      if (caixa.current && !caixa.current.contains(e.target as Node)) setAberto(false);
+    };
+    document.addEventListener("pointerdown", fechar);
+    return () => document.removeEventListener("pointerdown", fechar);
+  }, []);
+
+  const masterNaFabrica = pessoa.papel === "master" && pessoa.empresaId !== null;
+  return (
+    <>
+      {masterNaFabrica && (
+        <div className="faixa-suporte" role="status">
+          <span>
+            Você está dentro de <b>{pessoa.empresaNome}</b> como suporte da plataforma. A entrada ficou registrada no
+            histórico da fábrica.
+          </span>
+          <button type="button" onClick={() => voltar.mutate()} disabled={voltar.isPending}>
+            Voltar ao painel
+          </button>
+        </div>
+      )}
+      <header className="top gut">
+        <div className="max">
+          <Link className="brand" href="/" aria-label="Início" title="Início">
+            <Logo />
+          </Link>
+          {pessoa.empresaNome && <span className="fabrica-pill">{pessoa.empresaNome}</span>}
+          <span className="sp" style={{ flex: 1 }} />
+          <button className="iconbtn" type="button" aria-label="Alternar tema claro e escuro" onClick={alternarTema}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+            </svg>
+          </button>
+          <div className="menu-pessoa" ref={caixa}>
+            <button className="avatar" type="button" aria-haspopup="true" aria-expanded={aberto} onClick={() => setAberto(v => !v)}>
+              <b>{pessoa.nome.slice(0, 1).toUpperCase()}</b>
+              <span>
+                {pessoa.nome.split(" ")[0]} · {PAPEL[pessoa.papel] ?? pessoa.papel}
+              </span>
+            </button>
+            {aberto && (
+              <div className="lista" role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAberto(false);
+                    navegar("/senha");
+                  }}
+                >
+                  Trocar minha senha
+                </button>
+                <button type="button" role="menuitem" onClick={() => sair.mutate()}>
+                  Sair
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}

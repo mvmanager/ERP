@@ -1,0 +1,80 @@
+/* Ajustes do sistema por cima do visual do protótipo. */
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+:root {
+  --f-display: "Archivo Variable", "Archivo", "Segoe UI", Arial, sans-serif;
+}
+body { margin: 0; }
+a { color: inherit; }
+.tile { text-align: left; font: inherit; color: inherit; text-decoration: none; }
+
+/* Entrada (login) */
+.entrada { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+.entrada-cartao { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 18px; padding: 26px 24px 22px; box-shadow: 0 22px 50px -26px var(--shadow); }
+.entrada-cartao .marca { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.entrada-cartao .marca svg { width: 38px; height: 38px; }
+.entrada-cartao h1 { font-size: 26px; }
+.entrada-cartao p.sub { margin: 4px 0 16px; color: var(--muted); font-size: 13.5px; }
+
+/* Formulários compactos */
+.campo { display: grid; gap: 4px; margin-bottom: 10px; }
+.campo label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.campo input { font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line-2);
+  background: var(--surface-2); color: var(--ink); }
+.campo input:focus { outline: 2px solid var(--kraft); outline-offset: 0; border-color: var(--kraft); }
+.campos-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 10px; }
+.btn-principal { width: 100%; border: 0; border-radius: 10px; padding: 10px 14px; font: inherit; font-weight: 700;
+  background: var(--kraft); color: #fff; cursor: pointer; }
+.btn-principal:hover { background: var(--kraft-deep); }
+.btn-principal:disabled { opacity: .6; cursor: wait; }
+.btn-auto { width: auto; }
+.aviso { font-size: 13px; border-radius: 9px; padding: 8px 10px; margin: 0 0 10px; }
+.aviso.erro { background: var(--bad-soft); color: var(--bad); }
+.aviso.ok { background: var(--ok-soft); color: var(--ok); }
+.aviso.info { background: var(--info-soft); color: var(--info); }
+.dica { font-size: 12px; color: var(--muted); margin: -4px 0 10px; }
+
+/* Barra superior: menu da pessoa */
+.menu-pessoa { position: relative; }
+.menu-pessoa .avatar { cursor: pointer; font: inherit; color: inherit; }
+.menu-pessoa .lista { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -18px var(--shadow); padding: 6px; z-index: 40; }
+.menu-pessoa .lista button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 8px 10px;
+  border-radius: 8px; font: inherit; font-size: 13.5px; cursor: pointer; color: var(--ink); }
+.menu-pessoa .lista button:hover { background: var(--surface-2); }
+.fabrica-pill { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--kraft-soft);
+  color: var(--kraft-deep); border: 1px solid var(--line-2); }
+.faixa-suporte { background: var(--info-soft); color: var(--info); font-size: 13px; padding: 6px 16px; display: flex; gap: 12px;
+  align-items: center; justify-content: center; flex-wrap: wrap; }
+.faixa-suporte button { border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 2px 10px;
+  font: inherit; font-weight: 600; cursor: pointer; }
+
+/* Painel da plataforma e tabelas compactas */
+.painel-plataforma { padding-block: 18px 40px; }
+.quadro { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.quadro h2 { font-family: var(--f-display); font-size: 17px; margin: 0 0 10px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tabela th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted);
+  font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tabela td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: 0; }
+.etiqueta { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+.etiqueta.ok { background: var(--ok-soft); color: var(--ok); }
+.etiqueta.parada { background: var(--bad-soft); color: var(--bad); }
+.acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.btn-linha { border: 1px solid var(--line-2); background: var(--surface); border-radius: 8px; padding: 4px 10px; font: inherit;
+  font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.btn-linha:hover { border-color: var(--kraft); color: var(--kraft); }
+.vazio { color: var(--muted); font-size: 13.5px; padding: 6px 0; }
+.senha-mostrada { font-family: var(--f-mono); font-size: 18px; font-weight: 600; letter-spacing: .04em; padding: 8px 12px;
+  background: var(--warn-soft); color: var(--warn); border-radius: 9px; display: inline-block; user-select: all; }
+.em-construcao { text-align: center; padding: 48px 16px; color: var(--muted); }
+.em-construcao svg { width: 120px; height: 120px; }
+@media (max-width: 700px) { .tabela .some-no-celular { display: none; } }

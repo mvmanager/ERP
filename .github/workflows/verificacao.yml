@@ -1,0 +1,95 @@
+# Checagem automática do sistema (pasta sistema/) a cada mudança e toda semana.
+# Se qualquer etapa falhar, o GitHub marca a mudança com X vermelho e avisa por e-mail.
+name: Verificação
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "23 9 * * 1" # toda segunda: confere bibliotecas novas com falha conhecida
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: sistema
+
+jobs:
+  testes:
+    name: Tipos, revisor, testes e invasão (banco de verdade)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: teste-local
+          POSTGRES_DB: erp_teste
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: sistema/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: sistema/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - name: Mudanças do banco só acrescentam
+        run: pnpm banco:conferir
+      - name: Conferir tipos
+        run: pnpm check
+      - name: Revisor automático (erros de React e imports sem uso)
+        run: pnpm lint
+      - name: Testes, incluindo a fábrica A tentando ler, alterar e apagar dados da fábrica B
+        run: pnpm test
+        env:
+          # Banco descartável criado só para este teste (nunca o de produção).
+          TEST_DATABASE_URL: postgres://postgres:teste-local@localhost:5432/erp_teste
+      - name: Montar o sistema
+        run: pnpm build
+
+  seguranca:
+    name: Segredos e bibliotecas
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks (senha ou chave esquecida, no histórico inteiro)
+        working-directory: .
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git --no-banner --redact /repo
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: sistema/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bibliotecas do site com falha grave conhecida
+        run: pnpm audit --prod --audit-level high
+
+  revisao-de-codigo:
+    name: Revisão automática do código (Semgrep)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regras abertas de JavaScript/TypeScript
+        run: |
+          pip install --quiet semgrep
+          git clone --quiet --depth 1 https://github.com/semgrep/semgrep-rules.git /tmp/regras
+          semgrep scan --metrics=off --disable-version-check \
+            --config /tmp/regras/javascript --config /tmp/regras/typescript \
+            --exclude node_modules --exclude dist --exclude "*.test.ts" \
+            --severity ERROR --error servidor tela/src compartilhado
