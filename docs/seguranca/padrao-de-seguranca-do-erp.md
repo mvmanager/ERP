@@ -220,3 +220,17 @@ Aprendido no mv-everton (16/12/2026; plano completo lá em `docs/seguranca/plano
 - O alarme **não bloqueia** nada (o bloqueio já é do login); serve para avisar. "Ciente" fica anotado na auditoria e o
   alarme só volta com tentativas **depois** do ciente (comparar com "depois de", não "a partir de": hora pode vir sem fração).
 - Os limites são números fáceis de ajustar e ficam testados (teste puro + prova no banco de verdade).
+
+## Banco na Vercel + Supabase: conexões que não travam (aprendido no mv-everton, 17/12)
+
+Com os dados reais, as telas ficavam "Carregando…" para sempre. Três causas, três regras:
+- **Uma consulta por vez em cada conexão** (`max_pipeline: 1` no postgres.js): o pooler do Supabase (porta 6543)
+  trava quando recebe várias consultas em fila na mesma conexão — a resposta nunca chega.
+- **Limite de tempo em toda consulta** (`query_timeout`, ex.: 25 s): banco ou rede que param de responder viram um
+  erro rápido (e a conexão é refeita), nunca uma tela parada.
+- **Nada roda "por trás" depois da resposta**: a Vercel congela a função quando ela responde. Gravações
+  ("visto por último", anotação de erro) são esperadas antes de responder; preparações e faxinas vão para tarefas
+  agendadas (cron), nunca "ao ligar" a função. Conexões guardadas são renovadas quando a função ficou parada.
+- Teste automático impede a volta (`void db.`/`void anotarErro` proibidos; `max_pipeline: 1` e `query_timeout` exigidos).
+- Ensaio de carga/telas sempre também **no ar com os dados reais** (não só local): o problema não aparecia no banco local.
+- Imagens (logo etc.) em tamanho de tela, guardadas no próprio site: um logo de 3,2 MB baixado a cada acesso deixava a entrada lenta.
