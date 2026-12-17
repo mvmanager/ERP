@@ -245,4 +245,12 @@ Com os dados reais, as telas ficavam "Carregando…" para sempre. Três causas, 
 - **Nada em fila na abertura:** quem já estava logado pede ao mesmo tempo "quem sou eu", permissões, conta e o
   arquivo da tela; a tela já baixada aparece direto (o "Carregando" do React segura ~300 ms). O servidor continua
   conferindo tudo a cada pedido.
+- **Clique que grava muda a tela na hora** (atualização "otimista"): a tela mostra o resultado no clique, o servidor
+  grava em 2º plano e o quadro é conferido depois; se o servidor recusar, a tela volta ao que era e avisa. Nunca
+  `await` do recarregamento antes de fechar janela/mostrar a mudança. No mv-everton (Demandas) cada clique caiu de
+  0,9–1,4 s para 0,1–0,3 s na tela. O servidor continua conferindo permissão e regra em toda gravação.
+- **Janelas mais usadas abrem prontas:** o que elas pedem (listas de escolha, horários livres) é buscado em 2º plano
+  quando a tela principal termina de carregar.
+- **Medir clique a clique** (tempo até a tela mudar e até a gravação confirmar), conferindo a tela a cada quadro de
+  imagem — o "esperar aparecer" do Playwright confere em intervalos de até 1 s e engana a medida.
 - **Medir no ar com dados reais** (conta provisória, apagada depois) e guardar o antes/depois.
