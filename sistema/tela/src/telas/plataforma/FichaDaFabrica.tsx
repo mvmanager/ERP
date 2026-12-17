@@ -6,7 +6,7 @@ import { LIMITES } from "@compartilhado/limites";
 import { Carregando, cnpjFormatado, data, dataHora, dinheiro, Etiqueta, haQuanto, Quadro, Secao, SenhaMostrada } from "../../ui";
 
 type Assinatura = {
-  plano: string; valorMensal: string; diaVencimento: string; inicioContrato: string; limiteUsuarios: string;
+  plano: string; valorMensal: string; diaVencimento: string; inicioContrato: string; fimContrato: string; limiteUsuarios: string;
   contatoNome: string; contatoEmail: string; contatoTelefone: string; anotacoes: string;
 };
 
@@ -15,7 +15,7 @@ function Contrato({ fabricaId, inicial }: { fabricaId: number; inicial: Partial<
   const paraTexto = (v: unknown) => (v === null || v === undefined ? "" : String(v));
   const [a, setA] = useState<Assinatura>(() => ({
     plano: paraTexto(inicial?.plano), valorMensal: paraTexto(inicial?.valorMensal), diaVencimento: paraTexto(inicial?.diaVencimento),
-    inicioContrato: paraTexto(inicial?.inicioContrato), limiteUsuarios: paraTexto(inicial?.limiteUsuarios), contatoNome: paraTexto(inicial?.contatoNome),
+    inicioContrato: paraTexto(inicial?.inicioContrato), fimContrato: paraTexto(inicial?.fimContrato), limiteUsuarios: paraTexto(inicial?.limiteUsuarios), contatoNome: paraTexto(inicial?.contatoNome),
     contatoEmail: paraTexto(inicial?.contatoEmail), contatoTelefone: paraTexto(inicial?.contatoTelefone), anotacoes: paraTexto(inicial?.anotacoes),
   }));
   const [salvo, setSalvo] = useState(false);
@@ -41,7 +41,7 @@ function Contrato({ fabricaId, inicial }: { fabricaId: number; inicial: Partial<
           e.preventDefault();
           salvar.mutate({
             fabricaId, plano: a.plano || null, valorMensal: num(a.valorMensal), diaVencimento: num(a.diaVencimento),
-            inicioContrato: a.inicioContrato || null, limiteUsuarios: num(a.limiteUsuarios), contatoNome: a.contatoNome || null,
+            inicioContrato: a.inicioContrato || null, fimContrato: a.fimContrato || null, limiteUsuarios: num(a.limiteUsuarios), contatoNome: a.contatoNome || null,
             contatoEmail: a.contatoEmail, contatoTelefone: a.contatoTelefone || null, anotacoes: a.anotacoes || null,
           });
         }}
@@ -51,6 +51,7 @@ function Contrato({ fabricaId, inicial }: { fabricaId: number; inicial: Partial<
           {campo("valorMensal", "Mensalidade (R$)", { inputMode: "decimal" })}
           {campo("diaVencimento", "Dia do vencimento", { inputMode: "numeric", placeholder: "1 a 28" })}
           {campo("inicioContrato", "Início", { type: "date" })}
+          {campo("fimContrato", "Fim do contrato", { type: "date" })}
           {campo("limiteUsuarios", "Limite de usuários", { inputMode: "numeric" })}
         </div>
         <div className="campos-linha">

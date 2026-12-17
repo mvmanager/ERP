@@ -25,6 +25,8 @@ export const TABELAS_DA_PLATAFORMA = [
   "acoes_da_plataforma",
   "comunicados",
   "ajustes_da_plataforma",
+  "avisos_ao_dono",
+  "versoes",
 ] as const;
 
 /** Tabelas com regra própria (escritas à mão abaixo). */

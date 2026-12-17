@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, ilike, isNull, lte, or, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
-import { acoesDaPlataforma, ajustesDaPlataforma, chamados, comunicados, empresas, errosDoSistema, historico, mensalidades, sessoes, tentativasDeEntrada, usuarios } from "../../banco/esquema";
+import { acoesDaPlataforma, ajustesDaPlataforma, assinaturas, avisosAoDono, versoes, chamados, comunicados, empresas, errosDoSistema, historico, mensalidades, sessoes, tentativasDeEntrada, usuarios } from "../../banco/esquema";
 import { doMaster, roteador } from "../../trpc";
 import type { Tx } from "../../banco/conexao";
 import { anotarAcao, DIA_MS, hojeISO } from "./comum";
@@ -101,7 +101,13 @@ export const rotasDeControle = roteador({
     const bancoMs = Math.round((performance.now() - inicio) * 10) / 10;
     const alarme = await situacaoDoAlarme(ctx.tx);
     const separacao = await conferirSeparacao(ctx.tx);
-    return { separacao: { tudoCerto: separacao.tudoCerto, problemas: separacao.itens.filter(i => !i.ok).length, itens: separacao.itens.length }, fabricas: f, usuarios: u, mensalidades: m, erros: e, entradasErradas24h: t.erradas24h, alteracoesHoje: h.hoje, chamados: c, comunicadosAtivos: co.ativos, bancoMs, alarme };
+    const [av] = await ctx.tx.select({ naoLidos: sql<number>`count(*) filter (where ${avisosAoDono.lidoEm} is null)::int` }).from(avisosAoDono);
+    const [ct] = await ctx.tx
+      .select({ vencendo: sql<number>`count(*)::int` })
+      .from(assinaturas)
+      .where(sql`${assinaturas.fimContrato} between ${hoje} and ${new Date(Date.now() + 60 * DIA_MS).toISOString().slice(0, 10)}`);
+    const [ultimaVersao] = await ctx.tx.select({ versao: versoes.versao, publicadaEm: versoes.publicadaEm }).from(versoes).orderBy(desc(versoes.publicadaEm)).limit(1);
+    return { avisosNaoLidos: av.naoLidos, contratosVencendo: ct.vencendo, ultimaVersao: ultimaVersao ?? null, separacao: { tudoCerto: separacao.tudoCerto, problemas: separacao.itens.filter(i => !i.ok).length, itens: separacao.itens.length }, fabricas: f, usuarios: u, mensalidades: m, erros: e, entradasErradas24h: t.erradas24h, alteracoesHoje: h.hoje, chamados: c, comunicadosAtivos: co.ativos, bancoMs, alarme };
   }),
 
   /** Registro de ações: o que as pessoas criaram e alteraram, em todas as fábricas, com filtros. */

@@ -65,7 +65,10 @@ fs.writeFileSync(
         { src: "/(.*)", headers: { "Cache-Control": "no-cache" }, dest: "/index.html" },
       ],
       // Agendador da Vercel (só produção), com "Authorization: Bearer <CRON_SECRET>". Faxina 3h17 de Brasília.
-      crons: [{ path: "/api/tarefas/faxina", schedule: "17 6 * * *" }],
+      crons: [
+        { path: "/api/tarefas/faxina", schedule: "17 6 * * *" },
+        { path: "/api/tarefas/avisos", schedule: "*/5 * * * *" },
+      ],
     },
     null,
     2,
@@ -82,6 +85,15 @@ if (producao) {
   }
   const { migrarBanco } = await import("./migrar-banco");
   console.log(`Banco atualizado e trancado (${await migrarBanco(endereco)} tabelas).`);
+  // Anota a versão publicada ("o que mudou"), uma vez por versão.
+  const versao = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7);
+  if (versao) {
+    const postgres = (await import("postgres")).default;
+    const c = postgres(endereco, { max: 1, prepare: false, onnotice: () => undefined });
+    const mensagem = (process.env.VERCEL_GIT_COMMIT_MESSAGE ?? "").split("\n")[0].slice(0, 300) || null;
+    await c`insert into versoes (versao, mensagem) values (${versao}, ${mensagem}) on conflict (versao) do nothing`;
+    await c.end({ timeout: 5 });
+  }
   // Primeiro Master: só se ainda não existir e a senha inicial estiver configurada (apagar a variável depois).
   if (process.env.MASTER_SENHA_INICIAL) {
     process.env.DATABASE_URL = endereco;

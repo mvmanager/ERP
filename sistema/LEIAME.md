@@ -33,3 +33,10 @@ TEST_DATABASE_URL=postgres://postgres:teste-local@localhost:5432/erp_teste pnpm 
 Projeto Vercel com "Root Directory" = `sistema`. Variáveis (só em Production):
 `DATABASE_URL` (pooler do Supabase, porta 6543), `DATABASE_URL_MIGRACAO` (conexão direta, 5432),
 `CRON_SECRET` (32+ caracteres), e na primeira vez `MASTER_SENHA_INICIAL` (apagar depois do primeiro acesso).
+
+## Avisos por e-mail (opcional)
+Os avisos (chamado urgente, alarme de invasão, contrato perto do fim, mensalidade atrasada) aparecem sempre no centro de
+controle. Para recebê-los também por e-mail, crie uma conta no Resend (resend.com), confirme o domínio
+`mvmanager.com.br` e coloque na Vercel (só Production): `RESEND_API_KEY`, `AVISOS_EMAIL` (seu e-mail),
+`AVISOS_REMETENTE` (ex.: `Centro de controle <avisos@mvmanager.com.br>`) e `ENDERECO_DO_SISTEMA` (endereço do ERP).
+A tarefa `/api/tarefas/avisos` roda a cada 5 min (agendador da Vercel, com `CRON_SECRET`).

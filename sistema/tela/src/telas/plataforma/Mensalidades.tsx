@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { api } from "../../api";
 import { Carregando, data, dinheiro, Etiqueta, Quadro, Secao } from "../../ui";
+import { GraficoDeReceita } from "./Novidades";
 
 const mesAtual = () => new Date().toISOString().slice(0, 7);
 
@@ -17,6 +18,9 @@ export function Mensalidades() {
   const soma = (f: (l: (typeof linhas)[number]) => boolean) => linhas.filter(f).reduce((s, l) => s + Number(l.valor), 0);
   return (
     <Secao titulo="Mensalidades">
+      <Quadro titulo="Receita mês a mês">
+        <GraficoDeReceita />
+      </Quadro>
       <Quadro>
         <div className="filtros">
           <div className="campo"><label htmlFor="me-mes">Mês</label><input id="me-mes" type="month" value={competencia} disabled={todas} onChange={e => setCompetencia(e.target.value)} /></div>

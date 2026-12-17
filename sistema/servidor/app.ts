@@ -9,6 +9,7 @@ import { criarContexto } from "./contexto";
 import { rotas } from "./rotas";
 import { timingSafeEqual } from "node:crypto";
 import { faxinaDiaria } from "./faxina";
+import { enviarAvisosPendentes, vigiarSituacoes } from "./avisos";
 
 /** Tarefas agendadas só com a senha própria (CRON_SECRET), comparada com segurança. */
 export function senhaDaTarefaConfere(cabecalho: string | undefined, segredo = process.env.CRON_SECRET) {
@@ -43,6 +44,18 @@ export function criarApp(opcoes: { pastaDaTela?: string } = {}) {
       res.json({ ok: true, apagados: await faxinaDiaria() });
     } catch (erro) {
       console.error("[faxina]", erro instanceof Error ? erro.name : "erro");
+      res.status(500).json({ ok: false });
+    }
+  });
+
+  /** A cada 5 min: transforma situações (chamado urgente, alarme, contrato, atraso) em avisos e envia por e-mail. */
+  app.get("/api/tarefas/avisos", async (req, res) => {
+    if (!senhaDaTarefaConfere(req.headers.authorization)) return res.status(401).json({ erro: "Não autorizado." });
+    try {
+      const criados = await vigiarSituacoes();
+      res.json({ ok: true, criados, ...(await enviarAvisosPendentes()) });
+    } catch (erro) {
+      console.error("[avisos]", erro instanceof Error ? erro.name : "erro");
       res.status(500).json({ ok: false });
     }
   });

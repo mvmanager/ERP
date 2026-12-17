@@ -12,6 +12,7 @@ const PERMITIDOS: Record<string, number> = {
   "servidor/trpc.ts": 1,
   "servidor/errosDoSistema.ts": 1,
   "servidor/faxina.ts": 1,
+  "servidor/avisos.ts": 3,
   "servidor/sessao.ts": 1,
   "servidor/rotas/entrada.ts": 5,
   "servidor/rotas/fabrica.ts": 2,

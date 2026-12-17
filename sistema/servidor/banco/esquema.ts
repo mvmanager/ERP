@@ -177,6 +177,8 @@ export const assinaturas = pgTable("assinaturas", {
   valorMensal: numeric("valor_mensal", { precision: 12, scale: 2 }),
   diaVencimento: integer("dia_vencimento"),
   inicioContrato: date("inicio_contrato", { mode: "string" }),
+  /** Fim do contrato: o centro de controle avisa 30 e 7 dias antes. */
+  fimContrato: date("fim_contrato", { mode: "string" }),
   limiteUsuarios: integer("limite_usuarios"),
   contatoNome: varchar("contato_nome", { length: 120 }),
   contatoEmail: varchar("contato_email", { length: 160 }),
@@ -310,3 +312,39 @@ export const ajustesDaPlataforma = pgTable("ajustes_da_plataforma", {
   valor: varchar("valor", { length: 500 }).notNull(),
   atualizadoEm: quando("atualizado_em").notNull().defaultNow(),
 });
+
+/**
+ * Avisos ao dono da plataforma (chamado urgente, alarme de invasão, contrato perto de vencer…).
+ * Ficam aqui e aparecem no centro de controle; se o e-mail estiver configurado, também vão por e-mail.
+ * A `chave` impede aviso repetido (ex.: "contrato:3:2027-06-30:30").
+ */
+export const avisosAoDono = pgTable(
+  "avisos_ao_dono",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    chave: varchar("chave", { length: 120 }).notNull(),
+    tipo: varchar("tipo", { length: 30 }).notNull(),
+    titulo: varchar("titulo", { length: 160 }).notNull(),
+    texto: varchar("texto", { length: 1000 }).notNull(),
+    link: varchar("link", { length: 200 }),
+    fabricaId: integer("fabrica_id"),
+    criadoEm: quando("criado_em").notNull().defaultNow(),
+    enviadoEm: quando("enviado_em"),
+    tentativasDeEnvio: integer("tentativas_de_envio").notNull().default(0),
+    lidoEm: quando("lido_em"),
+  },
+  t => [uniqueIndex("avisos_chave_unica").on(t.chave), index("avisos_criado").on(t.criadoEm)],
+);
+
+/** Versões publicadas do sistema ("o que mudou"), anotadas sozinhas a cada publicação da produção. */
+export const versoes = pgTable(
+  "versoes",
+  {
+    id: serial("id").primaryKey(),
+    versao: varchar("versao", { length: 40 }).notNull(),
+    mensagem: varchar("mensagem", { length: 300 }),
+    notas: varchar("notas", { length: 2000 }),
+    publicadaEm: quando("publicada_em").notNull().defaultNow(),
+  },
+  t => [uniqueIndex("versoes_versao_unica").on(t.versao)],
+);

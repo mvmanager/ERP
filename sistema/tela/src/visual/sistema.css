@@ -132,3 +132,17 @@ a { color: inherit; }
 .tile.ctl { align-items: stretch; text-align: left; }
 .tile.ctl .topo, .tile.ctl .num, .tile.ctl .st { text-align: left; justify-content: flex-start; }
 .tile.ctl .st { align-self: stretch; width: 100%; text-align: left !important; margin-left: 0 !important; justify-self: start; }
+/* Gráfico de receita */
+.grafico { width: 100%; height: auto; display: block; }
+.grafico .eixo { stroke: var(--line-2); stroke-width: 1; }
+.grafico .barra-previsto { fill: var(--kraft-soft); stroke: var(--line-2); stroke-width: 1; }
+.grafico .barra-recebido { fill: var(--kraft); }
+.grafico .barra-recebido.ativa { fill: var(--kraft-deep); }
+.grafico .rotulo { font-size: 11px; fill: var(--muted); font-family: var(--f-body); }
+.legenda-grafico { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin: 4px 0 6px; }
+.legenda-grafico i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.legenda-grafico .cor-recebido { background: var(--kraft); }
+.legenda-grafico .cor-previsto { background: var(--kraft-soft); border: 1px solid var(--line-2); }
+.sino { position: relative; text-decoration: none; }
+.sino .contagem { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--bad);
+  color: #fff; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; }

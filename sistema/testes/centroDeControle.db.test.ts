@@ -7,6 +7,8 @@ import { alarmeTocando } from "../servidor/rotas/plataforma/controle";
 import { vencimentoDoMes } from "../servidor/rotas/plataforma/mensalidades";
 import { prepararBancoDeTeste, temBancoDeTeste } from "./bancoDeTeste";
 import { navegador, type Navegador } from "./ajudantes";
+import { enviarAvisosPendentes, vigiarSituacoes } from "../servidor/avisos";
+import { avisosAoDono } from "../servidor/banco/esquema";
 
 describe("regras do centro de controle (sem banco)", () => {
   it("alarme toca nos limites combinados", () => {
@@ -142,5 +144,44 @@ describe.skipIf(!temBancoDeTeste())("centro de controle do Master (banco de verd
     expect(sobrou).toHaveLength(0);
     // A outra fábrica continua intacta.
     expect((await (await carla.api()).entrada.eu())?.nome).toBe("Carla Admin");
+  });
+
+  it("avisos: chamado urgente, contrato perto do fim e mensalidade atrasada viram aviso, uma vez só", async () => {
+    await (await carla.api()).fabrica.abrirChamado({ titulo: "Parou tudo", tipo: "erro", prioridade: "urgente", texto: "Não salva pedido" });
+    const daqui20 = new Date(Date.now() + 20 * 86_400_000).toISOString().slice(0, 10);
+    await (await m.api()).plataforma.salvarAssinatura({
+      fabricaId: fabrica, plano: "Completo", valorMensal: 1500, diaVencimento: 10, inicioContrato: null, fimContrato: daqui20, limiteUsuarios: 5,
+      contatoNome: null, contatoEmail: "", contatoTelefone: null, anotacoes: null,
+    });
+    await (await m.api()).plataforma.gerarDoMes({ competencia: "2020-01" });
+    const criados = await vigiarSituacoes();
+    expect(criados).toBeGreaterThanOrEqual(3);
+    expect(await vigiarSituacoes()).toBe(0);
+    const tipos = (await (await m.api()).plataforma.avisos()).lista.map(a => a.tipo);
+    expect(tipos).toEqual(expect.arrayContaining(["chamado", "contrato", "mensalidade"]));
+    expect((await (await m.api()).plataforma.resumo()).avisosNaoLidos).toBeGreaterThanOrEqual(3);
+    await (await m.api()).plataforma.marcarAvisosLidos();
+    expect((await (await m.api()).plataforma.resumo()).avisosNaoLidos).toBe(0);
+  });
+
+  it("e-mail: sem configuração fica só no painel; configurado, envia texto e marca enviado; falha tenta de novo", async () => {
+    expect((await enviarAvisosPendentes({})).configurado).toBe(false);
+    const env = { RESEND_API_KEY: "chave-de-teste", AVISOS_EMAIL: "dono@exemplo.com", AVISOS_REMETENTE: "avisos@exemplo.com" };
+    const enviados: string[] = [];
+    const falha = async () => new Response("erro", { status: 500 });
+    await enviarAvisosPendentes(env, falha as typeof fetch);
+    const [umComFalha] = await naPlataforma(tx => tx.select().from(avisosAoDono).limit(1));
+    expect(umComFalha.tentativasDeEnvio).toBe(1);
+    const certo = async (_u: unknown, i?: RequestInit) => { enviados.push(String(i?.body)); return new Response("{}", { status: 200 }); };
+    const r = await enviarAvisosPendentes(env, certo as typeof fetch);
+    expect(r.enviados).toBeGreaterThanOrEqual(3);
+    expect(enviados.every(b => JSON.parse(b).text && !JSON.parse(b).html)).toBe(true);
+    expect((await enviarAvisosPendentes(env, certo as typeof fetch)).enviados).toBe(0);
+  });
+
+  it("receita mês a mês traz 12 meses", async () => {
+    const r = await (await m.api()).plataforma.receitaPorMes();
+    expect(r).toHaveLength(12);
+    expect(r[11].recebido).toBe(1500);
   });
 });

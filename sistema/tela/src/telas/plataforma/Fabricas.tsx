@@ -102,9 +102,12 @@ export function Fabricas() {
                     </td>
                     <td>
                       <div className="acoes">
+                        {fb.fimContrato && fb.fimContrato <= new Date(Date.now() + 60 * 86_400_000).toISOString().slice(0, 10) && (
+                          <Etiqueta tipo="aviso">Contrato até {fb.fimContrato.split("-").reverse().join("/")}</Etiqueta>
+                        )}
                         {fb.mensalidadesAtrasadas > 0 && <Etiqueta tipo="parada">{fb.mensalidadesAtrasadas} atrasada(s)</Etiqueta>}
                         {fb.chamadosAbertos > 0 && <Etiqueta tipo="info">{fb.chamadosAbertos} chamado(s)</Etiqueta>}
-                        {!fb.mensalidadesAtrasadas && !fb.chamadosAbertos && "—"}
+                        {!fb.mensalidadesAtrasadas && !fb.chamadosAbertos && !fb.fimContrato && "—"}
                       </div>
                     </td>
                   </tr>

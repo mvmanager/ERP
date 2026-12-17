@@ -47,6 +47,8 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
   }, []);
 
   const masterNaFabrica = pessoa.papel === "master" && pessoa.empresaId !== null;
+  const noPainel = pessoa.papel === "master" && pessoa.empresaId === null;
+  const resumo = api.plataforma.resumo.useQuery(undefined, { enabled: noPainel, refetchInterval: 60_000 });
   return (
     <>
       {pessoa.verComo && (
@@ -78,6 +80,12 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
           </Link>
           {pessoa.empresaNome && <span className="fabrica-pill">{pessoa.empresaNome}</span>}
           <span className="sp" style={{ flex: 1 }} />
+          {noPainel && (
+            <Link className="iconbtn sino" href="/plataforma/avisos" aria-label="Avisos" title="Avisos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></svg>
+              {!!resumo.data?.avisosNaoLidos && <span className="contagem">{resumo.data.avisosNaoLidos}</span>}
+            </Link>
+          )}
           <button className="iconbtn" type="button" aria-label="Alternar tema claro e escuro" onClick={alternarTema}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <circle cx="12" cy="12" r="4.2" />

@@ -16,6 +16,7 @@ import { Entradas, Seguranca } from "./telas/plataforma/Seguranca";
 import { Chamado, Chamados, Comunicados, Saude } from "./telas/plataforma/Atendimento";
 import { ChamadosDaFabrica } from "./telas/ChamadosDaFabrica";
 import { Separacao } from "./telas/plataforma/Separacao";
+import { Avisos, Versoes } from "./telas/plataforma/Novidades";
 import { Cabecalho } from "./Cabecalho";
 
 export function Aplicativo() {
@@ -59,6 +60,8 @@ export function Aplicativo() {
           <Route path="/plataforma/comunicados" component={Comunicados} />
           <Route path="/plataforma/saude" component={Saude} />
           <Route path="/plataforma/separacao" component={Separacao} />
+          <Route path="/plataforma/avisos" component={Avisos} />
+          <Route path="/plataforma/versoes" component={Versoes} />
           <Route path="/senha" component={() => <TrocarSenha />} />
           <Route>
             <Redirect to="/plataforma" />
