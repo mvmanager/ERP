@@ -13,7 +13,15 @@
 export const PAPEL_DO_SISTEMA = "erp_app";
 
 /** Tabelas que não pertencem a uma fábrica: só abrem no modo plataforma. */
-export const TABELAS_DA_PLATAFORMA = ["tentativas_de_entrada", "erros_do_sistema"] as const;
+export const TABELAS_DA_PLATAFORMA = [
+  "tentativas_de_entrada",
+  "erros_do_sistema",
+  "assinaturas",
+  "mensalidades",
+  "acoes_da_plataforma",
+  "comunicados",
+  "ajustes_da_plataforma",
+] as const;
 
 /** Tabelas com regra própria (escritas à mão abaixo). */
 const TABELAS_ESPECIAIS = ["empresas"] as const;

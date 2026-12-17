@@ -4,7 +4,8 @@ import { z } from "zod";
 import { LIMITES } from "../../compartilhado/limites";
 import { problemaNaSenha } from "../../compartilhado/senha";
 import { naPlataforma } from "../banco/conexao";
-import { empresas, usuarios } from "../banco/esquema";
+import { acoesDaPlataforma, empresas, sessoes, usuarios } from "../banco/esquema";
+import { anotarErro } from "../errosDoSistema";
 import { conferirSenha, embaralharSenha, gastarOMesmoTempo } from "../senha";
 import { abrirSessao, encerrarOutrasSessoes, encerrarSessao } from "../sessao";
 import { anotarTentativa, situacaoDaTrava } from "../travaDeEntrada";
@@ -76,8 +77,36 @@ export const rotasDeEntrada = roteador({
       empresaId: p.empresaId,
       empresaNome: p.empresaNome,
       trocarSenha: p.trocarSenha,
+      verComo: p.verComo ? { masterNome: p.verComo.masterNome, ate: p.verComo.ate } : null,
     };
   }),
+
+  sairDoVerComo: logada.mutation(async ({ ctx }) => {
+    if (!ctx.pessoa.verComo) return { ok: true };
+    const master = ctx.pessoa.verComo;
+    await naPlataforma(async tx => {
+      await tx.update(sessoes).set({ verComoUsuarioId: null, verComoAte: null, empresaId: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId));
+      await tx.insert(acoesDaPlataforma).values({
+        usuarioId: master.masterId,
+        usuarioNome: master.masterNome,
+        acao: "Saiu do ver como",
+        detalhe: `${ctx.pessoa.nome} (${ctx.pessoa.usuario})`,
+        fabricaId: ctx.pessoa.empresaId,
+      });
+    });
+    return { ok: true };
+  }),
+
+  /**
+   * Erro que aconteceu na tela da pessoa (quebra de tela, falha de programa): vai para "Erros" do Master.
+   * Só o tipo do erro e onde; nada do que foi digitado. Com teto por minuto (ver errosDoSistema.ts).
+   */
+  erroNaTela: publica
+    .input(z.object({ onde: z.string().max(120), mensagem: z.string().max(300) }))
+    .mutation(async ({ ctx, input }) => {
+      await anotarErro("tela", input.onde, input.mensagem.replace(/\S+@\S+/g, "[e-mail]").replace(/\d{4,}/g, "[número]"), ctx.pessoa?.id ?? null, ctx.pessoa?.empresaId ?? null);
+      return { ok: true };
+    }),
 
   sair: logada.mutation(async ({ ctx }) => {
     await naPlataforma(tx => encerrarSessao(tx, ctx.pessoa.sessaoId));

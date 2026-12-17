@@ -26,6 +26,8 @@ export type Pessoa = {
   empresaId: number | null;
   empresaNome: string | null;
   trocarSenha: boolean;
+  /** Preenchido quando o Master está "vendo o sistema como" esta pessoa (só leitura, vence sozinho). */
+  verComo: { masterId: number; masterNome: string; ate: Date } | null;
 };
 
 export async function abrirSessao(
@@ -64,6 +66,8 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
         trocarSenha: usuarios.trocarSenha,
         empresaNome: sql<string | null>`coalesce(${empresas.nomeFantasia}, ${empresas.nome})`,
         empresaAtiva: empresas.ativa,
+        verComoUsuarioId: sessoes.verComoUsuarioId,
+        verComoAte: sessoes.verComoAte,
       })
       .from(sessoes)
       .innerJoin(usuarios, eq(usuarios.id, sessoes.usuarioId))
@@ -81,6 +85,34 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
     if (agora - linha.ultimoUso.getTime() > ATUALIZA_USO_A_CADA_MS) {
       await tx.update(sessoes).set({ ultimoUso: new Date() }).where(eq(sessoes.id, linha.sessaoId));
     }
+    // "Ver como": o Master enxerga como a outra pessoa, na fábrica dela, até o prazo vencer.
+    if (linha.papel === "master" && linha.verComoUsuarioId && linha.verComoAte && linha.verComoAte.getTime() > agora) {
+      const [alvo] = await tx
+        .select({
+          id: usuarios.id,
+          usuario: usuarios.usuario,
+          nome: usuarios.nome,
+          papel: usuarios.papel,
+          empresaId: usuarios.empresaId,
+          empresaNome: sql<string | null>`coalesce(${empresas.nomeFantasia}, ${empresas.nome})`,
+        })
+        .from(usuarios)
+        .leftJoin(empresas, eq(empresas.id, usuarios.empresaId))
+        .where(eq(usuarios.id, linha.verComoUsuarioId));
+      if (alvo && alvo.papel !== "master") {
+        return {
+          sessaoId: linha.sessaoId,
+          id: alvo.id,
+          usuario: alvo.usuario,
+          nome: alvo.nome,
+          papel: alvo.papel as Pessoa["papel"],
+          empresaId: alvo.empresaId,
+          empresaNome: alvo.empresaNome,
+          trocarSenha: false,
+          verComo: { masterId: linha.id, masterNome: linha.nome, ate: linha.verComoAte },
+        };
+      }
+    }
     return {
       sessaoId: linha.sessaoId,
       id: linha.id,
@@ -90,6 +122,7 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
       empresaId: linha.empresaId,
       empresaNome: linha.empresaNome,
       trocarSenha: linha.trocarSenha,
+      verComo: null,
     };
   });
 }

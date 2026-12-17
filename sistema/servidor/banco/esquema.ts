@@ -3,9 +3,11 @@ import {
   bigserial,
   boolean,
   check,
+  date,
   index,
   integer,
   jsonb,
+  numeric,
   pgTable,
   serial,
   timestamp,
@@ -92,6 +94,9 @@ export const sessoes = pgTable(
     criadaEm: quando("criada_em").notNull().defaultNow(),
     ultimoUso: quando("ultimo_uso").notNull().defaultNow(),
     encerradaEm: quando("encerrada_em"),
+    /** "Ver o sistema como" (só leitura, vence sozinho): a pessoa que o Master está vendo. */
+    verComoUsuarioId: integer("ver_como_usuario_id").references(() => usuarios.id, { onDelete: "set null" }),
+    verComoAte: quando("ver_como_ate"),
   },
   t => [uniqueIndex("sessoes_digital_unica").on(t.digital), index("sessoes_usuario").on(t.usuarioId)],
 );
@@ -153,3 +158,141 @@ export const errosDoSistema = pgTable(
   },
   t => [index("erros_ultima_vez").on(t.ultimaVez)],
 );
+
+/* ───────────── Centro de controle da plataforma (17/12) ───────────── */
+
+/**
+ * Contrato de cada fábrica com a plataforma: só o Master vê. Usa `fabrica_id` (e não `empresa_id`) de
+ * propósito: é tabela da plataforma, a fábrica não enxerga nem o próprio contrato por aqui.
+ */
+export const assinaturas = pgTable("assinaturas", {
+  fabricaId: integer("fabrica_id")
+    .primaryKey()
+    .references(() => empresas.id, { onDelete: "cascade" }),
+  plano: varchar("plano", { length: 60 }),
+  valorMensal: numeric("valor_mensal", { precision: 12, scale: 2 }),
+  diaVencimento: integer("dia_vencimento"),
+  inicioContrato: date("inicio_contrato", { mode: "string" }),
+  limiteUsuarios: integer("limite_usuarios"),
+  contatoNome: varchar("contato_nome", { length: 120 }),
+  contatoEmail: varchar("contato_email", { length: 160 }),
+  contatoTelefone: varchar("contato_telefone", { length: 30 }),
+  anotacoes: varchar("anotacoes", { length: 4000 }),
+  dadosApagadosEm: quando("dados_apagados_em"),
+  atualizadaEm: quando("atualizada_em").notNull().defaultNow(),
+});
+
+/** Mensalidades de cada fábrica (o que a plataforma recebe). */
+export const mensalidades = pgTable(
+  "mensalidades",
+  {
+    id: serial("id").primaryKey(),
+    fabricaId: integer("fabrica_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    competencia: varchar("competencia", { length: 7 }).notNull(),
+    valor: numeric("valor", { precision: 12, scale: 2 }).notNull(),
+    vencimento: date("vencimento", { mode: "string" }).notNull(),
+    pagoEm: date("pago_em", { mode: "string" }),
+    forma: varchar("forma", { length: 30 }),
+    observacao: varchar("observacao", { length: 300 }),
+    criadaEm: quando("criada_em").notNull().defaultNow(),
+  },
+  t => [uniqueIndex("mensalidades_fabrica_competencia").on(t.fabricaId, t.competencia), index("mensalidades_vencimento").on(t.vencimento)],
+);
+
+/** O que o Master fez na plataforma (criar fábrica, entrar, ver como, redefinir senha, apagar dados…). */
+export const acoesDaPlataforma = pgTable(
+  "acoes_da_plataforma",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    usuarioId: integer("usuario_id"),
+    usuarioNome: varchar("usuario_nome", { length: 120 }).notNull(),
+    acao: varchar("acao", { length: 60 }).notNull(),
+    detalhe: varchar("detalhe", { length: 500 }),
+    fabricaId: integer("fabrica_id"),
+    quando: quando("quando").notNull().defaultNow(),
+  },
+  t => [index("acoes_plataforma_quando").on(t.quando)],
+);
+
+/** Comunicados da plataforma para todas as fábricas (fabrica_id vazio) ou para uma só. */
+export const comunicados = pgTable("comunicados", {
+  id: serial("id").primaryKey(),
+  titulo: varchar("titulo", { length: 120 }).notNull(),
+  texto: varchar("texto", { length: 2000 }).notNull(),
+  tipo: varchar("tipo", { length: 10 }).notNull().default("info"),
+  fabricaId: integer("fabrica_id").references(() => empresas.id, { onDelete: "cascade" }),
+  inicio: quando("inicio").notNull().defaultNow(),
+  fim: quando("fim"),
+  criadoPor: varchar("criado_por", { length: 120 }).notNull(),
+  criadoEm: quando("criado_em").notNull().defaultNow(),
+});
+
+/** Quem já fechou cada comunicado (é da fábrica: cada fábrica só vê os seus). */
+export const comunicadosLidos = pgTable(
+  "comunicados_lidos",
+  {
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    usuarioId: integer("usuario_id")
+      .notNull()
+      .references(() => usuarios.id, { onDelete: "cascade" }),
+    comunicadoId: integer("comunicado_id")
+      .notNull()
+      .references(() => comunicados.id, { onDelete: "cascade" }),
+    lidoEm: quando("lido_em").notNull().defaultNow(),
+  },
+  t => [uniqueIndex("comunicados_lidos_unico").on(t.usuarioId, t.comunicadoId), index("comunicados_lidos_empresa").on(t.empresaId)],
+);
+
+/** Chamados de suporte abertos pelas fábricas (Suporte › Chamados); o Master responde no centro de controle. */
+export const chamados = pgTable(
+  "chamados",
+  {
+    id: serial("id").primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    numero: integer("numero").notNull(),
+    abertoPor: integer("aberto_por").references(() => usuarios.id, { onDelete: "set null" }),
+    abertoPorNome: varchar("aberto_por_nome", { length: 120 }).notNull(),
+    titulo: varchar("titulo", { length: 120 }).notNull(),
+    tipo: varchar("tipo", { length: 20 }).notNull().default("ajuda"),
+    prioridade: varchar("prioridade", { length: 10 }).notNull().default("normal"),
+    situacao: varchar("situacao", { length: 20 }).notNull().default("aberto"),
+    criadoEm: quando("criado_em").notNull().defaultNow(),
+    atualizadoEm: quando("atualizado_em").notNull().defaultNow(),
+  },
+  t => [
+    uniqueIndex("chamados_numero_por_empresa").on(t.empresaId, t.numero),
+    index("chamados_empresa_situacao").on(t.empresaId, t.situacao),
+    check("chamados_situacao_valida", sql`${t.situacao} in ('aberto', 'em_andamento', 'resolvido')`),
+  ],
+);
+
+export const mensagensDeChamado = pgTable(
+  "mensagens_de_chamado",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    chamadoId: integer("chamado_id")
+      .notNull()
+      .references(() => chamados.id, { onDelete: "cascade" }),
+    autorNome: varchar("autor_nome", { length: 120 }).notNull(),
+    daPlataforma: boolean("da_plataforma").notNull().default(false),
+    texto: varchar("texto", { length: 4000 }).notNull(),
+    quando: quando("quando").notNull().defaultNow(),
+  },
+  t => [index("mensagens_chamado").on(t.chamadoId)],
+);
+
+/** Ajustes da plataforma (ex.: quando o Master marcou "Ciente" no alarme de invasão). */
+export const ajustesDaPlataforma = pgTable("ajustes_da_plataforma", {
+  chave: varchar("chave", { length: 60 }).primaryKey(),
+  valor: varchar("valor", { length: 500 }).notNull(),
+  atualizadoEm: quando("atualizado_em").notNull().defaultNow(),
+});

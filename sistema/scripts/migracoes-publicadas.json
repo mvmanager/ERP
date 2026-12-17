@@ -1,3 +1,4 @@
 {
-  "0000_alicerce.sql": "c5a99045058ca7a61c372f66e87179277696beebb62bfbdcf14dc785f4720e49"
+  "0000_alicerce.sql": "c5a99045058ca7a61c372f66e87179277696beebb62bfbdcf14dc785f4720e49",
+  "0001_centro_de_controle.sql": "4ccfdc3e40f03b8635174a14817d8ee96401afcd53197ca564cc3f01dc7709fd"
 }

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { fecharBanco, naEmpresa, naPlataforma } from "../servidor/banco/conexao";
-import { empresas, historico, sessoes, usuarios } from "../servidor/banco/esquema";
+import { chamados, empresas, historico, mensagensDeChamado, sessoes, usuarios } from "../servidor/banco/esquema";
 import { rotas } from "../servidor/rotas";
 import { criarMaster } from "../scripts/criar-master";
 import { prepararBancoDeTeste, temBancoDeTeste } from "./bancoDeTeste";
@@ -44,6 +44,8 @@ async function fotoDaFabricaB(b: number) {
     empresa: await tx.select().from(empresas).where(eq(empresas.id, b)),
     usuarios: await tx.select().from(usuarios).where(eq(usuarios.empresaId, b)).orderBy(usuarios.id),
     historico: await tx.select().from(historico).where(eq(historico.empresaId, b)).orderBy(historico.id),
+    chamados: await tx.select().from(chamados).where(eq(chamados.empresaId, b)).orderBy(chamados.id),
+    mensagens: await tx.select().from(mensagensDeChamado).where(eq(mensagensDeChamado.empresaId, b)).orderBy(mensagensDeChamado.id),
     sessoesAbertas: await tx
       .select({ id: sessoes.id })
       .from(sessoes)
@@ -75,9 +77,13 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
     fabricaA = ra.id;
     fabricaB = rb.id;
     a = ra.n;
+    // Dados marcados da B em todo canto: chamado com mensagem e comunicado só para ela.
+    const chamadoB = await (await rb.n.api()).fabrica.abrirChamado({ titulo: MARCA_B + " chamado", tipo: "ajuda", prioridade: "normal", texto: MARCA_B + " texto" });
+    await (await m.api()).plataforma.criarComunicado({ titulo: MARCA_B + " aviso", texto: MARCA_B, tipo: "info", fabricaId: fabricaB, fim: null });
+    const comunicadoB = (await (await m.api()).plataforma.comunicados()).find(c => c.fabricaId === fabricaB)!.id;
     const daB = await naPlataforma(tx => tx.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.empresaId, fabricaB)));
     const histB = await naPlataforma(tx => tx.select({ id: historico.id }).from(historico).where(eq(historico.empresaId, fabricaB)));
-    numerosDaB = [fabricaB, ...daB.map(u => u.id), ...histB.map(h => h.id)];
+    numerosDaB = [fabricaB, chamadoB.id, comunicadoB, ...daB.map(u => u.id), ...histB.map(h => h.id)];
   });
   afterAll(fecharBanco);
 
@@ -116,7 +122,7 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
     const procedimentos = Object.entries(rotas._def.procedures as unknown as Record<string, { _def: { inputs: unknown[]; type: string } }>);
     expect(procedimentos.length).toBeGreaterThan(5);
     // Estas mexem na própria sessão de quem chama; são testadas à parte (entrada.db.test.ts).
-    const daPropriaSessao = new Set(["entrada.sair", "entrada.entrar", "entrada.trocarSenha"]);
+    const daPropriaSessao = new Set(["entrada.sair", "entrada.entrar", "entrada.trocarSenha", "entrada.sairDoVerComo", "entrada.erroNaTela"]);
     let tentativas = 0;
     for (const [caminho, proc] of procedimentos) {
       if (daPropriaSessao.has(caminho)) continue;
@@ -143,7 +149,7 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
   it("todas as funções que não são de entrada exigem login", async () => {
     const anonimo = rotas.createCaller({ pessoa: null, ip: "1.1.1.1", aparelho: null, gravarCookie: () => {}, apagarCookie: () => {} });
     const api = anonimo as unknown as Record<string, Record<string, (x: unknown) => Promise<unknown>>>;
-    const livres = new Set(["entrada.entrar", "entrada.eu"]);
+    const livres = new Set(["entrada.entrar", "entrada.eu", "entrada.erroNaTela"]);
     for (const caminho of Object.keys(rotas._def.procedures)) {
       if (livres.has(caminho)) continue;
       const [grupo, nome] = caminho.split(".");

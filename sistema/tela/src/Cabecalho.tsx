@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { Logo } from "./visual/Desenhos";
 
-type Pessoa = { nome: string; papel: string; empresaId: number | null; empresaNome: string | null };
+type Pessoa = { nome: string; papel: string; empresaId: number | null; empresaNome: string | null; verComo: { masterNome: string; ate: Date } | null };
 
 const PAPEL: Record<string, string> = { master: "Plataforma", admin: "Administrador", usuario: "Usuário" };
 
@@ -31,6 +31,12 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
   };
   const sair = api.entrada.sair.useMutation({ onSuccess: recomecar });
   const voltar = api.plataforma.voltarAoPainel.useMutation({ onSuccess: recomecar });
+  const sairDoVerComo = api.entrada.sairDoVerComo.useMutation({
+    onSuccess: async () => {
+      await consultas.resetQueries();
+      navegar("/plataforma/fabricas");
+    },
+  });
 
   useEffect(() => {
     const fechar = (e: PointerEvent) => {
@@ -43,6 +49,17 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
   const masterNaFabrica = pessoa.papel === "master" && pessoa.empresaId !== null;
   return (
     <>
+      {pessoa.verComo && (
+        <div className="faixa-suporte faixa-ver-como" role="status">
+          <span>
+            Você está vendo o sistema como <b>{pessoa.nome}</b> ({pessoa.empresaNome}) — <b>só consulta</b>, nada pode ser
+            alterado. Termina sozinho às {new Date(pessoa.verComo.ate).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}.
+          </span>
+          <button type="button" onClick={() => sairDoVerComo.mutate()} disabled={sairDoVerComo.isPending}>
+            Sair do ver como
+          </button>
+        </div>
+      )}
       {masterNaFabrica && (
         <div className="faixa-suporte" role="status">
           <span>
@@ -56,7 +73,7 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
       )}
       <header className="top gut">
         <div className="max">
-          <Link className="brand" href="/" aria-label="Início" title="Início">
+          <Link className="brand" href={pessoa.papel === "master" && pessoa.empresaId === null ? "/plataforma" : "/"} aria-label="Início" title="Início">
             <Logo />
           </Link>
           {pessoa.empresaNome && <span className="fabrica-pill">{pessoa.empresaNome}</span>}

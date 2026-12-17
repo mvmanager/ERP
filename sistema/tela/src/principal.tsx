@@ -6,6 +6,9 @@ import "./visual/sistema.css";
 import { api, criarClienteDaApi } from "./api";
 import { Aplicativo } from "./Aplicativo";
 import { ProtecaoContraErro } from "./ProtecaoContraErro";
+import { vigiarErrosDaTela } from "./avisarErro";
+
+vigiarErrosDaTela();
 
 function Raiz() {
   const [consultas] = useState(

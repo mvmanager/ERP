@@ -20,6 +20,7 @@ const t = initTRPC.context<Contexto>().create({
 });
 
 export const roteador = t.router;
+export const juntarRoteadores = t.mergeRouters;
 
 /**
  * Roda o resto do pedido dentro de uma transação: se a rota der erro, tudo o que ela gravou é desfeito
@@ -47,7 +48,8 @@ const semVazarErro = t.middleware(async ({ ctx, path, next }) => {
   const resultado = await next();
   if (resultado.ok) return resultado;
   const quem = ctx.pessoa;
-  if (resultado.error.code === "FORBIDDEN") {
+  // No "ver como" quem tenta é o Master olhando a tela de outra pessoa: não conta como tentativa dela.
+  if (resultado.error.code === "FORBIDDEN" && !quem?.verComo) {
     console.warn(`[acesso negado] ${path} · usuário ${quem?.id ?? "-"} · fábrica ${quem?.empresaId ?? "-"}`);
     await anotarErro("acesso_negado", path, "Tentou usar uma função sem permissão.", quem?.id ?? null, quem?.empresaId ?? null);
   }
@@ -64,8 +66,14 @@ export const publica = t.procedure.use(semVazarErro);
 /** O que ainda dá para fazer com a senha provisória: trocar a senha, ver quem sou, sair. */
 const LIBERADAS_COM_SENHA_PROVISORIA = new Set(["entrada.eu", "entrada.trocarSenha", "entrada.sair"]);
 
-const exigeLogin = t.middleware(({ ctx, path, next }) => {
+/** No "ver como" só dá para olhar: nenhuma gravação passa, venha de onde vier. */
+export const LIBERADAS_NO_VER_COMO = new Set(["entrada.sairDoVerComo", "entrada.sair"]);
+
+const exigeLogin = t.middleware(({ ctx, path, type, next }) => {
   if (!ctx.pessoa) throw new TRPCError({ code: "UNAUTHORIZED", message: "Sua sessão terminou. Entre de novo." });
+  if (ctx.pessoa.verComo && type === "mutation" && !LIBERADAS_NO_VER_COMO.has(path)) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Você está vendo o sistema como outra pessoa: só dá para olhar." });
+  }
   if (ctx.pessoa.trocarSenha && !LIBERADAS_COM_SENHA_PROVISORIA.has(path)) {
     throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Troque a senha provisória para continuar." });
   }

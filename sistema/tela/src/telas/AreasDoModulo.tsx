@@ -28,7 +28,7 @@ export function AreasDoModulo() {
           </div>
           <div className="apps">
             {m.areas.map(a => (
-              <Link key={a.chave} className="tile" data-mod={modulo} href={`/m/${modulo}/${a.chave}`}>
+              <Link key={a.chave} className="tile" data-mod={modulo} href={`/m/${modulo}/${a.chave === "chamados" ? "chamados" : a.chave}`}>
                 <span className="ic">
                   <Icone chave={m.chave} />
                 </span>

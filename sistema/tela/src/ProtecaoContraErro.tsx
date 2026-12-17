@@ -1,10 +1,14 @@
 import { Component, type ReactNode } from "react";
+import { avisarErroDaTela } from "./avisarErro";
 
 /** Tela de erro em português, sem detalhe técnico (padrão de segurança, item 7). */
 export class ProtecaoContraErro extends Component<{ children: ReactNode }, { quebrou: boolean }> {
   state = { quebrou: false };
   static getDerivedStateFromError() {
     return { quebrou: true };
+  }
+  componentDidCatch(erro: unknown) {
+    avisarErroDaTela(erro);
   }
   render() {
     if (!this.state.quebrou) return this.props.children;

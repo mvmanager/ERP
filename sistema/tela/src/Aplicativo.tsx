@@ -6,7 +6,15 @@ import { TrocarSenha } from "./telas/TrocarSenha";
 import { Inicio } from "./telas/Inicio";
 import { AreasDoModulo } from "./telas/AreasDoModulo";
 import { AreaEmConstrucao } from "./telas/AreaEmConstrucao";
-import { PainelDaPlataforma } from "./telas/PainelDaPlataforma";
+import { Centro } from "./telas/plataforma/Centro";
+import { Fabricas } from "./telas/plataforma/Fabricas";
+import { FichaDaFabrica } from "./telas/plataforma/FichaDaFabrica";
+import { Mensalidades } from "./telas/plataforma/Mensalidades";
+import { RegistroDeAcoes } from "./telas/plataforma/RegistroDeAcoes";
+import { Erros } from "./telas/plataforma/Erros";
+import { Entradas, Seguranca } from "./telas/plataforma/Seguranca";
+import { Chamado, Chamados, Comunicados, Saude } from "./telas/plataforma/Atendimento";
+import { ChamadosDaFabrica } from "./telas/ChamadosDaFabrica";
 import { Cabecalho } from "./Cabecalho";
 
 export function Aplicativo() {
@@ -37,7 +45,18 @@ export function Aplicativo() {
       <Cabecalho pessoa={pessoa} />
       {noPainel ? (
         <Switch>
-          <Route path="/plataforma" component={PainelDaPlataforma} />
+          <Route path="/plataforma" component={() => <Centro nome={pessoa.nome} />} />
+          <Route path="/plataforma/fabricas" component={Fabricas} />
+          <Route path="/plataforma/fabricas/:id" component={FichaDaFabrica} />
+          <Route path="/plataforma/mensalidades" component={Mensalidades} />
+          <Route path="/plataforma/acoes" component={RegistroDeAcoes} />
+          <Route path="/plataforma/erros" component={Erros} />
+          <Route path="/plataforma/seguranca" component={Seguranca} />
+          <Route path="/plataforma/entradas" component={Entradas} />
+          <Route path="/plataforma/chamados" component={Chamados} />
+          <Route path="/plataforma/chamados/:id" component={Chamado} />
+          <Route path="/plataforma/comunicados" component={Comunicados} />
+          <Route path="/plataforma/saude" component={Saude} />
           <Route path="/senha" component={() => <TrocarSenha />} />
           <Route>
             <Redirect to="/plataforma" />
@@ -47,6 +66,7 @@ export function Aplicativo() {
         <Switch>
           <Route path="/" component={() => <Inicio nome={pessoa.nome} />} />
           <Route path="/senha" component={() => <TrocarSenha />} />
+          <Route path="/m/suporte/chamados" component={ChamadosDaFabrica} />
           <Route path="/m/:modulo" component={AreasDoModulo} />
           <Route path="/m/:modulo/:area" component={AreaEmConstrucao} />
           <Route>

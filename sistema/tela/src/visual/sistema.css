@@ -78,3 +78,57 @@ a { color: inherit; }
 .em-construcao { text-align: center; padding: 48px 16px; color: var(--muted); }
 .em-construcao svg { width: 120px; height: 120px; }
 @media (max-width: 700px) { .tabela .some-no-celular { display: none; } }
+
+/* Centro de controle */
+.secao-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.secao-topo .voltar { text-decoration: none; }
+.quadro-topo { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.quadro-topo h2 { margin: 0; }
+.tile .num { font-family: var(--f-display); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: -.02em; position: relative; z-index: 1; }
+.tile .num small { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+.tile .alerta { color: var(--bad); }
+.tile.quente { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
+.etiqueta.aviso { background: var(--warn-soft); color: var(--warn); }
+.etiqueta.info { background: var(--info-soft); color: var(--info); }
+.faixa-alarme { background: var(--bad); color: #fff; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; display: flex;
+  gap: 12px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.faixa-alarme button { border: 1px solid #fff; background: transparent; color: #fff; border-radius: 8px; padding: 3px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.faixa-ver-como { background: var(--warn-soft); color: var(--warn); }
+.filtros { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin-bottom: 10px; }
+.filtros .campo { margin: 0; min-width: 140px; }
+.campo select, .campo textarea { font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line-2);
+  background: var(--surface-2); color: var(--ink); }
+.campo textarea { min-height: 90px; resize: vertical; }
+.grade-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.mudancas { font-size: 12px; color: var(--muted); }
+.mudancas b { color: var(--ink); font-weight: 600; }
+.conversa { display: grid; gap: 8px; margin-bottom: 12px; }
+.msg { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--surface-2); max-width: 80%; }
+.msg.da-plataforma { justify-self: end; background: var(--kraft-soft); }
+.msg .quem { font-size: 11.5px; color: var(--muted); margin-bottom: 2px; }
+.msg p { margin: 0; white-space: pre-wrap; font-size: 14px; }
+.comunicado { border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; display: flex; gap: 12px; align-items: flex-start; }
+.comunicado.info { background: var(--info-soft); color: var(--info); }
+.comunicado.aviso { background: var(--warn-soft); color: var(--warn); }
+.comunicado.urgente { background: var(--bad-soft); color: var(--bad); }
+.comunicado p { margin: 2px 0 0; color: var(--ink); font-size: 13.5px; white-space: pre-wrap; }
+.comunicado button { margin-left: auto; }
+.linha-link { cursor: pointer; }
+.linha-link:hover td { background: var(--surface-2); }
+.numeros { display: flex; gap: 22px; flex-wrap: wrap; margin: 2px 0 6px; }
+.numeros div { display: grid; }
+.numeros b { font-family: var(--f-display); font-size: 22px; }
+.numeros span { font-size: 12px; color: var(--muted); }
+.resumo-erro { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); word-break: break-word; }
+/* Quadradinho do centro de controle: ícone + nome em cima, número grande, detalhe embaixo. */
+.apps.controle { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.tile.ctl { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 14px 16px; }
+.tile.ctl .topo { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.tile.ctl .topo .nm { padding-right: 0; font-size: 16px; }
+.tile.ctl .num { font-size: 28px; }
+.tile.ctl .num.dinheiro { font-size: 22px; }
+.tile.ctl .st { max-width: none; margin-top: auto; }
+.campo input, .campo select, .campo textarea { min-width: 0; width: 100%; box-sizing: border-box; }
+.tile.ctl { align-items: stretch; text-align: left; }
+.tile.ctl .topo, .tile.ctl .num, .tile.ctl .st { text-align: left; justify-content: flex-start; }
+.tile.ctl .st { align-self: stretch; width: 100%; text-align: left !important; margin-left: 0 !important; justify-self: start; }

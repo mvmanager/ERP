@@ -11,7 +11,7 @@ const TETO_POR_MINUTO = 60;
  * Nunca guarda o que foi digitado: só onde e o tipo de erro. Se a anotação falhar, o pedido segue.
  */
 export async function anotarErro(
-  tipo: "erro" | "acesso_negado",
+  tipo: "erro" | "acesso_negado" | "tela",
   onde: string,
   resumo: string,
   usuarioId: number | null,

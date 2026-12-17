@@ -1,6 +1,28 @@
 import { Link } from "wouter";
 import { MODULOS, slugDoModulo } from "@compartilhado/modulos";
 import { Icone } from "../visual/Desenhos";
+import { api } from "../api";
+
+/** Comunicados da plataforma para esta fábrica (a pessoa fecha quando leu). */
+function ComunicadosDaPlataforma() {
+  const utils = api.useUtils();
+  const lista = api.fabrica.comunicados.useQuery();
+  const fechar = api.fabrica.fecharComunicado.useMutation({ onSuccess: () => utils.fabrica.comunicados.invalidate() });
+  if (!lista.data?.length) return null;
+  return (
+    <div style={{ marginTop: 12 }}>
+      {lista.data.map(c => (
+        <div key={c.id} className={`comunicado ${c.tipo}`} role="status">
+          <div>
+            <b>{c.titulo}</b>
+            <p>{c.texto}</p>
+          </div>
+          <button className="btn-linha" type="button" onClick={() => fechar.mutate({ id: c.id })}>Ok, li</button>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 /** Desenho que aparece no canto do quadradinho ao passar o mouse (igual ao protótipo). */
 const DESENHO_DO_MODULO: Record<string, string> = {
@@ -30,6 +52,7 @@ export function Inicio({ nome }: { nome: string }) {
       </section>
       <section className="gut">
         <div className="max">
+          <ComunicadosDaPlataforma />
           <div className="secthead" style={{ marginTop: 18 }}>
             <h2>Módulos</h2>
             <span>disponíveis para o seu perfil</span>
