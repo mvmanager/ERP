@@ -234,3 +234,15 @@ Com os dados reais, as telas ficavam "Carregando…" para sempre. Três causas, 
 - Teste automático impede a volta (`void db.`/`void anotarErro` proibidos; `max_pipeline: 1` e `query_timeout` exigidos).
 - Ensaio de carga/telas sempre também **no ar com os dados reais** (não só local): o problema não aparecia no banco local.
 - Imagens (logo etc.) em tamanho de tela, guardadas no próprio site: um logo de 3,2 MB baixado a cada acesso deixava a entrada lenta.
+
+## Telas rápidas (aprendido no mv-everton, 17/12)
+
+- **Abrir uma tela nunca faz manutenção.** Marcar atrasos, mandar avisos em massa e limpar coisas antigas rodam na
+  tarefa agendada (a cada 5 min), não na consulta da tela. No mv-everton o quadro da Agenda fazia uma consulta por
+  tarefa atrasada × usuário (centenas em fila) e levava 2,3 s; depois disso, 0,45 s.
+- **Gravar em lote:** avisos e registros em quantidade num só comando, com chave única (`deliveryKey`) e
+  "se já existe, ignora" — nunca um `await` por linha dentro de laço.
+- **Nada em fila na abertura:** quem já estava logado pede ao mesmo tempo "quem sou eu", permissões, conta e o
+  arquivo da tela; a tela já baixada aparece direto (o "Carregando" do React segura ~300 ms). O servidor continua
+  conferindo tudo a cada pedido.
+- **Medir no ar com dados reais** (conta provisória, apagada depois) e guardar o antes/depois.
