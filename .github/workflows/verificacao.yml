@@ -36,7 +36,7 @@ jobs:
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: sistema/package.json
       - uses: actions/setup-node@v4
@@ -70,7 +70,7 @@ jobs:
       - name: Gitleaks (senha ou chave esquecida, no histórico inteiro)
         working-directory: .
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.24.3 git --no-banner --redact /repo
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           package_json_file: sistema/package.json
       - uses: actions/setup-node@v4
