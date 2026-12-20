@@ -1,5 +1,5 @@
 <title>Resumo do dia</title>
-<meta name="claude:search" content="Protótipo navegável da tela de Demandas do MV Manager com o novo quadro Resumo do dia no topo da Agenda. Dá para alternar entre a visão do gestor, com o resumo da equipe, e a de uma operadora, comparar o resumo sem IA e com IA lendo as observações, marcar como lido, filtrar as atrasadas e estimar o custo mensal da IA. Parece um painel de tarefas de CRM, com barra lateral escura e cartões claros. Dados fictícios.">
+<meta name="claude:search" content="Protótipo navegável da tela de Demandas do MV Manager com o novo quadro Resumo do dia no topo da Agenda. Dá para alternar entre a visão do gestor, com o resumo da equipe, e a de uma operadora, comparar o resumo sem IA e com IA lendo as observações, marcar como lido, filtrar as atrasadas, escrever cobrança com IA, transformar promessa em retorno agendado, passar demanda com um clique e estimar o custo mensal da IA. Parece um painel de tarefas de CRM, com barra lateral escura e cartões claros. Dados fictícios.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,16 @@ details.como summary{cursor:pointer;font-weight:600}
 .dem:hover{background:var(--chip)}
 .obs{grid-column:1/-1;border-left:3px solid var(--line);padding:4px 0 2px 12px;margin-top:4px;font-size:13.5px}
 .obs p{margin:2px 0}
+.det{grid-column:1/-1;display:grid;gap:10px;margin-top:6px;cursor:default}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.nova-obs label{font-size:12.5px;font-weight:600;color:var(--muted)}
+.det textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}
+.cobra{border-top:1px dashed var(--line);padding-top:10px}
+.ideia{border:1px solid color-mix(in srgb,var(--brass) 40%,transparent)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 10px 30px #0004;z-index:9;max-width:calc(100% - 32px)}
+.toast button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:3px 10px;font-weight:600}
+.novas{padding:12px 16px;font-size:14px}
+.novas b{display:inline}
 .custos{padding:14px 16px}
 .custos h2{font-size:17px;margin:0 0 10px}
 .custos h2 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
@@ -135,6 +145,7 @@ details.como summary{cursor:pointer;font-weight:600}
 
     <div class="wrap">
       <div class="card tabs"><span class="on">Acompanhamento</span><span>Calendário</span><span>Histórico</span></div>
+      <div class="card novas"><span class="ia">Novidades para testar</span> <b>1.</b> Em "Aguardando retorno", abra uma demanda e clique em <b>Escrever cobrança com IA</b>. <b>2.</b> Abra qualquer demanda, clique em <b>Usar exemplo</b> e grave: a IA percebe a promessa e sugere o retorno. <b>3.</b> Como gestor, use <b>Passar para o Bruno</b> no quadro da equipe.</div>
       <section id="resumo" aria-live="polite"></section>
       <div class="aviso"><b>5 demandas atrasadas há mais de 3 horas</b> que não são suas. Clique para ver e assumir.</div>
       <section class="card">
@@ -183,6 +194,7 @@ details.como summary{cursor:pointer;font-weight:600}
     </div>
   </div>
 </div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 {
@@ -233,7 +245,7 @@ const NIVEL = { urgente: ["Urgente", "r"], importante: ["Importante", "a"], norm
 const ETAPAS = [["pendente", "Pendentes"], ["andamento", "Em andamento"], ["vencido", "Vencido"], ["aguardando", "Aguardando retorno"], ["concluido", "Concluídos"]];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const st = { quem: "Everton", lido: { Everton: false, Ana: false }, etapa: "vencido", resp: "eu", ia: true, aberta: null };
+const st = { quem: "Everton", lido: { Everton: false, Ana: false }, etapa: "vencido", resp: "eu", ia: true, aberta: null, sugestao: null, rascunho: {} };
 try { const s = JSON.parse(localStorage.getItem("resumo-proto") || "null"); if (s?.lido) st.lido = s.lido; } catch {}
 const salvar = () => { try { localStorage.setItem("resumo-proto", JSON.stringify({ lido: st.lido })); } catch {} };
 
@@ -264,9 +276,11 @@ function equipe() {
     return `<tr><td><b>${n === "Bruno" ? "Operador" : "Operadora"} ${n}</b></td><td class="${a ? "r" : ""}">${a}</td><td>${m.filter(d => d.hoje).length}</td><td>${m.filter(d => d.e === "aguardando").length}</td></tr>`; }).join("");
   return `<div class="equipe"><div class="rot">EQUIPE (SÓ O GESTOR VÊ)</div>
     <table><thead><tr><th>Pessoa</th><th>Atrasadas</th><th>Hoje</th><th>Aguardando</th></tr></thead><tbody>${linhas}</tbody></table>
-    ${st.ia
-      ? `<div class="sug"><span class="ia">Sugestão da IA</span> A <b>Carla</b> está com 4 atrasadas; lendo as observações, duas são do mesmo cliente e esperam a mesma resposta dele — uma ligação resolve as duas. O <b>Bruno</b> está com a agenda leve e pode assumir <b>Atualizar contato</b>. A decisão é sua.</div>`
-      : `<div class="sug"><span class="ia">Sugestão</span> A <b>Carla</b> está com 4 atrasadas e nada para hoje. O <b>Bruno</b> está com a agenda leve. A decisão é sua.</div>`}</div>`;
+    ${(() => { const dm = D.find(x => x.id === 11); if (dm.r !== "Carla") return `<div class="sug"><span class="ia">Feito</span> <b>Atualizar contato</b> agora está com o <b>${esc(dm.r)}</b>. A equipe ficou mais equilibrada.</div>`;
+      return (st.ia
+      ? `<div class="sug"><span class="ia">Sugestão da IA</span> A <b>Carla</b> está com 4 atrasadas; lendo as observações, duas são do mesmo cliente e esperam a mesma resposta dele — uma ligação resolve as duas. O <b>Bruno</b> está com a agenda leve e pode assumir <b>Atualizar contato</b>. A decisão é sua.`
+      : `<div class="sug"><span class="ia">Sugestão</span> A <b>Carla</b> está com 4 atrasadas e nada para hoje. O <b>Bruno</b> está com a agenda leve e pode assumir <b>Atualizar contato</b>. A decisão é sua.`)
+      + `<div class="acoes"><button class="btn esc" type="button" id="passar">Passar “Atualizar contato” para o Bruno</button></div></div>`; })()}</div>`;
 }
 function desenharResumo() {
   const el = document.getElementById("resumo");
@@ -292,10 +306,64 @@ function desenharResumo() {
       ${gestor ? equipe() : ""}
     </div>`;
   document.getElementById("ok-li").onclick = () => { st.lido[quem] = true; salvar(); desenharResumo(); };
+  const ps = document.getElementById("passar");
+  if (ps) ps.onclick = () => {
+    const dm = D.find(x => x.id === 11); dm.r = "Bruno"; desenharResumo(); desenharLista();
+    avisar("“Atualizar contato” passou para o Bruno. Ele foi avisado.", () => { dm.r = "Carla"; desenharResumo(); desenharLista(); });
+  };
   document.getElementById("m-sem").onclick = () => { st.ia = false; desenharResumo(); };
   document.getElementById("m-com").onclick = () => { st.ia = true; desenharResumo(); };
   document.getElementById("ver-atr").onclick = () => { st.etapa = "vencido"; desenharLista(); document.getElementById("etapas").scrollIntoView({ behavior: "smooth", block: "start" }); };
   el.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { st.etapa = b.dataset.abrir; st.aberta = Number(b.dataset.id) || null; desenharLista(); document.getElementById("etapas").scrollIntoView({ behavior: "smooth", block: "start" }); });
+}
+// ── Ideia 2: promessa escrita na observação vira lembrete ──
+const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+function promessa(texto) {
+  const t = texto.toLowerCase();
+  if (!/(ficou de|vai mandar|vai enviar|prometeu|retorna|manda|envia)/.test(t)) return null;
+  let alvo = null;
+  if (/amanh[ãa]/.test(t)) { alvo = new Date(HOJE); alvo.setDate(alvo.getDate() + 1); }
+  const dia = DIAS.findIndex(n => t.includes(n));
+  if (dia >= 0) { alvo = new Date(HOJE); const falta = (dia - HOJE.getDay() + 7) % 7 || 7; alvo.setDate(alvo.getDate() + falta); }
+  if (!alvo) return null;
+  const nome = DIAS[alvo.getDay()] + (alvo.getDay() > 0 && alvo.getDay() < 6 ? (alvo.getDay() === 1 ? "-feira" : "-feira") : "");
+  return { quando: `${nome}, ${alvo.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}`, o: texto.replace(/\.$/, "") };
+}
+// ── Ideia 1: rascunho de cobrança a partir das observações ──
+function rascunho(d, canal) {
+  const ult = (OBS[d.id] || []).slice(-2).join(" ").toLowerCase();
+  const assunto = /prazo/.test(ult) ? "o prazo de entrega que enviei" : /orçamento|orcamento/.test(d.t.toLowerCase()) ? "o orçamento que enviei" : `"${d.t.toLowerCase()}"`;
+  if (canal === "whats") return `Oi, tudo bem? Passando para saber se conseguiu ver ${assunto}. Se ajudar, te ligo rapidinho hoje para fecharmos. Obrigada!`;
+  return `Assunto: ${d.t}\n\nOlá, tudo bem?\n\nRetomo o contato sobre ${assunto}. Para não atrasar o seu planejamento, consegue me dar um retorno até amanhã? Se preferir, podemos falar por telefone ainda hoje.\n\nFico à disposição.\nAtenciosamente,\n${st.quem === "Ana" ? "Ana" : "Everton"}`;
+}
+function avisar(msg, desfazer) {
+  const t = document.getElementById("toast");
+  t.innerHTML = `<span>${esc(msg)}</span>${desfazer ? `<button type="button" id="t-desf">Desfazer</button>` : ""}`;
+  t.hidden = false;
+  if (desfazer) document.getElementById("t-desf").onclick = () => { desfazer(); t.hidden = true; };
+  clearTimeout(avisar.tm); avisar.tm = setTimeout(() => { t.hidden = true; }, 6000);
+}
+function detalhe(d) {
+  const obs = OBS[d.id] || [];
+  const sug = st.sugestao && st.sugestao.id === d.id ? st.sugestao : null;
+  const rasc = st.rascunho[d.id];
+  return `<div class="det" data-det="${d.id}">
+    <div class="obs">${obs.length ? obs.map(o => `<p>${esc(o)}</p>`).join("") : `<p class="porque">Sem observações ainda.</p>`}
+      ${IA[d.id] && st.ia ? `<p class="porque"><span class="ia">IA</span> ${NIVEL[IA[d.id].n][0]}: ${esc(IA[d.id].motivo)}.</p>` : ""}</div>
+    ${sug ? `<div class="sug ideia"><span class="ia">IA entendeu uma promessa</span> “${esc(sug.o)}”. Agendar o retorno para <b>${esc(sug.quando)} às 9h</b>?
+        <div class="acoes"><button class="btn esc" type="button" data-agendar>Agendar retorno</button><button class="btn" type="button" data-nao>Agora não</button></div></div>` : ""}
+    <form class="nova-obs" data-form>
+      <label for="o-${d.id}">Nova observação</label>
+      <textarea id="o-${d.id}" rows="2" maxlength="500" placeholder="Escreva o que aconteceu…"></textarea>
+      <div class="acoes"><button class="btn esc" type="submit">Gravar observação</button><button class="btn" type="button" data-exemplo>Usar exemplo</button></div>
+    </form>
+    ${d.e === "aguardando" ? `<div class="cobra">
+      ${rasc ? `<div class="acoes"><span class="ia">Rascunho da IA</span><div class="ver" role="group" aria-label="Canal"><button type="button" data-canal="whats" aria-pressed="${rasc.canal === "whats"}">WhatsApp</button><button type="button" data-canal="email" aria-pressed="${rasc.canal === "email"}">E-mail</button></div></div>
+        <textarea id="r-${d.id}" rows="${rasc.canal === "email" ? 9 : 3}">${esc(rascunho(d, rasc.canal))}</textarea>
+        <div class="acoes"><button class="btn esc" type="button" data-copiar>Copiar mensagem</button><span class="porque">Revise antes de enviar. O sistema não manda nada sozinho.</span></div>`
+      : `<button class="btn" type="button" data-cobrar>✦ Escrever cobrança com IA</button>`}
+    </div>` : ""}
+  </div>`;
 }
 function desenharLista() {
   const base = st.resp === "eu" ? minhas(st.quem) : D;
@@ -304,9 +372,39 @@ function desenharLista() {
   const itens = base.filter(d => d.e === st.etapa);
   document.getElementById("lista").innerHTML = itens.length
     ? itens.map(d => `<div class="dem" data-dem="${d.id}" role="button" tabindex="0" aria-expanded="${st.aberta === d.id}"><div><b>${esc(d.t)}</b><br><small>${d.c === "—" ? "" : `${esc(d.c)} · `}responsável: ${esc(d.r)}${OBS[d.id] ? ` · ${OBS[d.id].length} observação(ões)` : ""}</small></div><div class="pz ${d.e === "vencido" ? "r" : ""}">${esc(d.pz)}</div>
-      ${st.aberta === d.id && OBS[d.id] ? `<div class="obs">${OBS[d.id].map(o => `<p>${esc(o)}</p>`).join("")}${IA[d.id] ? `<p class="porque"><span class="ia">IA</span> ${NIVEL[IA[d.id].n][0]}: ${esc(IA[d.id].motivo)}.</p>` : ""}</div>` : ""}</div>`).join("")
+      ${st.aberta === d.id ? detalhe(d) : ""}</div>`).join("")
     : `<div class="vazio">Nenhuma demanda nesta etapa.</div>`;
   document.querySelectorAll("[data-dem]").forEach(r => r.onclick = () => { const id = Number(r.dataset.dem); st.aberta = st.aberta === id ? null : id; desenharLista(); });
+  document.querySelectorAll("[data-det]").forEach(el => {
+    el.onclick = ev => ev.stopPropagation();
+    const d = D.find(x => x.id === Number(el.dataset.det));
+    const ta = el.querySelector("textarea[id^=o-]");
+    el.querySelector("[data-exemplo]").onclick = () => { ta.value = "Liguei, o cliente ficou de mandar o desenho até sexta."; ta.focus(); };
+    el.querySelector("[data-form]").onsubmit = ev => {
+      ev.preventDefault();
+      const texto = ta.value.trim(); if (!texto) return;
+      (OBS[d.id] = OBS[d.id] || []).push(texto);
+      const p = promessa(texto);
+      st.sugestao = p ? { id: d.id, ...p } : null;
+      desenharLista(); avisar("Observação gravada.");
+    };
+    const ag = el.querySelector("[data-agendar]");
+    if (ag) ag.onclick = () => {
+      const antes = { e: d.e, pz: d.pz }, q = st.sugestao.quando;
+      d.e = "aguardando"; d.pz = `retorno agendado: ${q} às 9h`; st.sugestao = null; st.etapa = "aguardando";
+      desenharLista(); desenharResumo();
+      avisar(`Retorno agendado para ${q} às 9h.`, () => { d.e = antes.e; d.pz = antes.pz; st.etapa = antes.e; desenharLista(); desenharResumo(); });
+    };
+    const nao = el.querySelector("[data-nao]"); if (nao) nao.onclick = () => { st.sugestao = null; desenharLista(); };
+    const cob = el.querySelector("[data-cobrar]"); if (cob) cob.onclick = () => { st.rascunho[d.id] = { canal: "whats" }; desenharLista(); };
+    el.querySelectorAll("[data-canal]").forEach(b => b.onclick = () => { st.rascunho[d.id].canal = b.dataset.canal; desenharLista(); });
+    const cp = el.querySelector("[data-copiar]");
+    if (cp) cp.onclick = async () => {
+      const txt = el.querySelector(`#r-${d.id}`).value;
+      try { await navigator.clipboard.writeText(txt); avisar("Mensagem copiada. Cole no WhatsApp ou no e-mail."); }
+      catch { el.querySelector(`#r-${d.id}`).select(); avisar("Selecionei o texto: use Ctrl+C para copiar."); }
+    };
+  });
 }
 function verComo(q) {
   st.quem = q;
