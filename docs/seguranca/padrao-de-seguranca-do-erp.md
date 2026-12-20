@@ -26,7 +26,7 @@ Papéis no ERP:
   aparelhos**. Botão "desconectar todos" na ficha do usuário. **Sessão parada há 7 dias cai sozinha.**
 - Cookie de sessão: `HttpOnly`, `Secure`, `SameSite`; segredo de assinatura (JWT_SECRET) com 32+ caracteres
   (o sistema avisa se for curto).
-- **2 etapas (código no celular) só para Master, administradores da fábrica e exceções**, uma vez a cada 30 dias por aparelho (decisão do usuário, 20/12: operação não usa celular). Para os demais: **computador autorizado + rede da empresa** (ver "Segurança de entrada" no fim).
+- **Confirmação extra sem app de código** (decisão do usuário, 20/12): administradores da fábrica usam só computador e confirmam com **PIN, digital ou rosto do Windows** (chave de acesso/passkey) a cada 30 dias; **diretores** (poucos) e o Master confirmam com a digital ou o rosto do aparelho. Celular só para **representantes e diretores**; nenhum outro interno, nem administrador, usa celular. Para os demais: **computador autorizado + rede da empresa** (ver "Segurança de entrada" no fim). Extensão de código no navegador não é aceita (senha e código no mesmo computador).
 - Primeiro acesso e senha redefinida: **troca obrigatória** da senha.
 - Permissão conferida **no servidor em toda leitura e gravação** (módulo, submódulo, funcionalidade, ação,
   carteira do representante). Esconder botão não conta.
@@ -276,7 +276,7 @@ Protótipo: `prototipo/seguranca-de-acesso.html` (https://claude.ai/artifact/FLz
   navegador como código sorteado (guardado só como impressão digital no banco); limpar o navegador pede nova
   autorização. **Modo implantação**: por 2 horas, todo computador que entrar pela rede da empresa é autorizado sozinho.
   Tirar a autorização desconecta na hora.
-- **Exceções** (ex.: gerente em viagem): entram de fora, com código no celular e **data para acabar**.
+- **Diretores** (poucos, listados pelo administrador): computador e celular, também de fora; confirmam com a digital ou o rosto do celular a cada 30 dias. **Celular nunca é autorizado para os demais internos.**
 - **Representantes:** qualquer aparelho, só o Portal; aviso de aparelho novo; **região de atuação** (estados) e, fora
   dela, a fábrica escolhe avisar, bloquear ou nada.
 - **Para todos:** fora do Brasil bloqueia; **"viagem impossível"** (dois lugares distantes em poucos minutos) derruba
