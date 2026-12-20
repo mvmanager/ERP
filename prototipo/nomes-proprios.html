@@ -1,0 +1,190 @@
+<title>Nomes próprios do sistema</title>
+<meta name="claude:search" content="Segunda linha de nomes para o sistema de gestão industrial: nomes próprios inventados que passam firmeza e tradição, sem prender ao papelão. Cada nome aparece aplicado na tela de entrada, na barra da tela inicial e no rodapé de um orçamento, com o resultado da consulta no INPI e no Registro.br.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ece1,#16110c);--sf:light-dark(#fffaf2,#241b13);--sf2:light-dark(#f6eee2,#2b2117);
+--ink:light-dark(#2a1f16,#f2e7d7);--mu:light-dark(#76624e,#b39c82);--ln:light-dark(#dccbb2,#3d3024);
+--k:light-dark(#a8692e,#d69a56);--kd:light-dark(#6b4120,#8a5528);--ks:light-dark(#f0dbbd,#3a2918);
+--ok:light-dark(#3d7a4c,#7cc38f);--oks:light-dark(#dcebdc,#1d3324);--wa:light-dark(#a96d12,#e6ad4e);--was:light-dark(#f5e3bf,#3a2c14);
+--fd:"Archivo","Segoe UI",Arial,sans-serif;--fb:"Inter","Segoe UI",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.topo{background:linear-gradient(160deg,#9a5f2b,#5a3517);color:#fff7ec;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(30px,5vw,60px))}
+.topo h1{font:800 clamp(32px,4.6vw,52px)/1.05 var(--fd);margin:0 0 12px;max-width:900px;letter-spacing:-.015em}
+.topo p{margin:0;max-width:760px;font-size:17px;opacity:.9}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.fig{background:rgba(255,255,255,.09);border-radius:16px;padding:16px 18px}
+.fig b{display:block;font:800 30px/1.1 var(--fd)}
+.fig span{font-size:14px;opacity:.88}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 6px}
+.lead{color:var(--mu);margin:0 0 20px;max-width:760px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{border:1.5px solid var(--ln);background:var(--sf);border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.pill[aria-pressed=true]{background:var(--k);border-color:var(--k);color:#fff}
+.pill small{font-weight:500;opacity:.8;margin-left:6px}
+.vit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.vit{grid-template-columns:1fr}}
+.cx{background:var(--sf);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.cx>.rot{font-size:13px;color:var(--mu);padding:10px 16px;border-bottom:1px solid var(--ln);background:var(--sf2)}
+.col{display:grid;gap:18px}
+/* marca */
+.selo{display:inline-grid;place-items:center;border-radius:12px;background:linear-gradient(150deg,#b97a3c,#6b4120);color:#fff;font:800 18px/1 var(--fd);letter-spacing:-.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.marca{display:flex;align-items:center;gap:12px}
+.marca .t{font:800 20px/1.05 var(--fd);letter-spacing:-.01em}
+.marca .p{font:600 14px/1.2 var(--fd);color:var(--k);margin-top:2px}
+/* mini tela de entrada */
+.ent{display:grid;grid-template-columns:1fr 1fr;min-height:330px}
+.ent .esq{background:linear-gradient(165deg,#9a5f2b,#4a2c12);color:#fff7ec;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.ent .esq .marca .p{color:#f0c48e}
+.ent .esq .frase{font:700 22px/1.15 var(--fd);max-width:240px}
+.ent .esq small{opacity:.75;font-size:12.5px}
+.ent .dir{padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ent .dir h3{font:800 26px/1 var(--fd);margin:0 0 4px}
+.cp{height:40px;border:1.5px solid var(--ln);border-radius:10px;background:var(--sf2);font-size:13px;color:var(--mu);display:flex;align-items:center;padding:0 12px}
+.bt{height:42px;border-radius:10px;background:var(--k);color:#fff;font:700 15px var(--fd);display:grid;place-items:center}
+@media(max-width:520px){.ent{grid-template-columns:1fr}.ent .esq{min-height:150px}}
+/* barra da tela inicial */
+.barra{display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.barra .bus{flex:1;min-width:140px;height:38px;border-radius:99px;background:var(--sf2);border:1px solid var(--ln);font-size:13px;color:var(--mu);display:flex;align-items:center;padding:0 14px}
+.barra .av{width:34px;height:34px;border-radius:50%;background:var(--ks);color:var(--kd);display:grid;place-items:center;font:700 13px var(--fd)}
+.barra .marca .t{font-size:17px}.barra .marca .p{font-size:12.5px}
+/* rodapé do documento (sempre branco, como a impressão) */
+.doc{background:#fff;color:#2a1f16;padding:18px 20px;font-size:12.5px}
+.doc .lin{display:flex;justify-content:space-between;gap:10px;border-top:1.5px solid #2a1f16;padding-top:10px;flex-wrap:wrap}
+.doc .tot{font:700 13px var(--fd)}
+.doc .gerado{margin-top:12px;display:flex;align-items:center;gap:8px;color:#76624e;font-size:11.5px}
+.doc .selo{width:22px;height:22px;font-size:9px;border-radius:5px}
+/* tabela */
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font:600 13px var(--fb);color:var(--mu);background:var(--sf2)}
+tr:last-child td{border-bottom:0}
+.et{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.et.ok{background:var(--oks);color:var(--ok)}.et.wa{background:var(--was);color:var(--wa)}
+.rec{font-size:12px;font-weight:700;color:var(--k);display:block}
+/* família */
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.fam .cx{padding:20px}
+.fam .cx p{margin:10px 0 0;color:var(--mu);font-size:14.5px}
+.fam .cx.tu{outline:2.5px solid var(--k)}
+/* alerta */
+.alerta{background:var(--was);border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+@media(max-width:760px){.alerta{grid-template-columns:1fr}}
+.alerta h2{color:var(--wa)}
+.alerta ul{margin:0;padding-left:18px}
+.alerta li{margin-bottom:6px}
+.passos{display:grid;gap:10px;counter-reset:p;margin:0;padding:0;list-style:none}
+.passos li{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 14px 56px;position:relative}
+.passos li::before{counter-increment:p;content:counter(p);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;font:700 14px/28px var(--fd);text-align:center}
+.nota{font-size:13px;color:var(--mu);margin-top:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-size:12px}.stack td:empty{display:none}}
+</style>
+<section class="band topo"><div class="in">
+  <h1>As palavras do português já têm dono. Seis nomes inventados estão livres.</h1>
+  <p>Prumo, Esteio, Lastro, Cerne, Baluarte e outras palavras de firmeza têm dezenas de registros no INPI, inclusive em software. Nomes criados a partir delas (de "firme", "âncora", "prumo", "tenaz", "verdade", "sólido") estão livres no INPI e com o .com.br livre.</p>
+  <div class="figs">
+    <div class="fig"><b>38</b><span>nomes consultados no INPI nesta linha</span></div>
+    <div class="fig"><b>6</b><span>livres no INPI e com .com.br livre</span></div>
+    <div class="fig"><b>7</b><span>livres no INPI, mas com o .com.br já registrado</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Veja cada nome aplicado</h2>
+  <p class="lead">Escolha um nome: ele aparece na tela de entrada, na barra da tela inicial e no rodapé do orçamento impresso.</p>
+  <div class="pills" id="pills"></div>
+  <div class="vit">
+    <div class="cx"><div class="rot">Tela de entrada</div><div class="ent" id="vEnt"></div></div>
+    <div class="col">
+      <div class="cx"><div class="rot">Barra da tela inicial</div><div class="barra" id="vBarra"></div></div>
+      <div class="cx"><div class="rot">Rodapé do orçamento impresso (A4, fundo branco)</div><div class="doc" id="vDoc"></div></div>
+      <div class="cx" style="padding:16px 18px"><div id="vSent"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Livres no INPI e no .com.br</h2>
+  <p class="lead">INPI em 20/12/2026: pesquisa exata em todas as classes e parecida nas classes 9 (programa) e 42 (software na internet). Domínio no Registro.br.</p>
+  <div class="tw"><table class="stack" id="tab"><thead><tr><th>Nome</th><th>De onde vem</th><th>INPI</th><th>Domínio</th><th>Observação</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Livres no INPI, mas com o .com.br ocupado</h2>
+  <p class="lead">Dá para registrar a marca, mas o endereço teria de ser outro (por exemplo, <b>sistemafirmatto.com.br</b> ou <b>firmatto.app</b>), ou comprar o domínio de quem tem.</p>
+  <div class="tw"><table class="stack"><thead><tr><th>Nome</th><th>De onde vem</th></tr></thead><tbody>
+    <tr><td><b>Firmatto</b></td><td>firme</td></tr>
+    <tr><td><b>Firmezza</b></td><td>firmeza</td></tr>
+    <tr><td><b>Esteia</b></td><td>esteio</td></tr>
+    <tr><td><b>Lastria</b></td><td>lastro</td></tr>
+    <tr><td><b>Cernia</b></td><td>cerne, o miolo firme da madeira</td></tr>
+    <tr><td><b>Vertano</b></td><td>vértice</td></tr>
+    <tr><td><b>Arkenna</b></td><td>arca, o que guarda e protege</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Descartados: já têm dono</h2>
+  <div class="tw"><table class="stack"><thead><tr><th>Nome</th><th>INPI</th></tr></thead><tbody>
+    <tr><td><b>Prumo, Esteio, Lastro, Cerne, Baluarte, Bastião</b></td><td>de 31 a 49 registros cada, vários em software</td></tr>
+    <tr><td><b>Arrimo, Quilha, Robora, Vigora, Solidea, Fidara, Fundare, Tenaro, Fortara, Fortiza, Lastrum, Arrima</b></td><td>já existe marca igual, e/ou parecida em software</td></tr>
+    <tr><td><b>Fabrion, Tenacia, Pilara, Fundora</b></td><td>marcas parecidas nas classes 9 ou 42</td></tr>
+  </tbody></table></div>
+  <p class="nota">Consulta prévia: serve de triagem e não garante o registro. O INPI também compara som e sentido; quem decide é o exame dele.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Próximos passos</h2>
+  <ol class="passos">
+    <li><b>Escolher 1 ou 2 favoritos</b> nesta página.</li>
+    <li>Eu faço uma <b>consulta mais fina</b> (variações, nomes de som parecido, classe 35).</li>
+    <li><b>Registrar o domínio .com.br</b> logo, para ninguém pegar antes.</li>
+    <li><b>Advogado</b>: pedido no INPI em seu nome, nas classes 9, 42 e 35.</li>
+    <li><b>Refazer a tela de entrada</b> com o nome escolhido.</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const NOMES = [
+  { id:"firmara", n:"Firmara", rec:true, de:"firme", inpi:"Nada igual nem parecido", dom:"firmara.com.br", obs:"Soa como empresa sólida e antiga; fácil de falar e de escrever. O que recomendo.", frase:"Firme do pedido à expedição." },
+  { id:"veritara", n:"Veritara", de:"verdade (veritas, em latim)", inpi:"Nada igual nem parecido", dom:"veritara.com.br", obs:"Passa a ideia de números confiáveis. Um pouco mais longo.", frase:"Os números da sua indústria, de verdade." },
+  { id:"ancorum", n:"Ancorum", de:"âncora (em latim)", inpi:"Nada igual nem parecido", dom:"ancorum.com.br", obs:"Tradicional, com cara de latim. Algumas pessoas podem escrever \"Ancoram\".", frase:"A âncora da sua gestão." },
+  { id:"prumetto", n:"Prumetto", de:"prumo", inpi:"Nada igual nem parecido", dom:"prumetto.com.br", obs:"Tudo no prumo, alinhado. Soa mais leve, quase italiano.", frase:"Sua indústria no prumo." },
+  { id:"solidaro", n:"Solidaro", de:"sólido", inpi:"Nada igual nem parecido", dom:"solidaro.com.br", obs:"Firme, mas lembra \"solidário\" e pode confundir.", frase:"Gestão sólida, do pedido à expedição." },
+  { id:"tenaxis", n:"Tenaxis", de:"tenaz", inpi:"Nada igual nem parecido", dom:"tenaxis.com.br", obs:"Forte, mas soa mais tecnológico do que tradicional.", frase:"Gestão tenaz para a sua indústria." },
+  { id:"indara", n:"Indara", de:"indústria", inpi:"Nada igual; parecido: \"Suindara\" aguardando exame na classe 42", dom:"indara.com.br", obs:"Bonito e curto, mas tem esse risco de oposição.", frase:"Gestão da sua indústria." },
+];
+const st = { n:"firmara" };
+try { st.n = localStorage.getItem("nomeProprio") || "firmara"; } catch {}
+const selo = (t, l) => `<span class="selo" style="width:${t}px;height:${t}px;font-size:${Math.round(t*.5)}px;border-radius:${Math.round(t*.28)}px">${l}</span>`;
+const marca = (x, t) => `<div class="marca">${selo(t, x.n[0])}<div><div class="t">${x.n}</div><div class="p">Gestão industrial</div></div></div>`;
+const $ = id => document.getElementById(id);
+function desenhar() {
+  const x = NOMES.find(y => y.id === st.n) || NOMES[0];
+  $("pills").innerHTML = NOMES.map(y => `<button class="pill" type="button" data-n="${y.id}" aria-pressed="${y.id===x.id}">${y.n}${y.rec ? "<small>recomendado</small>" : ""}</button>`).join("");
+  $("vEnt").innerHTML = `<div class="esq">${marca(x,44)}<div class="frase">${x.frase}</div><small>${x.dom}</small></div>
+    <div class="dir"><h3>Entrar</h3><div class="cp">Usuário</div><div class="cp">Senha</div><div class="bt">Entrar</div></div>`;
+  $("vBarra").innerHTML = `${marca(x,34)}<div class="bus">Buscar no sistema…</div><div class="av">JS</div>`;
+  $("vDoc").innerHTML = `<div class="lin"><span>Orçamento O-912 · Indústria Exemplo</span><span class="tot">Total com IPI R$ 18.430,00</span></div>
+    <div class="gerado">${selo(22, x.n[0])}Gerado no ${x.n} · página 1 de 1</div>`;
+  $("vSent").innerHTML = `<b>Na conversa:</b> <span style="color:var(--mu)">"A gente usa o <b style="color:var(--ink)">${x.n}</b> lá na fábrica." · "Lança no ${x.n}." · "Me manda pelo ${x.n}."</span>`;
+  $("tab").tBodies[0].innerHTML = NOMES.map(y => `<tr><td><b>${y.n}</b>${y.rec ? '<span class="rec">Recomendado</span>' : ""}</td><td>${y.de}</td>
+    <td>${/Suindara/.test(y.inpi) ? '<span class="et wa">Atenção</span> ' + y.inpi.replace(/^Nada igual; /, "") : '<span class="et ok">Livre</span>'}</td>
+    <td><span class="et ok">Livre</span> ${y.dom}</td><td>${y.obs}</td></tr>`).join("");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (!b) return; st.n = b.dataset.n; try { localStorage.setItem("nomeProprio", st.n); } catch {} desenhar(); });
+desenhar();
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

@@ -65,3 +65,22 @@ Página para comparar: `prototipo/nomes-do-sistema.html` (https://claude.ai/arti
 - Ferro Vanetti Comércio: classe antiga 25:10.
 - Classe 35: 45 resultados para "MV"; só a 1ª página foi conferida, sem nenhum em vigor.
 - Perguntas ao advogado: registrar "MV MANAGER" nas classes 9, 42 e 35 tem chance? Vale incluir o logo (marca mista)?
+
+## Nomes próprios (20/12/2026, depois que o usuário quis "outra ideia")
+
+Página: `prototipo/nomes-proprios.html` (https://claude.ai/artifact/De4o9MpXH1BRC93NSoRXMc). 38 nomes consultados.
+
+**Livres no INPI (classes 9 e 42) e com .com.br livre:**
+- Firmara (de firme): recomendado.
+- Veritara (de verdade).
+- Ancorum (de âncora).
+- Prumetto (de prumo).
+- Solidaro (de sólido).
+- Tenaxis (de tenaz).
+- Indara (de indústria). Atenção: há o pedido "Suindara", aguardando exame na classe 42.
+
+**Livres no INPI, mas com o .com.br registrado:** Firmatto, Firmezza, Esteia, Lastria, Cernia, Vertano, Arkenna.
+
+**Descartados:**
+- Palavras do português, com 31 a 49 registros cada: Prumo, Esteio, Lastro, Cerne, Baluarte, Bastião.
+- Já existe marca igual ou parecida: Arrimo, Quilha, Robora, Vigora, Solidea, Fidara, Fundare, Tenaro, Fortara, Fortiza, Lastrum, Arrima, Fabrion, Tenacia, Pilara, Fundora.
