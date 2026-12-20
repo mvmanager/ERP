@@ -153,7 +153,15 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
 | **Opifício** (oficina, fábrica). Recomendada | Ofício · Mestre · Obra-prima |
 | **Hefaistos** (deus da forja) | Bronze · Ferro · Aço |
 | **Eukairia** (a boa hora) | Aurora · Meridiano · Zênite |
+| **Silvarum** ("das florestas", em latim) | Semente · Tronco · Floresta |
+| **Sinfonis** (de sinfonia: tudo integrado) | Solo · Quarteto · Orquestra |
+| **Caravellis** (caravela; .com.br ocupado) | Caravela · Nau · Galeão |
 
-- As três marcas estão livres no INPI (classes 9 e 42) e com .com.br livre.
+- As seis marcas estão livres no INPI (classes 9 e 42). Cinco têm o .com.br livre; o de Caravellis está ocupado.
+- Consultadas e descartadas:
+  - Navalis: em vigor na classe 42.
+  - Lapidário: em vigor nas classes 42 e 35.
+  - Astrolábio: classes 35 e 40, e um pedido na 42.
+  - Lapidar, Constela, Orquestra, Maestria, Regência, Fundamenta e Armada: marcas em software.
 - Os níveis são palavras comuns e vão sempre junto da marca.
 - O que entra em cada nível é só um exemplo, para dar ideia; a divisão e os preços ficam para depois.
