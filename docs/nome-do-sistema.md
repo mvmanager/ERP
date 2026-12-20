@@ -128,3 +128,17 @@ Página: `prototipo/nomes-mitologia.html` (https://claude.ai/artifact/BEftTZrg5B
 - **Eukairia** ("a boa hora, a oportunidade", em grego): livre no INPI, com .com.br livre.
 - Horai: 5 parecidas na classe 42.
 - Akme: marcas parecidas nas classes 9 e 42.
+
+## Opus (20/12/2026, sugestão do usuário)
+
+**Não serve.**
+- 141 marcas "Opus" no INPI.
+- Classe 42: "OPUS", em vigor, da **Opus Software Comércio e Representações**, que fez um pedido novo em 2026. Também "OPUS" da Opus Incorporadora, em exigência.
+- Classe 9: "OPUS", em vigor, da Opus Comercial Importadora.
+- Domínios opus, opuserp, sistemaopus e opusgestao (.com.br): registrados. opusindustria.com.br está livre, mas não resolve o INPI.
+- "Opus" também é o nome de um modelo de IA conhecido no mundo (Claude Opus, da Anthropic) e de um formato de áudio.
+
+**Mesmo sentido** (opus = "obra", em latim):
+- **Opifício**: em português e italiano, "oficina, fábrica". Livre no INPI, com .com.br livre.
+- **Opusfaber**: "a obra do artesão". Livre no INPI, com .com.br livre. Risco: o INPI pode ver "Opus" como a parte principal e esbarrar na Opus Software.
+- Opifex ("o artesão"): 1 marca igual; .com.br registrado.
