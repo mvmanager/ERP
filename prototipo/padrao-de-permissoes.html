@@ -1,0 +1,208 @@
+<title>Padrão de permissões</title>
+<meta name="claude:search" content="Página para definir o padrão de permissões de cada tipo de usuário do MV Sirion (Administrador, Comercial interno, Representante externo, PCP e outros): escolher o tipo, marcar quais submódulos de cada módulo ele acessa e quais ações especiais pode fazer, e quais clientes enxerga. Tem também a tabela comparando todos os tipos lado a lado. As escolhas ficam salvas e viram o modelo usado ao criar um usuário.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ece1,#16110c);--sf:light-dark(#fffaf2,#241b13);--sf2:light-dark(#f6eee2,#2b2117);
+--ink:light-dark(#2a1f16,#f2e7d7);--mu:light-dark(#76624e,#b39c82);--ln:light-dark(#dccbb2,#3d3024);
+--k:light-dark(#a8692e,#d69a56);--kd:light-dark(#6b4120,#8a5528);
+--ok:light-dark(#3d7a4c,#7cc38f);--oks:light-dark(#dcebdc,#1d3324);--bad:light-dark(#b0432f,#ea8670);--bads:light-dark(#f4d8cf,#3d1f18);
+--fd:"Archivo","Segoe UI",Arial,sans-serif;--fb:"Inter","Segoe UI",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.topo{background:linear-gradient(160deg,#9a5f2b,#5a3517);color:#fff7ec;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,44px))}
+.topo h1{font:800 clamp(28px,4vw,44px)/1.06 var(--fd);margin:0 0 10px;max-width:880px}
+.topo p{margin:0;max-width:820px;opacity:.92}
+.estado{margin-top:14px;font-size:13.5px;opacity:.9}
+.grade{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.grade{grid-template-columns:1fr}}
+.tipos{display:grid;gap:6px;position:sticky;top:12px}
+@media(max-width:860px){.tipos{position:static;display:flex;flex-wrap:wrap}}
+.tipo{border:1.5px solid var(--ln);background:var(--sf);border-radius:12px;padding:9px 12px;text-align:left;cursor:pointer;min-height:44px}
+.tipo small{display:block;color:var(--mu);font-size:12px}
+.tipo[aria-pressed=true]{border-color:var(--k);background:color-mix(in srgb,var(--k) 12%,var(--sf))}
+.novo{border-style:dashed;color:var(--k);font-weight:600}
+.cx{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.cx h2{font:800 20px/1.2 var(--fd);margin:0 0 10px}
+.campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:10px}
+@media(max-width:700px){.campos{grid-template-columns:1fr}}
+label span{display:block;font-size:12.5px;font-weight:600;color:var(--mu);margin-bottom:4px}
+input,select{width:100%;height:42px;border:1.5px solid var(--ln);border-radius:10px;background:var(--sf2);padding:0 10px;font-size:16px}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:10px}
+@media(max-width:420px){.mods{grid-template-columns:1fr}}
+.mod{border:1px solid var(--ln);border-radius:12px;padding:8px 10px;background:var(--sf2)}
+.mod.off{opacity:.75}
+.mh{display:flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--ln);margin-bottom:4px;flex-wrap:wrap}
+.mh b{font-family:var(--fd);font-size:15px}.mh small{color:var(--mu);font-size:12px}
+.sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;flex:none}
+.seg button{border:0;background:var(--sf);padding:6px 9px;font-size:12.5px;cursor:pointer;min-height:34px}
+.seg button+button{border-left:1px solid var(--ln)}
+.seg button[aria-pressed=true].s{background:var(--ok);color:#fff;font-weight:600}
+.seg button[aria-pressed=true].n{background:var(--ink);color:var(--sf);font-weight:600}
+.lin{display:flex;align-items:center;gap:8px;padding:4px 2px;border-bottom:1px dashed var(--ln)}
+.lin:last-child{border-bottom:0}
+.lin span{flex:1;font-weight:600;font-size:14px}.lin span small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.lin.ac{padding-left:16px}.lin.ac span{font-weight:500}
+.lin.bloq{color:var(--mu)}
+.dica{color:var(--mu);font-size:13px;margin:4px 0 10px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px;background:var(--sf)}
+table{border-collapse:collapse;font-size:12.5px;width:100%}
+th,td{border-bottom:1px solid var(--ln);padding:5px 7px;text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--sf);z-index:1}
+thead th{font-weight:600;color:var(--mu);vertical-align:bottom}
+thead th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:150px}
+tr.mrow td{background:var(--sf2);font-weight:700}
+.si{color:var(--ok);font-weight:700}.na{color:var(--mu)}
+.aviso{background:var(--bads);color:var(--bad);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.ok{background:var(--oks);color:var(--ok);border-radius:10px;padding:8px 12px;font-size:13.5px}
+.btn{border:0;border-radius:10px;background:var(--k);color:#fff;font-weight:700;padding:0 16px;min-height:42px;cursor:pointer}
+.btn2{border:1.5px solid var(--ln);background:var(--sf);border-radius:10px;padding:0 14px;min-height:42px;cursor:pointer}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<section class="band topo"><div class="in">
+  <h1>Padrão de permissões de cada tipo de usuário</h1>
+  <p>Escolha o tipo à esquerda e marque o que ele acessa. Isso vira o modelo usado ao criar a pessoa no sistema; depois dá para tirar ou acrescentar só para ela. Cada submódulo liberado vem com todas as funcionalidades do menu; as ações especiais (aprovar, ver custo…) são marcadas uma a uma.</p>
+  <div class="estado" id="estado">Carregando o que já foi salvo…</div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="grade">
+    <nav class="tipos" id="tipos" aria-label="Tipos de usuário"></nav>
+    <div id="editor"><div class="cx"><p class="dica">Carregando…</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <div class="cx">
+    <h2>Todos os tipos lado a lado</h2>
+    <p class="dica">✓ = autoriza. Clique no nome de um tipo para editá-lo.</p>
+    <div class="tw"><table id="comparar"></table></div>
+  </div>
+</div></section>
+
+<script>
+{
+const CAT = {"mods":[{"c":"comercial","n":"Comercial","s":[{"c":"comercial/vendas","n":"Vendas","f":36},{"c":"comercial/representantes","n":"Portal do representante","f":12},{"c":"comercial/credito","n":"Crédito","f":6},{"c":"comercial/faturamento","n":"Faturamento","f":10},{"c":"comercial/nfe","n":"NFe","f":7},{"c":"comercial/expedicao","n":"Expedição","f":23}]},{"c":"industrial","n":"Industrial","s":[{"c":"industrial/engind","n":"Engenharia industrial","f":7},{"c":"industrial/engprod","n":"Engenharia de produto","f":12},{"c":"industrial/pesagem","n":"Pesagem","f":0},{"c":"industrial/pcp","n":"PCP","f":16},{"c":"industrial/seguranca","n":"Segurança","f":8},{"c":"industrial/reporte","n":"Reporte de produção","f":5},{"c":"industrial/manutencao","n":"Manutenção","f":7}]},{"c":"suprimentos","n":"Suprimentos","s":[{"c":"suprimentos/compras","n":"Compras","f":17},{"c":"suprimentos/materiais","n":"Materiais","f":23}]},{"c":"qualidade","n":"Qualidade","s":[{"c":"qualidade/laboratorio","n":"Laboratório","f":11},{"c":"qualidade/qualidade","n":"Qualidade","f":8},{"c":"qualidade/rnc","n":"RNC","f":0},{"c":"qualidade/fsc","n":"FSC","f":0}]},{"c":"financeiro","n":"Financeiro","s":[{"c":"financeiro/admfin","n":"Administração financeira","f":14},{"c":"financeiro/pagar","n":"Contas a pagar","f":17},{"c":"financeiro/receber","n":"Contas a receber","f":16}]},{"c":"controladoria","n":"Controladoria","s":[{"c":"controladoria/fiscal","n":"Fiscal","f":16},{"c":"controladoria/contabilidade","n":"Contabilidade","f":13},{"c":"controladoria/custos","n":"Custos","f":13},{"c":"controladoria/ativo","n":"Ativo imobilizado","f":10}]},{"c":"recursos-humanos","n":"Recursos Humanos","s":[{"c":"recursos-humanos/folha","n":"Folha de pagamento","f":0},{"c":"recursos-humanos/treinamento","n":"Treinamento","f":0}]},{"c":"suporte","n":"Suporte","s":[{"c":"suporte/chamados","n":"Chamados","f":0},{"c":"suporte/usuarios","n":"Usuários e permissões","f":0}]},{"c":"gerencial","n":"Gerencial","s":[{"c":"gerencial/relatorios","n":"Relatórios","f":0}]}],"acoes":[{"a":"comercial/vendas","c":"gerarPedido","n":"Gerar pedido","d":"Transformar orçamento aprovado em pedido"},{"a":"comercial/vendas","c":"aprovarPedidos","n":"Aprovar pedidos","d":"Aprovar e liberar pedidos para o PCP (ou Crédito)"},{"a":"comercial/vendas","c":"corrigirPedido","n":"Corrigir pedido na aprovação","d":"Mudar quantidade, preço e entregas antes de aprovar"},{"a":"comercial/vendas","c":"enviarOrcamento","n":"Conferir e enviar orçamento","d":"Central de orçamentos"},{"a":"comercial/vendas","c":"alterarMarkup","n":"Alterar markup na Central","d":"Mudar as margens do preço calculado"},{"a":"comercial/vendas","c":"verCusto","n":"Ver custo e margem","d":"Representante nunca vê custo"},{"a":"comercial/vendas","c":"followupDecidir","n":"Aprovar / reprovar no Follow-up","d":"Fechar itens do orçamento como ganho ou perdido"},{"a":"comercial/vendas","c":"clientesImprimirLista","n":"Imprimir lista de clientes","d":""},{"a":"comercial/vendas","c":"clientesImprimirFicha","n":"Imprimir ficha do cliente","d":""},{"a":"comercial/vendas","c":"repsVerComissao","n":"Ver comissão dos representantes","d":""},{"a":"comercial/vendas","c":"repsImprimirLista","n":"Imprimir lista de representantes","d":""},{"a":"comercial/vendas","c":"transferirCarteira","n":"Transferir carteira","d":"Passar clientes de um representante para outro"},{"a":"comercial/representantes","c":"solicitarOrcamento","n":"Pedir orçamento, amostra e clichê","d":"Portal do representante"},{"a":"comercial/representantes","c":"registrarAceite","n":"Registrar aceite do cliente","d":"Itens fechados + comprovante"},{"a":"comercial/credito","c":"liberarCredito","n":"Liberar pedido no crédito","d":"Prospect e cliente bloqueado"},{"a":"comercial/credito","c":"alterarLimite","n":"Alterar limite de crédito","d":""},{"a":"comercial/credito","c":"bloquearCliente","n":"Bloquear / desbloquear cliente","d":""},{"a":"industrial/engprod","c":"criarProduto","n":"Criar e alterar produto","d":"Engenharia de produto"},{"a":"industrial/engprod","c":"produtosImprimirLista","n":"Imprimir lista de produtos","d":""},{"a":"industrial/pcp","c":"programarProducao","n":"Programar produção","d":"PCP"},{"a":"controladoria/custos","c":"editarPolitica","n":"Editar Política de preço","d":"Custos de tudo e regras de preço"},{"a":"suporte/usuarios","c":"auditoriaVer","n":"Ver Painel de controle","d":"Histórico de todos os cadastros"},{"a":"suporte/usuarios","c":"auditoriaExportar","n":"Exportar histórico","d":""},{"a":"suporte/usuarios","c":"gerirUsuarios","n":"Criar usuários e mudar permissões","d":"Usuários e permissões"},{"a":"suporte/chamados","c":"responderChamados","n":"Responder chamados","d":""}]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const CARTEIRAS = ["Só a própria carteira", "Equipe (supervisor)", "Todos os clientes"];
+let db = null, tipos = [], sel = null, carregou = false;
+const fila = {}; // uma gravação por vez por tipo
+
+function estado(t) { $("estado").textContent = t; }
+
+function gravar(t) {
+  if (!db) return;
+  const ref = db.doc("tipos/" + t.id);
+  const dados = { nome: t.nome, descricao: t.descricao, carteira: t.carteira, areas: t.areas, acoes: t.acoes, ordem: t.ordem, atualizadoEm: new Date().toISOString() };
+  const f = fila[t.id] || (fila[t.id] = { rodando: false, proximo: null });
+  f.proximo = dados;
+  if (f.rodando) return;
+  const vai = async () => {
+    f.rodando = true;
+    while (f.proximo) { const d = f.proximo; f.proximo = null;
+      try { await ref.set(d); estado("Salvo."); } catch (e) { estado(e && e.code === "not_granted" ? "Você só pode olhar: sem permissão para salvar." : "Não consegui salvar agora. Tente de novo."); break; } }
+    f.rodando = false;
+  };
+  estado("Salvando…"); vai();
+}
+
+function seg(lig, attrs) {
+  return `<span class="seg"><button type="button" class="s" aria-pressed="${lig}" ${attrs} data-v="1">✓ Autoriza</button><button type="button" class="n" aria-pressed="${!lig}" ${attrs} data-v="0">✕ Não</button></span>`;
+}
+
+function desenhaTipos() {
+  $("tipos").innerHTML = tipos.map(t => `<button type="button" class="tipo" data-sel="${esc(t.id)}" aria-pressed="${t.id === sel}"><b>${esc(t.nome)}</b><small>${t.areas.length} submódulos · ${t.acoes.length} ações</small></button>`).join("")
+    + `<button type="button" class="tipo novo" id="novoTipo">+ Novo tipo</button>`;
+}
+
+function desenhaEditor() {
+  const t = tipos.find(x => x.id === sel);
+  if (!t) { $("editor").innerHTML = `<div class="cx"><p class="dica">${carregou ? "Nenhum tipo ainda." : "Carregando…"}</p></div>`; return; }
+  const on = new Set(t.areas), ac = new Set(t.acoes);
+  $("editor").innerHTML = `
+    <div class="cx"><h2>${esc(t.nome)}</h2>
+      <div class="campos">
+        <label><span>Nome do tipo</span><input id="ed-nome" maxlength="80" value="${esc(t.nome)}"></label>
+        <label><span>O que faz</span><input id="ed-desc" maxlength="300" value="${esc(t.descricao)}"></label>
+        <label><span>Clientes que enxerga</span><select id="ed-cart">${CARTEIRAS.map((c, i) => `<option value="${i}" ${i === t.carteira ? "selected" : ""}>${c}</option>`).join("")}</select></label>
+      </div>
+      <div class="acoes"><button type="button" class="btn2" id="copiar">Copiar como novo tipo</button>${t.id.startsWith("novo-") ? `<button type="button" class="btn2" id="apagar">Apagar este tipo</button>` : ""}</div>
+    </div>
+    <div class="mods">${CAT.mods.map(m => { const n = m.s.filter(s => on.has(s.c)).length;
+      return `<div class="mod${n ? "" : " off"}"><div class="mh"><b>${esc(m.n)}</b><small>${n} de ${m.s.length}</small><span class="sp"></span>${seg(n > 0 && n === m.s.length, `data-mod="${m.c}"`)}</div>
+        ${m.s.map(s => { const ok = on.has(s.c), as = CAT.acoes.filter(a => a.a === s.c);
+          return `<div class="lin"><span>${esc(s.n)}<small>${s.f} funcionalidades do menu</small></span>${seg(ok, `data-area="${s.c}"`)}</div>`
+            + as.map(a => ok ? `<div class="lin ac"><span>${esc(a.n)}${a.d ? `<small>${esc(a.d)}</small>` : ""}</span>${seg(ac.has(a.c), `data-acao="${a.c}"`)}</div>`
+                             : `<div class="lin ac bloq"><span>🔒 ${esc(a.n)}<small>bloqueada junto com o submódulo</small></span></div>`).join(""); }).join("")}
+      </div>`; }).join("")}</div>`;
+}
+
+function desenhaComparar() {
+  const linhas = [];
+  for (const m of CAT.mods) {
+    linhas.push(`<tr class="mrow"><td>${esc(m.n)}</td>${tipos.map(() => "<td></td>").join("")}</tr>`);
+    for (const s of m.s) {
+      linhas.push(`<tr><td>${esc(s.n)}</td>${tipos.map(t => t.areas.includes(s.c) ? `<td class="si">✓</td>` : `<td class="na">·</td>`).join("")}</tr>`);
+      for (const a of CAT.acoes.filter(x => x.a === s.c))
+        linhas.push(`<tr><td style="padding-left:20px;font-weight:400">↳ ${esc(a.n)}</td>${tipos.map(t => t.areas.includes(s.c) && t.acoes.includes(a.c) ? `<td class="si">✓</td>` : `<td class="na">·</td>`).join("")}</tr>`);
+    }
+  }
+  $("comparar").innerHTML = `<thead><tr><th>Submódulo / ação</th>${tipos.map(t => `<th class="v"><button type="button" class="btn2" style="min-height:0;padding:4px 6px;writing-mode:inherit" data-sel="${esc(t.id)}">${esc(t.nome)}</button></th>`).join("")}</tr></thead><tbody>${linhas.join("")}</tbody>`;
+}
+
+function tudo() { desenhaTipos(); desenhaEditor(); desenhaComparar(); }
+
+function mudar(fn) { const t = tipos.find(x => x.id === sel); if (!t) return; fn(t); t.areas = [...new Set(t.areas)]; t.acoes = [...new Set(t.acoes)]; gravar(t); tudo(); }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.sel) { sel = b.dataset.sel; tudo(); return; }
+  const v = b.dataset.v === "1";
+  if (b.dataset.mod) { const m = CAT.mods.find(x => x.c === b.dataset.mod); mudar(t => { const ks = m.s.map(s => s.c); t.areas = v ? [...t.areas, ...ks] : t.areas.filter(a => !ks.includes(a)); }); }
+  if (b.dataset.area) mudar(t => { t.areas = v ? [...t.areas, b.dataset.area] : t.areas.filter(a => a !== b.dataset.area); });
+  if (b.dataset.acao) mudar(t => { t.acoes = v ? [...t.acoes, b.dataset.acao] : t.acoes.filter(a => a !== b.dataset.acao); });
+  if (b.id === "novoTipo" || b.id === "copiar") {
+    const base = b.id === "copiar" ? tipos.find(x => x.id === sel) : null;
+    const t = { id: "novo-" + Date.now().toString(36), nome: base ? base.nome + " (cópia)" : "Novo tipo", descricao: base ? base.descricao : "", carteira: base ? base.carteira : 2, areas: base ? [...base.areas] : [], acoes: base ? [...base.acoes] : [], ordem: tipos.length };
+    tipos.push(t); sel = t.id; gravar(t); tudo();
+  }
+  if (b.id === "apagar") { const t = tipos.find(x => x.id === sel); if (!t || !db) return; db.doc("tipos/" + t.id).delete().catch(() => estado("Não consegui apagar.")); tipos = tipos.filter(x => x !== t); sel = tipos[0]?.id ?? null; tudo(); }
+});
+document.addEventListener("change", e => {
+  const t = tipos.find(x => x.id === sel); if (!t) return;
+  if (e.target.id === "ed-nome") { t.nome = e.target.value.trim() || t.nome; gravar(t); desenhaTipos(); desenhaComparar(); }
+  if (e.target.id === "ed-desc") { t.descricao = e.target.value.trim(); gravar(t); }
+  if (e.target.id === "ed-cart") { t.carteira = Number(e.target.value); gravar(t); }
+});
+
+tudo();
+(async () => {
+  const limite = setTimeout(() => { if (!carregou) estado("Demorando para carregar. Confira a conexão."); }, 10000);
+  db = await claude.use("db");
+  if (!db) { clearTimeout(limite); estado("Esta visualização não consegue ler o que foi salvo."); return; }
+  db.collection("tipos").onSnapshot(snap => {
+    clearTimeout(limite);
+    const vindos = snap.docs.map(d => ({ id: d.id, ...d.data() })).map(t => ({ ...t, areas: [...(t.areas || [])], acoes: [...(t.acoes || [])] }));
+    // Mantém o que está sendo gravado agora; o resto vem do banco.
+    tipos = vindos.map(v => (fila[v.id] && (fila[v.id].rodando || fila[v.id].proximo)) ? (tipos.find(t => t.id === v.id) || v) : v)
+      .concat(tipos.filter(t => !vindos.some(v => v.id === t.id) && fila[t.id]))
+      .sort((a, b) => (a.ordem ?? 99) - (b.ordem ?? 99));
+    if (!snap.metadata.fromCache) carregou = true;
+    if (!sel || !tipos.some(t => t.id === sel)) sel = tipos[0]?.id ?? null;
+    if (!document.activeElement || !document.activeElement.closest("#editor .campos")) tudo(); else { desenhaTipos(); desenhaComparar(); }
+    if (carregou) estado(tipos.length ? "Tudo salvo. As mudanças ficam gravadas na hora." : "Nenhum tipo salvo ainda.");
+  }, () => { clearTimeout(limite); estado("Não consegui ler o que foi salvo."); });
+})();
+}
+</script>
