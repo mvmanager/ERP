@@ -215,3 +215,17 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
   - **CNPEM**, classe 42 (o acelerador Sirius).
   - **Um pedido**, classe 42, no prazo de oposição.
 - **Conclusão:** ProSirius tem o sentido verdadeiro da estrela, mas ProSirion é mais seguro para registrar.
+
+## Variações com MV (20/12/2026, pedido do usuário)
+
+Livres no INPI (pesquisa exata, e parecida nas classes 9 e 42) e com .com.br livre:
+- **Separados:** MV Sirion, MV Prisma, MV Nexus, MV Max, MV Fabril.
+- **Juntos:** MVSirion, MVantis, MVetra, MVaxis, MVenor, MVintra.
+- **Com atenção:** MVora (1 parecida na classe 42) e MVelo (2 parecidas na classe 42).
+
+Ocupados ou com dono:
+- MV One: em vigor na classe 35, e mvone.com.br em processo.
+- mvpro.com.br e mvprime.com.br: registrados.
+- MVion e MVero: .com.br registrado.
+
+Vale para todos: o "MV" esbarra nas marcas MV em vigor na classe 42 (MV Sistemas, M V Informática). Levar ao advogado.
