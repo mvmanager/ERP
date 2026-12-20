@@ -114,3 +114,17 @@ Página: `prototipo/nomes-mitologia.html` (https://claude.ai/artifact/BEftTZrg5B
 - Mnemosine: pedido aguardando exame na classe 42.
 - Vulcano e Héstia: dezenas de marcas.
 - Epimeteu: livre, mas o mito não combina (o irmão de Prometeu que aceitou a caixa de Pandora).
+
+## Kairós (20/12/2026, sugestão do usuário)
+
+**Não serve.**
+- Classe 42, em vigor: Kairós (Kairos Associação), Kairós (JBAM) e Kairós (2W Ecobank).
+- Classe 42, aguardando: Kairos (Pedro Michel), Kairos (Foco Participações) e Kairos (M Magalhães Medeiros Tecnologia, no prazo de oposição).
+- Marcas parecidas: "Dimep Kairos" na classe 42 (sistema de ponto conhecido) e "Kairo's Informática" na classe 9.
+- Domínios kairos, kairon, kairoserp, sistemakairos e kairosindustria (.com.br): todos registrados.
+- Kairon: pedido na classe 42 aguardando exame.
+
+**Mesmo sentido (o momento certo):**
+- **Eukairia** ("a boa hora, a oportunidade", em grego): livre no INPI, com .com.br livre.
+- Horai: 5 parecidas na classe 42.
+- Akme: marcas parecidas nas classes 9 e 42.
