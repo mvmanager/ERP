@@ -61,3 +61,10 @@ coloca-se um **limite de gasto** (ex.: US$ 10/mês).
 **O que o dono faz:** criar a conta em console.anthropic.com, gerar a chave, colocar o limite de gasto e guardar a
 chave na Vercel (Production) com o nome `ANTHROPIC_API_KEY`. LGPD: a Anthropic passa a tratar títulos de
 demandas e nomes de clientes → entra na lista de fornecedores da política de privacidade.
+
+## Decisão final da aula (20/12)
+- Fica **só o Resumo do dia com IA (Claude Sonnet 5.5) lendo as observações** — mesmo curtas, podem ter algo
+  importante que a pessoa esqueceria. Custo estimado: ~R$ 16/mês para 4 pessoas (dias úteis).
+- Descartadas: cobrança escrita pela IA, promessa vira lembrete (o sistema já tem "Agendar retorno" e a equipe
+  usa: 11 de 155 demandas com promessa, nenhuma sem data) e passar demanda com um clique.
+- Lição: conferir nos dados se o problema existe antes de construir.
