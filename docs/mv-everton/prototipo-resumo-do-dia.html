@@ -1,5 +1,5 @@
 <title>Resumo do dia</title>
-<meta name="claude:search" content="Protótipo navegável da tela de Demandas do MV Manager com o novo quadro Resumo do dia no topo da Agenda. Dá para alternar entre a visão do gestor, com o resumo da equipe, e a de uma operadora, marcar como lido, filtrar as atrasadas e estimar o custo mensal da IA. Parece um painel de tarefas de CRM, com barra lateral escura e cartões claros. Dados fictícios.">
+<meta name="claude:search" content="Protótipo navegável da tela de Demandas do MV Manager com o novo quadro Resumo do dia no topo da Agenda. Dá para alternar entre a visão do gestor, com o resumo da equipe, e a de uma operadora, comparar o resumo sem IA e com IA lendo as observações, marcar como lido, filtrar as atrasadas e estimar o custo mensal da IA. Parece um painel de tarefas de CRM, com barra lateral escura e cartões claros. Dados fictícios.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -81,6 +81,19 @@ details.como summary{cursor:pointer;font-weight:600}
 .pecas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
 .pecas div{background:var(--chip);border-radius:10px;padding:10px 12px}
 .pecas b{display:block}
+.ia-lista{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.ia-item button{all:unset;cursor:pointer;font-weight:700;border-bottom:1px dashed var(--muted)}
+.niv{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:2px}
+.niv.r{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.niv.a{background:var(--warn-bg);color:var(--warn-ink)}
+.niv.n{background:var(--chip);color:var(--ink)}
+.niv.e{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.porque{font-size:13.5px;color:var(--muted);margin-top:2px}
+.porque b{color:var(--ink)}
+.dem{cursor:pointer}
+.dem:hover{background:var(--chip)}
+.obs{grid-column:1/-1;border-left:3px solid var(--line);padding:4px 0 2px 12px;margin-top:4px;font-size:13.5px}
+.obs p{margin:2px 0}
 .custos{padding:14px 16px}
 .custos h2{font-size:17px;margin:0 0 10px}
 .custos h2 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
@@ -156,6 +169,15 @@ details.como summary{cursor:pointer;font-weight:600}
           <thead><tr><th>Modelo de IA</th><th>Por resumo</th><th>Por mês</th><th>Para quê</th></tr></thead>
           <tbody id="c-linhas"></tbody>
         </table></div>
+        <h2 style="margin-top:16px">O que a IA faz com as observações</h2>
+        <div class="pecas">
+          <div><b>Prioridade com o porquê</b>Classifica cada demanda em Urgente, Importante, Normal ou Pode esperar, sempre dizendo o motivo tirado da observação (para você conferir).</div>
+          <div><b>Próximo passo</b>Diz o que fazer agora: "pedir o desenho", "ligar em vez de mandar mensagem".</div>
+          <div><b>Promessas e prazos escondidos</b>Acha no texto coisas como "fecha com o concorrente na segunda" ou "ficou de mandar até sexta".</div>
+          <div><b>Riscos</b>Avisa quando o cliente reclamou, quando é a 3ª cobrança sem resposta ou quando é um cliente novo.</div>
+          <div><b>Para o gestor</b>Junta o que é parecido ("duas demandas esperam a mesma resposta do mesmo cliente") e sugere a quem passar.</div>
+          <div><b>O que ela não faz</b>Não muda nada sozinha, não manda mensagem para cliente e não inventa: se não está escrito, não aparece.</div>
+        </div>
         <p class="dica">Sem IA o resumo custa <b>R$ 0</b>: o próprio sistema conta e ordena as demandas. Valores aproximados pelos preços da Anthropic de dezembro/2026 (por milhão de pedaços de texto lidos e escritos), mais o IOF do cartão internacional. O gestor recebe um resumo maior (com a equipe), já incluído na conta. O valor real é medido na primeira semana, e a conta da Anthropic fica com limite de gasto.</p>
       </section>
     </div>
@@ -184,10 +206,34 @@ const D = [
   { id: 15, t: "Reunião com representante", c: "—", r: "Everton", e: "pendente", pz: "vence hoje às 16h", hoje: true },
   { id: 16, t: "Fechar metas de janeiro", c: "—", r: "Everton", e: "andamento", pz: "vence hoje", hoje: true },
 ];
+// Observações fictícias (o que as pessoas escrevem nas demandas) e o que a IA tira delas.
+const OBS = {
+  1: ["Cliente pediu orçamento para 5 mil caixas.", "Liguei, disse que precisa até sexta porque fecha com o concorrente na segunda.", "Falta a medida interna, ficou de mandar o desenho."],
+  2: ["Amostra enviada dia 10.", "Cliente gostou, mas quer testar com peso maior."],
+  3: ["Pediu tabela atualizada.", "Sem pressa, é para o planejamento do ano que vem."],
+  4: ["Pedido grande, conferir quantidades antes de liberar.", "Comprador avisou que houve erro na última entrega — atenção redobrada."],
+  5: ["Primeira cotação deste cliente.", "Indicado pelo Cliente Exemplo A."],
+  6: ["Mandei o prazo, ficou de responder ontem.", "Já é a terceira vez que cobro esse retorno."],
+  14: ["Rotas da semana que vem.", "Dois representantes pediram para trocar o dia da visita."],
+  15: ["Representante quer discutir desconto para o Cliente Exemplo A.", "Levar o histórico de compras."],
+  16: ["Metas de janeiro.", "Pode usar as de dezembro como base."],
+};
+const IA = {
+  1: { n: "urgente", motivo: "o cliente fecha com o concorrente na segunda e o prazo é sexta", acao: "pedir hoje o desenho com a medida interna" },
+  4: { n: "urgente", motivo: "o comprador reclamou de erro na última entrega", acao: "conferir item por item antes de liberar" },
+  5: { n: "importante", motivo: "cliente novo, indicado por um cliente bom", acao: "responder hoje, primeira impressão conta" },
+  6: { n: "importante", motivo: "terceira cobrança sem resposta: risco de esfriar", acao: "ligar em vez de mandar mensagem" },
+  2: { n: "normal", motivo: "cliente gostou da amostra, só quer testar peso maior", acao: "combinar a nova amostra" },
+  3: { n: "pode esperar", motivo: "o próprio cliente disse que não tem pressa", acao: "pode ficar para depois das urgentes" },
+  15: { n: "urgente", motivo: "é hoje às 16h e envolve desconto para um cliente grande", acao: "separar o histórico de compras antes da reunião" },
+  14: { n: "importante", motivo: "dois representantes estão esperando a troca do dia da visita", acao: "confirmar os novos dias com eles" },
+  16: { n: "normal", motivo: "dá para partir das metas de dezembro", acao: "copiar dezembro e ajustar" },
+};
+const NIVEL = { urgente: ["Urgente", "r"], importante: ["Importante", "a"], normal: ["Normal", "n"], "pode esperar": ["Pode esperar", "e"] };
 const ETAPAS = [["pendente", "Pendentes"], ["andamento", "Em andamento"], ["vencido", "Vencido"], ["aguardando", "Aguardando retorno"], ["concluido", "Concluídos"]];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-const st = { quem: "Everton", lido: { Everton: false, Ana: false }, etapa: "vencido", resp: "eu" };
+const st = { quem: "Everton", lido: { Everton: false, Ana: false }, etapa: "vencido", resp: "eu", ia: true, aberta: null };
 try { const s = JSON.parse(localStorage.getItem("resumo-proto") || "null"); if (s?.lido) st.lido = s.lido; } catch {}
 const salvar = () => { try { localStorage.setItem("resumo-proto", JSON.stringify({ lido: st.lido })); } catch {} };
 
@@ -199,13 +245,28 @@ function textoDoResumo(p) {
   const aguarda = ag.length ? `<div class="dica">Aguardando retorno: ${ag.map(d => `<b>${esc(d.c)}</b> (${esc(d.pz)})`).join(", ")}. Vale cobrar.</div>` : "";
   return `<div>Bom dia! Você tem <b>${atr.length} atrasada(s)</b>, <b>${hoje.length} que vence(m) hoje</b> e <b>${ag.length} aguardando retorno</b>.</div><ol>${itens}</ol>${aguarda}`;
 }
+// Versão com IA (Sonnet 5.5): lê as observações, dá o nível de prioridade com o porquê e a próxima ação.
+function textoComIA(p) {
+  const m = minhas(p).filter(d => IA[d.id]);
+  if (!m.length) return textoDoResumo(p);
+  const ordem = ["urgente", "importante", "normal", "pode esperar"];
+  m.sort((a, b) => ordem.indexOf(IA[a.id].n) - ordem.indexOf(IA[b.id].n));
+  const itens = m.map(d => { const x = IA[d.id], [rot, cls] = NIVEL[x.n];
+    return `<li class="ia-item"><span class="niv ${cls}">${rot}</span> <button data-abrir="${d.e}" data-id="${d.id}">${esc(d.t)}</button>${d.c === "—" ? "" : ` · ${esc(d.c)}`}
+      <div class="porque">Por quê: ${esc(x.motivo)}. <b>Próximo passo:</b> ${esc(x.acao)}.</div></li>`; }).join("");
+  const urg = m.filter(d => IA[d.id].n === "urgente").length;
+  const extra = p === "Ana" ? `<div class="dica">Atenção: a demanda <b>Enviar tabela de preços</b> está atrasada, mas o próprio cliente disse que não tem pressa. Pode deixar por último.</div>` : "";
+  return `<div>Bom dia! Li as observações das suas demandas. <b>${urg} ${urg === 1 ? "é urgente" : "são urgentes"} de verdade</b>, mesmo não ${urg === 1 ? "sendo a mais atrasada" : "sendo as mais atrasadas"}.</div><ul class="ia-lista">${itens}</ul>${extra}`;
+}
 function equipe() {
   const nomes = ["Ana", "Bruno", "Carla"];
   const linhas = nomes.map(n => { const m = minhas(n); const a = m.filter(d => d.e === "vencido").length;
     return `<tr><td><b>${n === "Bruno" ? "Operador" : "Operadora"} ${n}</b></td><td class="${a ? "r" : ""}">${a}</td><td>${m.filter(d => d.hoje).length}</td><td>${m.filter(d => d.e === "aguardando").length}</td></tr>`; }).join("");
   return `<div class="equipe"><div class="rot">EQUIPE (SÓ O GESTOR VÊ)</div>
     <table><thead><tr><th>Pessoa</th><th>Atrasadas</th><th>Hoje</th><th>Aguardando</th></tr></thead><tbody>${linhas}</tbody></table>
-    <div class="sug"><span class="ia">Sugestão da IA</span> A <b>Carla</b> está com 4 atrasadas e nada para hoje. Talvez passar duas para o <b>Bruno</b>, que está com a agenda leve. A decisão é sua.</div></div>`;
+    ${st.ia
+      ? `<div class="sug"><span class="ia">Sugestão da IA</span> A <b>Carla</b> está com 4 atrasadas; lendo as observações, duas são do mesmo cliente e esperam a mesma resposta dele — uma ligação resolve as duas. O <b>Bruno</b> está com a agenda leve e pode assumir <b>Atualizar contato</b>. A decisão é sua.</div>`
+      : `<div class="sug"><span class="ia">Sugestão</span> A <b>Carla</b> está com 4 atrasadas e nada para hoje. O <b>Bruno</b> está com a agenda leve. A decisão é sua.</div>`}</div>`;
 }
 function desenharResumo() {
   const el = document.getElementById("resumo");
@@ -222,16 +283,19 @@ function desenharResumo() {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--brass)"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 16l-1.8-4.8L5.5 9.4l4.7-1.8z"/></svg>
       <b>Resumo do dia</b><span class="q">${esc(DIA)} · preparado às 7h00 para ${gestor ? "Everton" : "Ana"}</span>
       <span class="sp"></span>
+      <div class="ver" role="group" aria-label="Com ou sem IA"><button id="m-sem" aria-pressed="${!st.ia}">Sem IA</button><button id="m-com" aria-pressed="${st.ia}">Com IA (Sonnet 5.5)</button></div>
       <button class="btn" id="ver-atr" type="button">Ver atrasadas</button>
       <button class="btn esc" id="ok-li" type="button">Ok, li</button>
     </div>
     <div class="rgrid ${gestor ? "" : "so"}">
-      <div><div class="rot">SUAS DEMANDAS</div>${textoDoResumo(quem)}</div>
+      <div><div class="rot">SUAS DEMANDAS${st.ia ? " · lidas pela IA" : ""}</div>${st.ia ? textoComIA(quem) : textoDoResumo(quem)}</div>
       ${gestor ? equipe() : ""}
     </div>`;
   document.getElementById("ok-li").onclick = () => { st.lido[quem] = true; salvar(); desenharResumo(); };
+  document.getElementById("m-sem").onclick = () => { st.ia = false; desenharResumo(); };
+  document.getElementById("m-com").onclick = () => { st.ia = true; desenharResumo(); };
   document.getElementById("ver-atr").onclick = () => { st.etapa = "vencido"; desenharLista(); document.getElementById("etapas").scrollIntoView({ behavior: "smooth", block: "start" }); };
-  el.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { st.etapa = b.dataset.abrir; desenharLista(); document.getElementById("etapas").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  el.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { st.etapa = b.dataset.abrir; st.aberta = Number(b.dataset.id) || null; desenharLista(); document.getElementById("etapas").scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
 function desenharLista() {
   const base = st.resp === "eu" ? minhas(st.quem) : D;
@@ -239,8 +303,10 @@ function desenharLista() {
   document.querySelectorAll("#etapas button").forEach(b => b.onclick = () => { st.etapa = b.dataset.e; desenharLista(); });
   const itens = base.filter(d => d.e === st.etapa);
   document.getElementById("lista").innerHTML = itens.length
-    ? itens.map(d => `<div class="dem"><div><b>${esc(d.t)}</b><br><small>${esc(d.c)} · responsável: ${esc(d.r)}</small></div><div class="pz ${d.e === "vencido" ? "r" : ""}">${esc(d.pz)}</div></div>`).join("")
+    ? itens.map(d => `<div class="dem" data-dem="${d.id}" role="button" tabindex="0" aria-expanded="${st.aberta === d.id}"><div><b>${esc(d.t)}</b><br><small>${d.c === "—" ? "" : `${esc(d.c)} · `}responsável: ${esc(d.r)}${OBS[d.id] ? ` · ${OBS[d.id].length} observação(ões)` : ""}</small></div><div class="pz ${d.e === "vencido" ? "r" : ""}">${esc(d.pz)}</div>
+      ${st.aberta === d.id && OBS[d.id] ? `<div class="obs">${OBS[d.id].map(o => `<p>${esc(o)}</p>`).join("")}${IA[d.id] ? `<p class="porque"><span class="ia">IA</span> ${NIVEL[IA[d.id].n][0]}: ${esc(IA[d.id].motivo)}.</p>` : ""}</div>` : ""}</div>`).join("")
     : `<div class="vazio">Nenhuma demanda nesta etapa.</div>`;
+  document.querySelectorAll("[data-dem]").forEach(r => r.onclick = () => { const id = Number(r.dataset.dem); st.aberta = st.aberta === id ? null : id; desenharLista(); });
 }
 function verComo(q) {
   st.quem = q;
