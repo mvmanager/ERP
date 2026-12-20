@@ -142,3 +142,18 @@ Página: `prototipo/nomes-mitologia.html` (https://claude.ai/artifact/BEftTZrg5B
 - **Opifício**: em português e italiano, "oficina, fábrica". Livre no INPI, com .com.br livre.
 - **Opusfaber**: "a obra do artesão". Livre no INPI, com .com.br livre. Risco: o INPI pode ver "Opus" como a parte principal e esbarrar na Opus Software.
 - Opifex ("o artesão"): 1 marca igual; .com.br registrado.
+
+## Família de nomes no estilo Anthropic (20/12/2026)
+
+A ideia: uma marca com sentido e três níveis de produto com nomes da mesma família, como Haiku, Sonnet e Opus.
+Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eEpHoPLK1x73Hs1).
+
+| Família | Níveis |
+|---|---|
+| **Opifício** (oficina, fábrica). Recomendada | Ofício · Mestre · Obra-prima |
+| **Hefaistos** (deus da forja) | Bronze · Ferro · Aço |
+| **Eukairia** (a boa hora) | Aurora · Meridiano · Zênite |
+
+- As três marcas estão livres no INPI (classes 9 e 42) e com .com.br livre.
+- Os níveis são palavras comuns e vão sempre junto da marca.
+- O que entra em cada nível é só um exemplo, para dar ideia; a divisão e os preços ficam para depois.
