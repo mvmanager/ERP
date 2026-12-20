@@ -171,3 +171,15 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
 - **Livre.** Nenhuma marca igual em nenhuma classe. Nenhuma parecida nas classes 9, 42 e 35, nem na busca parecida em todas as classes.
 - **Domínios:** opificium.com.br e opificio.com.br estão livres.
 - **Sentido:** "oficina, o lugar onde se faz a obra", em latim. É a forma latina de Opifício.
+
+## Opificium descartado e Sirion (20/12/2026)
+
+- O usuário achou **Opificium** difícil de lembrar e voltou à estaca zero.
+- **Nomes curtos** (Fabri, Fibro, Ondo, Forja, Trama, Nexo, Rumo, Tecer, Vinco, Brivo, Vorta, Tovra, Brako, Fabbo, Zento, Krivo, Tavo, Movo, Gesty, Fabryk): todos têm o .com.br ocupado ou dono no INPI. Tovra e Fabryk estão livres no INPI, mas com o .com.br ocupado.
+- **Sirion** (sugestão do usuário). Página: `prototipo/nome-sirion.html` (https://claude.ai/artifact/XTjKjix3599U6CBkTsqfZV).
+  - **Classes 9 e 42:** nenhuma marca igual.
+  - **Em vigor em outros ramos:** Sivantos, classe 10 (aparelhos médicos), e Sirion Participações, classe 36 (finanças). Os registros da Sirion Participações na classe 35 estão extintos.
+  - **Classe 35:** Sirion Distribuidora, com recurso contra indeferimento.
+  - **Parecidos na classe 42:** Sensirion (em vigor nas classes 9 e 42, empresa suíça de sensores) e "Osirion Tecnologia que Transforma" (aguardando exame). Levar ao advogado.
+  - **Fora do Brasil:** SirionLabs, software de contratos.
+  - **Domínios:** sirion.com.br e syrion.com.br ocupados; **sirionerp.com.br** e **sistemasirion.com.br** livres.
