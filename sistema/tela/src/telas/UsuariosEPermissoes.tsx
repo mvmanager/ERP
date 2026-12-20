@@ -69,7 +69,7 @@ function FichaDaPessoa({ id, aoVoltar }: { id: number | "nova"; aoVoltar: () => 
         <div className="hello">
           <h2 style={{ margin: 0 }}>{nova ? "Novo usuário" : d?.nome}</h2>
           {!nova && d && (
-            <small className="nota-quadro">
+            <small className="nota-quadro" style={{ display: "block", textAlign: "left", maxWidth: "none" }}>
               {admin ? "Administrador da fábrica (pode tudo)" : perfil.data?.nome ?? "sem perfil"} · {d.usuario} · criado em {dataHora(d.criadoEm)}
             </small>
           )}

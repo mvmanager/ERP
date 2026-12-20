@@ -1356,6 +1356,13 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   **ações especiais** (botões dentro das telas, ex.: Aprovar pedidos), que são as únicas cadastradas à mão (lista ACOES).
   No "Ver o sistema como", funcionalidade não autorizada não abre ("🔒 … não tem autorização para …").
 - No sistema de verdade as permissões são conferidas **no servidor** a cada leitura e gravação (não basta esconder botão).
+- **Construído no sistema de verdade (20/12/2026; fotos 241–246):** Suporte › Usuários e permissões com as abas **Usuários**
+  (lista começa vazia → Filtrar; ficha com dados, perfil, árvore com exceções em amarelo, Voltar ao modelo, Redefinir senha,
+  Desativar/Reativar, **Ver o sistema como** só leitura por 1 hora, histórico antes → depois) e **Perfis e permissões** (10
+  modelos criados sozinhos em cada fábrica, editar, Copiar como novo, Apagar se ninguém usa). Catálogo em
+  `sistema/compartilhado/permissoes.ts` + `funcionalidades.ts` (307 funcionalidades do menu, 25 ações especiais); o servidor
+  confere em cada função (`servidor/permissoes.ts`, `exigirAcao`), a tela inicial e as áreas só mostram o que a pessoa pode.
+  Administrador da fábrica pode tudo. Ninguém muda o próprio perfil, as próprias permissões ou se desativa.
 
 ### Comercial › Vendas › Supervisores de vendas (usuário, 08/12; fotos 193–198)
 - **O que é:** pessoa **interna** que cuida de um grupo de representantes (a "equipe"). Cada representante tem **um só
@@ -1416,6 +1423,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Aprovação de pedidos (devolvido) | Representante / Vendas | motivo da correção |
 | Suporte › Usuários e permissões | Aprovação de pedidos | quem pode aprovar (permissão "Aprovar pedidos") |
 | Suporte › Usuários e permissões | Todos os módulos | o que cada usuário vê (áreas) e pode fazer (ações), carteira que enxerga |
+| Suporte › Usuários e permissões (sistema) | Tela inicial, áreas de cada módulo e todas as funções do servidor | submódulos, funcionalidades e ações autorizadas da pessoa (perfil + exceções), conferidos no servidor |
 | Vendas › Representantes | Usuários | representante vinculado ao usuário (código) → carteira própria |
 | Usuários e permissões | Painel de controle | histórico de criação/alteração de usuários e perfis (tipo Permissão) |
 | Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |
