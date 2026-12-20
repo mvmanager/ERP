@@ -198,3 +198,10 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
 **Livres no INPI, mas com o .com.br ocupado:** Fabrus, Firmon, Valtus, Altion, Lyrion, Corvion.
 
 **Descartados:** Aurion, Kyron, Elyon, Tecton, Faros, Bravus, Tarion, Vorion, Darion, Kalion, Nerion, Kartos, Orvus, Kallos, Fortus, Trivus, Austros, Solidon, Durus, Ferrion.
+
+## ProSirion (20/12/2026, sugestão do usuário)
+
+- **INPI:** nenhuma marca igual, nem parecida, nas classes 9, 42 e 35. A busca parecida em todas as classes também não achou nada.
+- **Domínios livres:** prosirion.com.br, pro-sirion.com.br e prosirionerp.com.br.
+- **Atenção:** "Pro" é palavra comum, e o INPI tende a ver "Sirion" como a parte principal. Os pontos de atenção do Sirion continuam (Sensirion e Osirion na classe 42) e vão ao advogado.
+- Recomendação: escrever **ProSirion** junto, sem hífen, e usar prosirion.com.br.
