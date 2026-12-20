@@ -125,7 +125,7 @@ h2{font:800 clamp(34px,4.1cqw,52px)/1.04 var(--fd);margin:30px 0 14px;letter-spa
 <script>
 {
 const ANIM = [
-  { id:"passando", nome:"Estrelas passando", nota:"Céu de verdade: estrelas com as cores reais (azuladas, brancas, amareladas e alaranjadas), a Via Láctea ao fundo, as próximas passando um pouco mais rápido que as distantes, piscando de leve, e uma estrela cadente de vez em quando." },
+  { id:"passando", nome:"Estrelas passando", nota:"Céu de verdade: estrelas com as cores reais (azuladas, brancas, amareladas e alaranjadas), a Via Láctea ao fundo, as próximas passando um pouco mais rápido que as distantes, piscando de leve, e estrelas cadentes rápidas cruzando o céu a cada poucos segundos." },
   { id:"viagem", nome:"Viagem nas estrelas", nota:"Estrelas saindo do centro e vindo na sua direção, como numa nave andando pelo espaço, bem devagar." },
   { id:"fluxo", nome:"Fluxo de dados", nota:"Trilhas como as de uma placa de circuito, com pulsos de luz correndo por elas: a informação andando entre os setores." },
   { id:"painel", nome:"Painel com gráficos", nota:"Gráficos de linha e barras crescendo devagar ao fundo, como um painel de indicadores ao vivo." },
@@ -196,7 +196,7 @@ function iniciaCeu(area) {
   camadas = [{ v:2.2, n:area * 6, rMax:.9 }, { v:5, n:area * 2.4, rMax:1.4 }, { v:10, n:area * .7, rMax:2.2 }].map(l => ({ ...l,
     est: Array.from({ length: Math.min(900, Math.round(l.n)) }, () => { const brilho = Math.pow(Math.random(), 3);
       return { x:rnd(0,W), y:Math.random() < .4 ? faixaY(rnd(0,W)) + gauss() * H * .12 : rnd(0,H), b:brilho, r:.35 + l.rMax * brilho, cor:CORES[Math.floor(rnd(0, CORES.length))], f:rnd(0,6.28), tw:rnd(1.5,4) }; }) }));
-  cadentes = []; proxCadente = 3 + Math.random() * 4;
+  cadentes = []; proxCadente = .8;
 }
 function desenhaCeu(t) {
   if (!ceu) return; const dt = parado ? 0 : 1 / 60;
@@ -212,10 +212,10 @@ function desenhaCeu(t) {
     if (e.b > .82) { const L = e.r * 9 * pisca; cx.strokeStyle = `rgba(${e.cor},${.22 * a})`; cx.lineWidth = .7; cx.beginPath(); cx.moveTo(e.x - L, e.y); cx.lineTo(e.x + L, e.y); cx.moveTo(e.x, e.y - L); cx.lineTo(e.x, e.y + L); cx.stroke(); }
   }
   // estrelas cadentes: raras, rápidas e finas
-  if (!parado) { proxCadente -= dt; if (proxCadente <= 0) { const ang = rnd(.35, .75) + (Math.random() < .5 ? 0 : Math.PI - 1.1); cadentes.push({ x:rnd(W * .1, W * .9), y:rnd(0, H * .45), ang, v:rnd(700, 1100), L:rnd(120, 220), vida:0, dur:rnd(.5, .9) }); proxCadente = 5 + Math.random() * 7; } }
+  if (!parado) { proxCadente -= dt; if (proxCadente <= 0) { const ang = rnd(.35, .75) + (Math.random() < .5 ? 0 : Math.PI - 1.1); const n = Math.random() < .25 ? 2 : 1; for (let k = 0; k < n; k++) cadentes.push({ x:rnd(W * .05, W * .95), y:rnd(0, H * .5), ang:ang + rnd(-.08, .08), v:rnd(1400, 2300), L:rnd(160, 300), vida:-k * rnd(.1, .3), dur:rnd(.32, .55) }); proxCadente = 1.2 + Math.random() * 2.8; } }
   cadentes = cadentes.filter(c => c.vida < c.dur);
   for (const c of cadentes) {
-    c.vida += dt; const u = c.vida / c.dur, a = Math.sin(u * Math.PI), dx = Math.cos(c.ang), dy = Math.sin(c.ang);
+    c.vida += dt; if (c.vida < 0) continue; const u = c.vida / c.dur, a = Math.sin(u * Math.PI), dx = Math.cos(c.ang), dy = Math.sin(c.ang);
     const x = c.x + dx * c.v * c.vida, y = c.y + dy * c.v * c.vida, L = c.L * (.4 + .6 * a);
     const g = cx.createLinearGradient(x, y, x - dx * L, y - dy * L); g.addColorStop(0, `rgba(255,252,245,${.9 * a})`); g.addColorStop(.3, `rgba(220,230,255,${.35 * a})`); g.addColorStop(1, "rgba(220,230,255,0)");
     cx.strokeStyle = g; cx.lineWidth = 1.4; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - dx * L, y - dy * L); cx.stroke();
