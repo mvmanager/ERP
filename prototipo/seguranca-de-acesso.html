@@ -1,0 +1,310 @@
+<title>Segurança de acesso</title>
+<meta name="claude:search" content="Protótipo navegável da segurança de entrada do ERP para indústria de papelão: computadores autorizados, rede da empresa, regras por cidade e país, código no celular só para administradores e um guia de implantação com o que pedir à empresa. Tem telas de entrada, lista de computadores para o administrador, parâmetros, região do representante e o painel do dono da plataforma. Visual em tons de papel kraft. Dados fictícios.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#f3ece1,#16110c);--surface:light-dark(#fffaf2,#241b13);--surface-2:light-dark(#f8f0e4,#2b2117);
+--ink:light-dark(#2a1f16,#f2e7d7);--muted:light-dark(#7a6652,#b39c82);--line:light-dark(#dccbb2,#3b2e22);--line-2:light-dark(#cdb898,#4d3c2b);
+--kraft:light-dark(#a8692e,#d69a56);--kraft-deep:light-dark(#6b4120,#8a5528);--kraft-soft:light-dark(#f0dbbd,#3a2918);
+--ok:light-dark(#3d7a4c,#7cc38f);--ok-soft:light-dark(#dcebdc,#1d3324);--warn:light-dark(#a96d12,#e6ad4e);--warn-soft:light-dark(#f5e3bf,#3a2c14);
+--bad:light-dark(#b0432f,#ea8670);--bad-soft:light-dark(#f4d8cf,#3d1f18);--info:light-dark(#3d5f7c,#93b6d3);--info-soft:light-dark(#dfe8ef,#1f2d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Segoe UI",Arial,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--kraft);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:6}
+.top .linha{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo{width:30px;height:30px;flex:none}
+.top b{font-family:Archivo;font-size:17px}
+.top small{color:var(--muted);font-size:12.5px}
+.abas{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:10px auto 0;padding-bottom:2px}
+.abas button{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 13px;font-size:13.5px;font-weight:600;min-height:38px;cursor:pointer}
+.abas button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+main{padding-block:20px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.max{max-width:1240px;margin:0 auto;display:grid;gap:14px}
+.intro{color:var(--muted);font-size:14.5px;max-width:860px;margin:0}
+.quadro{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.quadro h2{font-size:18px;margin-bottom:8px}
+.quadro h3{font-size:15.5px;margin:4px 0 6px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.btn{border:1px solid var(--line-2);background:var(--surface);border-radius:9px;padding:7px 13px;font-weight:600;font-size:13.5px;min-height:38px;cursor:pointer}
+.btn.esc{background:var(--kraft);border-color:var(--kraft);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.perigo{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.etq{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.etq.ok{background:var(--ok-soft);color:var(--ok)}.etq.av{background:var(--warn-soft);color:var(--warn)}.etq.mal{background:var(--bad-soft);color:var(--bad)}.etq.inf{background:var(--info-soft);color:var(--info)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td small{display:block;color:var(--muted);font-size:12.5px}
+.acoes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.campo{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.campo input,.campo select{font-size:16px;padding:7px 10px;border-radius:9px;border:1px solid var(--line-2);background:var(--surface-2);min-height:40px;font-weight:400;color:var(--ink)}
+.chave{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.chave:last-child{border-bottom:0}
+.chave .tx{flex:1}
+.chave .tx b{display:block;font-size:14.5px}
+.chave .tx span{font-size:13px;color:var(--muted)}
+.sw{appearance:none;width:44px;height:26px;border-radius:99px;background:var(--line-2);position:relative;cursor:pointer;flex:none;margin-top:2px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .15s}
+.sw:checked{background:var(--kraft)}.sw:checked::after{left:21px}
+.aviso{border-radius:10px;padding:9px 12px;font-size:14px}
+.aviso.ok{background:var(--ok-soft);color:var(--ok)}.aviso.av{background:var(--warn-soft);color:var(--warn)}.aviso.mal{background:var(--bad-soft);color:var(--bad)}.aviso.inf{background:var(--info-soft);color:var(--info)}
+/* telas de entrada */
+.entradas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tela{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.tela .t{font-size:12.5px;color:var(--muted);font-weight:600}
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;box-shadow:0 14px 30px -20px #50321444}
+.cartao h3{font-size:19px}
+.cartao p{margin:0;font-size:13.5px;color:var(--muted)}
+.falso{border:1px solid var(--line-2);background:var(--surface-2);border-radius:8px;padding:7px 10px;font-size:14px;color:var(--muted)}
+.codigo{display:flex;gap:6px}.codigo span{flex:1;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:20px;border:1px solid var(--line-2);border-radius:8px;padding:6px 0;background:var(--surface-2)}
+/* guia */
+.passos{counter-reset:p;display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.passos li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.passos li::before{content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--kraft);color:#fff;display:grid;place-items:center;font-weight:700}
+.passos b{display:block}
+.passos span{color:var(--muted);font-size:14px}
+.quem{font-size:12px;font-weight:700;color:var(--kraft)}
+.check{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.check li{display:flex;gap:8px;align-items:flex-start;font-size:14.5px}
+.check li::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--line-2);border-radius:5px;margin-top:2px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:12px;font-size:14px;z-index:9;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.mapa{display:flex;gap:6px;flex-wrap:wrap}
+.mapa label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13.5px;background:var(--surface-2);cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
+</style>
+
+<header class="top">
+  <div class="linha">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="24" rx="6" fill="#a8692e"/><path d="M5 11h22M5 21h22" stroke="#6b4120" stroke-width="2"/><path d="M5 16q2.75-5 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#fff" stroke-width="2"/></svg>
+    <b>Segurança de acesso</b>
+    <small>Protótipo · dados fictícios · Indústria Exemplo</small>
+  </div>
+  <nav class="abas" id="abas" aria-label="Telas"></nav>
+</header>
+
+<main><div class="max" id="tela"></div></main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const st = {
+  aba: "guia",
+  ips: [{ ip: "200.155.10.42", nome: "Link principal (Operadora A)" }, { ip: "177.85.3.9", nome: "Link reserva (Operadora B)" }],
+  pend: [
+    { id: 1, pessoa: "Carla Souza", setor: "PCP", nav: "Chrome · Windows", rede: true, cidade: "Campinas/SP", quando: "hoje 8h02" },
+    { id: 2, pessoa: "Marcos Lima", setor: "Vendas", nav: "Edge · Windows", rede: false, cidade: "Sorocaba/SP", quando: "hoje 7h40" },
+  ],
+  aut: [
+    { id: 10, nome: "PC do PCP 1", quem: "Júlia, Carla", ult: "agora", cidade: "Campinas/SP" },
+    { id: 11, nome: "PC Comercial 2", quem: "Bruno", ult: "há 12 min", cidade: "Campinas/SP" },
+    { id: 12, nome: "Notebook Gerência", quem: "Roberto (gerente)", ult: "ontem", cidade: "Campinas/SP" },
+  ],
+  implantacao: false,
+  regras: { rede: true, computador: true, foraBrasil: true, viagem: true, horario: false, repNovo: true, repRegiao: "avisar" },
+  excecoes: [{ pessoa: "Roberto (gerente)", motivo: "Viaja para visitar clientes", ate: "31/03/2027" }],
+  reps: [
+    { nome: "Paulo Rep. (Cód. 12)", regiao: ["SP", "MG"] },
+    { nome: "Rita Rep. (Cód. 15)", regiao: ["PR", "SC", "RS"] },
+  ],
+};
+const UFS = ["SP", "MG", "RJ", "PR", "SC", "RS", "GO", "MS", "BA", "PE"];
+const avisar = m => { const t = document.getElementById("toast"); t.textContent = m; t.hidden = false; clearTimeout(avisar.t); avisar.t = setTimeout(() => t.hidden = true, 4000); };
+
+const ABAS = [
+  ["guia", "Guia: o que fazer"],
+  ["entrada", "1 · Telas de entrada"],
+  ["computadores", "2 · Computadores (admin)"],
+  ["parametros", "3 · Regras (admin)"],
+  ["representantes", "4 · Representantes"],
+  ["master", "5 · Seu painel (Master)"],
+];
+
+const telas = {
+  guia: () => `
+    <h1 style="font-size:30px">Como a segurança de entrada vai funcionar</h1>
+    <p class="intro">Internos só entram em computadores autorizados, dentro da rede da empresa. Representantes entram de qualquer aparelho, só na área deles, com regras de região. Código no celular só para administradores. Abaixo: o que pedir à empresa, o que você faz e o que o administrador dela faz.</p>
+    <div class="grade">
+      <section class="quadro"><h2>O que pedir à empresa</h2>
+        <ul class="check">
+          <li><span><b>IP fixo da internet</b> de cada link (principal e reserva). Peça ao TI ou ao provedor; no contrato aparece como "IP fixo". Se tiver 2 operadoras, são 2 IPs.</span></li>
+          <li><span><b>Quem vai ser administrador</b> (2 pessoas, para não depender de uma só), com celular para o código.</span></li>
+          <li><span><b>Lista de usuários</b>: nome, setor, se é interno ou representante.</span></li>
+          <li><span><b>Quantos computadores</b> e de quais setores, para dar nome a cada um (ex.: "PC do PCP 1").</span></li>
+          <li><span><b>Região de cada representante</b> (estados ou cidades onde atende).</span></li>
+          <li><span><b>Quem pode entrar de fora</b> (gerente em viagem, diretor): vira exceção com código no celular.</span></li>
+          <li><span><b>Navegador usado</b> (Chrome ou Edge) e se o TI apaga o histórico ao desligar o computador — se apagar, o computador pede autorização todo dia; o TI precisa liberar o sistema.</span></li>
+          <li><span><b>Horário de trabalho</b> por setor, só se quiserem limitar horário.</span></li>
+        </ul>
+      </section>
+      <section class="quadro"><h2>Passo a passo da implantação</h2>
+        <ol class="passos">
+          <li><div><span class="quem">VOCÊ (MASTER)</span><b>Criar a fábrica e os 2 administradores</b><span>No seu painel. Eles recebem a senha provisória e criam a deles.</span></div></li>
+          <li><div><span class="quem">ADMINISTRADOR</span><b>Ligar o código no celular</b><span>No primeiro acesso, o sistema mostra um QR code; ele lê com o app Google Authenticator ou Microsoft Authenticator.</span></div></li>
+          <li><div><span class="quem">VOCÊ OU O ADMINISTRADOR</span><b>Cadastrar o IP fixo</b><span>Em Regras › Rede da empresa. Dentro da fábrica, o botão "Usar o IP de onde estou" preenche sozinho.</span></div></li>
+          <li><div><span class="quem">ADMINISTRADOR</span><b>Ligar o "modo implantação" por 2 horas</b><span>Todo computador que entrar pela rede da empresa nesse tempo é autorizado sozinho. Os usuários entram um a um em seus computadores.</span></div></li>
+          <li><div><span class="quem">ADMINISTRADOR</span><b>Dar nome aos computadores</b><span>Em Computadores, renomear ("PC do PCP 1") e conferir a lista. Depois disso, computador novo só com aprovação.</span></div></li>
+          <li><div><span class="quem">ADMINISTRADOR</span><b>Representantes e exceções</b><span>Marcar a região de cada representante e quem pode entrar de fora.</span></div></li>
+          <li><div><span class="quem">VOCÊ</span><b>Conferir no seu painel</b><span>Na ficha da fábrica, a lista "Segurança de acesso" fica toda verde.</span></div></li>
+        </ol>
+      </section>
+    </div>
+    <section class="quadro"><h2>Resumo das regras</h2>
+      <div class="tw"><table class="stack"><thead><tr><th>Quem</th><th>Onde entra</th><th>Precisa de celular?</th><th>Se der algo estranho</th></tr></thead><tbody>
+        <tr><td data-l="Quem"><b>Internos</b></td><td data-l="Onde entra">Só computadores autorizados, dentro da rede da empresa</td><td data-l="Celular?">Não</td><td data-l="Se estranho">Fora da rede ou computador novo: não entra</td></tr>
+        <tr><td data-l="Quem"><b>Exceções</b> (ex.: gerente)</td><td data-l="Onde entra">Também de fora, até a data combinada</td><td data-l="Celular?">Sim, a cada 30 dias por aparelho</td><td data-l="Se estranho">Fora do Brasil ou viagem impossível: derruba</td></tr>
+        <tr><td data-l="Quem"><b>Representantes</b></td><td data-l="Onde entra">Qualquer aparelho, só o Portal do representante</td><td data-l="Celular?">Não</td><td data-l="Se estranho">Fora da região: avisa ou bloqueia (a fábrica escolhe)</td></tr>
+        <tr><td data-l="Quem"><b>Administradores e você</b></td><td data-l="Onde entra">De onde precisarem</td><td data-l="Celular?">Sim, a cada 30 dias por aparelho</td><td data-l="Se estranho">Fora do Brasil ou viagem impossível: derruba</td></tr>
+      </tbody></table></div>
+      <p class="intro" style="margin-top:8px">Para todos: fora do Brasil bloqueia; "viagem impossível" (São Paulo e, 10 minutos depois, Manaus) derruba as sessões e só volta com o administrador. A cidade vem da internet e é aproximada; por isso cidade diferente dentro do Brasil só registra (exceto representante fora da região, se a fábrica quiser).</p>
+    </section>`,
+
+  entrada: () => `
+    <h1 style="font-size:26px">1 · O que a pessoa vê ao entrar</h1>
+    <p class="intro">As quatro situações mais comuns. A senha certa não basta: o lugar e o computador também contam.</p>
+    <div class="entradas">
+      <div class="tela"><div class="t">Interno, computador autorizado, na empresa</div>
+        <div class="cartao"><h3>Entrar</h3><div class="falso">carla.souza</div><div class="falso">••••••••••</div><button class="btn esc" type="button" data-entrar="ok">Entrar</button>
+        <p>Entra direto. Sem código, sem celular.</p></div></div>
+      <div class="tela"><div class="t">Interno, computador novo</div>
+        <div class="cartao"><h3>Computador não autorizado</h3><div class="aviso av">Usuário e senha estão certos, mas este computador ainda não foi autorizado. O administrador já foi avisado.</div>
+        <p>Quando ele autorizar, é só clicar em entrar de novo.</p><button class="btn" type="button" data-entrar="pend">Tentar de novo</button></div></div>
+      <div class="tela"><div class="t">Interno, fora da empresa (em casa)</div>
+        <div class="cartao"><h3>Acesso só na empresa</h3><div class="aviso mal">O seu usuário só entra pela rede da Indústria Exemplo. Se precisar trabalhar de fora, peça ao administrador uma exceção.</div>
+        <p>Fica registrado para o administrador e para você (Master).</p></div></div>
+      <div class="tela"><div class="t">Administrador, aparelho novo</div>
+        <div class="cartao"><h3>Código de segurança</h3><p>Abra o app autenticador no celular e digite o código de 6 números.</p>
+        <div class="codigo"><span>4</span><span>8</span><span>1</span><span>2</span><span>9</span><span>0</span></div>
+        <label style="font-size:13.5px;display:flex;gap:6px;align-items:center"><input type="checkbox" checked> Lembrar este computador por 30 dias</label>
+        <button class="btn esc" type="button" data-entrar="cod">Confirmar</button></div></div>
+      <div class="tela"><div class="t">Qualquer pessoa, fora do Brasil ou viagem impossível</div>
+        <div class="cartao"><h3>Acesso bloqueado</h3><div class="aviso mal">Detectamos um acesso de um lugar fora do comum. Por segurança, as sessões foram encerradas. Fale com o administrador da sua empresa.</div>
+        <p>O administrador vê o motivo, a cidade e o horário, e libera se estiver tudo certo.</p></div></div>
+      <div class="tela"><div class="t">Representante, fora da sua região</div>
+        <div class="cartao"><h3>Fora da sua região</h3><div class="aviso av">Você entrou de Salvador/BA, fora da sua região (SP, MG). O acesso foi liberado e o administrador foi avisado.</div>
+        <p>Se a fábrica escolher "bloquear", aqui aparece bloqueio em vez de aviso.</p></div></div>
+    </div>`,
+
+  computadores: () => `
+    <h1 style="font-size:26px">2 · Computadores autorizados</h1>
+    <p class="intro">Tela do administrador da fábrica (Suporte › Usuários e permissões › Computadores). Também chega pelo celular dele.</p>
+    <section class="quadro">
+      <div class="acoes" style="justify-content:space-between"><h2 style="margin:0">Modo implantação</h2>
+        <button class="btn ${st.implantacao ? "perigo" : "esc"}" type="button" id="impl">${st.implantacao ? "Encerrar agora" : "Ligar por 2 horas"}</button></div>
+      <p class="intro" style="margin-top:6px">${st.implantacao ? `<span class="etq av">Ligado até 10h15</span> Todo computador que entrar pela rede da empresa agora é autorizado sozinho. Use só no dia da implantação ou ao trocar vários computadores.` : "Para o primeiro dia: por 2 horas, todo computador que entrar pela rede da empresa é autorizado sozinho. Fora da rede, nunca."}</p>
+    </section>
+    <section class="quadro"><h2>Esperando autorização ${st.pend.length ? `<span class="etq av">${st.pend.length}</span>` : ""}</h2>
+      ${st.pend.length ? `<div class="tw"><table class="stack"><thead><tr><th>Pessoa</th><th>Computador</th><th>De onde</th><th>Nome do computador</th><th></th></tr></thead><tbody>
+        ${st.pend.map(p => `<tr><td data-l="Pessoa"><b>${esc(p.pessoa)}</b><small>${esc(p.setor)} · ${esc(p.quando)}</small></td><td data-l="Computador">${esc(p.nav)}</td>
+          <td data-l="De onde">${p.rede ? `<span class="etq ok">Rede da empresa</span>` : `<span class="etq mal">Fora da empresa</span>`}<small>${esc(p.cidade)}</small></td>
+          <td data-l="Nome"><input class="falso" style="width:100%;color:var(--ink)" id="n-${p.id}" value="${p.rede ? "PC " + esc(p.setor) + " 3" : ""}" placeholder="ex.: PC do PCP 3" aria-label="Nome do computador"></td>
+          <td data-l=""><div class="acoes"><button class="btn esc" type="button" data-aut="${p.id}" ${p.rede ? "" : "disabled title='Fora da rede da empresa: não dá para autorizar um interno'"}>Autorizar</button><button class="btn" type="button" data-rec="${p.id}">Recusar</button></div>
+          ${p.rede ? "" : "<small>Fora da rede: interno não pode ser autorizado daqui.</small>"}</td></tr>`).join("")}
+      </tbody></table></div>` : `<p class="intro">Nenhum pedido. 👍</p>`}
+    </section>
+    <section class="quadro"><h2>Autorizados (${st.aut.length})</h2>
+      <div class="tw"><table class="stack"><thead><tr><th>Computador</th><th>Quem usa</th><th>Último uso</th><th></th></tr></thead><tbody>
+        ${st.aut.map(a => `<tr><td data-l="Computador"><b>${esc(a.nome)}</b></td><td data-l="Quem usa">${esc(a.quem)}</td><td data-l="Último uso">${esc(a.ult)}<small>${esc(a.cidade)}</small></td>
+          <td data-l=""><button class="btn perigo" type="button" data-rev="${a.id}">Tirar autorização</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="intro" style="margin-top:8px">Tirar a autorização desconecta na hora quem estiver naquele computador. Use quando trocar a máquina, ela sumir ou o funcionário sair.</p>
+    </section>`,
+
+  parametros: () => {
+    const r = st.regras;
+    const sw = (k, t, d) => `<div class="chave"><div class="tx"><b>${t}</b><span>${d}</span></div><input class="sw" type="checkbox" data-sw="${k}" ${r[k] ? "checked" : ""} aria-label="${esc(t)}"></div>`;
+    return `
+    <h1 style="font-size:26px">3 · Regras de segurança da fábrica</h1>
+    <p class="intro">Tela do administrador (Suporte › Parâmetros de segurança). Cada fábrica liga o que quiser; as recomendadas já vêm ligadas.</p>
+    <div class="grade">
+      <section class="quadro"><h2>Rede da empresa</h2>
+        <p class="intro">IP fixo de cada link de internet da fábrica. Internos só entram por eles.</p>
+        <div class="tw"><table><tbody>${st.ips.map((x, i) => `<tr><td><b style="font-family:'IBM Plex Mono',monospace">${esc(x.ip)}</b><small>${esc(x.nome)}</small></td><td style="text-align:right"><button class="btn perigo" type="button" data-ipdel="${i}">Remover</button></td></tr>`).join("")}</tbody></table></div>
+        <div class="acoes" style="margin-top:8px"><button class="btn esc" type="button" id="ipaqui">Usar o IP de onde estou</button><span class="intro" style="font-size:13px">Clique estando dentro da fábrica.</span></div>
+        <div class="aviso inf" style="margin-top:8px">Sem IP fixo? Deixe esta regra desligada: o "computador autorizado" continua protegendo.</div>
+      </section>
+      <section class="quadro"><h2>Regras</h2>
+        ${sw("rede", "Internos só pela rede da empresa", "Fora dos IPs acima, interno não entra (exceto quem está em Exceções).")}
+        ${sw("computador", "Internos só em computador autorizado", "Computador novo precisa de aprovação do administrador.")}
+        ${sw("foraBrasil", "Bloquear acesso de fora do Brasil", "Para todos. Derruba e avisa.")}
+        ${sw("viagem", "Derrubar \"viagem impossível\"", "Dois lugares distantes em poucos minutos: encerra as sessões e só volta com o administrador.")}
+        ${sw("repNovo", "Avisar quando representante usar aparelho novo", "O representante entra; o administrador recebe o aviso.")}
+        ${sw("horario", "Limitar horário por perfil", "Ex.: operação de 6h às 22h, de segunda a sábado.")}
+        <div class="chave"><div class="tx"><b>Representante fora da região</b><span>O que fazer quando ele entra de fora dos estados dele.</span></div>
+          <select class="falso" id="reg" style="color:var(--ink)" aria-label="Representante fora da região"><option value="avisar" ${r.repRegiao === "avisar" ? "selected" : ""}>Só avisar</option><option value="bloquear" ${r.repRegiao === "bloquear" ? "selected" : ""}>Bloquear</option><option value="nada" ${r.repRegiao === "nada" ? "selected" : ""}>Não fazer nada</option></select></div>
+      </section>
+    </div>
+    <section class="quadro"><h2>Exceções: quem pode entrar de fora</h2>
+      <div class="tw"><table class="stack"><thead><tr><th>Pessoa</th><th>Motivo</th><th>Até</th><th></th></tr></thead><tbody>
+        ${st.excecoes.map((e, i) => `<tr><td data-l="Pessoa"><b>${esc(e.pessoa)}</b><small>código no celular obrigatório</small></td><td data-l="Motivo">${esc(e.motivo)}</td><td data-l="Até">${esc(e.ate)}</td><td data-l=""><button class="btn perigo" type="button" data-exdel="${i}">Tirar</button></td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="intro" style="margin-top:8px">Toda exceção tem data para acabar. Quem está em exceção precisa do código no celular a cada 30 dias por aparelho.</p>
+    </section>`;
+  },
+
+  representantes: () => `
+    <h1 style="font-size:26px">4 · Região de cada representante</h1>
+    <p class="intro">Na ficha do representante (Vendas › Representantes), o administrador marca os estados onde ele atende. Fora deles vale a regra escolhida em Regras (hoje: <b>${st.regras.repRegiao === "bloquear" ? "bloquear" : st.regras.repRegiao === "avisar" ? "só avisar" : "não fazer nada"}</b>).</p>
+    ${st.reps.map((r, i) => `<section class="quadro"><h3>${esc(r.nome)}</h3><div class="mapa">${UFS.map(u => `<label><input type="checkbox" data-rep="${i}" data-uf="${u}" ${r.regiao.includes(u) ? "checked" : ""}> ${u}</label>`).join("")}</div></section>`).join("")}
+    <div class="aviso inf">O representante sempre entra só no Portal do representante (a carteira dele), nunca nas outras áreas, de qualquer aparelho.</div>`,
+
+  master: () => `
+    <h1 style="font-size:26px">5 · No seu painel (centro de controle)</h1>
+    <p class="intro">Na ficha de cada fábrica aparece a lista "Segurança de acesso"; em Segurança, os bloqueios de todas as fábricas.</p>
+    <div class="grade">
+      <section class="quadro"><h2>Indústria Exemplo · Segurança de acesso</h2>
+        <div class="tw"><table><tbody>
+          <tr><td>IP fixo cadastrado</td><td>${st.ips.length ? `<span class="etq ok">${st.ips.length} link(s)</span>` : `<span class="etq mal">Falta</span>`}</td></tr>
+          <tr><td>2 administradores com código no celular</td><td><span class="etq ok">2 de 2</span></td></tr>
+          <tr><td>Computadores autorizados</td><td><span class="etq ok">${st.aut.length}</span> ${st.pend.length ? `<span class="etq av">${st.pend.length} esperando</span>` : ""}</td></tr>
+          <tr><td>Internos só na rede e em computador autorizado</td><td>${st.regras.rede && st.regras.computador ? `<span class="etq ok">Ligado</span>` : `<span class="etq av">Desligado</span>`}</td></tr>
+          <tr><td>Fora do Brasil / viagem impossível</td><td>${st.regras.foraBrasil && st.regras.viagem ? `<span class="etq ok">Ligado</span>` : `<span class="etq av">Parcial</span>`}</td></tr>
+          <tr><td>Representantes com região marcada</td><td><span class="etq ok">${st.reps.filter(r => r.regiao.length).length} de ${st.reps.length}</span></td></tr>
+          <tr><td>Exceções (entram de fora)</td><td><span class="etq inf">${st.excecoes.length}</span></td></tr>
+        </tbody></table></div>
+      </section>
+      <section class="quadro"><h2>Últimos bloqueios e avisos</h2>
+        <div class="tw"><table class="stack"><thead><tr><th>Quando</th><th>Quem</th><th>O que houve</th></tr></thead><tbody>
+          <tr><td data-l="Quando">hoje 7h40</td><td data-l="Quem">Marcos Lima<small>Indústria Exemplo</small></td><td data-l="O que houve"><span class="etq mal">Fora da rede</span> tentou entrar de Sorocaba/SP</td></tr>
+          <tr><td data-l="Quando">ontem 22h15</td><td data-l="Quem">Rita Rep.<small>Indústria Exemplo</small></td><td data-l="O que houve"><span class="etq av">Fora da região</span> entrou de Salvador/BA</td></tr>
+          <tr><td data-l="Quando">18/12 03h02</td><td data-l="Quem">usuário "admin"<small>não existe</small></td><td data-l="O que houve"><span class="etq mal">Fora do Brasil</span> tentativa da Rússia, bloqueada</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>`,
+};
+
+function abas() {
+  document.getElementById("abas").innerHTML = ABAS.map(([k, n]) => `<button type="button" data-aba="${k}" aria-pressed="${st.aba === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => { st.aba = b.dataset.aba; try { history.replaceState(null, "", "#" + st.aba); } catch {} desenhar(); window.scrollTo({ top: 0 }); });
+}
+function desenhar() {
+  abas();
+  const el = document.getElementById("tela");
+  el.innerHTML = telas[st.aba]();
+  el.querySelectorAll("[data-entrar]").forEach(b => b.onclick = () => avisar({ ok: "Entrou. Bom trabalho!", pend: "Ainda esperando o administrador autorizar.", cod: "Código certo. Este computador fica lembrado por 30 dias." })[b.dataset.entrar]);
+  const impl = document.getElementById("impl"); if (impl) impl.onclick = () => { st.implantacao = !st.implantacao; desenhar(); avisar(st.implantacao ? "Modo implantação ligado por 2 horas." : "Modo implantação encerrado."); };
+  el.querySelectorAll("[data-aut]").forEach(b => b.onclick = () => { const p = st.pend.find(x => x.id === Number(b.dataset.aut)); const nome = document.getElementById("n-" + p.id).value.trim() || "Computador de " + p.pessoa; st.pend = st.pend.filter(x => x !== p); st.aut.push({ id: Date.now(), nome, quem: p.pessoa.split(" ")[0], ult: "agora", cidade: p.cidade }); desenhar(); avisar(`"${nome}" autorizado. ${p.pessoa.split(" ")[0]} já pode entrar.`); });
+  el.querySelectorAll("[data-rec]").forEach(b => b.onclick = () => { st.pend = st.pend.filter(x => x.id !== Number(b.dataset.rec)); desenhar(); avisar("Pedido recusado e registrado."); });
+  el.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => { const a = st.aut.find(x => x.id === Number(b.dataset.rev)); st.aut = st.aut.filter(x => x !== a); desenhar(); avisar(`"${a.nome}" não está mais autorizado. Quem estava nele saiu.`); });
+  el.querySelectorAll("[data-sw]").forEach(c => c.onchange = () => { st.regras[c.dataset.sw] = c.checked; avisar("Regra gravada."); });
+  const reg = document.getElementById("reg"); if (reg) reg.onchange = () => { st.regras.repRegiao = reg.value; avisar("Regra gravada."); };
+  el.querySelectorAll("[data-ipdel]").forEach(b => b.onclick = () => { st.ips.splice(Number(b.dataset.ipdel), 1); desenhar(); avisar("IP removido."); });
+  const aqui = document.getElementById("ipaqui"); if (aqui) aqui.onclick = () => { if (st.ips.some(x => x.ip === "189.22.41.7")) return avisar("Esse IP já está cadastrado."); st.ips.push({ ip: "189.22.41.7", nome: "Detectado agora (exemplo)" }); desenhar(); avisar("IP de onde você está foi cadastrado."); };
+  el.querySelectorAll("[data-exdel]").forEach(b => b.onclick = () => { st.excecoes.splice(Number(b.dataset.exdel), 1); desenhar(); avisar("Exceção retirada."); });
+  el.querySelectorAll("[data-rep]").forEach(c => c.onchange = () => { const r = st.reps[Number(c.dataset.rep)]; r.regiao = c.checked ? [...r.regiao, c.dataset.uf] : r.regiao.filter(u => u !== c.dataset.uf); avisar("Região gravada."); });
+}
+const inicio = (location.hash || "").slice(1);
+if (ABAS.some(([k]) => k === inicio)) st.aba = inicio;
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (ABAS.some(([k]) => k === h) && h !== st.aba) { st.aba = h; desenhar(); } });
+desenhar();
+}
+</script>

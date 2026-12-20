@@ -26,7 +26,7 @@ Papéis no ERP:
   aparelhos**. Botão "desconectar todos" na ficha do usuário. **Sessão parada há 7 dias cai sozinha.**
 - Cookie de sessão: `HttpOnly`, `Secure`, `SameSite`; segredo de assinatura (JWT_SECRET) com 32+ caracteres
   (o sistema avisa se for curto).
-- **2 etapas obrigatório** para Master, administrador da fábrica e TI.
+- **2 etapas (código no celular) só para Master, administradores da fábrica e exceções**, uma vez a cada 30 dias por aparelho (decisão do usuário, 20/12: operação não usa celular). Para os demais: **computador autorizado + rede da empresa** (ver "Segurança de entrada" no fim).
 - Primeiro acesso e senha redefinida: **troca obrigatória** da senha.
 - Permissão conferida **no servidor em toda leitura e gravação** (módulo, submódulo, funcionalidade, ação,
   carteira do representante). Esconder botão não conta.
@@ -267,3 +267,20 @@ Com os dados reais, as telas ficavam "Carregando…" para sempre. Três causas, 
   sem poderes, acesso público do Supabase fechado, nenhum dado ligado à fábrica errada) — com teste que planta um dado
   na fábrica errada e prova que a conferência acusa.
 - A varredura de invasão também confere que **nenhuma resposta** leva senha embaralhada ou dado de sessão.
+
+## Segurança de entrada sem celular para a operação (decisão do usuário, 20/12)
+
+Protótipo: `prototipo/seguranca-de-acesso.html` (https://claude.ai/artifact/FLzd1tYMVu3KYL28aibUgg).
+- **Internos:** só entram em **computador autorizado** (o administrador aprova cada computador novo e dá um nome)
+  e **dentro da rede da empresa** (IPs fixos cadastrados, um por link de internet). A "marca" do computador fica no
+  navegador como código sorteado (guardado só como impressão digital no banco); limpar o navegador pede nova
+  autorização. **Modo implantação**: por 2 horas, todo computador que entrar pela rede da empresa é autorizado sozinho.
+  Tirar a autorização desconecta na hora.
+- **Exceções** (ex.: gerente em viagem): entram de fora, com código no celular e **data para acabar**.
+- **Representantes:** qualquer aparelho, só o Portal; aviso de aparelho novo; **região de atuação** (estados) e, fora
+  dela, a fábrica escolhe avisar, bloquear ou nada.
+- **Para todos:** fora do Brasil bloqueia; **"viagem impossível"** (dois lugares distantes em poucos minutos) derruba
+  as sessões e só volta com o administrador; cidade diferente dentro do Brasil só registra (localização pela internet
+  é aproximada). Cidade/país vêm do cabeçalho da Vercel (sem pedir nada ao usuário).
+- Tudo configurável por fábrica (Suporte › Parâmetros de segurança) e visível ao Master (ficha da fábrica +
+  Segurança). O que pedir à empresa e o passo a passo da implantação estão na aba "Guia" do protótipo.
