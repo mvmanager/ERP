@@ -183,3 +183,18 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
   - **Parecidos na classe 42:** Sensirion (em vigor nas classes 9 e 42, empresa suíça de sensores) e "Osirion Tecnologia que Transforma" (aguardando exame). Levar ao advogado.
   - **Fora do Brasil:** SirionLabs, software de contratos.
   - **Domínios:** sirion.com.br e syrion.com.br ocupados; **sirionerp.com.br** e **sistemasirion.com.br** livres.
+
+## No estilo de Prometeu, Opus e Sirion (20/12/2026, o usuário quis outro nome)
+
+- O usuário não quis Sirion.
+- Página: `prototipo/nomes-estilo.html` (https://claude.ai/artifact/AoYWvaQXAn9n7sqMXxYEgZ). 30 nomes consultados, todos curtos e sonoros, terminados em -on, -us ou -os.
+
+**Livres no INPI e com .com.br livre:**
+- **Ondion** (de onda): recomendado.
+- Brontus (de Brontes, o ciclope ferreiro).
+- Kaltos (inventado).
+- Talvus. Cuidado: soa como "talvez".
+
+**Livres no INPI, mas com o .com.br ocupado:** Fabrus, Firmon, Valtus, Altion, Lyrion, Corvion.
+
+**Descartados:** Aurion, Kyron, Elyon, Tecton, Faros, Bravus, Tarion, Vorion, Darion, Kalion, Nerion, Kartos, Orvus, Kallos, Fortus, Trivus, Austros, Solidon, Durus, Ferrion.
