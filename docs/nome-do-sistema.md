@@ -84,3 +84,33 @@ Página: `prototipo/nomes-proprios.html` (https://claude.ai/artifact/De4o9MpXH1B
 **Descartados:**
 - Palavras do português, com 31 a 49 registros cada: Prumo, Esteio, Lastro, Cerne, Baluarte, Bastião.
 - Já existe marca igual ou parecida: Arrimo, Quilha, Robora, Vigora, Solidea, Fidara, Fundare, Tenaro, Fortara, Fortiza, Lastrum, Arrima, Fabrion, Tenacia, Pilara, Fundora.
+
+## Mitologia (20/12/2026, o usuário gostou de "Prometeu")
+
+Página: `prototipo/nomes-mitologia.html` (https://claude.ai/artifact/BEftTZrg5BFPTja9q4yqEs). 24 nomes consultados.
+
+**Prometeu não serve.**
+- "PROMETHEUS" está em vigor na classe 42 (Prometheus Safety Intelligence) e há pedidos nas classes 9 e 35.
+- "Prometeus Tecnologia para Regenerar" aguarda exame na classe 42.
+- O prometeu.com.br tem dono.
+- Prometheus também é um programa conhecido no mundo todo.
+
+**Livres no INPI e com o .com.br livre:**
+- **Hefaistos**: Hefesto em grego antigo, o deus da forja e das fábricas. Recomendado.
+- **Hefestion**: vem de Hefesto; também foi o nome do general amigo de Alexandre.
+
+**Livres no INPI, mas com o .com.br ocupado:**
+- Prometeon.
+- Eunomia (a boa ordem).
+- Palamedes (o herói inventor).
+- Ergane (Atena das oficinas). Só há marcas iguais em cosméticos e bolsas.
+- Brontes (o ciclope ferreiro).
+
+**Descartados:**
+- Hefesto: Hefesto Engenharia, na classe 42.
+- Dédalo: Dédalo Engenharia e Projeto Dédalo, na classe 42.
+- Égide: Égide Pró Proteção de Dados, na classe 42.
+- Talos, Métis, Têmis, Kairós, Telos, Areté, Tekhne: marcas nas classes 9 e/ou 42.
+- Mnemosine: pedido aguardando exame na classe 42.
+- Vulcano e Héstia: dezenas de marcas.
+- Epimeteu: livre, mas o mito não combina (o irmão de Prometeu que aceitou a caixa de Pandora).
