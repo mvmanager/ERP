@@ -276,7 +276,7 @@ Protótipo: `prototipo/seguranca-de-acesso.html` (https://claude.ai/artifact/FLz
   navegador como código sorteado (guardado só como impressão digital no banco); limpar o navegador pede nova
   autorização. **Modo implantação**: por 2 horas, todo computador que entrar pela rede da empresa é autorizado sozinho.
   Tirar a autorização desconecta na hora.
-- **Diretores** (poucos, listados pelo administrador): computador e celular, também de fora; confirmam com a digital ou o rosto do celular a cada 30 dias. **Celular nunca é autorizado para os demais internos.**
+- **Diretores** (poucos, listados pelo administrador): computador e celular, também de fora; confirmam com a digital ou o rosto do celular **só no primeiro acesso** (o aparelho fica lembrado); o sistema pede de novo apenas em situação estranha: aparelho novo, senha trocada, outro estado longe do habitual, aparelho parado há 90 dias; o administrador pode tirar o aparelho a qualquer momento (celular perdido). **Celular nunca é autorizado para os demais internos.**
 - **Representantes:** qualquer aparelho, só o Portal; aviso de aparelho novo; **região de atuação** (estados) e, fora
   dela, a fábrica escolhe avisar, bloquear ou nada.
 - **Para todos:** fora do Brasil bloqueia; **"viagem impossível"** (dois lugares distantes em poucos minutos) derruba

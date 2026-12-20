@@ -162,7 +162,7 @@ const telas = {
       <div class="tw"><table class="stack"><thead><tr><th>Quem</th><th>Onde entra</th><th>Confirmação extra</th><th>Se der algo estranho</th></tr></thead><tbody>
         <tr><td data-l="Quem"><b>Internos</b> (a maioria)</td><td data-l="Onde entra">Só computadores autorizados, dentro da rede da empresa</td><td data-l="Confirmação extra">Nenhuma</td><td data-l="Se estranho">Fora da rede, celular ou computador novo: não entra</td></tr>
         <tr><td data-l="Quem"><b>Administradores da fábrica</b></td><td data-l="Onde entra">Igual aos internos: só computador autorizado, na empresa</td><td data-l="Confirmação extra">PIN, digital ou rosto do Windows, a cada 30 dias</td><td data-l="Se estranho">Fora da rede: não entra</td></tr>
-        <tr><td data-l="Quem"><b>Diretores</b> (poucos)</td><td data-l="Onde entra">Computador e celular, também de fora da empresa</td><td data-l="Confirmação extra">Digital ou rosto do celular, a cada 30 dias por aparelho</td><td data-l="Se estranho">Fora do Brasil ou viagem impossível: derruba</td></tr>
+        <tr><td data-l="Quem"><b>Diretores</b> (poucos)</td><td data-l="Onde entra">Computador e celular, também de fora da empresa</td><td data-l="Confirmação extra">Digital ou rosto do celular só no primeiro acesso; depois entra direto (pede de novo só se algo for estranho)</td><td data-l="Se estranho">Fora do Brasil ou viagem impossível: derruba</td></tr>
         <tr><td data-l="Quem"><b>Representantes</b></td><td data-l="Onde entra">Celular ou computador, de qualquer lugar, só o Portal do representante</td><td data-l="Confirmação extra">Nenhuma (área limitada)</td><td data-l="Se estranho">Fora da região: avisa ou bloqueia (a fábrica escolhe)</td></tr>
         <tr><td data-l="Quem"><b>Você (Master)</b></td><td data-l="Onde entra">De onde precisar</td><td data-l="Confirmação extra">Digital, rosto ou PIN do aparelho, a cada 30 dias</td><td data-l="Se estranho">Fora do Brasil ou viagem impossível: derruba</td></tr>
       </tbody></table></div>
@@ -186,7 +186,7 @@ const telas = {
         <div class="cartao"><h3>Confirme que é você</h3><p>Use o PIN, a digital ou o rosto do Windows deste computador.</p>
         <div class="aviso inf">Janela do Windows: "Segurança do Windows · Insira seu PIN"</div>
         <button class="btn esc" type="button" data-entrar="cod">Confirmar com o Windows</button><p>Sem celular e sem app. Só funciona neste computador e com esta pessoa.</p></div></div>
-      <div class="tela"><div class="t">Diretor, no celular (a cada 30 dias)</div>
+      <div class="tela"><div class="t">Diretor, no celular (só no primeiro acesso)</div>
         <div class="cartao"><h3>Confirme que é você</h3><p>Toque no leitor ou olhe para a câmera do celular.</p>
         <div class="aviso inf">Janela do celular: "Use a digital ou o Face ID para entrar"</div>
         <button class="btn esc" type="button" data-entrar="cod">Confirmar</button></div></div>
@@ -249,7 +249,7 @@ const telas = {
     </div>
     <section class="quadro"><h2>Diretores: quem usa celular e entra de fora</h2>
       <div class="tw"><table class="stack"><thead><tr><th>Pessoa</th><th>Motivo</th><th>Até</th><th></th></tr></thead><tbody>
-        ${st.excecoes.map((e, i) => `<tr><td data-l="Pessoa"><b>${esc(e.pessoa)}</b><small>digital ou rosto do celular a cada 30 dias</small></td><td data-l="Motivo">${esc(e.motivo)}</td><td data-l="Até">${esc(e.ate)}</td><td data-l=""><button class="btn perigo" type="button" data-exdel="${i}">Tirar</button></td></tr>`).join("")}
+        ${st.excecoes.map((e, i) => `<tr><td data-l="Pessoa"><b>${esc(e.pessoa)}</b><small>digital ou rosto só no 1º acesso; de novo só se algo for estranho</small></td><td data-l="Motivo">${esc(e.motivo)}</td><td data-l="Até">${esc(e.ate)}</td><td data-l=""><button class="btn perigo" type="button" data-exdel="${i}">Tirar</button></td></tr>`).join("")}
       </tbody></table></div>
       <p class="intro" style="margin-top:8px">Poucas pessoas (diretores). Pode ter data para acabar. Celular nunca é liberado para os outros internos.</p>
     </section>`;
