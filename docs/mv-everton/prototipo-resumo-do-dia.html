@@ -101,9 +101,17 @@ details.como summary{cursor:pointer;font-weight:600}
 .cobra{border-top:1px dashed var(--line);padding-top:10px}
 .ideia{border:1px solid color-mix(in srgb,var(--brass) 40%,transparent)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 10px 30px #0004;z-index:9;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
 .toast button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;padding:3px 10px;font-weight:600}
-.novas{padding:12px 16px;font-size:14px}
-.novas b{display:inline}
+.novas{padding:12px 16px}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.demos button{text-align:left;border:1px solid color-mix(in srgb,var(--brass) 45%,var(--line));background:var(--brass-soft);border-radius:12px;padding:12px 14px;display:grid;gap:4px;min-height:44px}
+.demos button:hover{border-color:var(--brass)}
+.demos b{font-size:15px}
+.demos span{font-size:13px;color:var(--muted)}
+.destaque{animation:pisca 1.6s ease 2;border-radius:12px}
+@keyframes pisca{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--brass)}}
+@media (prefers-reduced-motion:reduce){.destaque{animation:none;outline:3px solid var(--brass)}}
 .custos{padding:14px 16px}
 .custos h2{font-size:17px;margin:0 0 10px}
 .custos h2 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
@@ -145,7 +153,14 @@ details.como summary{cursor:pointer;font-weight:600}
 
     <div class="wrap">
       <div class="card tabs"><span class="on">Acompanhamento</span><span>Calendário</span><span>Histórico</span></div>
-      <div class="card novas"><span class="ia">Novidades para testar</span> <b>1.</b> Em "Aguardando retorno", abra uma demanda e clique em <b>Escrever cobrança com IA</b>. <b>2.</b> Abra qualquer demanda, clique em <b>Usar exemplo</b> e grave: a IA percebe a promessa e sugere o retorno. <b>3.</b> Como gestor, use <b>Passar para o Bruno</b> no quadro da equipe.</div>
+      <div class="card novas">
+        <div class="rot">NOVIDADES · CLIQUE PARA VER FUNCIONANDO</div>
+        <div class="demos">
+          <button type="button" id="demo-1"><b>1 · Cobrança escrita pela IA</b><span>Abre uma demanda aguardando retorno com a mensagem pronta para o cliente.</span></button>
+          <button type="button" id="demo-2"><b>2 · Promessa vira lembrete</b><span>Grava "ficou de mandar até sexta" e a IA sugere agendar o retorno.</span></button>
+          <button type="button" id="demo-3"><b>3 · Passar demanda com um clique</b><span>Mostra o botão do gestor para passar uma demanda da Carla para o Bruno.</span></button>
+        </div>
+      </div>
       <section id="resumo" aria-live="polite"></section>
       <div class="aviso"><b>5 demandas atrasadas há mais de 3 horas</b> que não são suas. Clique para ver e assumir.</div>
       <section class="card">
@@ -416,6 +431,32 @@ document.getElementById("v-gestor").onclick = () => verComo("Everton");
 document.getElementById("v-ana").onclick = () => verComo("Ana");
 document.getElementById("f-resp").onchange = e => { st.resp = e.target.value; desenharLista(); };
 verComo("Everton");
+
+// "Ver funcionando": leva direto a cada novidade, já aberta, e destaca o lugar.
+function destacar(el) {
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.remove("destaque"); void el.offsetWidth; el.classList.add("destaque");
+}
+document.getElementById("demo-1").onclick = () => {
+  st.resp = "eu"; document.getElementById("f-resp").value = "eu";
+  st.etapa = "aguardando"; st.aberta = 6; st.rascunho[6] = { canal: "whats" };
+  verComo("Ana");
+  destacar(document.querySelector('[data-dem="6"] .cobra'));
+};
+document.getElementById("demo-2").onclick = () => {
+  st.resp = "eu"; document.getElementById("f-resp").value = "eu";
+  st.etapa = "vencido"; st.aberta = 1; verComo("Ana");
+  const ta = document.getElementById("o-1");
+  ta.value = "Liguei, o cliente ficou de mandar o desenho até sexta.";
+  document.querySelector('[data-det="1"] [data-form]').requestSubmit();
+  destacar(document.querySelector('[data-dem="1"] .ideia'));
+};
+document.getElementById("demo-3").onclick = () => {
+  const dm = D.find(x => x.id === 11); if (dm.r !== "Carla") { dm.r = "Carla"; }
+  st.lido.Everton = false; verComo("Everton");
+  destacar(document.getElementById("passar"));
+};
 
 // Estimativa de custo. Preço por milhão de pedaços de texto (tokens): [entrada, saída] em US$.
 // O "pensar" da IA é cobrado como saída; por isso a saída já inclui uma folga para ele.
