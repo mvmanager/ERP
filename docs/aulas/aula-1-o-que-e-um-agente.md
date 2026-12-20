@@ -39,3 +39,25 @@ o Claude escreve um resumo curto com a ordem sugerida → manda pelo canal escol
 | Atendimento no WhatsApp 24x7 | Sim, mas precisa da conta oficial do WhatsApp Business (aula 4) |
 | IA embutida nos seus sistemas (vender para clientes) | Sim, é o que faremos nas aulas 2 e 3 |
 | "Clones" que substituem um time / decidir investimentos sozinho | Exagero: o agente ajuda muito, mas precisa de supervisão |
+
+## Decisões do dono (20/12)
+- Canal: **dentro do sistema** (quadro "Resumo do dia" no topo da Agenda, com "Ok, li").
+- Quem recebe: **cada pessoa o seu**; o gestor (Everton) recebe também o da equipe.
+
+## Como vai ser construído (o "projeto" da aula)
+1. **Gatilho:** tarefa agendada da Vercel todo dia às 7h de Brasília (10h UTC), com a senha `CRON_SECRET`.
+2. **Ferramentas:** o sistema busca, para cada pessoa da conta, as demandas atrasadas, as que vencem hoje e as
+   aguardando retorno (só título, cliente e data; nada de telefone ou e-mail). Separação por conta como sempre.
+3. **Cérebro:** uma chamada à API do Claude por pessoa (modelo Claude Opus 5.5, esforço baixo, resposta curta).
+   Sem a chave ou se a API falhar, o resumo sai do mesmo jeito, só que montado pelo próprio sistema (sem IA).
+4. **Instruções fixas:** português, no máximo 10 linhas, começar pelo mais atrasado, sugerir a ordem do dia,
+   nunca inventar demanda que não está na lista.
+5. **Guardar e mostrar:** o resumo fica gravado (um por pessoa por dia) e aparece no topo da Agenda até a pessoa
+   clicar "Ok, li".
+
+**Custo estimado:** cerca de 1–2 centavos de dólar por resumo → poucos dólares por mês. Na conta da Anthropic
+coloca-se um **limite de gasto** (ex.: US$ 10/mês).
+
+**O que o dono faz:** criar a conta em console.anthropic.com, gerar a chave, colocar o limite de gasto e guardar a
+chave na Vercel (Production) com o nome `ANTHROPIC_API_KEY`. LGPD: a Anthropic passa a tratar títulos de
+demandas e nomes de clientes → entra na lista de fornecedores da política de privacidade.
