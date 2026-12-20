@@ -1,5 +1,5 @@
 <title>Resumo do dia</title>
-<meta name="claude:search" content="Protótipo navegável da tela de Demandas do MV Manager com o novo quadro Resumo do dia no topo da Agenda. Dá para alternar entre a visão do gestor, com o resumo da equipe, e a de uma operadora, marcar como lido e filtrar as atrasadas. Parece um painel de tarefas de CRM, com barra lateral escura e cartões claros. Dados fictícios.">
+<meta name="claude:search" content="Protótipo navegável da tela de Demandas do MV Manager com o novo quadro Resumo do dia no topo da Agenda. Dá para alternar entre a visão do gestor, com o resumo da equipe, e a de uma operadora, marcar como lido, filtrar as atrasadas e estimar o custo mensal da IA. Parece um painel de tarefas de CRM, com barra lateral escura e cartões claros. Dados fictícios.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -81,6 +81,19 @@ details.como summary{cursor:pointer;font-weight:600}
 .pecas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
 .pecas div{background:var(--chip);border-radius:10px;padding:10px 12px}
 .pecas b{display:block}
+.custos{padding:14px 16px}
+.custos h2{font-size:17px;margin:0 0 10px}
+.custos h2 small{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px}
+.calc{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.calc label{display:grid;gap:4px;font-size:12.5px;color:var(--muted);font-weight:600}
+.calc input,.calc select{font:inherit;font-size:16px;padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;width:auto}
+.calc input{width:110px}
+.tabwrap{overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;font-size:14px}
+.ctab th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ctab td{padding:8px;border-bottom:1px solid var(--line)}
+.ctab td.v{font-weight:700;white-space:nowrap}
+.ctab tr.rec td:first-child::after{content:" · recomendado";color:var(--brass);font-weight:600;font-size:12.5px}
 @media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}.equipe{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}}
 @media(max-width:520px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding-left:max(16px,env(safe-area-inset-left,0px))}.wrap,.top{padding-left:0}.top{margin-right:0;padding-right:0}}
 </style>
@@ -130,6 +143,20 @@ details.como summary{cursor:pointer;font-weight:600}
           </div>
           <p class="dica">Se a IA falhar algum dia, o resumo sai do mesmo jeito, montado pelo próprio sistema (sem a sugestão). Quem decide passar demanda para outra pessoa é sempre o gestor.</p>
         </details>
+      </section>
+      <section class="card custos" id="custos">
+        <h2>Quanto custa com IA <small>estimativa · mexa nos números</small></h2>
+        <div class="calc">
+          <label>Pessoas que recebem<input id="c-pessoas" type="number" min="1" max="500" value="4"></label>
+          <label>Dias por mês<select id="c-dias"><option value="22">Só dias úteis (22)</option><option value="30">Todos os dias (30)</option></select></label>
+          <label>O que a IA lê<select id="c-modo"><option value="lista">Só a lista (título, cliente, prazo)</option><option value="obs">Lista + observações escritas</option></select></label>
+          <label>Dólar (R$)<input id="c-dolar" type="number" min="1" max="20" step="0.1" value="5.8"></label>
+        </div>
+        <div class="tabwrap"><table class="ctab">
+          <thead><tr><th>Modelo de IA</th><th>Por resumo</th><th>Por mês</th><th>Para quê</th></tr></thead>
+          <tbody id="c-linhas"></tbody>
+        </table></div>
+        <p class="dica">Sem IA o resumo custa <b>R$ 0</b>: o próprio sistema conta e ordena as demandas. Valores aproximados pelos preços da Anthropic de dezembro/2026 (por milhão de pedaços de texto lidos e escritos), mais o IOF do cartão internacional. O gestor recebe um resumo maior (com a equipe), já incluído na conta. O valor real é medido na primeira semana, e a conta da Anthropic fica com limite de gasto.</p>
       </section>
     </div>
   </div>
@@ -225,5 +252,32 @@ document.getElementById("v-gestor").onclick = () => verComo("Everton");
 document.getElementById("v-ana").onclick = () => verComo("Ana");
 document.getElementById("f-resp").onchange = e => { st.resp = e.target.value; desenharLista(); };
 verComo("Everton");
+
+// Estimativa de custo. Preço por milhão de pedaços de texto (tokens): [entrada, saída] em US$.
+// O "pensar" da IA é cobrado como saída; por isso a saída já inclui uma folga para ele.
+const MODELOS = [
+  { n: "Claude Haiku 5.5", p: [0.10, 0.50], uso: "Mais barato. Bom para resumir lista simples." },
+  { n: "Claude Sonnet 5.5", p: [2, 10], uso: "Meio-termo. Lê bem as observações escritas.", rec: true },
+  { n: "Claude Opus 5.5", p: [4, 20], uso: "O melhor. Faz diferença em textos difíceis." },
+];
+// Tamanho de cada resumo (tokens): pessoa comum e gestor (com a equipe).
+const TAM = { lista: { pessoa: [1500, 600], gestor: [4000, 900] }, obs: { pessoa: [8000, 800], gestor: [20000, 1200] } };
+const IOF = 1.035;
+const reais = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v < 1 ? 3 : 2, maximumFractionDigits: v < 1 ? 3 : 2 });
+function calcular() {
+  const n = Math.max(1, Number(document.getElementById("c-pessoas").value) || 1);
+  const dias = Number(document.getElementById("c-dias").value);
+  const t = TAM[document.getElementById("c-modo").value];
+  const dolar = Number(document.getElementById("c-dolar").value) || 5.8;
+  const custo = (tam, p) => (tam[0] * p[0] + tam[1] * p[1]) / 1e6;
+  document.getElementById("c-linhas").innerHTML = MODELOS.map(m => {
+    const pessoa = custo(t.pessoa, m.p), gestor = custo(t.gestor, m.p);
+    const porDia = (n - 1) * pessoa + gestor;
+    const mes = porDia * dias * dolar * IOF;
+    return `<tr class="${m.rec ? "rec" : ""}"><td><b>${m.n}</b></td><td class="v">${reais(pessoa * dolar * IOF)}</td><td class="v">${reais(mes)}</td><td>${m.uso}</td></tr>`;
+  }).join("");
+}
+["c-pessoas", "c-dias", "c-modo", "c-dolar"].forEach(id => document.getElementById(id).addEventListener("input", calcular));
+calcular();
 }
 </script>
