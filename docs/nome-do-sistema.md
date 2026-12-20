@@ -43,3 +43,25 @@ Antes de pedir o registro, vale passar pelo advogado ou por um agente de proprie
 
 1. O usuário escolhe 2 ou 3 favoritos. Depois: nova consulta mais fina (com variações e pesquisa por som) e registro do domínio .com.br.
 2. Pedido de registro no INPI (e-Marcas), nas classes 9 e 42, em nome do usuário. Há desconto para pessoa física e MEI.
+
+## Família MV Manager (20/12/2026, escolha do usuário: nome ligado à MV Manager, que passe confiança e tradição e não prenda ao papelão)
+
+Página para comparar: `prototipo/nomes-do-sistema.html` (https://claude.ai/artifact/TGBoRmwBqDurw6aA9vuHyA).
+
+| Nome | INPI igual | INPI parecido (classes 9, 42, 35) | .com.br |
+|---|---|---|---|
+| MV Manager | nada | nada | mvmanager.com.br (já é do usuário) |
+| MV Manager Indústria (recomendado) | nada | nada | mvmanagerindustria.com.br livre |
+| MV Manager Fábrica | nada | nada | mvmanagerfabrica.com.br livre |
+| MV Manager Fabril | nada | nada | mvmanagerfabril.com.br livre |
+| MV Indústria | nada | 2 parecidas na classe 35 | mvindustria.com.br livre |
+| MV Fabril | nada | nada | mvfabril.com.br livre |
+
+**Alerta para o advogado: marcas "MV" em vigor.**
+- MV Sistemas Ltda: 4 registros na classe 42.
+- M V Informática Ltda: classe 42.
+- BBP Real Estate Investimentos: classe 42.
+- Sony Group: classe 9.
+- Ferro Vanetti Comércio: classe antiga 25:10.
+- Classe 35: 45 resultados para "MV"; só a 1ª página foi conferida, sem nenhum em vigor.
+- Perguntas ao advogado: registrar "MV MANAGER" nas classes 9, 42 e 35 tem chance? Vale incluir o logo (marca mista)?
