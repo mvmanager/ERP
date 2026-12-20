@@ -21,7 +21,7 @@ export function Entrar() {
         }}
       >
         <div className="marca">
-          <Logo tamanho={38} />
+          <Logo tamanho={52} />
           <span className="marca-nome">MV Sirion</span>
         </div>
         <h1>Entrar</h1>

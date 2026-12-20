@@ -22,11 +22,12 @@ export function Icone({ chave }: { chave: string }) {
 }
 
 export function Logo({ tamanho = 32 }: { tamanho?: number }) {
+  // Logo MV Sirion (docs/marca). Duas versões: M preto no tema claro, M prateado no escuro.
+  const arquivo = tamanho > 48 ? 160 : 96;
   return (
-    <svg viewBox="0 0 32 32" width={tamanho} height={tamanho} aria-hidden="true">
-      <rect x="2" y="4" width="28" height="24" rx="6" fill="var(--kraft)" />
-      <path d="M5 11h22M5 21h22" stroke="var(--kraft-deep)" strokeWidth="2" />
-      <path d="M5 16q2.75-5 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#fff" strokeWidth="2" />
-    </svg>
+    <span className="logo" style={{ width: tamanho, height: tamanho }} aria-hidden="true">
+      <img className="logo-claro" src={`/marca/logo-claro-${arquivo}.webp`} width={tamanho} height={tamanho} alt="" />
+      <img className="logo-escuro" src={`/marca/logo-escuro-${arquivo}.webp`} width={tamanho} height={tamanho} alt="" />
+    </span>
   );
 }

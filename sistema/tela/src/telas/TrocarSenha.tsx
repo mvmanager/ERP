@@ -35,7 +35,7 @@ export function TrocarSenha({ obrigatoria = false }: { obrigatoria?: boolean }) 
         }}
       >
         <div className="marca">
-          <Logo tamanho={38} />
+          <Logo tamanho={52} />
         </div>
         <h1>{obrigatoria ? "Crie sua senha" : "Trocar senha"}</h1>
         <p className="sub">

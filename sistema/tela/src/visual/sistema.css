@@ -148,3 +148,12 @@ a { color: inherit; }
 .sino { position: relative; text-decoration: none; }
 .sino .contagem { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 99px; background: var(--bad);
   color: #fff; font-size: 10.5px; font-weight: 700; display: grid; place-items: center; }
+
+/* Logo MV Sirion: troca de versão conforme o tema */
+.logo { display: inline-flex; flex: none; }
+.logo img { width: 100%; height: 100%; object-fit: contain; }
+.logo-escuro { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo-claro { display: none; } :root:not([data-theme="light"]) .logo-escuro { display: block; } }
+:root[data-theme="dark"] .logo-claro { display: none; }
+:root[data-theme="dark"] .logo-escuro { display: block; }
+body.modo-modulo .brand .logo { width: 26px !important; height: 26px !important; }
