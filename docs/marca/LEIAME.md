@@ -6,11 +6,10 @@ Logo oficial escolhido pelo usuário em 20/12/2026: M preto e V dourado claro, c
 |---|---|
 | `logo-mv-sirion-oficial.webp` | Original recebido do usuário (2000×2000, fundo transparente) |
 | `logo-mv-sirion-transparente.png` | Recortado e centralizado, para fundo claro |
-| `logo-mv-sirion-fundo-escuro.png` | Versão para o tema escuro: o M preto vira prateado (o preto some no fundo escuro) |
 | `logo-mv-manager-original.webp` | Logo do MV Manager que serviu de base (guardado) |
 
 No sistema:
-- Imagens em `sistema/tela/public/marca/` (`logo-claro-96/160.webp`, `logo-escuro-96/160.webp`), além de `icone.png` (aba do navegador) e `icone-180.png` (celular).
-- O componente `Logo` em `sistema/tela/src/visual/Desenhos.tsx` troca de versão sozinho conforme o tema.
+- Decisão do usuário (20/12): **o mesmo logo nos temas claro e escuro** (sem versão prateada), e **dentro do sistema só o logo** na barra, sem o nome escrito ao lado. A tela de entrada mostra o logo e o nome "MV Sirion".
+- Imagens em `sistema/tela/public/marca/` (`logo-96.webp`, `logo-160.webp`), `icone.png` (aba do navegador) e `icone-180.png` (celular); componente `Logo` em `sistema/tela/src/visual/Desenhos.tsx`.
 
-No protótipo: imagem embutida na barra (`.brand .logo`), também nas duas versões.
+No protótipo: imagem embutida na barra (`.brand .logo`).
