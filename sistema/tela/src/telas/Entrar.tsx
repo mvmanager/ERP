@@ -22,6 +22,7 @@ export function Entrar() {
       >
         <div className="marca">
           <Logo tamanho={38} />
+          <span className="marca-nome">MV Sirion</span>
         </div>
         <h1>Entrar</h1>
         <p className="sub">Use o usuário e a senha que o administrador da sua fábrica passou.</p>

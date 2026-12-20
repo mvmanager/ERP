@@ -229,3 +229,15 @@ Ocupados ou com dono:
 - MVion e MVero: .com.br registrado.
 
 Vale para todos: o "MV" esbarra nas marcas MV em vigor na classe 42 (MV Sistemas, M V Informática). Levar ao advogado.
+
+## ✅ Decidido: MV Sirion (20/12/2026)
+
+- O usuário escolheu **MV Sirion**.
+- **Já aplicado:**
+  - no protótipo: título e nome ao lado do logo; novo link https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi;
+  - no sistema: título da aba, barra e tela de entrada. Fotos 233 e 234.
+- **Falta (o usuário):**
+  - registrar **mvsirion.com.br** no Registro.br, no nome dele;
+  - levar ao advogado: as marcas "MV" em vigor na classe 42 (MV Sistemas 4x, M V Informática, BBP), Sensirion (classes 9 e 42) e Osirion (pedido na 42);
+  - pedido no INPI nas classes 9, 42 e 35.
+- **Falta (eu):** refazer o desenho da tela de entrada com o nome. Os 3 desenhos anteriores foram reprovados.

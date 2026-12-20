@@ -77,6 +77,7 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
         <div className="max">
           <Link className="brand" href={pessoa.papel === "master" && pessoa.empresaId === null ? "/plataforma" : "/"} aria-label="Início" title="Início">
             <Logo />
+            <span className="brand-nome">MV Sirion</span>
           </Link>
           {pessoa.empresaNome && <span className="fabrica-pill">{pessoa.empresaNome}</span>}
           <span className="sp" style={{ flex: 1 }} />

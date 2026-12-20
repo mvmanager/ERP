@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Ondulado · Tela Inicial</title>
+<title>MV Sirion · Tela inicial</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +68,8 @@ body.modo-modulo .top .max{gap:10px}
 /* barra de cima baixa dentro do módulo: mais espaço para as janelas */
 body.modo-modulo .top .max{min-height:44px}
 body.modo-modulo .brand svg{width:24px;height:24px}
+body.modo-modulo .brand-nome{font-size:16px}
+@media (max-width:560px){ .brand-nome{display:none} }
 body.modo-modulo .topmod{gap:8px}
 body.modo-modulo .topmod .sep{height:20px}
 body.modo-modulo .topmod .volta{font-size:12.5px;padding:2px 6px}
@@ -2011,6 +2013,7 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
   <div class="max">
     <a class="brand" href="#inicio" aria-label="Início" title="Início">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="24" rx="6" fill="var(--kraft)"/><path d="M5 11h22M5 21h22" stroke="var(--kraft-deep)" stroke-width="2"/><path d="M5 16q2.75-5 5.5 0t5.5 0 5.5 0 5.5 0" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      <span class="brand-nome">MV Sirion</span>
     </a>
     <span class="envpill" id="envpill">protótipo</span>
     <div class="topmod" id="topMod" hidden>
