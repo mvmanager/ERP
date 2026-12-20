@@ -205,3 +205,13 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
 - **Domínios livres:** prosirion.com.br, pro-sirion.com.br e prosirionerp.com.br.
 - **Atenção:** "Pro" é palavra comum, e o INPI tende a ver "Sirion" como a parte principal. Os pontos de atenção do Sirion continuam (Sensirion e Osirion na classe 42) e vão ao advogado.
 - Recomendação: escrever **ProSirion** junto, sem hífen, e usar prosirion.com.br.
+
+## ProSirius (20/12/2026, sugestão do usuário)
+
+- **Igual ou parecido:** nenhum "ProSirius" no INPI (classes 9, 42, 35 e busca parecida em todas). prosirius.com.br livre.
+- **Risco maior que o do ProSirion:** "Pro" é palavra comum, então o INPI tende a olhar "Sirius" como a parte principal. "Sirius" já está em vigor:
+  - **Siemens**, classe 9: SIRIUS é a linha de componentes de automação industrial da Siemens, conhecida nas fábricas.
+  - **Sirius Incorporadora**, classe 42.
+  - **CNPEM**, classe 42 (o acelerador Sirius).
+  - **Um pedido**, classe 42, no prazo de oposição.
+- **Conclusão:** ProSirius tem o sentido verdadeiro da estrela, mas ProSirion é mais seguro para registrar.
