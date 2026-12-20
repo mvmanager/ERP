@@ -151,3 +151,65 @@ body.modo-modulo .brand .logo { width: 28px; height: 28px; }
 
 /* Logo MV Sirion */
 .logo { flex: none; object-fit: contain; }
+
+/* ── Tela de entrada (aprovada 20/12/2026): sempre escura, céu estrelado ao fundo ── */
+.login { --l-ln: #3a3029; --l-ln2: #2a231e; --l-ink: #f3ece3; --l-mu: #a8998a; --l-ouro: #c9a46a;
+  position: relative; min-height: 100vh; overflow: hidden; color: var(--l-ink); color-scheme: dark;
+  background: radial-gradient(90% 70% at 30% 25%, #0e1220, #05060a 72%); font-family: var(--f-body); }
+.ceu-estrelado { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.login-centro { position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: 40px max(4vw, 16px); }
+.login-cartao { width: min(1180px, 100%); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: rgba(14, 14, 18, .38); border: 1px solid var(--l-ln); border-radius: 26px; overflow: hidden;
+  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+.login-esq { padding: 44px 52px 40px; border-right: 1px solid var(--l-ln2); }
+.login-logo { width: clamp(200px, 19vw, 270px); height: auto; display: block; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .55)); }
+.login-esq h2 { font: 800 clamp(34px, 3.6vw, 52px)/1.04 var(--f-display); margin: 30px 0 14px; letter-spacing: -.015em; color: var(--l-ink); }
+.login-lead { color: var(--l-mu); font-size: clamp(17px, 1.4vw, 20px); margin: 0 0 26px; max-width: 500px; line-height: 1.5; }
+.login-destaques { border-top: 1px solid var(--l-ln2); padding-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.login-destaques div { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.login-destaques small { display: block; color: var(--l-mu); font-weight: 400; margin-top: 4px; font-size: 13px; }
+.login-ic, .login-cad { border: 1px solid rgba(201, 164, 106, .38); background: rgba(201, 164, 106, .08); display: grid; place-items: center; color: var(--l-ouro); }
+.login-ic { width: 38px; height: 38px; border-radius: 11px; margin-bottom: 10px; }
+.login-ic svg { width: 19px; height: 19px; }
+.login-dir { padding: 44px 52px 40px; background: rgba(17, 14, 12, .78); display: flex; flex-direction: column; justify-content: center; }
+.login-cad { width: 50px; height: 50px; border-radius: 14px; }
+.login-cad svg { width: 22px; height: 22px; }
+.login-eti { margin: 20px 0 8px; font: 700 13px var(--f-display); letter-spacing: .16em; color: var(--l-ouro); }
+.login-dir h1 { font: 800 clamp(30px, 2.8vw, 40px)/1.08 var(--f-display); margin: 0 0 10px; color: var(--l-ink); }
+.login-sub { color: var(--l-mu); margin: 0 0 26px; }
+.login-campo { margin-bottom: 16px; }
+.login-campo label { display: block; font-weight: 600; font-size: 14.5px; margin-bottom: 7px; }
+.login-campo input { width: 100%; height: 52px; border: 1px solid var(--l-ln); background: #120f0d; color: var(--l-ink);
+  border-radius: 12px; padding: 0 14px; font-size: 16px; }
+.login-campo input::placeholder { color: #7a6c5f; }
+.login-campo input:focus { outline: none; border-color: var(--l-ouro); box-shadow: 0 0 0 4px rgba(201, 164, 106, .18); }
+.login-senha { position: relative; }
+.login-senha input { padding-right: 52px; }
+.login-olho { position: absolute; right: 4px; top: 4px; height: 44px; width: 44px; border: 0; background: none; color: var(--l-mu); cursor: pointer; display: grid; place-items: center; }
+.login-olho svg { width: 19px; height: 19px; }
+.login-btn { width: 100%; height: 54px; border: 0; border-radius: 12px; background: linear-gradient(180deg, #a17c4e, #8a6a44); color: #f6ead8;
+  font: 700 16px var(--f-display); cursor: pointer; display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 6px; }
+.login-btn:hover { filter: brightness(1.08); }
+.login-btn:disabled { opacity: .7; cursor: wait; }
+.login-btn svg { width: 18px; height: 18px; }
+.login-pe { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; font-size: 14.5px; flex-wrap: wrap; }
+.login-lnk { background: none; border: 0; color: var(--l-mu); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 10px 0; min-height: 44px; font: inherit; }
+.login-prot { display: flex; gap: 6px; align-items: center; color: var(--l-mu); }
+.login-prot svg { width: 15px; height: 15px; color: var(--l-ouro); }
+.login-aviso, .login-dica { border-radius: 12px; padding: 11px 14px; margin: 0 0 14px; font-size: 14.5px; }
+.login-aviso { background: #3d1f18; color: #ea8670; }
+.login-dica { background: rgba(201, 164, 106, .12); color: #e7cc9c; }
+.login :focus-visible { outline: 2px solid var(--l-ouro); outline-offset: 3px; }
+@media (max-width: 900px) {
+  .login-centro { padding: 20px 12px; place-items: start center; }
+  .login-cartao { grid-template-columns: 1fr; }
+  .login-esq { padding: 30px 24px 22px; border-right: 0; border-bottom: 1px solid var(--l-ln2); text-align: center; }
+  .login-logo { width: 150px; margin: 0 auto; }
+  .login-esq h2 { font-size: 28px; margin: 18px 0 8px; }
+  .login-lead { font-size: 15.5px; margin: 0 auto; }
+  .login-destaques { display: none; }
+  .login-dir { padding: 26px 24px 28px; }
+  .login-cad { display: none; }
+  .login-eti { margin-top: 0; }
+  .login-dir h1 { font-size: 28px; }
+}
