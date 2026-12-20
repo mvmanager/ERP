@@ -1,0 +1,45 @@
+# Nome do sistema: consulta prévia (20/12/2026)
+
+Consulta feita no INPI (busca de marcas): pesquisa **exata** em todas as classes e pesquisa **parecida (radical)**
+nas classes **9** (programa de computador) e **42** (software como serviço). O domínio **.com.br** foi consultado no Registro.br.
+Esta consulta é uma triagem. Ela não garante o registro: o INPI também compara som e sentido, e quem decide é o exame dele.
+Antes de pedir o registro, vale passar pelo advogado ou por um agente de propriedade industrial.
+
+## Livres no INPI (nada igual nem parecido nas classes 9 e 42) e com .com.br livre
+
+| Nome | Ideia |
+|---|---|
+| Ondulix | de "ondulado" |
+| Ondulis | de "ondulado", mais suave |
+| Onduly | de "ondulado", curto |
+| Kartona | de "cartona", papelão |
+| Kartana | de "cartão", com sonoridade de marca |
+| Cartonia | de "cartão/cartonagem" |
+| Canelura | é o nome técnico da onda do papelão. Risco: o INPI pode achar que só descreve o produto |
+| Vinkra | de "vinco" |
+| Vincca | de "vinco" |
+
+## Descartados
+
+| Nome | Motivo |
+|---|---|
+| Vincora | pedido "VÍNCORA" de 24/09/2026, aguardando exame (classe 44); .com.br registrado |
+| Ondara | 4 registros "Ondara" (classes 40, 35, 25, 03); .com.br registrado |
+| Kraftia | registro internacional em vigor (Kraftia AG) |
+| Krafto | parecido com "KRAFTON", em vigor na classe 9 e na classe 42 |
+| Ondacor | já usado por Eternit e Tecnopapel (antigos, extintos); .com.br livre, mas tem histórico no ramo |
+| Ondalis | INPI livre, mas o .com.br está registrado |
+| Cartonix | INPI livre, mas o .com.br está registrado |
+| Ondelo | parecidos na classe 42 e .com.br registrado |
+| Katana | dezenas de registros, inclusive em informática |
+
+## MV Manager
+
+- Não há marca "MV Manager" no INPI. O usuário já é dono de mvmanager.com.br.
+- Existe a marca **"MV" em vigor nas classes 9 e 42 (M V Informática Ltda)**. O INPI pode ver conflito: conversar com o advogado antes.
+- Uma ideia: MV Manager como nome da empresa ou da família de sistemas, e o ERP com nome próprio.
+
+## Próximos passos
+
+1. O usuário escolhe 2 ou 3 favoritos. Depois: nova consulta mais fina (com variações e pesquisa por som) e registro do domínio .com.br.
+2. Pedido de registro no INPI (e-Marcas), nas classes 9 e 42, em nome do usuário. Há desconto para pessoa física e MEI.
