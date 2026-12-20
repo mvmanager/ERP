@@ -15,6 +15,7 @@ import { Erros } from "./telas/plataforma/Erros";
 import { Entradas, Seguranca } from "./telas/plataforma/Seguranca";
 import { Chamado, Chamados, Comunicados, Saude } from "./telas/plataforma/Atendimento";
 import { ChamadosDaFabrica } from "./telas/ChamadosDaFabrica";
+import { UsuariosEPermissoes } from "./telas/UsuariosEPermissoes";
 import { Separacao } from "./telas/plataforma/Separacao";
 import { Avisos, Versoes } from "./telas/plataforma/Novidades";
 import { Cabecalho } from "./Cabecalho";
@@ -72,6 +73,7 @@ export function Aplicativo() {
           <Route path="/" component={() => <Inicio nome={pessoa.nome} />} />
           <Route path="/senha" component={() => <TrocarSenha />} />
           <Route path="/m/suporte/chamados" component={ChamadosDaFabrica} />
+          <Route path="/m/suporte/usuarios" component={UsuariosEPermissoes} />
           <Route path="/m/:modulo" component={AreasDoModulo} />
           <Route path="/m/:modulo/:area" component={AreaEmConstrucao} />
           <Route>

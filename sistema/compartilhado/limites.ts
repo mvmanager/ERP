@@ -6,4 +6,8 @@ export const LIMITES = {
   senha: 128,
   empresaNome: 120,
   cnpj: 14,
+  perfilNome: 80,
+  perfilDescricao: 300,
+  setor: 60,
+  celular: 30,
 } as const;

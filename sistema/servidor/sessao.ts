@@ -26,8 +26,11 @@ export type Pessoa = {
   empresaId: number | null;
   empresaNome: string | null;
   trocarSenha: boolean;
-  /** Preenchido quando o Master está "vendo o sistema como" esta pessoa (só leitura, vence sozinho). */
-  verComo: { masterId: number; masterNome: string; ate: Date } | null;
+  /**
+   * Preenchido quando alguém está "vendo o sistema como" esta pessoa (só leitura, vence sozinho): o Master, ou o
+   * administrador da própria fábrica (porAdmin), que só pode ver pessoas da fábrica dele.
+   */
+  verComo: { masterId: number; masterNome: string; ate: Date; porAdmin: boolean } | null;
 };
 
 export async function abrirSessao(
@@ -85,8 +88,8 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
     if (agora - linha.ultimoUso.getTime() > ATUALIZA_USO_A_CADA_MS) {
       await tx.update(sessoes).set({ ultimoUso: new Date() }).where(eq(sessoes.id, linha.sessaoId));
     }
-    // "Ver como": o Master enxerga como a outra pessoa, na fábrica dela, até o prazo vencer.
-    if (linha.papel === "master" && linha.verComoUsuarioId && linha.verComoAte && linha.verComoAte.getTime() > agora) {
+    // "Ver como": o Master (ou o administrador, só dentro da fábrica dele) enxerga como a outra pessoa até o prazo vencer.
+    if ((linha.papel === "master" || linha.papel === "admin") && linha.verComoUsuarioId && linha.verComoAte && linha.verComoAte.getTime() > agora) {
       const [alvo] = await tx
         .select({
           id: usuarios.id,
@@ -99,7 +102,8 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
         .from(usuarios)
         .leftJoin(empresas, eq(empresas.id, usuarios.empresaId))
         .where(eq(usuarios.id, linha.verComoUsuarioId));
-      if (alvo && alvo.papel !== "master") {
+      const permitido = alvo && alvo.papel !== "master" && (linha.papel === "master" || (alvo.empresaId === linha.empresaId && alvo.id !== linha.id));
+      if (alvo && permitido) {
         return {
           sessaoId: linha.sessaoId,
           id: alvo.id,
@@ -109,7 +113,7 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
           empresaId: alvo.empresaId,
           empresaNome: alvo.empresaNome,
           trocarSenha: false,
-          verComo: { masterId: linha.id, masterNome: linha.nome, ate: linha.verComoAte },
+          verComo: { masterId: linha.id, masterNome: linha.nome, ate: linha.verComoAte, porAdmin: linha.papel === "admin" },
         };
       }
     }

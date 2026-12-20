@@ -6,11 +6,15 @@ import { chamados, comunicados, comunicadosLidos, historico, mensagensDeChamado 
 import { registrar } from "../historico";
 import { adminDaFabrica, naFabrica, roteador } from "../trpc";
 import { filtroDeComunicadosAtivos } from "./plataforma/atendimento";
+import { rotasDeUsuarios } from "./usuariosDaFabrica";
 
 const id = z.number().int().positive();
 
 /** Coisas da fábrica em que a pessoa está. Toda consulta aqui já vem trancada na fábrica pelo banco. */
 export const rotasDaFabrica = roteador({
+  /** Suporte › Usuários e permissões. */
+  usuarios: rotasDeUsuarios,
+
   /** Últimas alterações de cadastro (prévia do Painel de controle de Suporte). */
   historicoRecente: adminDaFabrica.query(async ({ ctx }) => {
     return ctx.tx

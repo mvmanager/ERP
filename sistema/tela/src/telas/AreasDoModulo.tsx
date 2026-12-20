@@ -1,11 +1,15 @@
 import { Link, useParams } from "wouter";
 import { MODULOS, slugDoModulo } from "@compartilhado/modulos";
 import { Icone } from "../visual/Desenhos";
+import { api } from "../api";
 
 export function AreasDoModulo() {
   const { modulo } = useParams<{ modulo: string }>();
   const m = MODULOS.find(x => slugDoModulo(x) === modulo);
+  const eu = api.entrada.eu.useQuery();
+  const areas = eu.data?.permissoes?.areas ?? [];
   if (!m) return <p className="em-construcao">Módulo não encontrado.</p>;
+  const liberadas = m.areas.filter(a => areas.includes(`${modulo}/${a.chave}`));
   return (
     <main>
       <section className="mod-head gut">
@@ -27,8 +31,9 @@ export function AreasDoModulo() {
             <h2>Áreas</h2>
           </div>
           <div className="apps">
-            {m.areas.map(a => (
-              <Link key={a.chave} className="tile" data-mod={modulo} href={`/m/${modulo}/${a.chave === "chamados" ? "chamados" : a.chave}`}>
+            {liberadas.length === 0 && <p className="vazio">🔒 Você não tem autorização para este módulo.</p>}
+            {liberadas.map(a => (
+              <Link key={a.chave} className="tile" data-mod={modulo} href={`/m/${modulo}/${a.chave}`}>
                 <span className="ic">
                   <Icone chave={m.chave} />
                 </span>

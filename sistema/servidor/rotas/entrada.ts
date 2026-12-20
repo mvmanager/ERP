@@ -1,9 +1,11 @@
+import { permissoesDe, resumoParaATela } from "../permissoes";
 import { TRPCError } from "@trpc/server";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { LIMITES } from "../../compartilhado/limites";
 import { problemaNaSenha } from "../../compartilhado/senha";
-import { naPlataforma } from "../banco/conexao";
+import { naEmpresa, naPlataforma } from "../banco/conexao";
+import { registrar } from "../historico";
 import { acoesDaPlataforma, empresas, sessoes, usuarios } from "../banco/esquema";
 import { anotarErro } from "../errosDoSistema";
 import { conferirSenha, embaralharSenha, gastarOMesmoTempo } from "../senha";
@@ -66,10 +68,14 @@ export const rotasDeEntrada = roteador({
       return { ok: true };
     }),
 
-  eu: publica.query(({ ctx }) => {
+  eu: publica.query(async ({ ctx }) => {
     const p = ctx.pessoa;
     if (!p) return null;
+    // O que a pessoa pode acessar, para a tela esconder o resto (o servidor confere de novo em cada função).
+    const empresaId = p.empresaId;
+    const permissoes = empresaId === null || p.trocarSenha ? null : resumoParaATela(await naEmpresa(empresaId, tx => permissoesDe(tx, { ...p, empresaId })));
     return {
+      permissoes,
       id: p.id,
       usuario: p.usuario,
       nome: p.nome,
@@ -77,13 +83,22 @@ export const rotasDeEntrada = roteador({
       empresaId: p.empresaId,
       empresaNome: p.empresaNome,
       trocarSenha: p.trocarSenha,
-      verComo: p.verComo ? { masterNome: p.verComo.masterNome, ate: p.verComo.ate } : null,
+      verComo: p.verComo ? { masterNome: p.verComo.masterNome, ate: p.verComo.ate, porAdmin: p.verComo.porAdmin } : null,
     };
   }),
 
   sairDoVerComo: logada.mutation(async ({ ctx }) => {
     if (!ctx.pessoa.verComo) return { ok: true };
     const master = ctx.pessoa.verComo;
+    if (master.porAdmin && ctx.pessoa.empresaId !== null) {
+      // Administrador da fábrica: volta para ele mesmo, continua na fábrica e fica no histórico dela.
+      const empresaId = ctx.pessoa.empresaId;
+      await naPlataforma(tx => tx.update(sessoes).set({ verComoUsuarioId: null, verComoAte: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId)));
+      await naEmpresa(empresaId, tx =>
+        registrar(tx, { empresaId, usuarioId: master.masterId, usuarioNome: master.masterNome }, "Usuário", { id: ctx.pessoa.id, nome: ctx.pessoa.nome }, "Entrou", [["Ver o sistema como", "ligado", "desligado"]], "Suporte › Usuários e permissões"),
+      );
+      return { ok: true };
+    }
     await naPlataforma(async tx => {
       await tx.update(sessoes).set({ verComoUsuarioId: null, verComoAte: null, empresaId: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId));
       await tx.insert(acoesDaPlataforma).values({

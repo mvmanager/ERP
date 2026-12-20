@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { fecharBanco, naEmpresa, naPlataforma } from "../servidor/banco/conexao";
-import { chamados, empresas, historico, mensagensDeChamado, sessoes, usuarios } from "../servidor/banco/esquema";
+import { chamados, empresas, historico, mensagensDeChamado, perfis, sessoes, usuarioExcecoes, usuarios } from "../servidor/banco/esquema";
 import { rotas } from "../servidor/rotas";
 import { TABELAS_DA_PLATAFORMA } from "../servidor/banco/tranca";
 import { conferirSeparacao } from "../servidor/rotas/plataforma/separacao";
@@ -83,9 +83,13 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
     const chamadoB = await (await rb.n.api()).fabrica.abrirChamado({ titulo: MARCA_B + " chamado", tipo: "ajuda", prioridade: "normal", texto: MARCA_B + " texto" });
     await (await m.api()).plataforma.criarComunicado({ titulo: MARCA_B + " aviso", texto: MARCA_B, tipo: "info", fabricaId: fabricaB, fim: null });
     const comunicadoB = (await (await m.api()).plataforma.comunicados()).find(c => c.fabricaId === fabricaB)!.id;
+    // Usuários e permissões da B: perfil e pessoa marcados (a varredura procura a marca nas respostas da A).
+    const perfilB = await (await rb.n.api()).fabrica.usuarios.salvarPerfil({ nome: "Perfil " + MARCA_B.slice(0, 40), descricao: MARCA_B, carteira: 2, regras: { "area:comercial/vendas": true } });
+    await (await rb.n.api()).fabrica.usuarios.criarPessoa({ nome: "Pessoa " + MARCA_B.slice(0, 60), usuario: "pessoa.marcada.b", email: "", setor: MARCA_B.slice(0, 40), perfilId: perfilB.id, excecoes: { "acao:verCusto": true } });
     const daB = await naPlataforma(tx => tx.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.empresaId, fabricaB)));
     const histB = await naPlataforma(tx => tx.select({ id: historico.id }).from(historico).where(eq(historico.empresaId, fabricaB)));
-    numerosDaB = [fabricaB, chamadoB.id, comunicadoB, ...daB.map(u => u.id), ...histB.map(h => h.id)];
+    const perfisB = await naPlataforma(tx => tx.select({ id: perfis.id }).from(perfis).where(eq(perfis.empresaId, fabricaB)));
+    numerosDaB = [fabricaB, chamadoB.id, comunicadoB, ...daB.map(u => u.id), ...histB.map(h => h.id), ...perfisB.map(p => p.id)];
   });
   afterAll(fecharBanco);
 
@@ -94,10 +98,15 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
       empresas: await tx.select({ id: empresas.id }).from(empresas),
       usuarios: await tx.select({ e: usuarios.empresaId }).from(usuarios),
       historico: await tx.select({ e: historico.empresaId }).from(historico),
+      perfis: await tx.select({ e: perfis.empresaId }).from(perfis),
+      excecoes: await tx.select({ e: usuarioExcecoes.empresaId }).from(usuarioExcecoes),
       sessoes: await tx.select({ e: sessoes.empresaId }).from(sessoes),
     }));
     expect(visto.empresas.map(e => e.id)).toEqual([fabricaA]);
     expect(visto.usuarios.every(u => u.e === fabricaA)).toBe(true);
+    expect(visto.perfis.length).toBeGreaterThan(0);
+    expect(visto.perfis.every(p => p.e === fabricaA)).toBe(true);
+    expect(visto.excecoes.every(x => x.e === fabricaA)).toBe(true);
     expect(visto.historico.every(h => h.e === fabricaA)).toBe(true);
     expect(visto.sessoes.every(s => s.e === fabricaA)).toBe(true);
   });

@@ -2,5 +2,6 @@
   "0000_alicerce.sql": "c5a99045058ca7a61c372f66e87179277696beebb62bfbdcf14dc785f4720e49",
   "0001_centro_de_controle.sql": "4ccfdc3e40f03b8635174a14817d8ee96401afcd53197ca564cc3f01dc7709fd",
   "0002_ligacoes_da_mesma_fabrica.sql": "8c73a11f459e839b34e3a9ddd86996ac0aa7436ceb824109059c72d1940af6a6",
-  "0003_avisos_e_versoes.sql": "7ba1ba89ab62a7d99f47cc828376436d11672a5f384138e8e956af4ac3156819"
+  "0003_avisos_e_versoes.sql": "7ba1ba89ab62a7d99f47cc828376436d11672a5f384138e8e956af4ac3156819",
+  "0004_usuarios_e_permissoes.sql": "8a6b0f232809eae010d030039725ba64aa04b0ff9a1275cc9e8b8530ed4292cd"
 }

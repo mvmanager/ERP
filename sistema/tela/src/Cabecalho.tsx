@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { Logo } from "./visual/Desenhos";
 
-type Pessoa = { nome: string; papel: string; empresaId: number | null; empresaNome: string | null; verComo: { masterNome: string; ate: Date } | null };
+type Pessoa = { nome: string; papel: string; empresaId: number | null; empresaNome: string | null; verComo: { masterNome: string; ate: Date; porAdmin: boolean } | null };
 
 const PAPEL: Record<string, string> = { master: "Plataforma", admin: "Administrador", usuario: "Usuário" };
 
@@ -34,7 +34,8 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
   const sairDoVerComo = api.entrada.sairDoVerComo.useMutation({
     onSuccess: async () => {
       await consultas.resetQueries();
-      navegar("/plataforma/fabricas");
+      // O administrador volta para Usuários e permissões; o Master, para a lista de fábricas.
+      navegar(pessoa.verComo?.porAdmin ? "/m/suporte/usuarios" : "/plataforma/fabricas");
     },
   });
 

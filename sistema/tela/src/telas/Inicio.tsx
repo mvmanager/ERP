@@ -37,6 +37,10 @@ function saudacao(agora = new Date()) {
 }
 
 export function Inicio({ nome }: { nome: string }) {
+  const eu = api.entrada.eu.useQuery();
+  const areas = eu.data?.permissoes?.areas ?? [];
+  // Só os módulos com pelo menos um submódulo autorizado (o servidor confere de novo em cada função).
+  const visiveis = MODULOS.filter(m => m.areas.some(a => areas.includes(`${slugDoModulo(m)}/${a.chave}`)));
   const hoje = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
   return (
     <main>
@@ -58,7 +62,8 @@ export function Inicio({ nome }: { nome: string }) {
             <span>disponíveis para o seu perfil</span>
           </div>
           <div className="apps">
-            {MODULOS.map(m => {
+            {visiveis.length === 0 && <p className="vazio">Seu perfil ainda não tem nenhum módulo liberado. Fale com o administrador da sua fábrica.</p>}
+            {visiveis.map(m => {
               const slug = slugDoModulo(m);
               return (
                 <Link key={m.chave} className="tile" data-mod={slug} href={`/m/${slug}`}>
@@ -66,7 +71,7 @@ export function Inicio({ nome }: { nome: string }) {
                     <Icone chave={m.chave} />
                   </span>
                   <span className="nm">{m.nome}</span>
-                  <span className="st">{m.areas.map(a => a.nome).join(" · ")}</span>
+                  <span className="st">{m.areas.filter(a => areas.includes(`${slug}/${a.chave}`)).map(a => a.nome).join(" · ")}</span>
                   <span className="deco" aria-hidden="true">
                     <svg viewBox="0 0 120 120">
                       <use href={`#${DESENHO_DO_MODULO[slug] ?? "cx-fechada"}`} />

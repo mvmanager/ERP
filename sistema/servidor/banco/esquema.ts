@@ -46,6 +46,54 @@ export const empresas = pgTable(
 );
 
 /**
+ * Perfis de permissão de cada fábrica (Suporte › Usuários e permissões): os modelos que dizem o que a pessoa
+ * acessa e pode fazer. Cada fábrica recebe uma cópia dos 10 modelos e muda à vontade.
+ */
+export const perfis = pgTable(
+  "perfis",
+  {
+    id: serial("id").primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    nome: varchar("nome", { length: 80 }).notNull(),
+    descricao: varchar("descricao", { length: 300 }),
+    /** Clientes que enxerga: 0 só a própria carteira, 1 equipe (supervisor), 2 todos. */
+    carteira: integer("carteira").notNull().default(2),
+    /** De qual modelo veio (adm, cint, …); vazio se foi criado do zero. */
+    modelo: varchar("modelo", { length: 20 }),
+    criadoEm: quando("criado_em").notNull().defaultNow(),
+    atualizadoEm: quando("atualizado_em").notNull().defaultNow(),
+  },
+  t => [
+    index("perfis_empresa").on(t.empresaId),
+    uniqueIndex("perfis_nome_unico").on(t.empresaId, sql`lower(${t.nome})`),
+    unique("perfis_id_empresa").on(t.id, t.empresaId),
+    check("perfis_carteira_valida", sql`${t.carteira} between 0 and 2`),
+  ],
+);
+
+/** O que cada perfil autoriza ou não (chaves do catálogo em compartilhado/permissoes.ts). */
+export const perfilPermissoes = pgTable(
+  "perfil_permissoes",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    perfilId: integer("perfil_id").notNull(),
+    chave: varchar("chave", { length: 200 }).notNull(),
+    autoriza: boolean("autoriza").notNull(),
+  },
+  t => [
+    uniqueIndex("perfil_permissoes_unica").on(t.perfilId, t.chave),
+    index("perfil_permissoes_empresa").on(t.empresaId),
+    // O perfil precisa ser da mesma fábrica (o banco recusa misturar).
+    foreignKey({ columns: [t.perfilId, t.empresaId], foreignColumns: [perfis.id, perfis.empresaId], name: "perfil_permissoes_perfil_fk" }).onDelete("cascade"),
+  ],
+);
+
+/**
  * Pessoas que entram no sistema. O Master (dono da plataforma) não pertence a nenhuma fábrica;
  * todos os outros pertencem a exatamente uma. O nome de usuário é único no sistema inteiro.
  */
@@ -64,9 +112,15 @@ export const usuarios = pgTable(
     ativo: boolean("ativo").notNull().default(true),
     criadoEm: quando("criado_em").notNull().defaultNow(),
     atualizadoEm: quando("atualizado_em").notNull().defaultNow(),
+    /** Perfil de permissão (o administrador da fábrica não precisa: pode tudo). */
+    perfilId: integer("perfil_id"),
+    setor: varchar("setor", { length: 60 }),
+    celular: varchar("celular", { length: 30 }),
   },
   t => [
     uniqueIndex("usuarios_usuario_unico").on(sql`lower(${t.usuario})`),
+    // O perfil precisa ser da mesma fábrica da pessoa; perfil em uso não pode ser apagado.
+    foreignKey({ columns: [t.perfilId, t.empresaId], foreignColumns: [perfis.id, perfis.empresaId], name: "usuarios_perfil_fk" }).onDelete("restrict"),
     index("usuarios_empresa").on(t.empresaId),
     // Alvo das ligações "da mesma fábrica" (ver comunicados_lidos): o banco garante que a pessoa é da fábrica.
     unique("usuarios_id_empresa").on(t.id, t.empresaId),
@@ -76,6 +130,25 @@ export const usuarios = pgTable(
       "usuarios_master_sem_empresa",
       sql`(${t.papel} = 'master' and ${t.empresaId} is null) or (${t.papel} <> 'master' and ${t.empresaId} is not null)`,
     ),
+  ],
+);
+
+/** Exceções de uma pessoa: autoriza ou tira só dela o que vem do perfil (fica marcado na ficha). */
+export const usuarioExcecoes = pgTable(
+  "usuario_excecoes",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    usuarioId: integer("usuario_id").notNull(),
+    chave: varchar("chave", { length: 200 }).notNull(),
+    autoriza: boolean("autoriza").notNull(),
+  },
+  t => [
+    uniqueIndex("usuario_excecoes_unica").on(t.usuarioId, t.chave),
+    index("usuario_excecoes_empresa").on(t.empresaId),
+    foreignKey({ columns: [t.usuarioId, t.empresaId], foreignColumns: [usuarios.id, usuarios.empresaId], name: "usuario_excecoes_usuario_fk" }).onDelete("cascade"),
   ],
 );
 

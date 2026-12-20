@@ -1,3 +1,4 @@
+import { garantirPerfisModelo } from "../../permissoes";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -146,6 +147,8 @@ export const rotasDeFabricas = roteador({
       await anotarNaFabrica(ctx.tx, ctx.pessoa, fabrica.id, "Usuário", { id: admin.id, nome: input.admin.nome }, "Criou", [["Perfil", null, "Administrador"]]);
       await anotarAcao(ctx.tx, ctx.pessoa, "Criou fábrica", input.nome, fabrica.id);
       // A senha provisória aparece só agora, uma vez; no banco fica só embaralhada.
+      // Toda fábrica nova já começa com os 10 perfis-modelo de Usuários e permissões.
+      await garantirPerfisModelo(ctx.tx, fabrica.id);
       return { id: fabrica.id, usuario: input.admin.usuario, senhaProvisoria: senha };
     }),
 
