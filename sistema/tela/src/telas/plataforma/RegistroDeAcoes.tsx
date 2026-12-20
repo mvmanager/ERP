@@ -7,7 +7,7 @@ const diasAtras = (n: number) => new Date(Date.now() - n * 86_400_000).toISOStri
 export function RegistroDeAcoes() {
   const inicial = Number(new URLSearchParams(location.search).get("fabrica")) || undefined;
   const fabricas = api.plataforma.fabricas.useQuery();
-  const [filtro, setFiltro] = useState({ fabricaId: inicial as number | undefined, texto: "", desde: diasAtras(7), ate: diasAtras(0) });
+  const [filtro, setFiltro] = useState({ fabricaId: inicial as number | undefined, texto: "", desde: diasAtras(7), ate: diasAtras(0), soUsuariosDoSistema: false });
   const [aplicado, setAplicado] = useState(filtro);
   const lista = api.plataforma.registroDeAcoes.useQuery({ ...aplicado, texto: aplicado.texto || undefined });
   const [aba, setAba] = useState<"fabricas" | "plataforma">("fabricas");
@@ -30,6 +30,11 @@ export function RegistroDeAcoes() {
             <div className="campo"><label htmlFor="ra-txt">Pessoa, cadastro ou tipo</label><input id="ra-txt" maxLength={60} value={filtro.texto} onChange={e => setFiltro({ ...filtro, texto: e.target.value })} /></div>
             <div className="campo"><label htmlFor="ra-de">De</label><input id="ra-de" type="date" value={filtro.desde} onChange={e => setFiltro({ ...filtro, desde: e.target.value })} /></div>
             <div className="campo"><label htmlFor="ra-ate">Até</label><input id="ra-ate" type="date" value={filtro.ate} onChange={e => setFiltro({ ...filtro, ate: e.target.value })} /></div>
+            <div className="campo"><label htmlFor="ra-usu">O quê</label>
+              <select id="ra-usu" value={filtro.soUsuariosDoSistema ? "usu" : ""} onChange={e => setFiltro({ ...filtro, soUsuariosDoSistema: e.target.value === "usu" })}>
+                <option value="">Tudo</option>
+                <option value="usu">Só Usuários do sistema (administradores)</option>
+              </select></div>
             <button className="btn-principal btn-auto" type="submit">Filtrar</button>
           </form>
           {lista.data?.cortada && <p className="aviso info">Mostrando as 500 mais recentes. Use os filtros para ver as outras.</p>}

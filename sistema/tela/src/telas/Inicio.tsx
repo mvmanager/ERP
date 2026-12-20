@@ -27,7 +27,7 @@ function ComunicadosDaPlataforma() {
 /** Desenho que aparece no canto do quadradinho ao passar o mouse (igual ao protótipo). */
 const DESENHO_DO_MODULO: Record<string, string> = {
   comercial: "il-etiqueta", industrial: "il-industrial", suprimentos: "il-bobina", qualidade: "il-selo",
-  financeiro: "il-moedas", controladoria: "il-justica", "recursos-humanos": "il-pessoas", suporte: "il-boia",
+  financeiro: "il-moedas", controladoria: "il-justica", "recursos-humanos": "il-pessoas", "usuarios-do-sistema": "il-chave",
   gerencial: "il-grafico",
 };
 

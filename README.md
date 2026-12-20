@@ -1363,6 +1363,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   `sistema/compartilhado/permissoes.ts` + `funcionalidades.ts` (307 funcionalidades do menu, 25 ações especiais); o servidor
   confere em cada função (`servidor/permissoes.ts`, `exigirAcao`), a tela inicial e as áreas só mostram o que a pessoa pode.
   Administrador da fábrica pode tudo. Ninguém muda o próprio perfil, as próprias permissões ou se desativa.
+- **Decisão de 20/12/2026 (fotos 247–251): o Suporte é só do Master.** Nas fábricas não existe mais o módulo Suporte:
+  - **"Usuários do sistema"** é um módulo só do **Administrador** da fábrica (cria pessoas, perfis e permissões);
+  - tudo o que ele faz aparece para o Master em **Centro de controle › Registro de ações**, com o filtro "Só Usuários do sistema";
+  - a **Ajuda** (botão "?" e o menu do nome, "Falar com o suporte") abre chamado que vai direto para o Master; o administrador da fábrica não resolve nada técnico.
+  - **Os 8 tipos de usuário** (perfis-modelo de cada fábrica): Administrador, Comercial, Representante externo, Supervisor de vendas, PCP, Projeto e Desenvolvimento, Diretoria e Industrial. Saíram Central de orçamentos, Vendedor interno, Crédito e Só consulta. O padrão de cada um é ajustado na página `prototipo/padrao-de-permissoes.html` (https://claude.ai/artifact/X3hS5SAK7yS9XNou2uWhLR).
 
 ### Comercial › Vendas › Supervisores de vendas (usuário, 08/12; fotos 193–198)
 - **O que é:** pessoa **interna** que cuida de um grupo de representantes (a "equipe"). Cada representante tem **um só
@@ -1423,7 +1428,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Aprovação de pedidos (devolvido) | Representante / Vendas | motivo da correção |
 | Suporte › Usuários e permissões | Aprovação de pedidos | quem pode aprovar (permissão "Aprovar pedidos") |
 | Suporte › Usuários e permissões | Todos os módulos | o que cada usuário vê (áreas) e pode fazer (ações), carteira que enxerga |
-| Suporte › Usuários e permissões (sistema) | Tela inicial, áreas de cada módulo e todas as funções do servidor | submódulos, funcionalidades e ações autorizadas da pessoa (perfil + exceções), conferidos no servidor |
+| Usuários do sistema (sistema) | Tela inicial, áreas de cada módulo e todas as funções do servidor | submódulos, funcionalidades e ações autorizadas da pessoa (perfil + exceções), conferidos no servidor |
+| Usuários do sistema (administrador da fábrica) | Centro de controle › Registro de ações (Master) | cada pessoa, perfil, exceção, senha e "ver como" feito pelo administrador |
+| Ajuda · Falar com o suporte (todos da fábrica) | Centro de controle › Chamados (Master) | chamado com título, tipo, prioridade e texto; resposta volta para a pessoa |
 | Vendas › Representantes | Usuários | representante vinculado ao usuário (código) → carteira própria |
 | Usuários e permissões | Painel de controle | histórico de criação/alteração de usuários e perfis (tipo Permissão) |
 | Vendas › Representantes | Prospects e clientes, Follow-up, Comissões, Portal | quem é o representante, carteira, % padrão de comissão, acesso ao Portal |

@@ -14,6 +14,14 @@ describe("regras de permissão (sem banco)", () => {
     expect(acaoAutorizada(comExcecao, "aprovarPedidos")).toBe(false);
     expect(acaoAutorizada(juntar(comExcecao, { "area:comercial/vendas": true }), "aprovarPedidos")).toBe(true);
   });
+  it("o Suporte é só do Master: nenhum tipo de usuário de fábrica tem o Suporte, e só o Administrador cria usuários", () => {
+    expect(PERFIS_MODELO.map(m => m.nome)).toEqual(["Administrador", "Comercial", "Representante externo", "Supervisor de vendas", "PCP", "Projeto e Desenvolvimento", "Diretoria", "Industrial"]);
+    for (const m of PERFIS_MODELO) {
+      const r = regrasDoModelo(m);
+      expect(Object.keys(r).some(k => k.includes("suporte"))).toBe(false);
+      expect(acaoAutorizada(r, "gerirUsuarios")).toBe(m.modelo === "adm");
+    }
+  });
   it("funcionalidade vale 'autoriza' até alguém tirar; ação especial só vale se autorizada", () => {
     const f = FUNCIONALIDADES.find(x => x.area === "comercial/representantes")!;
     expect(funcAutorizada(rep, f.chave)).toBe(true);
@@ -46,11 +54,11 @@ describe.skipIf(!temBancoDeTeste())("Usuários e permissões (banco de verdade)"
   });
   afterAll(fecharBanco);
 
-  it("toda fábrica começa com os 10 perfis-modelo", async () => {
+  it("toda fábrica começa com os 8 tipos de usuário", async () => {
     const lista = await (await ana.api()).fabrica.usuarios.perfis();
     expect(lista.map(p => p.nome)).toEqual(PERFIS_MODELO.map(p => p.nome));
     perfilRep = lista.find(p => p.modelo === "rext")!.id;
-    perfilCons = lista.find(p => p.modelo === "cons")!.id;
+    perfilCons = lista.find(p => p.modelo === "ind")!.id;
   });
 
   it("cria pessoa com perfil e exceção; ela entra e vê só o que o perfil deixa", async () => {
@@ -82,7 +90,7 @@ describe.skipIf(!temBancoDeTeste())("Usuários e permissões (banco de verdade)"
       nome: ficha.nome,
       perfilId: perfilRep,
       setor: ficha.setor ?? "",
-      excecoes: { ...ficha.excecoes, "area:suporte/usuarios": true, "acao:gerirUsuarios": true },
+      excecoes: { ...ficha.excecoes, "area:usuarios-do-sistema/usuarios": true, "acao:gerirUsuarios": true },
     });
     const lista = await (await bruno.api()).fabrica.usuarios.pessoas({ situacao: "todos" });
     expect(lista.linhas.map(l => l.usuario)).toContain("bruno");
@@ -119,6 +127,13 @@ describe.skipIf(!temBancoDeTeste())("Usuários e permissões (banco de verdade)"
     const volta = await (await ana.api()).entrada.eu();
     expect(volta?.usuario).toBe("ana");
     expect(volta?.empresaNome).toBe("Indústria Exemplo");
+  });
+
+  it("a Ajuda funciona para quem não tem permissão nenhuma (o chamado vai para o Master)", async () => {
+    const c = await (await bruno.api()).fabrica.abrirChamado({ titulo: "Preciso de ajuda", tipo: "ajuda", prioridade: "normal", texto: "Não acho a tela." });
+    expect(c.id).toBeGreaterThan(0);
+    const chamados = await (await m.api()).plataforma.chamados({});
+    expect(chamados.some(x => x.titulo === "Preciso de ajuda")).toBe(true);
   });
 
   it("desativar derruba a pessoa; ninguém desativa a si mesmo", async () => {

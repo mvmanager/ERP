@@ -16,7 +16,7 @@ export function ChamadosDaFabrica() {
   const abrir = api.fabrica.abrirChamado.useMutation({ onSuccess: r => { setN(vazio); setNovo(false); setAberto(r.id); utils.fabrica.chamados.invalidate(); } });
   const responder = api.fabrica.responderChamado.useMutation({ onSuccess: () => { setResposta(""); utils.fabrica.chamado.invalidate(); utils.fabrica.chamados.invalidate(); } });
   return (
-    <Secao titulo="Chamados" voltar="/m/suporte" rotulo="Suporte" acoes={<button className="btn-principal btn-auto" type="button" onClick={() => setNovo(v => !v)}>{novo ? "Fechar" : "+ Abrir chamado"}</button>}>
+    <Secao titulo="Falar com o suporte" voltar="/" rotulo="Ajuda" acoes={<button className="btn-principal btn-auto" type="button" onClick={() => setNovo(v => !v)}>{novo ? "Fechar" : "+ Abrir chamado"}</button>}>
       {novo && (
         <Quadro titulo="Novo chamado">
           {abrir.error && <p className="aviso erro">{abrir.error.message}</p>}

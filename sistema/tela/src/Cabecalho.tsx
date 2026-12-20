@@ -87,6 +87,11 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
               {!!resumo.data?.avisosNaoLidos && <span className="contagem">{resumo.data.avisosNaoLidos}</span>}
             </Link>
           )}
+          {!noPainel && (
+            <Link className="iconbtn" href="/ajuda" aria-label="Ajuda: falar com o suporte" title="Ajuda: falar com o suporte">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" /><circle cx="12" cy="16.8" r=".6" fill="currentColor" /></svg>
+            </Link>
+          )}
           <button className="iconbtn" type="button" aria-label="Alternar tema claro e escuro" onClick={alternarTema}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <circle cx="12" cy="12" r="4.2" />
@@ -112,6 +117,18 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
                 >
                   Trocar minha senha
                 </button>
+                {!noPainel && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setAberto(false);
+                      navegar("/ajuda");
+                    }}
+                  >
+                    Ajuda · falar com o suporte
+                  </button>
+                )}
                 <button type="button" role="menuitem" onClick={() => sair.mutate()}>
                   Sair
                 </button>

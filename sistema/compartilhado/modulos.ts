@@ -188,19 +188,15 @@ export const MODULOS: Modulo[] = [
       }
     ]
   },
+  // Suporte é só do Master (decisão de 20/12/2026): não aparece para as fábricas. A Ajuda abre chamado pelo menu.
   {
-    "chave": "suporte",
-    "nome": "Suporte",
+    "chave": "usuarios",
+    "nome": "Usuários do sistema",
     "areas": [
-      {
-        "chave": "chamados",
-        "nome": "Chamados",
-        "descricao": "Pedidos de ajuda e melhorias dos usuários"
-      },
       {
         "chave": "usuarios",
         "nome": "Usuários e permissões",
-        "descricao": "Criar usuários e definir o que cada um vê"
+        "descricao": "Criar usuários e definir o que cada um acessa (só o administrador)"
       }
     ]
   },

@@ -37,10 +37,9 @@ export const ACOES: Acao[] = [
   ["industrial/engprod", "produtosImprimirLista", "Imprimir lista de produtos", ""],
   ["industrial/pcp", "programarProducao", "Programar produção", "PCP"],
   ["controladoria/custos", "editarPolitica", "Editar Política de preço", "Custos de tudo e regras de preço"],
-  ["suporte/usuarios", "auditoriaVer", "Ver Painel de controle", "Histórico de todos os cadastros"],
-  ["suporte/usuarios", "auditoriaExportar", "Exportar histórico", ""],
-  ["suporte/usuarios", "gerirUsuarios", "Criar usuários e mudar permissões", "Usuários e permissões"],
-  ["suporte/chamados", "responderChamados", "Responder chamados", ""],
+  ["usuarios-do-sistema/usuarios", "auditoriaVer", "Ver Painel de controle", "Histórico de todos os cadastros"],
+  ["usuarios-do-sistema/usuarios", "auditoriaExportar", "Exportar histórico", ""],
+  ["usuarios-do-sistema/usuarios", "gerirUsuarios", "Criar usuários e mudar permissões", "Usuários e permissões"],
 ].map(([area, chave, nome, descricao]) => ({ area, chave, nome, descricao }));
 
 export type Submodulo = { chave: string; nome: string };
@@ -85,27 +84,25 @@ export const CARTEIRAS = ["Só a própria carteira", "Equipe (supervisor)", "Tod
 /** Os 10 modelos de perfil aprovados (08/12/2026). Cada fábrica recebe uma cópia e pode mudar à vontade. */
 type Modelo = { modelo: string; nome: string; descricao: string; carteira: 0 | 1 | 2; areas: string; acoes: string };
 export const PERFIS_MODELO: Modelo[] = [
-  { modelo: "adm", nome: "Administrador", descricao: "Vê e faz tudo, inclusive usuários e permissões", carteira: 2, areas: "*", acoes: "*" },
-  { modelo: "cint", nome: "Comercial interno", descricao: "Gera, corrige e aprova pedidos; cuida dos clientes e do follow-up", carteira: 2,
-    areas: "comercial/vendas comercial/representantes comercial/credito comercial/faturamento comercial/expedicao industrial/pcp",
-    acoes: "gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista" },
-  { modelo: "cent", nome: "Central de orçamentos", descricao: "Confere a solicitação, revisa o preço calculado e envia o orçamento", carteira: 2,
-    areas: "comercial/vendas comercial/representantes controladoria/custos industrial/engprod",
-    acoes: "enviarOrcamento alterarMarkup verCusto clientesImprimirFicha" },
+  { modelo: "adm", nome: "Administrador", descricao: "Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)", carteira: 2,
+    areas: "comercial/* industrial/* suprimentos/* qualidade/* financeiro/* controladoria/* recursos-humanos/* gerencial/* usuarios-do-sistema/usuarios", acoes: "*" },
+  { modelo: "com", nome: "Comercial", descricao: "Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up", carteira: 2,
+    areas: "comercial/vendas comercial/representantes comercial/credito comercial/faturamento comercial/expedicao industrial/*",
+    acoes: "gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista" },
   { modelo: "rext", nome: "Representante externo", descricao: "Portal do representante: só os clientes da própria carteira", carteira: 0,
     areas: "comercial/representantes", acoes: "solicitarOrcamento registrarAceite" },
-  { modelo: "vint", nome: "Vendedor interno", descricao: "Portal + consulta de Vendas, só a própria carteira", carteira: 0,
-    areas: "comercial/representantes comercial/vendas", acoes: "solicitarOrcamento registrarAceite clientesImprimirFicha" },
   { modelo: "sup", nome: "Supervisor de vendas", descricao: "Acompanha a equipe: carteira, follow-up e comissão", carteira: 1,
-    areas: "comercial/vendas comercial/representantes", acoes: "followupDecidir aprovarPedidos repsVerComissao repsImprimirLista clientesImprimirLista transferirCarteira" },
-  { modelo: "cred", nome: "Crédito", descricao: "Análise de crédito, limites e bloqueios", carteira: 2,
-    areas: "comercial/credito comercial/vendas financeiro/receber", acoes: "liberarCredito alterarLimite bloquearCliente clientesImprimirFicha" },
+    areas: "comercial/vendas comercial/representantes", acoes: "aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira" },
   { modelo: "pcp", nome: "PCP", descricao: "Planejamento e programação da produção", carteira: 2,
-    areas: "industrial/pcp industrial/reporte comercial/expedicao suprimentos/materiais comercial/vendas", acoes: "programarProducao" },
-  { modelo: "eng", nome: "Engenharia de produto", descricao: "Cadastro de produtos, fichas técnicas e desenhos", carteira: 2,
-    areas: "industrial/engprod industrial/engind comercial/vendas", acoes: "criarProduto produtosImprimirLista" },
-  { modelo: "cons", nome: "Só consulta", descricao: "Vê as áreas comerciais e industriais, sem alterar nada", carteira: 2,
-    areas: "comercial/* industrial/*", acoes: "" },
+    areas: "comercial/vendas comercial/expedicao industrial/pcp industrial/reporte industrial/engprod industrial/pesagem suprimentos/materiais",
+    acoes: "programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista" },
+  { modelo: "ped", nome: "Projeto e Desenvolvimento", descricao: "Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês", carteira: 2,
+    areas: "comercial/vendas industrial/engind industrial/engprod", acoes: "criarProduto produtosImprimirLista" },
+  { modelo: "dir", nome: "Diretoria", descricao: "Vê e aprova tudo da empresa; não cria usuários nem muda permissões", carteira: 2,
+    areas: "comercial/* industrial/* suprimentos/* qualidade/* financeiro/* controladoria/* recursos-humanos/* gerencial/*",
+    acoes: "gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica" },
+  { modelo: "ind", nome: "Industrial", descricao: "Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade", carteira: 2,
+    areas: "industrial/* suprimentos/materiais qualidade/*", acoes: "programarProducao criarProduto produtosImprimirLista" },
 ];
 
 /** Regras de um modelo: os submódulos e ações autorizados (o resto fica de fora). */

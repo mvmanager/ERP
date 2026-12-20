@@ -3,7 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { perfilPermissoes, perfis, usuarioExcecoes, usuarios } from "./banco/esquema";
 import type { Tx } from "./banco/conexao";
 import { FUNCIONALIDADES } from "../compartilhado/funcionalidades";
-import { ACOES, acaoAutorizada, areaAutorizada, juntar, PERFIS_MODELO, regrasDoModelo, TODOS_SUBMODULOS, type Regras } from "../compartilhado/permissoes";
+import { ACOES, acaoAutorizada, chaveValida, areaAutorizada, juntar, PERFIS_MODELO, regrasDoModelo, TODOS_SUBMODULOS, type Regras } from "../compartilhado/permissoes";
 import type { Pessoa } from "./sessao";
 
 /**
@@ -17,7 +17,7 @@ async function regrasDoPerfil(tx: Tx, empresaId: number, perfilId: number): Prom
     .select({ chave: perfilPermissoes.chave, autoriza: perfilPermissoes.autoriza })
     .from(perfilPermissoes)
     .where(and(eq(perfilPermissoes.empresaId, empresaId), eq(perfilPermissoes.perfilId, perfilId)));
-  return Object.fromEntries(linhas.map(l => [l.chave, l.autoriza]));
+  return Object.fromEntries(linhas.filter(l => chaveValida(l.chave)).map(l => [l.chave, l.autoriza]));
 }
 
 export async function excecoesDe(tx: Tx, empresaId: number, usuarioId: number): Promise<Regras> {
@@ -25,7 +25,7 @@ export async function excecoesDe(tx: Tx, empresaId: number, usuarioId: number): 
     .select({ chave: usuarioExcecoes.chave, autoriza: usuarioExcecoes.autoriza })
     .from(usuarioExcecoes)
     .where(and(eq(usuarioExcecoes.empresaId, empresaId), eq(usuarioExcecoes.usuarioId, usuarioId)));
-  return Object.fromEntries(linhas.map(l => [l.chave, l.autoriza]));
+  return Object.fromEntries(linhas.filter(l => chaveValida(l.chave)).map(l => [l.chave, l.autoriza]));
 }
 
 export async function permissoesDe(tx: Tx, pessoa: Pick<Pessoa, "id" | "papel"> & { empresaId: number }): Promise<Permissoes> {

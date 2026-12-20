@@ -118,6 +118,8 @@ export const rotasDeControle = roteador({
         texto: z.string().trim().max(60).optional(),
         desde: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
         ate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+        /** Só o que os administradores fizeram em Usuários do sistema (pessoas, perfis, permissões, ver como). */
+        soUsuariosDoSistema: z.boolean().optional(),
       }),
     )
     .query(async ({ ctx, input }) => {
@@ -125,6 +127,7 @@ export const rotasDeControle = roteador({
       const ate = input.ate ? new Date(input.ate + "T23:59:59.999") : new Date();
       const filtros: SQL[] = [gte(historico.quando, desde), lte(historico.quando, ate)];
       if (input.fabricaId) filtros.push(eq(historico.empresaId, input.fabricaId));
+      if (input.soUsuariosDoSistema) filtros.push(eq(historico.onde, "Usuários do sistema"));
       if (input.texto) {
         const t = `%${input.texto.replace(/[%_\\]/g, "\\$&")}%`;
         filtros.push(or(ilike(historico.usuarioNome, t), ilike(historico.tipo, t), ilike(historico.registroNome, t))!);

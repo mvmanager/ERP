@@ -72,8 +72,9 @@ export function Aplicativo() {
         <Switch>
           <Route path="/" component={() => <Inicio nome={pessoa.nome} />} />
           <Route path="/senha" component={() => <TrocarSenha />} />
-          <Route path="/m/suporte/chamados" component={ChamadosDaFabrica} />
-          <Route path="/m/suporte/usuarios" component={UsuariosEPermissoes} />
+          {/* Ajuda vai direto para o Master (o Suporte é só dele); aberta a todos da fábrica. */}
+          <Route path="/ajuda" component={ChamadosDaFabrica} />
+          <Route path="/m/usuarios-do-sistema/usuarios" component={UsuariosEPermissoes} />
           <Route path="/m/:modulo" component={AreasDoModulo} />
           <Route path="/m/:modulo/:area" component={AreaEmConstrucao} />
           <Route>

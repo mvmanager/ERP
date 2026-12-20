@@ -8,7 +8,7 @@ import { Carregando, dataHora, Etiqueta, Quadro, Secao, SenhaMostrada } from "..
 import { ArvoreDePermissoes, contarExcecoes } from "./ArvoreDePermissoes";
 
 /**
- * Suporte › Usuários e permissões (desenho aprovado em 08/12/2026): Usuários e Perfis e permissões.
+ * Usuários do sistema › Usuários e permissões (desenho aprovado em 08/12/2026; saiu do Suporte, que é só do Master): Usuários e Perfis e permissões.
  * A tela só esconde; quem confere de verdade é o servidor, em cada leitura e gravação.
  */
 const SETORES = ["Vendas", "Representante", "Central de orçamentos", "Crédito", "PCP", "Engenharia", "Produção", "Expedição", "Financeiro", "Compras", "Qualidade", "TI", "Diretoria"];
@@ -295,7 +295,7 @@ export function UsuariosEPermissoes() {
   const eu = api.entrada.eu.useQuery();
   const pode = eu.data?.permissoes?.acoes.includes("gerirUsuarios");
   return (
-    <Secao titulo="Usuários e permissões" voltar="/m/suporte" rotulo="Suporte">
+    <Secao titulo="Usuários e permissões" voltar="/" rotulo="Usuários do sistema">
       {!pode ? (
         <p className="aviso erro">Você não tem autorização para criar usuários e mudar permissões.</p>
       ) : (

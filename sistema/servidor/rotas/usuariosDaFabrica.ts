@@ -13,12 +13,12 @@ import { encerrarOutrasSessoes } from "../sessao";
 import { naFabrica, roteador, type NaFabrica } from "../trpc";
 
 /**
- * Suporte › Usuários e permissões (desenho aprovado em 08/12/2026). Tudo aqui exige a ação
+ * Usuários do sistema (antes Suporte › Usuários e permissões; o Suporte ficou só do Master, 20/12/2026). Tudo aqui exige a ação
  * "Criar usuários e mudar permissões" (o administrador da fábrica tem). Toda leitura e gravação fica
  * presa à fábrica da pessoa (filtro no programa + tranca no banco) e toda mudança vai para o histórico.
  */
 const id = z.number().int().positive();
-const ONDE = "Suporte › Usuários e permissões";
+const ONDE = "Usuários do sistema";
 /** "Ver o sistema como" do administrador dura no máximo 1 hora e só deixa olhar. */
 export const VER_COMO_ADMIN_MINUTOS = 60;
 const regrasEntrada = z
@@ -90,7 +90,8 @@ export const rotasDeUsuarios = roteador({
       .from(usuarios)
       .where(and(eq(usuarios.empresaId, ctx.pessoa.empresaId), eq(usuarios.perfilId, p.id)))
       .orderBy(asc(usuarios.nome));
-    return { ...p, regras: Object.fromEntries(regras.map(r => [r.chave, r.autoriza])), pessoas };
+    // Chave que saiu do catálogo (ex.: o antigo Suporte) é ignorada, para não travar o salvar.
+    return { ...p, regras: Object.fromEntries(regras.filter(r => chaveValida(r.chave)).map(r => [r.chave, r.autoriza])), pessoas };
   }),
 
   /** Cria (ou altera) um perfil com as regras escolhidas. Mudar um perfil muda para todos que o usam. */

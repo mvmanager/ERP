@@ -95,7 +95,7 @@ export const rotasDeEntrada = roteador({
       const empresaId = ctx.pessoa.empresaId;
       await naPlataforma(tx => tx.update(sessoes).set({ verComoUsuarioId: null, verComoAte: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId)));
       await naEmpresa(empresaId, tx =>
-        registrar(tx, { empresaId, usuarioId: master.masterId, usuarioNome: master.masterNome }, "Usuário", { id: ctx.pessoa.id, nome: ctx.pessoa.nome }, "Entrou", [["Ver o sistema como", "ligado", "desligado"]], "Suporte › Usuários e permissões"),
+        registrar(tx, { empresaId, usuarioId: master.masterId, usuarioNome: master.masterNome }, "Usuário", { id: ctx.pessoa.id, nome: ctx.pessoa.nome }, "Entrou", [["Ver o sistema como", "ligado", "desligado"]], "Usuários do sistema"),
       );
       return { ok: true };
     }

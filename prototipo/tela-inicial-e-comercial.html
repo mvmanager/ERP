@@ -2154,6 +2154,7 @@ const I = {
   controladoria:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
   rh:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c.7-4 3.5-6.5 7-6.5s6.3 2.5 7 6.5"/><path d="M10.2 14.8 12 18l1.8-3.2"/>',
   industrial:'<path d="M3 21V10.5l5.5 3.5v-3.5l5.5 3.5V3.5h5V21z"/><path d="M2 21h20M7 17.5h2M12 17.5h2"/>',
+  usuarios:'<circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6 1.2 0 2.3.3 3.2.8"/><rect x="14" y="14" width="8" height="7" rx="1.5"/><path d="M15.5 14v-2a2.5 2.5 0 0 1 5 0v2"/>',
   suporte:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6" rx="1.5"/><rect x="17" y="13.5" width="4" height="6" rx="1.5"/><path d="M19 19.5c0 1.5-2 2.5-5 2.5"/>',
   /* áreas */
   vendas:'<path d="M3.5 7.5h17l-1.4 12a2 2 0 0 1-2 1.5H6.9a2 2 0 0 1-2-1.5z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/>',
@@ -2226,9 +2227,9 @@ const MODULOS = [
     {k:'folha', nome:'Folha de pagamento', d:'Salários, férias e encargos'},
     {k:'treinamento', nome:'Treinamento', d:'Cursos e registros de treinamento'},
   ]},
-  {k:'suporte', nome:'Suporte', areas:[
-    {k:'chamados', nome:'Chamados', d:'Pedidos de ajuda e melhorias dos usuários'},
-    {k:'usuarios', nome:'Usuários e permissões', d:'Criar usuários e definir o que cada um vê'},
+  /* Suporte é só do Master (20/12/2026): sai das fábricas. Ajuda continua na barra de cima e vai para o Master. */
+  {k:'usuarios', nome:'Usuários do sistema', areas:[
+    {k:'usuarios', nome:'Usuários e permissões', d:'Criar usuários e definir o que cada um acessa (só o administrador)'},
   ]},
   {k:'indicadores', nome:'Gerencial', badge:'novo', calm:true, areas:[
     {k:'relatorios', nome:'Relatórios', d:'Margem, refile, conversão e vendas'},
@@ -2236,7 +2237,7 @@ const MODULOS = [
 ];
 /* desenho de cada módulo ao passar o mouse */
 const CX_MOD = { comercial:'il-etiqueta', industrial:'il-industrial', suprimentos:'il-bobina', qualidade:'il-selo', financeiro:'il-moedas',
-  controladoria:'il-justica', 'recursos-humanos':'il-pessoas', suporte:'il-boia', gerencial:'il-grafico' };
+  controladoria:'il-justica', 'recursos-humanos':'il-pessoas', 'usuarios-do-sistema':'il-chave', gerencial:'il-grafico' };
 MODULOS.forEach(m => { m.slug = m.nome.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'); m.cx = CX_MOD[m.slug] || m.cx; });
 /* Caixinha que entra no canto ao passar o mouse: faca, onda, pilha ou a caixa que abre (padrão) */
 function caixinha(tipo){
@@ -2574,7 +2575,7 @@ function responderNada(texto, vemDePerto){
     const uso = document.getElementById('reqUso').value.trim(), urg = document.getElementById('reqPri').value;
     const c = criarChamado({ tela:'Tela inicial › assistente de busca', tipo:'Pedido de melhoria', imagem:null,
       texto: document.getElementById('reqTxt').value.trim() + (uso ? '\nPara que vai usar: ' + uso : '') + '\nUrgência: ' + urg });
-    ans.innerHTML = `<div class="answer">${cab}<div class="okbox"><span>✓</span><span>Pedido enviado. Protocolo <b class="proto">${c.protocolo}</b>.<br>O pedido chega em Suporte › Chamados e você acompanha a resposta em <b>Ajuda › Meus chamados</b>.</span></div></div>`;
+    ans.innerHTML = `<div class="answer">${cab}<div class="okbox"><span>✓</span><span>Pedido enviado. Protocolo <b class="proto">${c.protocolo}</b>.<br>O pedido chega ao suporte da plataforma e você acompanha a resposta em <b>Ajuda › Meus chamados</b>.</span></div></div>`;
   });
 }
 
@@ -3855,7 +3856,7 @@ function abrirMeusChamados(){
 }
 
 /* ── Suporte › Chamados: fila com todos os chamados ── */
-TOPICOS['suporte/usuarios'] = [
+TOPICOS['usuarios-do-sistema/usuarios'] = [
   { nome:'Controle', itens:[
     { ic:'lupa', t:'Painel de controle', d:'Histórico de todos os cadastros: quem criou e quem alterou cada cliente, prospect, produto, material, orçamento, pedido e política de preço (antes → depois)', tela:'auditoria',
       chaves:'auditoria historico quem criou quem alterou alteracao cadastro rastrear localizar antes depois controle log',
@@ -3865,12 +3866,12 @@ TOPICOS['suporte/usuarios'] = [
   { nome:'Usuários', itens:[
     { ic:'pessoa', t:'Usuários', d:'Criar usuário com senha provisória, escolher o perfil (modelo) e autorizar ou não cada ação; desativar, redefinir senha, ver o sistema como a pessoa', tela:'usuarios',
       chaves:'usuario login senha acesso criar usuario novo usuario desativar bloquear redefinir senha 2fa duas etapas exceção permissão pessoa quem acessa ver como',
-      subs: [ { t:'Novo usuário', d:'Usuários · criar com senha provisória', chaves:'criar usuario novo login senha cadastrar pessoa', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'', ver:false, sel:null, edit:null, novo:{ perfil:'cint', setor:'Vendas', exc:{}, rep:'' } }; } },
+      subs: [ { t:'Novo usuário', d:'Usuários · criar com senha provisória', chaves:'criar usuario novo login senha cadastrar pessoa', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'', ver:false, sel:null, edit:null, novo:{ perfil:'com', setor:'Vendas', exc:{}, rep:'' } }; } },
         { t:'Usuários inativos', d:'Usuários · filtro pronto', chaves:'inativos desativados bloqueados', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'Inativo', ver:true, sel:null, edit:null, novo:null }; } },
         { t:'Representantes com acesso', d:'Usuários · filtro pronto', chaves:'representantes portal acesso login', prep: (b) => { b._us = { q:'', perfil:'rext', setor:'', sit:'', ver:true, sel:null, edit:null, novo:null }; } } ] },
-    { ic:'cadeado', t:'Perfis e permissões', d:'Modelos de acesso (Comercial interno, Representante, Crédito, PCP…): o que cada perfil vê (não vê / vê / edita) e pode fazer (autoriza / não autoriza), ex.: Aprovar pedidos', tela:'perfis',
+    { ic:'cadeado', t:'Perfis e permissões', d:'Modelos de acesso (Comercial, Representante, Diretoria, PCP…): o que cada perfil vê (não vê / vê / edita) e pode fazer (autoriza / não autoriza), ex.: Aprovar pedidos', tela:'perfis',
       chaves:'perfil perfis modelo permissao permissoes autorizar nao autorizar aprovar pedidos acesso area modulo papel funcao grupo alçada',
-      subs: [['adm','Administrador'],['cint','Comercial interno'],['cent','Central de orçamentos'],['rext','Representante externo'],['vint','Vendedor interno'],['sup','Supervisor de vendas'],['cred','Crédito'],['pcp','PCP'],['eng','Engenharia de produto'],['cons','Só consulta']].map(([id, nome]) => ({ t:'Perfil ' + nome, d:'Perfis e permissões · o que este perfil vê e pode fazer', chaves:'perfil ' + nome.toLowerCase() + ' permissoes modelo acesso', prep: (b) => { b._pf = { sel: id, ed: null }; } })) },
+      subs: [['adm','Administrador'],['com','Comercial'],['rext','Representante externo'],['sup','Supervisor de vendas'],['pcp','PCP'],['ped','Projeto e Desenvolvimento'],['dir','Diretoria'],['ind','Industrial']].map(([id, nome]) => ({ t:'Perfil ' + nome, d:'Perfis e permissões · o que este perfil vê e pode fazer', chaves:'perfil ' + nome.toLowerCase() + ' permissoes modelo acesso', prep: (b) => { b._pf = { sel: id, ed: null }; } })) },
   ]},
 ];
 TOPICOS['suporte/chamados'] = [
@@ -6932,10 +6933,9 @@ const ACOES = [
   ['industrial/engprod','produtosImprimirLista','Imprimir lista de produtos',''],
   ['industrial/pcp','programarProducao','Programar produção','PCP'],
   ['controladoria/custos','editarPolitica','Editar Política de preço','Custos de tudo e regras de preço'],
-  ['suporte/usuarios','auditoriaVer','Ver Painel de controle','Histórico de todos os cadastros'],
-  ['suporte/usuarios','auditoriaExportar','Exportar histórico',''],
-  ['suporte/usuarios','gerirUsuarios','Criar usuários e mudar permissões','Esta tela'],
-  ['suporte/chamados','responderChamados','Responder chamados',''],
+  ['usuarios-do-sistema/usuarios','auditoriaVer','Ver Painel de controle','Histórico de todos os cadastros'],
+  ['usuarios-do-sistema/usuarios','auditoriaExportar','Exportar histórico',''],
+  ['usuarios-do-sistema/usuarios','gerirUsuarios','Criar usuários e mudar permissões','Esta tela'],
 ];
 const NIVEIS = ['Não vê','Vê','Edita'], CARTEIRAS = ['Só a própria carteira','Equipe (supervisor)','Todos os clientes'];
 /* SEMPRE ATUALIZADO (regra do usuário, 08/12): módulos e submódulos vêm de MODULOS e as funcionalidades vêm do MENU (TOPICOS),
@@ -6952,29 +6952,27 @@ function perfilDe(id, nome, d, areas, acoes, cart, fa2){
   const ac = {}; ACOES.forEach(([, k]) => { ac[k] = acoes === '*' || acoes.split(' ').includes(k); });
   return { id, nome, d, areas: ar, acoes: ac, func: {}, cart, fa2: !!fa2, cria: ['Carlos Mendes', '01/12/2026'] };
 }
-const PERFIS = [
-  perfilDe('adm', 'Administrador', 'Vê e faz tudo, inclusive usuários e permissões', '*:2', '*', 2, true),
-  perfilDe('cint', 'Comercial interno', 'Gera, corrige e aprova pedidos; cuida dos clientes e do follow-up', 'comercial/vendas:2 comercial/representantes:1 comercial/credito:1 comercial/faturamento:1 industrial/expedicao:1 industrial/pcp:1', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha registrarAceite repsImprimirLista', 2),
-  perfilDe('cent', 'Central de orçamentos', 'Confere a solicitação, revisa o preço calculado e envia o orçamento', 'comercial/vendas:2 comercial/representantes:1 controladoria/custos:1 industrial/engprod:1', 'enviarOrcamento alterarMarkup verCusto clientesImprimirFicha', 2),
+const PERFIS = [ /* os 8 tipos de usuário definidos pelo usuário em 20/12/2026 */
+  perfilDe('adm', 'Administrador', 'Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)', '*:2', '*', 2, true),
+  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
-  perfilDe('vint', 'Vendedor interno', 'Portal + consulta de Vendas, só a própria carteira', 'comercial/representantes:2 comercial/vendas:1', 'solicitarOrcamento registrarAceite clientesImprimirFicha', 0),
-  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:1 comercial/representantes:1', 'followupDecidir aprovarPedidos repsVerComissao repsImprimirLista clientesImprimirLista transferirCarteira', 1),
-  perfilDe('cred', 'Crédito', 'Análise de crédito, limites e bloqueios', 'comercial/credito:2 comercial/vendas:1 financeiro/receber:1', 'liberarCredito alterarLimite bloquearCliente clientesImprimirFicha', 2),
-  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'industrial/pcp:2 industrial/reporte:1 industrial/expedicao:1 suprimentos/materiais:1 comercial/vendas:1', 'programarProducao', 2),
-  perfilDe('eng', 'Engenharia de produto', 'Cadastro de produtos, fichas técnicas e desenhos', 'industrial/engprod:2 industrial/engind:1 comercial/vendas:1', 'criarProduto produtosImprimirLista', 2),
-  perfilDe('cons', 'Só consulta', 'Vê as áreas comerciais e industriais, sem alterar nada', 'comercial/*:1 industrial/*:1', '', 2),
+  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira', 1),
+  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista', 2),
+  perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
+  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
+  perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
 ];
 const USUARIOS = [
-  ['u1','Rafael','rafael@fabrica.exemplo','Vendas','(19) 99800-1010','cint',{ solicitarOrcamento:true, gerirUsuarios:true },'mat','Ativo','08/12/2026 07:58'],
+  ['u1','Rafael','rafael@fabrica.exemplo','Vendas','(19) 99800-1010','adm',{},'mat','Ativo','08/12/2026 07:58'],
   ['u2','Beatriz Lima','beatriz@fabrica.exemplo','Vendas','(19) 99800-2020','sup',{},'','Ativo','08/12/2026 08:31'],
   ['u3','Eduardo Nunes','eduardo@nunesrep.exemplo','Representante','(19) 99711-2200','rext',{},'san','Ativo','07/12/2026 17:12'],
   ['u4','Camila Duarte','camila@cdrep.exemplo','Representante','(41) 99622-4400','rext',{},'jul','Ativo','07/12/2026 15:40'],
-  ['u5','Paula Ramos','paula@fabrica.exemplo','Central de orçamentos','(19) 99800-3030','cent',{},'','Ativo','08/12/2026 07:45'],
-  ['u6','Joana Prado','joana@fabrica.exemplo','Crédito','(19) 99800-4040','cred',{},'','Ativo','05/12/2026 10:02'],
+  ['u5','Paula Ramos','paula@fabrica.exemplo','Vendas','(19) 99800-3030','com',{},'','Ativo','08/12/2026 07:45'],
+  ['u6','Joana Prado','joana@fabrica.exemplo','Diretoria','(19) 99800-4040','dir',{},'','Ativo','05/12/2026 10:02'],
   ['u7','Tiago Alves','tiago@fabrica.exemplo','PCP','(19) 99800-5050','pcp',{ aprovarPedidos:false },'','Ativo','08/12/2026 06:50'],
-  ['u8','Lucas Moreira','lucas@fabrica.exemplo','Engenharia','(19) 99800-6060','eng',{},'','Ativo','04/12/2026 14:22'],
+  ['u8','Lucas Moreira','lucas@fabrica.exemplo','Engenharia','(19) 99800-6060','ped',{},'','Ativo','04/12/2026 14:22'],
   ['u9','Carlos Mendes','carlos@fabrica.exemplo','TI','(19) 99800-7070','adm',{},'','Ativo','08/12/2026 08:05'],
-  ['u10','Sônia Castro','sonia@fabrica.exemplo','Vendas','(19) 99800-8080','cons',{},'','Inativo','02/10/2026 09:15'],
+  ['u10','Sônia Castro','sonia@fabrica.exemplo','Produção','(19) 99800-8080','ind',{},'','Inativo','02/10/2026 09:15'],
 ].map(([id, nome, email, setor, cel, perfil, exc, rep, status, ultimo]) => ({ id, nome, email, setor, cel, perfil, exc, rep, status, ultimo, sigla: siglaDe(nome), fa2: false, cria: ['Carlos Mendes', '01/12/2026'] }));
 const perfilDeId = (id) => PERFIS.find(p => p.id === id) || PERFIS[PERFIS.length - 1];
 /* ação só vale se a ÁREA dela estiver liberada (Vê ou Edita): área ou módulo em "Não vê" = tudo de lá não autorizado */
@@ -7016,7 +7014,7 @@ TELAS.usuarios = (box) => {
   const campos = (o, attr, novo) => `<div class="calc-g up-campos">
       <label class="calc-c"><span>Nome *</span><input ${attr}="nome" value="${esc(o.nome || '')}"></label>
       <label class="calc-c"><span>E-mail (login) *</span><input ${attr}="email" value="${esc(o.email || '')}"></label>
-      <label class="calc-c"><span>Setor</span><select ${attr}="setor">${['Vendas','Representante','Central de orçamentos','Crédito','PCP','Engenharia','Financeiro','TI','Diretoria'].map(s => `<option${o.setor === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
+      <label class="calc-c"><span>Setor</span><select ${attr}="setor">${['Vendas','Representante','Central de orçamentos','Crédito','PCP','Engenharia','Produção','Financeiro','TI','Diretoria'].map(s => `<option${o.setor === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
       <label class="calc-c"><span>Celular</span><input ${attr}="cel" value="${esc(o.cel || '')}"></label>
       <label class="calc-c"><span>Perfil (modelo) *</span><select ${attr}="perfil">${PERFIS.map(p => `<option value="${p.id}"${o.perfil === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
       <label class="calc-c"><span>Representante vinculado</span><select ${attr}="rep"><option value="">— nenhum —</option>${REPS.map(r => `<option value="${r.id}"${o.rep === r.id ? ' selected' : ''}>${String(r.nArea).padStart(2, '0')} · ${esc(r.nome)}</option>`).join('')}</select></label>
@@ -7070,7 +7068,7 @@ TELAS.usuarios = (box) => {
     if (q('[data-us-limpar]')) { Object.assign(st, { q:'', perfil:'', setor:'', sit:'', ver:false }); return desenha(); }
     const ab = q('[data-us-abre]'); if (ab) { st.sel = ab.dataset.usAbre; st.edit = null; return desenha(); }
     if (q('[data-us-volta]')) { st.sel = null; st.novo = null; st.edit = null; return desenha(); }
-    if (q('[data-us-novo]')) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para criar usuários'); st.novo = { perfil:'cint', setor:'Vendas', exc:{}, rep:'' }; return desenha(); }
+    if (q('[data-us-novo]')) { if (!pode('gerirUsuarios')) return toast('🔒 Sem permissão para criar usuários'); st.novo = { perfil:'com', setor:'Vendas', exc:{}, rep:'' }; return desenha(); }
     const ac = q('[data-us-ac]'); if (ac) { const o = st.novo || st.edit; if (!o) return; const k = ac.dataset.usAc, v = ac.dataset.v === '1', mod = !!perfilDeId(o.perfil).acoes[k];
       o.exc = { ...(o.exc || {}) }; if (v === mod) delete o.exc[k]; else o.exc[k] = v; return desenha(); }
     const usA = q('[data-us-area]'), usM = q('[data-us-mod]'); if (usA || usM) { const o = st.novo || st.edit; if (!o) return; const prf = perfilDeId(o.perfil), v = (usA || usM).dataset.v === '2';
