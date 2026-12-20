@@ -165,3 +165,9 @@ Página: `prototipo/familia-de-nomes.html` (https://claude.ai/artifact/Q2Pou78eE
   - Lapidar, Constela, Orquestra, Maestria, Regência, Fundamenta e Armada: marcas em software.
 - Os níveis são palavras comuns e vão sempre junto da marca.
 - O que entra em cada nível é só um exemplo, para dar ideia; a divisão e os preços ficam para depois.
+
+## Opificium (20/12/2026, pergunta do usuário)
+
+- **Livre.** Nenhuma marca igual em nenhuma classe. Nenhuma parecida nas classes 9, 42 e 35, nem na busca parecida em todas as classes.
+- **Domínios:** opificium.com.br e opificio.com.br estão livres.
+- **Sentido:** "oficina, o lugar onde se faz a obra", em latim. É a forma latina de Opifício.
