@@ -15,7 +15,7 @@ describe("regras de permissão (sem banco)", () => {
     expect(acaoAutorizada(juntar(comExcecao, { "area:comercial/vendas": true }), "aprovarPedidos")).toBe(true);
   });
   it("o Suporte é só do Master: nenhum tipo de usuário de fábrica tem o Suporte, e só o Administrador cria usuários", () => {
-    expect(PERFIS_MODELO.map(m => m.nome)).toEqual(["Administrador", "Comercial", "Representante externo", "Supervisor de vendas", "PCP", "Projeto e Desenvolvimento", "Diretoria", "Industrial"]);
+    expect(PERFIS_MODELO.map(m => m.nome)).toEqual(["Administrador", "Comercial", "Representante externo", "Supervisor de vendas", "PCP", "Projeto e Desenvolvimento", "Diretoria", "Industrial", "Financeiro"]);
     for (const m of PERFIS_MODELO) {
       const r = regrasDoModelo(m);
       expect(Object.keys(r).some(k => k.includes("suporte"))).toBe(false);
@@ -54,7 +54,7 @@ describe.skipIf(!temBancoDeTeste())("Usuários e permissões (banco de verdade)"
   });
   afterAll(fecharBanco);
 
-  it("toda fábrica começa com os 8 tipos de usuário", async () => {
+  it("toda fábrica começa com os 9 tipos de usuário", async () => {
     const lista = await (await ana.api()).fabrica.usuarios.perfis();
     expect(lista.map(p => p.nome)).toEqual(PERFIS_MODELO.map(p => p.nome));
     perfilRep = lista.find(p => p.modelo === "rext")!.id;
@@ -76,6 +76,12 @@ describe.skipIf(!temBancoDeTeste())("Usuários e permissões (banco de verdade)"
     expect(eu?.permissoes?.tudo).toBe(false);
     expect(eu?.permissoes?.areas).toEqual(["comercial/representantes"]);
     expect(eu?.permissoes?.acoes).toEqual(["solicitarOrcamento"]);
+  });
+
+  it("a lista de perfis conta certo quantas pessoas usam cada um", async () => {
+    const lista = await (await ana.api()).fabrica.usuarios.perfis();
+    expect(lista.find(p => p.modelo === "rext")!.pessoas).toBe(1);
+    expect(lista.find(p => p.modelo === "fin")!.pessoas).toBe(0);
   });
 
   it("quem não tem 'Criar usuários e mudar permissões' é recusado pelo servidor", async () => {

@@ -72,7 +72,7 @@ export const rotasDeUsuarios = roteador({
         descricao: perfis.descricao,
         carteira: perfis.carteira,
         modelo: perfis.modelo,
-        pessoas: sql<number>`(select count(*)::int from ${usuarios} u where u.perfil_id = ${perfis.id} and u.empresa_id = ${perfis.empresaId})`,
+        pessoas: sql<number>`(select count(*)::int from ${usuarios} u where u.perfil_id = "perfis"."id" and u.empresa_id = "perfis"."empresa_id")`,
       })
       .from(perfis)
       .where(eq(perfis.empresaId, ctx.pessoa.empresaId))

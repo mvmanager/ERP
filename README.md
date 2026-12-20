@@ -1367,7 +1367,7 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   - **"Usuários do sistema"** é um módulo só do **Administrador** da fábrica (cria pessoas, perfis e permissões);
   - tudo o que ele faz aparece para o Master em **Centro de controle › Registro de ações**, com o filtro "Só Usuários do sistema";
   - a **Ajuda** (botão "?" e o menu do nome, "Falar com o suporte") abre chamado que vai direto para o Master; o administrador da fábrica não resolve nada técnico.
-  - **Os 8 tipos de usuário** (perfis-modelo de cada fábrica): Administrador, Comercial, Representante externo, Supervisor de vendas, PCP, Projeto e Desenvolvimento, Diretoria e Industrial. Saíram Central de orçamentos, Vendedor interno, Crédito e Só consulta. O padrão de cada um é ajustado na página `prototipo/padrao-de-permissoes.html` (https://claude.ai/artifact/X3hS5SAK7yS9XNou2uWhLR).
+  - **Os 9 tipos de usuário** (perfis-modelo de cada fábrica, padrão fechado pelo usuário em 20/12): Administrador, Comercial, Representante externo, Supervisor de vendas, PCP, Projeto e Desenvolvimento, Diretoria, Industrial e **Financeiro** (criado pelo usuário: Crédito, Faturamento, Expedição, NF-e, Suprimentos, Financeiro, Controladoria e RH; ações Liberar crédito, Alterar limite e Bloquear cliente). O Comercial também vê Suprimentos › Compras e Materiais. Saíram Central de orçamentos, Vendedor interno, Crédito e Só consulta. O padrão de cada um é ajustado na página `prototipo/padrao-de-permissoes.html` (https://claude.ai/artifact/X3hS5SAK7yS9XNou2uWhLR).
 
 ### Comercial › Vendas › Supervisores de vendas (usuário, 08/12; fotos 193–198)
 - **O que é:** pessoa **interna** que cuida de um grupo de representantes (a "equipe"). Cada representante tem **um só

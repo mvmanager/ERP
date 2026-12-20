@@ -3871,7 +3871,7 @@ TOPICOS['usuarios-do-sistema/usuarios'] = [
         { t:'Representantes com acesso', d:'Usuários · filtro pronto', chaves:'representantes portal acesso login', prep: (b) => { b._us = { q:'', perfil:'rext', setor:'', sit:'', ver:true, sel:null, edit:null, novo:null }; } } ] },
     { ic:'cadeado', t:'Perfis e permissões', d:'Modelos de acesso (Comercial, Representante, Diretoria, PCP…): o que cada perfil vê (não vê / vê / edita) e pode fazer (autoriza / não autoriza), ex.: Aprovar pedidos', tela:'perfis',
       chaves:'perfil perfis modelo permissao permissoes autorizar nao autorizar aprovar pedidos acesso area modulo papel funcao grupo alçada',
-      subs: [['adm','Administrador'],['com','Comercial'],['rext','Representante externo'],['sup','Supervisor de vendas'],['pcp','PCP'],['ped','Projeto e Desenvolvimento'],['dir','Diretoria'],['ind','Industrial']].map(([id, nome]) => ({ t:'Perfil ' + nome, d:'Perfis e permissões · o que este perfil vê e pode fazer', chaves:'perfil ' + nome.toLowerCase() + ' permissoes modelo acesso', prep: (b) => { b._pf = { sel: id, ed: null }; } })) },
+      subs: [['adm','Administrador'],['com','Comercial'],['rext','Representante externo'],['sup','Supervisor de vendas'],['pcp','PCP'],['ped','Projeto e Desenvolvimento'],['dir','Diretoria'],['ind','Industrial'],['fin','Financeiro']].map(([id, nome]) => ({ t:'Perfil ' + nome, d:'Perfis e permissões · o que este perfil vê e pode fazer', chaves:'perfil ' + nome.toLowerCase() + ' permissoes modelo acesso', prep: (b) => { b._pf = { sel: id, ed: null }; } })) },
   ]},
 ];
 TOPICOS['suporte/chamados'] = [
@@ -6952,15 +6952,16 @@ function perfilDe(id, nome, d, areas, acoes, cart, fa2){
   const ac = {}; ACOES.forEach(([, k]) => { ac[k] = acoes === '*' || acoes.split(' ').includes(k); });
   return { id, nome, d, areas: ar, acoes: ac, func: {}, cart, fa2: !!fa2, cria: ['Carlos Mendes', '01/12/2026'] };
 }
-const PERFIS = [ /* os 8 tipos de usuário definidos pelo usuário em 20/12/2026 */
+const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026 */
   perfilDe('adm', 'Administrador', 'Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)', '*:2', '*', 2, true),
-  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista', 2),
+  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
   perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira', 1),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista', 2),
   perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
   perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
   perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
+  perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente', 2),
 ];
 const USUARIOS = [
   ['u1','Rafael','rafael@fabrica.exemplo','Vendas','(19) 99800-1010','adm',{},'mat','Ativo','08/12/2026 07:58'],

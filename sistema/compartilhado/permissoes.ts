@@ -87,7 +87,7 @@ export const PERFIS_MODELO: Modelo[] = [
   { modelo: "adm", nome: "Administrador", descricao: "Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)", carteira: 2,
     areas: "comercial/* industrial/* suprimentos/* qualidade/* financeiro/* controladoria/* recursos-humanos/* gerencial/* usuarios-do-sistema/usuarios", acoes: "*" },
   { modelo: "com", nome: "Comercial", descricao: "Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up", carteira: 2,
-    areas: "comercial/vendas comercial/representantes comercial/credito comercial/faturamento comercial/expedicao industrial/*",
+    areas: "comercial/vendas comercial/representantes comercial/credito comercial/faturamento comercial/expedicao industrial/* suprimentos/compras suprimentos/materiais",
     acoes: "gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista" },
   { modelo: "rext", nome: "Representante externo", descricao: "Portal do representante: só os clientes da própria carteira", carteira: 0,
     areas: "comercial/representantes", acoes: "solicitarOrcamento registrarAceite" },
@@ -103,6 +103,9 @@ export const PERFIS_MODELO: Modelo[] = [
     acoes: "gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica" },
   { modelo: "ind", nome: "Industrial", descricao: "Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade", carteira: 2,
     areas: "industrial/* suprimentos/materiais qualidade/*", acoes: "programarProducao criarProduto produtosImprimirLista" },
+  { modelo: "fin", nome: "Financeiro", descricao: "Crédito, faturamento, contas a pagar e a receber, fiscal e custos", carteira: 2,
+    areas: "comercial/credito comercial/faturamento comercial/expedicao comercial/nfe suprimentos/* financeiro/* controladoria/* recursos-humanos/*",
+    acoes: "liberarCredito alterarLimite bloquearCliente" },
 ];
 
 /** Regras de um modelo: os submódulos e ações autorizados (o resto fica de fora). */
