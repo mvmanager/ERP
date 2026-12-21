@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { fecharBanco, naEmpresa, naPlataforma } from "../servidor/banco/conexao";
-import { chamados, empresas, historico, mensagensDeChamado, perfis, sessoes, usuarioExcecoes, usuarios } from "../servidor/banco/esquema";
+import { chamados, empresas, historico, mensagensDeChamado, perfis, sessoes, unidades, usuarioExcecoes, usuarios } from "../servidor/banco/esquema";
 import { rotas } from "../servidor/rotas";
 import { TABELAS_DA_PLATAFORMA } from "../servidor/banco/tranca";
 import { conferirSeparacao } from "../servidor/rotas/plataforma/separacao";
@@ -86,10 +86,12 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
     // Usuários e permissões da B: perfil e pessoa marcados (a varredura procura a marca nas respostas da A).
     const perfilB = await (await rb.n.api()).fabrica.usuarios.salvarPerfil({ nome: "Perfil " + MARCA_B.slice(0, 40), descricao: MARCA_B, carteira: 2, regras: { "area:comercial/vendas": true } });
     await (await rb.n.api()).fabrica.usuarios.criarPessoa({ nome: "Pessoa " + MARCA_B.slice(0, 60), usuario: "pessoa.marcada.b", email: "", setor: MARCA_B.slice(0, 40), perfilId: perfilB.id, excecoes: { "acao:verCusto": true } });
+    // Filial da B marcada (só o Master cria); a varredura tenta usá-la a partir da A.
+    const filialB = await (await m.api()).plataforma.salvarUnidade({ fabricaId: fabricaB, nome: "Filial " + MARCA_B.slice(0, 40), cidade: MARCA_B.slice(0, 40) });
     const daB = await naPlataforma(tx => tx.select({ id: usuarios.id }).from(usuarios).where(eq(usuarios.empresaId, fabricaB)));
     const histB = await naPlataforma(tx => tx.select({ id: historico.id }).from(historico).where(eq(historico.empresaId, fabricaB)));
     const perfisB = await naPlataforma(tx => tx.select({ id: perfis.id }).from(perfis).where(eq(perfis.empresaId, fabricaB)));
-    numerosDaB = [fabricaB, chamadoB.id, comunicadoB, ...daB.map(u => u.id), ...histB.map(h => h.id), ...perfisB.map(p => p.id)];
+    numerosDaB = [fabricaB, filialB.id, chamadoB.id, comunicadoB, ...daB.map(u => u.id), ...histB.map(h => h.id), ...perfisB.map(p => p.id)];
   });
   afterAll(fecharBanco);
 
@@ -101,7 +103,10 @@ describe.skipIf(!temBancoDeTeste())("invasão entre fábricas (banco de verdade)
       perfis: await tx.select({ e: perfis.empresaId }).from(perfis),
       excecoes: await tx.select({ e: usuarioExcecoes.empresaId }).from(usuarioExcecoes),
       sessoes: await tx.select({ e: sessoes.empresaId }).from(sessoes),
+      unidades: await tx.select({ e: unidades.empresaId }).from(unidades),
     }));
+    expect(visto.unidades.length).toBeGreaterThan(0);
+    expect(visto.unidades.every(u => u.e === fabricaA)).toBe(true);
     expect(visto.empresas.map(e => e.id)).toEqual([fabricaA]);
     expect(visto.usuarios.every(u => u.e === fabricaA)).toBe(true);
     expect(visto.perfis.length).toBeGreaterThan(0);

@@ -3,6 +3,7 @@ import superjson from "superjson";
 import { z } from "zod";
 import type { Contexto } from "./contexto";
 import { naEmpresa, naPlataforma, type Tx } from "./banco/conexao";
+import { trancarNasUnidades } from "./unidades";
 import { erroParaATela, MENSAGEM_ERRO_INTERNO, resumoParaORegistro } from "./erroSeguro";
 import { anotarErro } from "./errosDoSistema";
 import type { Pessoa } from "./sessao";
@@ -67,7 +68,8 @@ export const publica = t.procedure.use(semVazarErro);
 const LIBERADAS_COM_SENHA_PROVISORIA = new Set(["entrada.eu", "entrada.trocarSenha", "entrada.sair"]);
 
 /** No "ver como" só dá para olhar: nenhuma gravação passa, venha de onde vier. */
-export const LIBERADAS_NO_VER_COMO = new Set(["entrada.sairDoVerComo", "entrada.sair"]);
+/** Trocar a unidade do seletor não altera dado nenhum (só o que se vê): vale no "ver como". */
+export const LIBERADAS_NO_VER_COMO = new Set(["entrada.sairDoVerComo", "entrada.sair", "entrada.trocarUnidade"]);
 
 const exigeLogin = t.middleware(({ ctx, path, type, next }) => {
   if (!ctx.pessoa) throw new TRPCError({ code: "UNAUTHORIZED", message: "Sua sessão terminou. Entre de novo." });
@@ -92,9 +94,15 @@ export type NaFabrica = { pessoa: Pessoa & { empresaId: number }; tx: Tx };
 export const naFabrica = logada.use(async ({ ctx, next }) => {
   const empresaId = ctx.pessoa.empresaId;
   if (empresaId === null) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Escolha uma fábrica para entrar." });
+  const pessoa = { ...ctx.pessoa, empresaId };
   return dentroDaTransacao(
-    trabalho => naEmpresa(empresaId, trabalho),
-    tx => next({ ctx: { ...ctx, pessoa: { ...ctx.pessoa, empresaId }, tx } }),
+    trabalho =>
+      naEmpresa(empresaId, async tx => {
+        // Terceira tranca: o movimento por unidade só mostra as unidades que a pessoa vê (unidades.ts).
+        await trancarNasUnidades(tx, pessoa);
+        return trabalho(tx);
+      }),
+    tx => next({ ctx: { ...ctx, pessoa, tx } }),
   );
 });
 

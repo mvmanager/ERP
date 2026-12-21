@@ -4,7 +4,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { LIMITES } from "../../../compartilhado/limites";
 import { FORMATO_DE_USUARIO } from "../../../compartilhado/senha";
-import { assinaturas, chamados, empresas, historico, mensalidades, sessoes, usuarios } from "../../banco/esquema";
+import { assinaturas, chamados, empresas, historico, mensalidades, sessoes, unidades, usuarios } from "../../banco/esquema";
 import { embaralharSenha, senhaProvisoria } from "../../senha";
 import { doMaster, roteador } from "../../trpc";
 import { anotarAcao, anotarNaFabrica, hojeISO, somenteNumeros } from "./comum";
@@ -46,6 +46,7 @@ export const rotasDeFabricas = roteador({
         limiteUsuarios: assinaturas.limiteUsuarios,
         dadosApagadosEm: assinaturas.dadosApagadosEm,
         usuarios: sql<number>`(select count(*)::int from usuarios u where u.empresa_id = ${empresas}.id and u.ativo)`,
+        unidades: sql<number>`(select count(*)::int from unidades un where un.empresa_id = ${empresas}.id and un.ativa)`,
         conectadosAgora: sql<number>`(select count(distinct s.usuario_id)::int from sessoes s join usuarios u on u.id = s.usuario_id
           where u.empresa_id = ${empresas}.id and s.encerrada_em is null and s.ultimo_uso > now() - interval '15 minutes')`,
         entraramHoje: sql<number>`(select count(distinct s.usuario_id)::int from sessoes s join usuarios u on u.id = s.usuario_id
@@ -98,7 +99,12 @@ export const rotasDeFabricas = roteador({
       .from(chamados)
       .where(and(eq(chamados.empresaId, input.id), sql`${chamados.situacao} <> 'resolvido'`))
       .orderBy(desc(chamados.atualizadoEm));
-    return { fabrica, assinatura: assinatura ?? null, pessoas, ultimas, contas, chamados: abertos };
+    const lojas = await ctx.tx
+      .select()
+      .from(unidades)
+      .where(eq(unidades.empresaId, input.id))
+      .orderBy(desc(unidades.matriz), unidades.nome);
+    return { fabrica, assinatura: assinatura ?? null, pessoas, ultimas, contas, chamados: abertos, unidades: lojas };
   }),
 
   criarFabrica: doMaster
@@ -130,6 +136,8 @@ export const rotasDeFabricas = roteador({
         .values({ nome: input.nome, nomeFantasia: input.nomeFantasia || null, cnpj })
         .returning({ id: empresas.id });
       await ctx.tx.insert(assinaturas).values({ fabricaId: fabrica.id, inicioContrato: hojeISO() });
+      // Toda fábrica nasce com a matriz (com o CNPJ da fábrica); as filiais o Master acrescenta depois.
+      await ctx.tx.insert(unidades).values({ empresaId: fabrica.id, nome: "Matriz", cnpj, matriz: true });
       const senha = senhaProvisoria();
       const [admin] = await ctx.tx
         .insert(usuarios)
@@ -229,14 +237,77 @@ export const rotasDeFabricas = roteador({
   entrarNaFabrica: doMaster.input(z.object({ id })).mutation(async ({ ctx, input }) => {
     const [fabrica] = await ctx.tx.select({ id: empresas.id, nome: empresas.nome }).from(empresas).where(eq(empresas.id, input.id));
     if (!fabrica) throw new TRPCError({ code: "NOT_FOUND", message: "Fábrica não encontrada." });
-    await ctx.tx.update(sessoes).set({ empresaId: fabrica.id, verComoUsuarioId: null, verComoAte: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId));
+    await ctx.tx.update(sessoes).set({ empresaId: fabrica.id, verComoUsuarioId: null, verComoAte: null, unidadeAtual: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId));
     await anotarNaFabrica(ctx.tx, ctx.pessoa, fabrica.id, "Acesso da plataforma", { id: fabrica.id, nome: fabrica.nome }, "Entrou");
     await anotarAcao(ctx.tx, ctx.pessoa, "Entrou na fábrica", fabrica.nome, fabrica.id);
     return { ok: true };
   }),
 
+  /**
+   * Unidades da fábrica (matriz e filiais): só o Master cria e edita (decisão de 21/12). CNPJ único no sistema.
+   * A matriz não pode ser desativada nem deixar de ser matriz.
+   */
+  salvarUnidade: doMaster
+    .input(
+      z.object({
+        fabricaId: id,
+        id: id.optional(),
+        nome: z.string().trim().min(2, "Digite o nome da unidade.").max(LIMITES.unidadeNome, "Nome longo demais."),
+        cnpj: z.string().trim().max(18, "CNPJ inválido.").optional().nullable(),
+        cidade: textoOpcional(LIMITES.cidade),
+        uf: z.string().trim().toUpperCase().regex(/^[A-Z]{2}$/, "UF com 2 letras.").optional().nullable().or(z.literal("")),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      const [fabrica] = await ctx.tx.select({ id: empresas.id, nome: empresas.nome }).from(empresas).where(eq(empresas.id, input.fabricaId));
+      if (!fabrica) throw new TRPCError({ code: "NOT_FOUND", message: "Fábrica não encontrada." });
+      const cnpj = cnpjLimpo(input.cnpj);
+      if (cnpj) {
+        const [outra] = await ctx.tx.select({ id: unidades.id }).from(unidades).where(eq(unidades.cnpj, cnpj));
+        if (outra && outra.id !== input.id) throw new TRPCError({ code: "BAD_REQUEST", message: "Esse CNPJ já está cadastrado em outra unidade." });
+      }
+      const [mesmoNome] = await ctx.tx
+        .select({ id: unidades.id })
+        .from(unidades)
+        .where(and(eq(unidades.empresaId, input.fabricaId), eq(sql`lower(${unidades.nome})`, input.nome.toLowerCase())));
+      if (mesmoNome && mesmoNome.id !== input.id) throw new TRPCError({ code: "BAD_REQUEST", message: "Já existe uma unidade com esse nome nesta fábrica." });
+      const dados = { nome: input.nome, cnpj, cidade: input.cidade || null, uf: input.uf || null };
+      if (input.id) {
+        const [antes] = await ctx.tx.select().from(unidades).where(and(eq(unidades.id, input.id), eq(unidades.empresaId, input.fabricaId)));
+        if (!antes) throw new TRPCError({ code: "NOT_FOUND", message: "Unidade não encontrada." });
+        await ctx.tx.update(unidades).set({ ...dados, atualizadaEm: new Date() }).where(eq(unidades.id, antes.id));
+        const mud: [string, string | null, string | null][] = [];
+        if (antes.nome !== dados.nome) mud.push(["Nome", antes.nome, dados.nome]);
+        if (antes.cnpj !== dados.cnpj) mud.push(["CNPJ", antes.cnpj, dados.cnpj]);
+        if (antes.cidade !== dados.cidade) mud.push(["Cidade", antes.cidade, dados.cidade]);
+        if (antes.uf !== dados.uf) mud.push(["UF", antes.uf, dados.uf]);
+        if (mud.length) await anotarNaFabrica(ctx.tx, ctx.pessoa, fabrica.id, "Unidade", { id: antes.id, nome: dados.nome }, "Alterou", mud);
+        await anotarAcao(ctx.tx, ctx.pessoa, "Alterou unidade", `${fabrica.nome} · ${dados.nome}`, fabrica.id);
+        return { id: antes.id };
+      }
+      const [nova] = await ctx.tx
+        .insert(unidades)
+        .values({ empresaId: fabrica.id, ...dados, matriz: false })
+        .returning({ id: unidades.id });
+      await anotarNaFabrica(ctx.tx, ctx.pessoa, fabrica.id, "Unidade", { id: nova.id, nome: dados.nome }, "Criou", [["CNPJ", null, dados.cnpj]]);
+      await anotarAcao(ctx.tx, ctx.pessoa, "Criou unidade", `${fabrica.nome} · ${dados.nome}`, fabrica.id);
+      return { id: nova.id };
+    }),
+
+  ativarUnidade: doMaster.input(z.object({ fabricaId: id, id, ativa: z.boolean() })).mutation(async ({ ctx, input }) => {
+    const [antes] = await ctx.tx.select().from(unidades).where(and(eq(unidades.id, input.id), eq(unidades.empresaId, input.fabricaId)));
+    if (!antes) throw new TRPCError({ code: "NOT_FOUND", message: "Unidade não encontrada." });
+    if (!input.ativa && antes.matriz) throw new TRPCError({ code: "BAD_REQUEST", message: "A matriz não pode ser desativada." });
+    await ctx.tx.update(unidades).set({ ativa: input.ativa, atualizadaEm: new Date() }).where(eq(unidades.id, antes.id));
+    await anotarNaFabrica(ctx.tx, ctx.pessoa, input.fabricaId, "Unidade", { id: antes.id, nome: antes.nome }, "Alterou", [
+      ["Situação", antes.ativa ? "Ativa" : "Inativa", input.ativa ? "Ativa" : "Inativa"],
+    ]);
+    await anotarAcao(ctx.tx, ctx.pessoa, input.ativa ? "Reativou unidade" : "Desativou unidade", antes.nome, input.fabricaId);
+    return { ok: true };
+  }),
+
   voltarAoPainel: doMaster.mutation(async ({ ctx }) => {
-    await ctx.tx.update(sessoes).set({ empresaId: null, verComoUsuarioId: null, verComoAte: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId));
+    await ctx.tx.update(sessoes).set({ empresaId: null, verComoUsuarioId: null, verComoAte: null, unidadeAtual: null }).where(eq(sessoes.id, ctx.pessoa.sessaoId));
     return { ok: true };
   }),
 });

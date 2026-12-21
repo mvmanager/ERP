@@ -124,6 +124,56 @@ function Pessoas({ fabricaId, pessoas }: { fabricaId: number; pessoas: { id: num
   );
 }
 
+type Unidade = { id: number; nome: string; cnpj: string | null; cidade: string | null; uf: string | null; matriz: boolean; ativa: boolean };
+
+/** Matriz e filiais da fábrica (só o Master cadastra; o administrador decide quem vê cada uma). */
+function Unidades({ fabricaId, unidades }: { fabricaId: number; unidades: Unidade[] }) {
+  const utils = api.useUtils();
+  const vazio = { id: undefined as number | undefined, nome: "", cnpj: "", cidade: "", uf: "" };
+  const [ed, setEd] = useState<typeof vazio | null>(null);
+  const atualizar = () => { utils.plataforma.fabrica.invalidate({ id: fabricaId }); utils.plataforma.fabricas.invalidate(); };
+  const salvar = api.plataforma.salvarUnidade.useMutation({ onSuccess: () => { setEd(null); atualizar(); } });
+  const ativar = api.plataforma.ativarUnidade.useMutation({ onSuccess: atualizar });
+  const erro = salvar.error ?? ativar.error;
+  return (
+    <Quadro
+      titulo={`Unidades (${unidades.filter(u => u.ativa).length})`}
+      extra={<button className="btn-linha" type="button" onClick={() => setEd(ed ? null : vazio)}>{ed ? "Fechar" : "+ Nova unidade"}</button>}
+    >
+      <p className="nota-quadro">Matriz e filiais (outros CNPJs do mesmo dono). Clientes, produtos e preços são da fábrica inteira; estoque, produção, pedidos, notas e contas são de cada unidade. O administrador da fábrica escolhe quem vê cada uma.</p>
+      {erro && <p className="aviso erro">{erro.message}</p>}
+      {ed && (
+        <form className="filtros" onSubmit={e => { e.preventDefault(); salvar.mutate({ fabricaId, ...ed }); }}>
+          <div className="campo"><label htmlFor="un-nome">Nome</label><input id="un-nome" required maxLength={LIMITES.unidadeNome} placeholder="Filial Sumaré" value={ed.nome} onChange={e => setEd({ ...ed, nome: e.target.value })} /></div>
+          <div className="campo"><label htmlFor="un-cnpj">CNPJ</label><input id="un-cnpj" maxLength={18} value={ed.cnpj} onChange={e => setEd({ ...ed, cnpj: e.target.value })} /></div>
+          <div className="campo"><label htmlFor="un-cidade">Cidade</label><input id="un-cidade" maxLength={LIMITES.cidade} value={ed.cidade} onChange={e => setEd({ ...ed, cidade: e.target.value })} /></div>
+          <div className="campo" style={{ maxWidth: 70 }}><label htmlFor="un-uf">UF</label><input id="un-uf" maxLength={2} value={ed.uf} onChange={e => setEd({ ...ed, uf: e.target.value.toUpperCase() })} /></div>
+          <button className="btn-principal btn-auto" type="submit" disabled={salvar.isPending}>{ed.id ? "Gravar" : "Criar unidade"}</button>
+        </form>
+      )}
+      <table className="tabela">
+        <thead><tr><th>Unidade</th><th>CNPJ</th><th className="some-no-celular">Cidade</th><th>Situação</th><th /></tr></thead>
+        <tbody>
+          {unidades.map(u => (
+            <tr key={u.id}>
+              <td><b>{u.nome}</b> {u.matriz && <Etiqueta tipo="info">Matriz</Etiqueta>}</td>
+              <td className="mono">{cnpjFormatado(u.cnpj)}</td>
+              <td className="some-no-celular">{u.cidade ? `${u.cidade}${u.uf ? "/" + u.uf : ""}` : "—"}</td>
+              <td>{u.ativa ? <Etiqueta tipo="ok">Ativa</Etiqueta> : <Etiqueta tipo="parada">Inativa</Etiqueta>}</td>
+              <td>
+                <div className="acoes">
+                  <button className="btn-linha" type="button" onClick={() => setEd({ id: u.id, nome: u.nome, cnpj: cnpjFormatado(u.cnpj).replace("—", ""), cidade: u.cidade ?? "", uf: u.uf ?? "" })}>Editar</button>
+                  {!u.matriz && <button className="btn-linha" type="button" onClick={() => { if (!u.ativa || confirm(`Desativar ${u.nome}? Quem só vê esta unidade deixa de ver o movimento dela.`)) ativar.mutate({ fabricaId, id: u.id, ativa: !u.ativa }); }}>{u.ativa ? "Desativar" : "Reativar"}</button>}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Quadro>
+  );
+}
+
 function DadosDaFabrica({ f }: { f: { id: number; nome: string; nomeFantasia: string | null; cnpj: string | null } }) {
   const utils = api.useUtils();
   const [d, setD] = useState({ nome: f.nome, nomeFantasia: f.nomeFantasia ?? "", cnpj: cnpjFormatado(f.cnpj).replace("—", "") });
@@ -167,7 +217,7 @@ export function FichaDaFabrica() {
   const apagar = api.plataforma.apagarDados.useMutation({ onSuccess: () => { setAviso("Todos os dados da fábrica foram apagados. Ficaram o cadastro, o contrato e as mensalidades."); utils.plataforma.fabrica.invalidate({ id: fabricaId }); } });
   if (ficha.isLoading) return <Secao titulo="Fábrica" voltar="/plataforma/fabricas" rotulo="Fábricas"><Carregando /></Secao>;
   if (!ficha.data) return <Secao titulo="Fábrica não encontrada" voltar="/plataforma/fabricas" rotulo="Fábricas"><span /></Secao>;
-  const { fabrica: f, assinatura, pessoas, ultimas, contas, chamados } = ficha.data;
+  const { fabrica: f, assinatura, pessoas, ultimas, contas, chamados, unidades } = ficha.data;
   const erro = entrar.error ?? ativar.error ?? desconectar.error ?? baixar.error ?? apagar.error;
   return (
     <Secao
@@ -198,6 +248,7 @@ export function FichaDaFabrica() {
           )}
         </Quadro>
       </div>
+      <Unidades fabricaId={fabricaId} unidades={unidades} />
       <Contrato key={assinatura?.atualizadaEm?.toString() ?? "novo"} fabricaId={fabricaId} inicial={assinatura} />
       <Pessoas fabricaId={fabricaId} pessoas={pessoas} />
       <div className="grade-2">

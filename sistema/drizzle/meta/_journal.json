@@ -36,6 +36,13 @@
       "when": 1797793297748,
       "tag": "0004_usuarios_e_permissoes",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797849735248,
+      "tag": "0005_unidades",
+      "breakpoints": true
     }
   ]
 }

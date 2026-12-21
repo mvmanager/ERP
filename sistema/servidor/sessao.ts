@@ -31,6 +31,8 @@ export type Pessoa = {
    * administrador da própria fábrica (porAdmin), que só pode ver pessoas da fábrica dele.
    */
   verComo: { masterId: number; masterNome: string; ate: Date; porAdmin: boolean } | null;
+  /** Unidade escolhida no seletor da barra (vazio = todas as que a pessoa vê). Conferida em `unidades.ts`. */
+  unidadeAtual: number | null;
 };
 
 export async function abrirSessao(
@@ -71,6 +73,7 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
         empresaAtiva: empresas.ativa,
         verComoUsuarioId: sessoes.verComoUsuarioId,
         verComoAte: sessoes.verComoAte,
+        unidadeAtual: sessoes.unidadeAtual,
       })
       .from(sessoes)
       .innerJoin(usuarios, eq(usuarios.id, sessoes.usuarioId))
@@ -114,6 +117,7 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
           empresaNome: alvo.empresaNome,
           trocarSenha: false,
           verComo: { masterId: linha.id, masterNome: linha.nome, ate: linha.verComoAte, porAdmin: linha.papel === "admin" },
+          unidadeAtual: linha.unidadeAtual,
         };
       }
     }
@@ -127,6 +131,7 @@ export async function pessoaDaSessao(codigos: string[]): Promise<Pessoa | null> 
       empresaNome: linha.empresaNome,
       trocarSenha: linha.trocarSenha,
       verComo: null,
+      unidadeAtual: linha.unidadeAtual,
     };
   });
 }

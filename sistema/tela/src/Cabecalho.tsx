@@ -4,7 +4,16 @@ import { useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { Logo } from "./visual/Desenhos";
 
-type Pessoa = { nome: string; papel: string; empresaId: number | null; empresaNome: string | null; verComo: { masterNome: string; ate: Date; porAdmin: boolean } | null };
+type Pessoa = {
+  nome: string;
+  papel: string;
+  empresaId: number | null;
+  empresaNome: string | null;
+  verComo: { masterNome: string; ate: Date; porAdmin: boolean } | null;
+  /** Matriz e filiais que a pessoa vê; o seletor aparece com 2 ou mais. */
+  unidades?: { id: number; nome: string; matriz: boolean }[];
+  unidadeAtual?: number | null;
+};
 
 const PAPEL: Record<string, string> = { master: "Plataforma", admin: "Administrador", usuario: "Usuário" };
 
@@ -30,12 +39,14 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
     navegar("/");
   };
   const sair = api.entrada.sair.useMutation({ onSuccess: recomecar });
+  // Trocar de unidade recarrega os dados (cada tela passa a mostrar o movimento da unidade escolhida).
+  const trocarUnidade = api.entrada.trocarUnidade.useMutation({ onSuccess: () => consultas.invalidateQueries() });
   const voltar = api.plataforma.voltarAoPainel.useMutation({ onSuccess: recomecar });
   const sairDoVerComo = api.entrada.sairDoVerComo.useMutation({
     onSuccess: async () => {
       await consultas.resetQueries();
       // O administrador volta para Usuários e permissões; o Master, para a lista de fábricas.
-      navegar(pessoa.verComo?.porAdmin ? "/m/suporte/usuarios" : "/plataforma/fabricas");
+      navegar(pessoa.verComo?.porAdmin ? "/m/usuarios-do-sistema/usuarios" : "/plataforma/fabricas");
     },
   });
 
@@ -80,6 +91,23 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
             <Logo tamanho={36} />
           </Link>
           {pessoa.empresaNome && <span className="fabrica-pill">{pessoa.empresaNome}</span>}
+          {(pessoa.unidades?.length ?? 0) > 1 && (
+            <label className="unidade-sel" title="Unidade em que você está trabalhando (matriz ou filial)">
+              <span>Unidade</span>
+              <select
+                value={pessoa.unidadeAtual ?? ""}
+                disabled={trocarUnidade.isPending}
+                onChange={e => trocarUnidade.mutate({ unidadeId: e.target.value ? Number(e.target.value) : null })}
+              >
+                <option value="">Todas as minhas</option>
+                {pessoa.unidades!.map(u => (
+                  <option key={u.id} value={u.id}>
+                    {u.nome}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <span className="sp" style={{ flex: 1 }} />
           {noPainel && (
             <Link className="iconbtn sino" href="/plataforma/avisos" aria-label="Avisos" title="Avisos">

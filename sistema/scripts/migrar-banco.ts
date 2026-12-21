@@ -11,14 +11,16 @@ export async function migrarBanco(endereco: string) {
   const cliente = postgres(endereco, { max: 1, prepare: false, onnotice: () => undefined });
   try {
     await migrate(drizzle(cliente), { migrationsFolder: new URL("../drizzle", import.meta.url).pathname });
-    const tabelas = await cliente<{ nome: string; tem_empresa: boolean }[]>`
+    const tabelas = await cliente<{ nome: string; tem_empresa: boolean; tem_unidade: boolean }[]>`
       select t.table_name as nome,
              exists (select 1 from information_schema.columns c
-                     where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'empresa_id') as tem_empresa
+                     where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'empresa_id') as tem_empresa,
+             exists (select 1 from information_schema.columns c
+                     where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'unidade_id') as tem_unidade
       from information_schema.tables t
       where t.table_schema = 'public' and t.table_type = 'BASE TABLE'
       order by 1`;
-    const comandos = comandosDaTranca(tabelas.map(t => ({ nome: t.nome, temEmpresa: t.tem_empresa })));
+    const comandos = comandosDaTranca(tabelas.map(t => ({ nome: t.nome, temEmpresa: t.tem_empresa, temUnidade: t.tem_unidade })));
     await cliente.begin(async tx => {
       for (const comando of comandos) await tx.unsafe(comando);
     });

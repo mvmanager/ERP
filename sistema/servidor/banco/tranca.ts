@@ -29,13 +29,24 @@ export const TABELAS_DA_PLATAFORMA = [
   "versoes",
 ] as const;
 
+/**
+ * Tabelas com `unidade_id` que NÃO são movimento: dizem quem vê qual unidade (precisam ser lidas para decidir a
+ * terceira tranca). Continuam presas à fábrica.
+ */
+export const UNIDADE_SEM_TERCEIRA_TRANCA = ["usuario_unidades"] as const;
+
 /** Tabelas com regra própria (escritas à mão abaixo). */
 const TABELAS_ESPECIAIS = ["empresas"] as const;
 
 const EMPRESA_ATUAL = "nullif(current_setting('app.empresa', true), '')::int";
 const MODO_PLATAFORMA = "coalesce(current_setting('app.plataforma', true), '') = 'sim'";
+/**
+ * Terceira tranca (filiais, 21/12): tabela de movimento com `unidade_id` só mostra as unidades que a pessoa vê.
+ * `app.unidades` = "*" (vê todas da fábrica) ou a lista "3,7"; vazio = nenhuma.
+ */
+const UNIDADES_ATUAIS = "(coalesce(current_setting('app.unidades', true), '') = '*' or unidade_id = any(string_to_array(nullif(current_setting('app.unidades', true), '*'), ',')::int[]))";
 
-export function comandosDaTranca(tabelas: { nome: string; temEmpresa: boolean }[]): string[] {
+export function comandosDaTranca(tabelas: { nome: string; temEmpresa: boolean; temUnidade?: boolean }[]): string[] {
   const semDono = tabelas.filter(
     t =>
       !t.temEmpresa &&
@@ -77,12 +88,19 @@ export function comandosDaTranca(tabelas: { nome: string; temEmpresa: boolean }[
      end $$`,
   ];
 
-  for (const { nome, temEmpresa } of tabelas) {
+  const unidadeSemFabrica = tabelas.filter(t => t.temUnidade && !t.temEmpresa);
+  if (unidadeSemFabrica.length) {
+    throw new Error(`Tabela com unidade_id precisa também de empresa_id: ${unidadeSemFabrica.map(t => t.nome).join(", ")}.`);
+  }
+
+  for (const { nome, temEmpresa, temUnidade: comUnidade } of tabelas) {
+    const temUnidade = comUnidade && !(UNIDADE_SEM_TERCEIRA_TRANCA as readonly string[]).includes(nome);
     c.push(`alter table public."${nome}" enable row level security`);
     c.push(`drop policy if exists tranca on public."${nome}"`);
     let regra: string;
     if (nome === "empresas") regra = `id = ${EMPRESA_ATUAL} or ${MODO_PLATAFORMA}`;
     else if ((TABELAS_DA_PLATAFORMA as readonly string[]).includes(nome)) regra = MODO_PLATAFORMA;
+    else if (temEmpresa && temUnidade) regra = `(empresa_id = ${EMPRESA_ATUAL} and ${UNIDADES_ATUAIS}) or ${MODO_PLATAFORMA}`;
     else if (temEmpresa) regra = `empresa_id = ${EMPRESA_ATUAL} or ${MODO_PLATAFORMA}`;
     else regra = MODO_PLATAFORMA;
     c.push(

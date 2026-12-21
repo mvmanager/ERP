@@ -15,7 +15,7 @@ const PERMITIDOS: Record<string, number> = {
   "servidor/avisos.ts": 3,
   "servidor/sessao.ts": 1,
   // +1 (20/12): o administrador sai do "ver como" (a sessão é dado da plataforma).
-  "servidor/rotas/entrada.ts": 6,
+  "servidor/rotas/entrada.ts": 7,
   // Usuários e permissões (20/12): ler o limite de usuários do contrato desta fábrica, desconectar aparelhos de uma
   // pessoa da fábrica (senha nova / desativar) e ligar o "ver como" na própria sessão do administrador.
   "servidor/rotas/usuariosDaFabrica.ts": 4,

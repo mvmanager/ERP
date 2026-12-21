@@ -1,11 +1,11 @@
 import { TRPCError } from "@trpc/server";
-import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, ilike, inArray, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { LIMITES } from "../../compartilhado/limites";
 import { CARTEIRAS, chaveValida, nomeDaChave } from "../../compartilhado/permissoes";
 import { FORMATO_DE_USUARIO } from "../../compartilhado/senha";
 import { naPlataforma, type Tx } from "../banco/conexao";
-import { assinaturas, historico, perfilPermissoes, perfis, sessoes, usuarioExcecoes, usuarios } from "../banco/esquema";
+import { assinaturas, historico, perfilPermissoes, perfis, sessoes, unidades, usuarioExcecoes, usuarioUnidades, usuarios } from "../banco/esquema";
 import { registrar, type Mudanca } from "../historico";
 import { excecoesDe, exigirAcao, garantirPerfisModelo } from "../permissoes";
 import { embaralharSenha, senhaProvisoria } from "../senha";
@@ -59,9 +59,51 @@ const dadosDaPessoa = z.object({
   celular: z.string().trim().max(LIMITES.celular, "Celular longo demais.").optional().or(z.literal("")),
   perfilId: id.nullable(),
   excecoes: regrasEntrada,
+  /** Unidades (matriz/filiais) que a pessoa vê: todas (inclusive as futuras) ou só as marcadas. */
+  todasUnidades: z.boolean().default(true),
+  unidades: z.array(id).max(500).default([]),
 });
 
+/** Nomes das unidades que a pessoa vê, para o histórico ("Todas" ou a lista). */
+async function textoDasUnidades(tx: Tx, empresaId: number, todas: boolean, ids: number[]) {
+  if (todas) return "Todas";
+  if (!ids.length) return "Nenhuma";
+  const l = await tx.select({ nome: unidades.nome }).from(unidades).where(and(eq(unidades.empresaId, empresaId), inArray(unidades.id, ids)));
+  return l.map(u => u.nome).sort().join(", ");
+}
+
+async function unidadesDaPessoa(tx: Tx, empresaId: number, usuarioId: number) {
+  return (
+    await tx
+      .select({ id: usuarioUnidades.unidadeId })
+      .from(usuarioUnidades)
+      .where(and(eq(usuarioUnidades.empresaId, empresaId), eq(usuarioUnidades.usuarioId, usuarioId)))
+  ).map(l => l.id);
+}
+
+/** Grava as unidades da pessoa. Cada uma precisa ser desta fábrica (o banco também confere pela ligação composta). */
+async function gravarUnidades(tx: Tx, empresaId: number, usuarioId: number, todas: boolean, ids: number[]) {
+  const unicas = [...new Set(ids)];
+  if (!todas) {
+    if (!unicas.length) throw new TRPCError({ code: "BAD_REQUEST", message: "Marque pelo menos uma unidade (ou escolha Todas)." });
+    const daqui = await tx.select({ id: unidades.id }).from(unidades).where(and(eq(unidades.empresaId, empresaId), inArray(unidades.id, unicas)));
+    if (daqui.length !== unicas.length) throw new TRPCError({ code: "NOT_FOUND", message: "Unidade não encontrada." });
+  }
+  await tx.update(usuarios).set({ todasUnidades: todas }).where(and(eq(usuarios.id, usuarioId), eq(usuarios.empresaId, empresaId)));
+  await tx.delete(usuarioUnidades).where(and(eq(usuarioUnidades.empresaId, empresaId), eq(usuarioUnidades.usuarioId, usuarioId)));
+  if (!todas) await tx.insert(usuarioUnidades).values(unicas.map(unidadeId => ({ empresaId, usuarioId, unidadeId })));
+}
+
 export const rotasDeUsuarios = roteador({
+  /** Unidades da fábrica (matriz e filiais), para escolher o que cada pessoa vê. Quem cadastra é o Master. */
+  unidades: gerir.query(({ ctx }) =>
+    ctx.tx
+      .select({ id: unidades.id, nome: unidades.nome, cnpj: unidades.cnpj, cidade: unidades.cidade, uf: unidades.uf, matriz: unidades.matriz, ativa: unidades.ativa })
+      .from(unidades)
+      .where(eq(unidades.empresaId, ctx.pessoa.empresaId))
+      .orderBy(desc(unidades.matriz), asc(unidades.nome)),
+  ),
+
   /** Perfis (modelos) da fábrica, com quantas pessoas usam cada um. Cria os 10 modelos na primeira vez. */
   perfis: gerir.query(async ({ ctx }) => {
     await garantirPerfisModelo(ctx.tx, ctx.pessoa.empresaId);
@@ -185,6 +227,10 @@ export const rotasDeUsuarios = roteador({
           ativo: usuarios.ativo,
           perfilId: usuarios.perfilId,
           perfilNome: perfis.nome,
+          todasUnidades: usuarios.todasUnidades,
+          unidades: sql<string | null>`(select string_agg(un.nome, ', ' order by un.matriz desc, un.nome) from ${usuarioUnidades} uu
+            join ${unidades} un on un.id = uu.unidade_id and un.empresa_id = uu.empresa_id
+            where uu.usuario_id = ${usuarios.id} and uu.empresa_id = ${usuarios.empresaId})`,
           excecoes: sql<number>`(select count(*)::int from ${usuarioExcecoes} e where e.usuario_id = ${usuarios.id} and e.empresa_id = ${usuarios.empresaId})`,
         })
         .from(usuarios)
@@ -216,6 +262,8 @@ export const rotasDeUsuarios = roteador({
       criadoEm: u.criadoEm,
       ehVoce: u.id === ctx.pessoa.id,
       excecoes: await excecoesDe(ctx.tx, ctx.pessoa.empresaId, u.id),
+      todasUnidades: u.papel !== "usuario" || u.todasUnidades,
+      unidades: await unidadesDaPessoa(ctx.tx, ctx.pessoa.empresaId, u.id),
       historico: ultimas,
     };
   }),
@@ -256,7 +304,9 @@ export const rotasDeUsuarios = roteador({
         .returning({ id: usuarios.id });
       const excecoes = Object.entries(input.excecoes);
       if (excecoes.length) await ctx.tx.insert(usuarioExcecoes).values(excecoes.map(([chave, autoriza]) => ({ empresaId, usuarioId: novo.id, chave, autoriza })));
-      await registrar(ctx.tx, quem(ctx), "Permissão", { id: `usuario-${novo.id}`, nome: input.nome }, "Criou", [["Perfil", null, perfil.nome], ...diferencas({}, input.excecoes)], ONDE);
+      await gravarUnidades(ctx.tx, empresaId, novo.id, input.todasUnidades, input.unidades);
+      const ve = await textoDasUnidades(ctx.tx, empresaId, input.todasUnidades, input.unidades);
+      await registrar(ctx.tx, quem(ctx), "Permissão", { id: `usuario-${novo.id}`, nome: input.nome }, "Criou", [["Perfil", null, perfil.nome], ["Unidades que vê", null, ve], ...diferencas({}, input.excecoes)], ONDE);
       return { ok: true, id: novo.id, usuario: input.usuario, senhaProvisoria: senha };
     }),
 
@@ -292,6 +342,16 @@ export const rotasDeUsuarios = roteador({
       await ctx.tx.delete(usuarioExcecoes).where(and(eq(usuarioExcecoes.empresaId, empresaId), eq(usuarioExcecoes.usuarioId, u.id)));
       const excecoes = Object.entries(input.excecoes);
       if (excecoes.length) await ctx.tx.insert(usuarioExcecoes).values(excecoes.map(([chave, autoriza]) => ({ empresaId, usuarioId: u.id, chave, autoriza })));
+      // Unidades que vê (o administrador vê sempre todas).
+      const antesIds = await unidadesDaPessoa(ctx.tx, empresaId, u.id);
+      const antesTxt = await textoDasUnidades(ctx.tx, empresaId, u.todasUnidades, antesIds);
+      const depoisTxt = await textoDasUnidades(ctx.tx, empresaId, input.todasUnidades, input.unidades);
+      const chave = (t: boolean, l: number[]) => (t ? "*" : [...new Set(l)].sort((x, y) => x - y).join(","));
+      if (chave(u.todasUnidades, antesIds) !== chave(input.todasUnidades, input.unidades)) {
+        if (u.id === ctx.pessoa.id) throw new TRPCError({ code: "BAD_REQUEST", message: "Você não pode mudar as suas próprias unidades." });
+        await gravarUnidades(ctx.tx, empresaId, u.id, input.todasUnidades, input.unidades);
+        mudancas.push(["Unidades que vê", antesTxt, depoisTxt]);
+      }
     }
     if (mudancas.length) await registrar(ctx.tx, quem(ctx), "Permissão", { id: `usuario-${u.id}`, nome: input.nome }, "Alterou", mudancas, ONDE);
     return { ok: true };

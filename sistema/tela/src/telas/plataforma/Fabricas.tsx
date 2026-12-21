@@ -70,6 +70,7 @@ export function Fabricas() {
                 <th>Fábrica</th>
                 <th>Situação</th>
                 <th>Usuários</th>
+                <th className="some-no-celular">Unidades</th>
                 <th>Conectados</th>
                 <th className="some-no-celular">Último acesso</th>
                 <th className="some-no-celular">Alterações 7 dias</th>
@@ -93,6 +94,7 @@ export function Fabricas() {
                       {fb.usuarios}
                       {fb.limiteUsuarios ? ` / ${fb.limiteUsuarios}` : ""}
                     </td>
+                    <td className="some-no-celular">{fb.unidades}</td>
                     <td>{fb.conectadosAgora ? <Etiqueta tipo="ok">{fb.conectadosAgora} agora</Etiqueta> : `${fb.entraramHoje} hoje`}</td>
                     <td className="some-no-celular">{fb.ativa && dias > 7 ? <Etiqueta tipo="aviso">{haQuanto(fb.ultimoAcesso)}</Etiqueta> : haQuanto(fb.ultimoAcesso)}</td>
                     <td className="some-no-celular">{fb.alteracoes7Dias}</td>

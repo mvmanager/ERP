@@ -53,8 +53,18 @@ export async function naEmpresa<T>(empresaId: number | null, trabalho: (tx: Tx) 
     await tx.execute(sql.raw(`set local role ${PAPEL_DO_SISTEMA}`));
     await tx.execute(sql`select set_config('app.empresa', ${empresaId === null ? "" : String(empresaId)}, true)`);
     await tx.execute(sql`select set_config('app.plataforma', '', true)`);
+    await tx.execute(sql`select set_config('app.unidades', '', true)`);
     return trabalho(tx);
   });
+}
+
+/**
+ * Diz ao banco quais unidades (matriz/filiais) a pessoa vê nesta transação: "*" = todas da fábrica, ou a lista.
+ * Sem chamar, nenhuma linha de movimento por unidade aparece (terceira tranca, tranca.ts).
+ */
+export async function definirUnidades(tx: Tx, quais: "*" | number[]) {
+  const valor = quais === "*" ? "*" : quais.filter(n => Number.isInteger(n)).join(",");
+  await tx.execute(sql`select set_config('app.unidades', ${valor}, true)`);
 }
 
 /**

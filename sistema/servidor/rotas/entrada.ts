@@ -5,6 +5,7 @@ import { z } from "zod";
 import { LIMITES } from "../../compartilhado/limites";
 import { problemaNaSenha } from "../../compartilhado/senha";
 import { naEmpresa, naPlataforma } from "../banco/conexao";
+import { exigirUnidade, unidadesDe } from "../unidades";
 import { registrar } from "../historico";
 import { acoesDaPlataforma, empresas, sessoes, usuarios } from "../banco/esquema";
 import { anotarErro } from "../errosDoSistema";
@@ -73,9 +74,19 @@ export const rotasDeEntrada = roteador({
     if (!p) return null;
     // O que a pessoa pode acessar, para a tela esconder o resto (o servidor confere de novo em cada função).
     const empresaId = p.empresaId;
-    const permissoes = empresaId === null || p.trocarSenha ? null : resumoParaATela(await naEmpresa(empresaId, tx => permissoesDe(tx, { ...p, empresaId })));
+    const naFabrica =
+      empresaId === null || p.trocarSenha
+        ? null
+        : await naEmpresa(empresaId, async tx => ({
+            permissoes: resumoParaATela(await permissoesDe(tx, { ...p, empresaId })),
+            unidades: await unidadesDe(tx, { ...p, empresaId }),
+          }));
+    const unidades = naFabrica?.unidades.lista ?? [];
     return {
-      permissoes,
+      permissoes: naFabrica?.permissoes ?? null,
+      // Matriz e filiais que a pessoa vê, e a escolhida no seletor da barra (vazio = todas as dela).
+      unidades,
+      unidadeAtual: p.unidadeAtual !== null && unidades.some(u => u.id === p.unidadeAtual) ? p.unidadeAtual : null,
       id: p.id,
       usuario: p.usuario,
       nome: p.nome,
@@ -85,6 +96,18 @@ export const rotasDeEntrada = roteador({
       trocarSenha: p.trocarSenha,
       verComo: p.verComo ? { masterNome: p.verComo.masterNome, ate: p.verComo.ate, porAdmin: p.verComo.porAdmin } : null,
     };
+  }),
+
+  /** Seletor de unidade da barra: escolhe a matriz/filial em que vai trabalhar (vazio = todas as que vê). */
+  trocarUnidade: logada.input(z.object({ unidadeId: z.number().int().positive().nullable() })).mutation(async ({ ctx, input }) => {
+    const empresaId = ctx.pessoa.empresaId;
+    if (empresaId === null) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Escolha uma fábrica para entrar." });
+    if (input.unidadeId !== null) {
+      const unidadeId = input.unidadeId;
+      await naEmpresa(empresaId, tx => exigirUnidade(tx, { ...ctx.pessoa, empresaId }, unidadeId));
+    }
+    await naPlataforma(tx => tx.update(sessoes).set({ unidadeAtual: input.unidadeId }).where(eq(sessoes.id, ctx.pessoa.sessaoId)));
+    return { ok: true };
   }),
 
   sairDoVerComo: logada.mutation(async ({ ctx }) => {

@@ -32,13 +32,14 @@ function FichaDaPessoa({ id, aoVoltar }: { id: number | "nova"; aoVoltar: () => 
   const nova = id === "nova";
   const perfis = api.fabrica.usuarios.perfis.useQuery();
   const ficha = api.fabrica.usuarios.pessoa.useQuery({ id: nova ? 0 : id }, { enabled: !nova });
-  const [f, setF] = useState<{ nome: string; usuario: string; email: string; setor: string; celular: string; perfilId: number | null; excecoes: Regras } | null>(null);
+  const unidadesDaFabrica = api.fabrica.usuarios.unidades.useQuery();
+  const [f, setF] = useState<{ nome: string; usuario: string; email: string; setor: string; celular: string; perfilId: number | null; excecoes: Regras; todasUnidades: boolean; unidades: number[] } | null>(null);
   const [senha, setSenha] = useState<Senha>(null);
   const [salvo, setSalvo] = useState("");
 
   const atual = f ?? (nova
-    ? { nome: "", usuario: "", email: "", setor: "", celular: "", perfilId: null, excecoes: {} }
-    : ficha.data ? { nome: ficha.data.nome, usuario: ficha.data.usuario, email: ficha.data.email ?? "", setor: ficha.data.setor ?? "", celular: ficha.data.celular ?? "", perfilId: ficha.data.perfilId, excecoes: ficha.data.excecoes } : null);
+    ? { nome: "", usuario: "", email: "", setor: "", celular: "", perfilId: null, excecoes: {}, todasUnidades: true, unidades: [] }
+    : ficha.data ? { nome: ficha.data.nome, usuario: ficha.data.usuario, email: ficha.data.email ?? "", setor: ficha.data.setor ?? "", celular: ficha.data.celular ?? "", perfilId: ficha.data.perfilId, excecoes: ficha.data.excecoes, todasUnidades: ficha.data.todasUnidades, unidades: ficha.data.unidades } : null);
   const perfilId = atual?.perfilId ?? null;
   const perfil = api.fabrica.usuarios.perfil.useQuery({ id: perfilId ?? 0 }, { enabled: !!perfilId });
 
@@ -89,7 +90,7 @@ function FichaDaPessoa({ id, aoVoltar }: { id: number | "nova"; aoVoltar: () => 
       <form
         onSubmit={e => {
           e.preventDefault();
-          const dados = { nome: atual.nome, email: atual.email, setor: atual.setor, celular: atual.celular, perfilId: atual.perfilId, excecoes: atual.excecoes };
+          const dados = { nome: atual.nome, email: atual.email, setor: atual.setor, celular: atual.celular, perfilId: atual.perfilId, excecoes: atual.excecoes, todasUnidades: atual.todasUnidades, unidades: atual.unidades };
           if (nova) criar.mutate({ ...dados, usuario: atual.usuario });
           else salvar.mutate({ ...dados, id: d!.id });
         }}
@@ -117,6 +118,32 @@ function FichaDaPessoa({ id, aoVoltar }: { id: number | "nova"; aoVoltar: () => 
               </div>
             )}
           </div>
+          {!admin && (unidadesDaFabrica.data?.length ?? 0) > 1 && (
+            <div className="campo unidades-que-ve">
+              <label>Unidades que vê</label>
+              <div className="opcoes-linha">
+                <label className="opcao">
+                  <input type="radio" name="us-unid" checked={atual.todasUnidades} disabled={d?.ehVoce} onChange={() => mudar({ todasUnidades: true })} />
+                  Todas (inclusive as novas)
+                </label>
+                <label className="opcao">
+                  <input type="radio" name="us-unid" checked={!atual.todasUnidades} disabled={d?.ehVoce} onChange={() => mudar({ todasUnidades: false, unidades: atual.unidades.length ? atual.unidades : [] })} />
+                  Só estas:
+                </label>
+                {unidadesDaFabrica.data!.filter(u => u.ativa || atual.unidades.includes(u.id)).map(u => (
+                  <label key={u.id} className={`opcao${atual.todasUnidades ? " apagada" : ""}`}>
+                    <input
+                      type="checkbox"
+                      disabled={atual.todasUnidades || d?.ehVoce}
+                      checked={atual.todasUnidades || atual.unidades.includes(u.id)}
+                      onChange={e => mudar({ unidades: e.target.checked ? [...atual.unidades, u.id] : atual.unidades.filter(x => x !== u.id) })}
+                    />
+                    {u.nome}{u.matriz ? " (matriz)" : ""}
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
           {nova && <p className="vazio" style={{ padding: 0 }}>🔑 O sistema gera uma <b>senha provisória</b> (aparece uma vez, para você passar à pessoa); no primeiro acesso ela cria a dela.</p>}
         </Quadro>
         {admin ? (
@@ -194,7 +221,7 @@ function Pessoas() {
           <>
             {lista.data.passouDoTeto && <p className="aviso">Mostrando os primeiros 500. Use os filtros para achar quem procura.</p>}
             <table className="tabela">
-              <thead><tr><th>Nome</th><th>Usuário</th><th>Setor</th><th>Perfil</th><th>Exceções</th><th>Situação</th></tr></thead>
+              <thead><tr><th>Nome</th><th>Usuário</th><th>Setor</th><th>Perfil</th><th>Unidades</th><th>Exceções</th><th>Situação</th></tr></thead>
               <tbody>
                 {lista.data.linhas.map(u => (
                   <tr key={u.id} style={{ cursor: "pointer" }} onClick={() => setSel(u.id)}>
@@ -202,6 +229,7 @@ function Pessoas() {
                     <td>{u.usuario}</td>
                     <td>{u.setor ?? "—"}</td>
                     <td>{u.papel === "admin" ? "Administrador da fábrica" : u.perfilNome ?? "sem perfil"}</td>
+                    <td>{u.papel === "admin" || u.todasUnidades ? "Todas" : u.unidades ?? "—"}</td>
                     <td>{u.excecoes ? <Etiqueta tipo="aviso">{u.excecoes}</Etiqueta> : "—"}</td>
                     <td><Etiqueta tipo={u.ativo ? "ok" : "parada"}>{u.ativo ? "Ativo" : "Inativo"}</Etiqueta></td>
                   </tr>

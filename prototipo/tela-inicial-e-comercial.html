@@ -1201,6 +1201,8 @@ tr.fo-esc td{background:var(--ok-soft)}
 .rc .sub{font-size:12px;color:var(--muted)}
 .pill{font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
 .tile-master{outline:2px dashed var(--kraft);outline-offset:-4px}
+.unid-sel{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:12px;color:var(--muted)}.unid-sel select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:99px;padding:3px 10px}
+@media (max-width:760px){.unid-sel>span{display:none}}
 .p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-info{background:var(--info-soft);color:var(--info)}
 
 /* faixa da fábrica */
@@ -2027,6 +2029,8 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
       </div>
       <nav class="menubar" id="menubar" aria-label="Tópicos"></nav>
     </div>
+    <label class="unid-sel" title="Unidade em que você está trabalhando (matriz ou filial). Aparece para quem vê 2 ou mais."><span>Unidade</span>
+      <select id="unidSel" onchange="toast('Agora você vê o movimento de: ' + this.value)"><option>Todas as minhas</option><option>Matriz Campinas</option><option>Filial Sumaré</option></select></label>
     <span class="sp"></span>
     <span class="clock" id="clock">14:32</span>
     <button class="iconbtn" id="letraBtn" type="button" aria-label="Tamanho da letra" title="Tamanho da letra" style="font-weight:700;font-size:15px;width:auto;padding:0 8px;display:inline-flex;align-items:baseline;gap:1px">A<small style="font-size:11px">A</small></button>
@@ -3873,7 +3877,7 @@ TOPICOS['usuarios-do-sistema/usuarios'] = [
   ]},
   { nome:'Usuários', itens:[
     { ic:'pessoa', t:'Usuários', d:'Criar usuário com senha provisória, escolher o perfil (modelo) e autorizar ou não cada ação; desativar, redefinir senha, ver o sistema como a pessoa', tela:'usuarios',
-      chaves:'usuario login senha acesso criar usuario novo usuario desativar bloquear redefinir senha 2fa duas etapas exceção permissão pessoa quem acessa ver como',
+      chaves:'usuario login senha acesso criar usuario novo usuario desativar bloquear redefinir senha 2fa duas etapas exceção permissão pessoa quem acessa ver como unidades que ve filial filiais matriz',
       subs: [ { t:'Novo usuário', d:'Usuários · criar com senha provisória', chaves:'criar usuario novo login senha cadastrar pessoa', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'', ver:false, sel:null, edit:null, novo:{ perfil:'com', setor:'Vendas', exc:{}, rep:'' } }; } },
         { t:'Usuários inativos', d:'Usuários · filtro pronto', chaves:'inativos desativados bloqueados', prep: (b) => { b._us = { q:'', perfil:'', setor:'', sit:'Inativo', ver:true, sel:null, edit:null, novo:null }; } },
         { t:'Representantes com acesso', d:'Usuários · filtro pronto', chaves:'representantes portal acesso login', prep: (b) => { b._us = { q:'', perfil:'rext', setor:'', sit:'', ver:true, sel:null, edit:null, novo:null }; } } ] },
@@ -3889,7 +3893,7 @@ TOPICOS['suporte/chamados'] = [
 /* ── Suporte do Master (só você vê): Fábricas, Registro de ações, Erros e segurança. Dados fictícios. ── */
 TOPICOS['suporte/fabricas'] = [
   { nome:'Assinantes', itens:[ { ic:'pessoa', t:'Fábricas', d:'Cada fábrica assinante: plano, mensalidade, limite de usuários, fim do contrato, situação e os usuários dela', tela:'fabricas',
-    chaves:'fabricas fabrica assinante assinantes cliente do sistema contrato plano mensalidade limite de usuarios empresa conta' } ] },
+    chaves:'fabricas fabrica assinante assinantes cliente do sistema contrato plano mensalidade limite de usuarios empresa conta filial filiais unidade unidades matriz cnpj grupo' } ] },
 ];
 TOPICOS['suporte/acoes'] = [
   { nome:'Registro', itens:[ { ic:'lupa', t:'Registro de ações', d:'Tudo o que os administradores das fábricas fizeram em Usuários do sistema: criou usuário, mudou perfil, exceção, redefiniu senha, ver como', tela:'acoesAdm',
@@ -3899,8 +3903,15 @@ TOPICOS['suporte/erros'] = [
   { nome:'Vigilância', itens:[ { ic:'cadeado', t:'Erros e segurança', d:'Erros do sistema, senhas erradas, acessos negados e o alarme de tentativa de invasão', tela:'errosSeg',
     chaves:'erros erro seguranca senha errada acesso negado alarme invasao robo bloqueio tentativa' } ] },
 ];
+/* Unidades (matriz e filiais) da Indústria Exemplo — fictícias. Quem cadastra é o Master (Suporte › Fábricas);
+   o administrador escolhe, em cada usuário, quais unidades ele vê (Usuários do sistema). */
+const UNIDADES = [
+  { nome:'Matriz Campinas', cnpj:'00.000.000/0001-91', cidade:'Campinas/SP', matriz:true },
+  { nome:'Filial Sumaré', cnpj:'00.000.000/0002-72', cidade:'Sumaré/SP' },
+];
+const UNIDADES_VER = ['Todas (inclusive as novas)', 'Só Matriz Campinas', 'Só Filial Sumaré'];
 const FABRICAS = [
-  { nome:'Indústria Exemplo', cnpj:'00.000.000/0001-00', plano:'Completo', valor:'R$ 2.400,00', venc:'dia 10', lim:40, usu:12, fim:'31/12/2027', sit:'Ativa', pago:true, adm:'Carlos Mendes' },
+  { nome:'Indústria Exemplo', unid:UNIDADES, cnpj:'00.000.000/0001-00', plano:'Completo', valor:'R$ 2.400,00', venc:'dia 10', lim:40, usu:12, fim:'31/12/2027', sit:'Ativa', pago:true, adm:'Carlos Mendes' },
   { nome:'Papelão Modelo Ltda', cnpj:'11.111.111/0001-11', plano:'Vendas', valor:'R$ 900,00', venc:'dia 5', lim:15, usu:9, fim:'30/06/2027', sit:'Ativa', pago:false, adm:'Joana Teixeira' },
   { nome:'Caixas Demonstração', cnpj:'22.222.222/0001-22', plano:'Teste', valor:'—', venc:'—', lim:5, usu:2, fim:'15/01/2027', sit:'Teste', pago:true, adm:'Pedro Alves' },
 ];
@@ -3920,6 +3931,9 @@ const TELAS = {
         <table class="pd-tab"><thead><tr><th>Fábrica</th><th>Plano</th><th>Mensalidade</th><th>Usuários</th><th>Fim do contrato</th><th>Situação</th></tr></thead><tbody>
         ${FABRICAS.map((x, i) => `<tr data-fb="${i}" style="cursor:pointer"><td><b>${esc(x.nome)}</b><br><small class="cl-txt">${x.cnpj}</small></td><td>${x.plano}</td><td>${x.valor} · ${x.venc} ${x.pago ? '<span class="pill p-ok">paga</span>' : '<span class="pill p-bad">atrasada</span>'}</td><td>${x.usu} de ${x.lim}</td><td class="mono">${x.fim}</td><td><span class="pill ${x.sit === 'Ativa' ? 'p-ok' : 'p-info'}">${x.sit}</span></td></tr>
         ${abre === i ? `<tr class="fu-det"><td colspan="6"><b>${esc(f.nome)}</b> · administrador <b>${esc(f.adm)}</b> · ${f.usu} usuários de ${f.lim} permitidos<br>
+          <div style="margin:6px 0"><b>Unidades (${(f.unid || [{ nome:'Matriz', matriz:true, cnpj:f.cnpj, cidade:'' }]).length})</b> · matriz e filiais (outros CNPJs do mesmo dono): cadastros da fábrica inteira, movimento de cada unidade
+            <table class="pd-tab" style="margin-top:4px"><thead><tr><th>Unidade</th><th>CNPJ</th><th>Cidade</th></tr></thead><tbody>${(f.unid || [{ nome:'Matriz', matriz:true, cnpj:f.cnpj, cidade:'—' }]).map(u => `<tr><td><b>${esc(u.nome)}</b> ${u.matriz ? '<span class="pill p-info">Matriz</span>' : ''}</td><td class="mono">${u.cnpj}</td><td>${esc(u.cidade || '—')}</td></tr>`).join('')}</tbody></table>
+            <button class="mini" type="button" data-fb-t="Abriria o cadastro de nova unidade (nome, CNPJ, cidade/UF)">+ Nova unidade</button></div>
           <span class="cl-txt">Na ficha completa (sistema de verdade): contrato, mensalidades, usuários com Ver como, Redefinir senha, Desconectar, Desativar, chamados, últimas ações e LGPD (baixar cópia / apagar tudo).</span>
           <div style="margin-top:6px;display:flex;gap:6px"><button class="mini" type="button" data-fb-t="Entraria na fábrica (registrado no histórico)">Entrar na fábrica</button><button class="mini" type="button" data-fb-t="Ver como: só leitura por 1 h, faixa amarela">Ver como o administrador</button><button class="mini" type="button" data-fb-t="Marcaria a mensalidade como paga">Marcar mensalidade paga</button></div></td></tr>` : ''}`).join('')}
         </tbody></table></div>`;
@@ -7092,6 +7106,7 @@ TELAS.usuarios = (box) => {
       <label class="calc-c"><span>Setor</span><select ${attr}="setor">${['Vendas','Representante','Central de orçamentos','Crédito','PCP','Engenharia','Produção','Financeiro','TI','Diretoria'].map(s => `<option${o.setor === s ? ' selected' : ''}>${s}</option>`).join('')}</select></label>
       <label class="calc-c"><span>Celular</span><input ${attr}="cel" value="${esc(o.cel || '')}"></label>
       <label class="calc-c"><span>Perfil (modelo) *</span><select ${attr}="perfil">${PERFIS.map(p => `<option value="${p.id}"${o.perfil === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></label>
+      <label class="calc-c"><span>Unidades que vê</span><select ${attr}="unid">${UNIDADES_VER.map(v => `<option${(o.unid || UNIDADES_VER[0]) === v ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
       <label class="calc-c"><span>Representante vinculado</span><select ${attr}="rep"><option value="">— nenhum —</option>${REPS.map(r => `<option value="${r.id}"${o.rep === r.id ? ' selected' : ''}>${String(r.nArea).padStart(2, '0')} · ${esc(r.nome)}</option>`).join('')}</select></label>
       ${novo ? '' : `<label class="calc-c"><span>2 etapas (código no celular)</span><select ${attr}="fa2"${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' disabled' : ''}><option value="não"${!o.fa2 ? ' selected' : ''}>não</option><option value="sim"${o.fa2 || perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' selected' : ''}>sim${perfilDeId(o.perfil).fa2 || o.setor === 'TI' ? ' (obrigatório)' : ''}</option></select></label>`}
     </div>`;

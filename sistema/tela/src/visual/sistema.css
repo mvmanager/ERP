@@ -221,3 +221,14 @@ body.modo-modulo .brand .logo { width: 28px; height: 28px; }
 .veu-entrada { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: radial-gradient(90% 70% at 30% 25%, #0e1220, #05060a 72%); animation: veu-sai .55s ease-out forwards; }
 @keyframes veu-sai { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .veu-entrada { display: none; } }
+
+/* Seletor de unidade (matriz/filial) na barra — 21/12 */
+.unidade-sel { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 12.5px; color: var(--muted); }
+.unidade-sel select { font: inherit; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2, var(--line)); border-radius: 99px; padding: 3px 10px; }
+@media (max-width: 640px) { .unidade-sel > span { display: none; } }
+.unidades-que-ve { margin-top: 6px; }
+.opcoes-linha { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 13px; }
+.opcoes-linha .opcao { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.opcoes-linha .opcao.apagada { opacity: .55; }
+.campo .opcoes-linha .opcao { font-size: 13px; font-weight: 500; color: var(--ink); }
+.campo .opcoes-linha .opcao input { width: auto; padding: 0; margin: 0; accent-color: var(--kraft); }

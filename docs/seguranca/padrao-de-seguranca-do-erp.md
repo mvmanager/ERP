@@ -49,6 +49,12 @@ Papéis no ERP:
 - **Dentro da fábrica, liberdade total**: a separação é só entre fábricas (o usuário reforçou: o cliente precisa de
   autonomia para alterar o que é dele).
 
+### Filiais (unidades) — terceira tranca (decisão do usuário, 21/12)
+- Árvore: Plataforma (Master) › Fábrica (assinante) › Unidades (matriz + filiais, só o Master cadastra) › Usuários (o administrador escolhe quais unidades cada um vê: todas ou uma a uma) › Carteira.
+- **Cadastros** (clientes, produtos, representantes, preços) são da fábrica inteira: só `empresa_id`.
+- **Movimento** (estoque, produção, pedidos, NF-e, contas a pagar/receber) tem `empresa_id` **e** `unidade_id` (ligação composta com `unidades`). Toda tabela com `unidade_id` ganha sozinha a terceira tranca no banco (`app.unidades`, ver `servidor/banco/tranca.ts`); tabela com `unidade_id` sem `empresa_id` barra a publicação. Exceção contada: `usuario_unidades` (diz quem vê o quê).
+- Toda função de fábrica (`naFabrica`) liga a tranca com as unidades da pessoa (`trancarNasUnidades`); o seletor da barra escolhe uma delas e é conferido no servidor (`exigirUnidade`). Teste: `testes/unidades.db.test.ts` prova que a pessoa da filial não vê o movimento da matriz.
+
 ## 3. Segredos e configuração
 *Aprendido: senha fixa do admin escrita no código, rota de tarefas sem senha, variáveis do banco valendo no ambiente de teste.*
 - Nenhum segredo no código, no repositório, no navegador ou no chat: certificado digital da NF-e, senha da SEFAZ,

@@ -116,6 +116,8 @@ export const usuarios = pgTable(
     perfilId: integer("perfil_id"),
     setor: varchar("setor", { length: 60 }),
     celular: varchar("celular", { length: 30 }),
+    /** Vê todas as unidades (matriz e filiais), inclusive as criadas depois. Falso = só as de usuario_unidades. */
+    todasUnidades: boolean("todas_unidades").notNull().default(true),
   },
   t => [
     uniqueIndex("usuarios_usuario_unico").on(sql`lower(${t.usuario})`),
@@ -130,6 +132,56 @@ export const usuarios = pgTable(
       "usuarios_master_sem_empresa",
       sql`(${t.papel} = 'master' and ${t.empresaId} is null) or (${t.papel} <> 'master' and ${t.empresaId} is not null)`,
     ),
+  ],
+);
+
+/**
+ * Unidades da fábrica: a matriz e as filiais (outros CNPJs do mesmo dono). Quem cadastra é o Master.
+ * Cadastros (clientes, produtos, preços) são da fábrica inteira; o movimento (estoque, produção, pedidos, NF-e,
+ * contas) terá `unidade_id` e a terceira tranca do banco (ver tranca.ts).
+ */
+export const unidades = pgTable(
+  "unidades",
+  {
+    id: serial("id").primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    nome: varchar("nome", { length: 120 }).notNull(),
+    cnpj: varchar("cnpj", { length: 14 }),
+    cidade: varchar("cidade", { length: 80 }),
+    uf: varchar("uf", { length: 2 }),
+    matriz: boolean("matriz").notNull().default(false),
+    ativa: boolean("ativa").notNull().default(true),
+    criadaEm: quando("criada_em").notNull().defaultNow(),
+    atualizadaEm: quando("atualizada_em").notNull().defaultNow(),
+  },
+  t => [
+    index("unidades_empresa").on(t.empresaId),
+    unique("unidades_id_empresa").on(t.id, t.empresaId),
+    uniqueIndex("unidades_cnpj_unico").on(t.cnpj),
+    uniqueIndex("unidades_nome_unico").on(t.empresaId, sql`lower(${t.nome})`),
+    // Uma matriz só por fábrica.
+    uniqueIndex("unidades_uma_matriz").on(t.empresaId).where(sql`${t.matriz}`),
+  ],
+);
+
+/** Unidades que uma pessoa vê, quando ela não vê todas (usuarios.todas_unidades = falso). */
+export const usuarioUnidades = pgTable(
+  "usuario_unidades",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    empresaId: integer("empresa_id")
+      .notNull()
+      .references(() => empresas.id, { onDelete: "cascade" }),
+    usuarioId: integer("usuario_id").notNull(),
+    unidadeId: integer("unidade_id").notNull(),
+  },
+  t => [
+    uniqueIndex("usuario_unidades_unica").on(t.usuarioId, t.unidadeId),
+    index("usuario_unidades_empresa").on(t.empresaId),
+    foreignKey({ columns: [t.usuarioId, t.empresaId], foreignColumns: [usuarios.id, usuarios.empresaId], name: "usuario_unidades_usuario_fk" }).onDelete("cascade"),
+    foreignKey({ columns: [t.unidadeId, t.empresaId], foreignColumns: [unidades.id, unidades.empresaId], name: "usuario_unidades_unidade_fk" }).onDelete("cascade"),
   ],
 );
 
@@ -174,6 +226,8 @@ export const sessoes = pgTable(
     /** "Ver o sistema como" (só leitura, vence sozinho): a pessoa que o Master está vendo. */
     verComoUsuarioId: integer("ver_como_usuario_id").references(() => usuarios.id, { onDelete: "set null" }),
     verComoAte: quando("ver_como_ate"),
+    /** Unidade escolhida no seletor da barra (vazio = todas as que a pessoa vê). Conferida a cada pedido. */
+    unidadeAtual: integer("unidade_atual"),
   },
   t => [uniqueIndex("sessoes_digital_unica").on(t.digital), index("sessoes_usuario").on(t.usuarioId)],
 );
