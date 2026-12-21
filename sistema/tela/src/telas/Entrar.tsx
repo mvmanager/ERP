@@ -12,7 +12,11 @@ export function Entrar() {
   const [verSenha, setVerSenha] = useState(false);
   const [dica, setDica] = useState(false);
   const entrar = api.entrada.entrar.useMutation({
-    onSuccess: () => consultas.resetQueries(),
+    onSuccess: () => {
+      // Marca para a passagem suave do céu escuro da entrada para o sistema (decisão de 21/12).
+      try { sessionStorage.setItem("mv-entrou", "1"); } catch { /* sem armazenamento: entra sem a passagem */ }
+      return consultas.resetQueries();
+    },
   });
   return (
     <main className="login">

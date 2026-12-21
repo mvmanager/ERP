@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Route, Switch, Redirect } from "wouter";
 import { api } from "./api";
 import { Desenhos } from "./visual/Desenhos";
@@ -19,6 +20,21 @@ import { UsuariosEPermissoes } from "./telas/UsuariosEPermissoes";
 import { Separacao } from "./telas/plataforma/Separacao";
 import { Avisos, Versoes } from "./telas/plataforma/Novidades";
 import { Cabecalho } from "./Cabecalho";
+
+/** Passagem suave ao entrar: um véu da cor do céu da entrada que some em meio segundo (só logo depois do login). */
+function VeuDeEntrada() {
+  const [ver, setVer] = useState(() => {
+    try {
+      const v = sessionStorage.getItem("mv-entrou") === "1";
+      sessionStorage.removeItem("mv-entrou");
+      return v;
+    } catch {
+      return false;
+    }
+  });
+  if (!ver) return null;
+  return <div className="veu-entrada" aria-hidden="true" onAnimationEnd={() => setVer(false)} />;
+}
 
 export function Aplicativo() {
   const eu = api.entrada.eu.useQuery();
@@ -45,6 +61,7 @@ export function Aplicativo() {
   return (
     <>
       <Desenhos />
+      <VeuDeEntrada />
       <Cabecalho pessoa={pessoa} />
       {noPainel ? (
         <Switch>

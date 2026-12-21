@@ -46,7 +46,7 @@ export function Centro({ nome }: { nome: string }) {
     <main className="gut painel-plataforma">
       <div className="max">
         <div className="hello" style={{ marginBottom: 14 }}>
-          <div className="eyebrow">Centro de controle da plataforma</div>
+          <div className="eyebrow">Suporte · centro de controle da plataforma</div>
           <h1 style={{ fontSize: 30 }}>
             {hora < 12 ? "Bom dia" : hora < 18 ? "Boa tarde" : "Boa noite"}, {nome.split(" ")[0]}
           </h1>

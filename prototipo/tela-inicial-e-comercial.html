@@ -1200,6 +1200,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .rc .ttl{font-weight:600;line-height:1.3}
 .rc .sub{font-size:12px;color:var(--muted)}
 .pill{font-size:11px;font-weight:600;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.tile-master{outline:2px dashed var(--kraft);outline-offset:-4px}
 .p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-info{background:var(--info-soft);color:var(--info)}
 
 /* faixa da fábrica */
@@ -2177,7 +2178,7 @@ const I = {
   manutencao:'<path d="M15 3.5a5 5 0 0 0-4.6 6.9L3.5 17.3a2.1 2.1 0 0 0 3 3l6.9-6.9A5 5 0 0 0 20.5 9l-3 3-3.5-1-1-3.5 3-3a5 5 0 0 0-1-1z"/>',
 };
 I.usuarios = '<circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6 1.2 0 2.3.3 3.2.8"/><rect x="14" y="14" width="8" height="7" rx="1.5"/><path d="M15.5 14v-2a2.5 2.5 0 0 1 5 0v2"/>';
-Object.assign(I, { engprod:I.engenharia, chamados:I.suporte, admfin:I.financeiro, materiais:I.estoque, custos:I.orcamentos, laboratorio:I.amostras, engind:I.engenharia, relatorios:I.rel });
+Object.assign(I, { fabricas:I.industrial, acoes:I.rel, erros:I.seguranca, engprod:I.engenharia, chamados:I.suporte, admfin:I.financeiro, materiais:I.estoque, custos:I.orcamentos, laboratorio:I.amostras, engind:I.engenharia, relatorios:I.rel });
 const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
 
 /* ── Módulos (exemplos de protótipo) ── */
@@ -2231,13 +2232,20 @@ const MODULOS = [
   {k:'usuarios', nome:'Usuários do sistema', areas:[
     {k:'usuarios', nome:'Usuários e permissões', d:'Criar usuários e definir o que cada um acessa (só o administrador)'},
   ]},
+  /* Suporte: só o Master (você) vê (20/12/2026). As fábricas não veem; a Ajuda delas cai em Suporte › Chamados. */
+  {k:'suporte', nome:'Suporte', soMaster:true, badge:'só você', areas:[
+    {k:'chamados', nome:'Chamados', d:'Ajuda pedida pelas fábricas'},
+    {k:'fabricas', nome:'Fábricas', d:'Assinantes, contrato e usuários'},
+    {k:'acoes', nome:'Registro de ações', d:'O que os administradores fizeram'},
+    {k:'erros', nome:'Erros e segurança', d:'Erros, senhas erradas e alarmes'},
+  ]},
   {k:'indicadores', nome:'Gerencial', badge:'novo', calm:true, areas:[
     {k:'relatorios', nome:'Relatórios', d:'Margem, refile, conversão e vendas'},
   ]},
 ];
 /* desenho de cada módulo ao passar o mouse */
 const CX_MOD = { comercial:'il-etiqueta', industrial:'il-industrial', suprimentos:'il-bobina', qualidade:'il-selo', financeiro:'il-moedas',
-  controladoria:'il-justica', 'recursos-humanos':'il-pessoas', 'usuarios-do-sistema':'il-chave', gerencial:'il-grafico' };
+  controladoria:'il-justica', 'recursos-humanos':'il-pessoas', 'usuarios-do-sistema':'il-chave', suporte:'il-boia', gerencial:'il-grafico' };
 MODULOS.forEach(m => { m.slug = m.nome.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-'); m.cx = CX_MOD[m.slug] || m.cx; });
 /* Caixinha que entra no canto ao passar o mouse: faca, onda, pilha ou a caixa que abre (padrão) */
 function caixinha(tipo){
@@ -2249,7 +2257,7 @@ function caixinha(tipo){
 }
 const apps = document.getElementById('apps');
 apps.innerHTML = MODULOS.map(m => `
-  <button class="tile" type="button" data-mod="${m.slug}"${m.areas ? ' aria-haspopup="true"' : ''}>
+  <button class="tile${m.soMaster ? ' tile-master' : ''}" type="button" data-mod="${m.slug}"${m.areas ? ' aria-haspopup="true"' : ''}${m.soMaster ? ' title="Só o Master (você) vê este módulo"' : ''}>
     <span class="ic">${svg(m.k)}</span>
     <span class="nm">${m.nome}</span>
     <span class="st">${m.st || m.areas.map(a => a.nome).join(' · ')}</span>
@@ -3588,7 +3596,7 @@ function alternarMax(jan){
 const USUARIO = { nome:'Rafael', setor:'Vendedor' };
 /* Permissões do usuário logado (protótipo). No sistema de verdade vêm de Suporte › Usuários e permissões e são
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
-const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Suporte › Usuários e permissões) */
+const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
 PERMS.followupDecidir = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
@@ -3607,7 +3615,7 @@ const AUDIT = [
   ['30/11/2026 10:48','Ana Martins','Pedido','Pedido 4512','Criou',[['Origem','','O-1150'],['Cliente','','Bebidas Rio Claro']],'Comercial › Vendas › Pedidos'],
   ['29/11/2026 15:42','Beatriz Lima','Orçamento','O-1142','Alterou',[['Item 1','pendente','reprovado · Preço']],'Comercial › Vendas › Follow-up'],
   ['29/11/2026 14:30','Beatriz Lima','Representante','Eduardo Nunes','Alterou',[['Comissão padrão %','4,50','5,00'],['Motivo','','meta do semestre batida']],'Comercial › Vendas › Representantes'],
-  ['29/11/2026 14:05','Carlos Prado','Permissão','Camila Duarte','Alterou',[['Imprimir lista de clientes','não','sim']],'Suporte › Usuários e permissões'],
+  ['29/11/2026 14:05','Carlos Prado','Permissão','Camila Duarte','Alterou',[['Imprimir lista de clientes','não','sim']],'Usuários do sistema › Usuários e permissões'],
   ['29/11/2026 11:30','Rafael','Cliente','Cosméticos Aurora','Alterou',[['E-mail do comprador','paula@aurora.exemplo','compras@aurora.exemplo']],'Comercial › Vendas › Prospects e clientes'],
   ['28/11/2026 16:20','Lucas Moreira','Produto','CX-01042 · Caixa congelados 5 kg','Alterou',[['Qualidade','BC-01','BC-02']],'Industrial › Engenharia de produto'],
 ].map(([quando, quem, tipo, registro, evento, campos, onde]) => ({ quando, quem, tipo, registro, evento, campos, onde }));
@@ -3875,9 +3883,75 @@ TOPICOS['usuarios-do-sistema/usuarios'] = [
   ]},
 ];
 TOPICOS['suporte/chamados'] = [
-  { nome:'Chamados', itens:[ { ic:'lupa', t:'Fila de chamados', d:'Todos os chamados recebidos, com print e descrição', tela:'fila' } ] },
+  { nome:'Chamados', itens:[ { ic:'lupa', t:'Fila de chamados', d:'Todos os chamados que as fábricas abriram pela Ajuda, com print e descrição; responder, andamento, resolvido', tela:'fila',
+    chaves:'chamado chamados ajuda suporte pedido de ajuda atendimento fila responder ticket' } ] },
 ];
+/* ── Suporte do Master (só você vê): Fábricas, Registro de ações, Erros e segurança. Dados fictícios. ── */
+TOPICOS['suporte/fabricas'] = [
+  { nome:'Assinantes', itens:[ { ic:'pessoa', t:'Fábricas', d:'Cada fábrica assinante: plano, mensalidade, limite de usuários, fim do contrato, situação e os usuários dela', tela:'fabricas',
+    chaves:'fabricas fabrica assinante assinantes cliente do sistema contrato plano mensalidade limite de usuarios empresa conta' } ] },
+];
+TOPICOS['suporte/acoes'] = [
+  { nome:'Registro', itens:[ { ic:'lupa', t:'Registro de ações', d:'Tudo o que os administradores das fábricas fizeram em Usuários do sistema: criou usuário, mudou perfil, exceção, redefiniu senha, ver como', tela:'acoesAdm',
+    chaves:'registro de acoes auditoria historico administrador usuarios do sistema permissao perfil senha ver como log' } ] },
+];
+TOPICOS['suporte/erros'] = [
+  { nome:'Vigilância', itens:[ { ic:'cadeado', t:'Erros e segurança', d:'Erros do sistema, senhas erradas, acessos negados e o alarme de tentativa de invasão', tela:'errosSeg',
+    chaves:'erros erro seguranca senha errada acesso negado alarme invasao robo bloqueio tentativa' } ] },
+];
+const FABRICAS = [
+  { nome:'Indústria Exemplo', cnpj:'00.000.000/0001-00', plano:'Completo', valor:'R$ 2.400,00', venc:'dia 10', lim:40, usu:12, fim:'31/12/2027', sit:'Ativa', pago:true, adm:'Carlos Mendes' },
+  { nome:'Papelão Modelo Ltda', cnpj:'11.111.111/0001-11', plano:'Vendas', valor:'R$ 900,00', venc:'dia 5', lim:15, usu:9, fim:'30/06/2027', sit:'Ativa', pago:false, adm:'Joana Teixeira' },
+  { nome:'Caixas Demonstração', cnpj:'22.222.222/0001-22', plano:'Teste', valor:'—', venc:'—', lim:5, usu:2, fim:'15/01/2027', sit:'Teste', pago:true, adm:'Pedro Alves' },
+];
+const ACOES_ADM = [
+  ['20/12/2026 09:12','Papelão Modelo Ltda','Joana Teixeira','Criou usuário','Márcio Lopes · tipo Comercial'],
+  ['20/12/2026 08:40','Papelão Modelo Ltda','Joana Teixeira','Exceção','Márcio Lopes · Aprovar pedidos: não autoriza'],
+  ['19/12/2026 17:05','Caixas Demonstração','Pedro Alves','Redefiniu senha','Luana Prado (senha provisória, aparelhos desconectados)'],
+  ['19/12/2026 15:30','Papelão Modelo Ltda','Joana Teixeira','Ver o sistema como','Márcio Lopes (1 h, só leitura)'],
+  ['18/12/2026 11:22','Caixas Demonstração','Pedro Alves','Mudou perfil','Comercial · + Suprimentos › Compras'],
+].map(([quando, fab, quem, oque, det]) => ({ quando, fab, quem, oque, det }));
 const TELAS = {
+  fabricas: (box) => {
+    box.classList.add('cl-box'); let abre = null;
+    const desenha = () => {
+      const f = abre !== null && FABRICAS[abre];
+      box.innerHTML = `<div class="pd-corpo"><div class="cl-res"><span><b>${FABRICAS.length}</b> fábricas</span><span class="cl-txt">só você (Master) vê esta lista · dados fictícios</span></div>
+        <table class="pd-tab"><thead><tr><th>Fábrica</th><th>Plano</th><th>Mensalidade</th><th>Usuários</th><th>Fim do contrato</th><th>Situação</th></tr></thead><tbody>
+        ${FABRICAS.map((x, i) => `<tr data-fb="${i}" style="cursor:pointer"><td><b>${esc(x.nome)}</b><br><small class="cl-txt">${x.cnpj}</small></td><td>${x.plano}</td><td>${x.valor} · ${x.venc} ${x.pago ? '<span class="pill p-ok">paga</span>' : '<span class="pill p-bad">atrasada</span>'}</td><td>${x.usu} de ${x.lim}</td><td class="mono">${x.fim}</td><td><span class="pill ${x.sit === 'Ativa' ? 'p-ok' : 'p-info'}">${x.sit}</span></td></tr>
+        ${abre === i ? `<tr class="fu-det"><td colspan="6"><b>${esc(f.nome)}</b> · administrador <b>${esc(f.adm)}</b> · ${f.usu} usuários de ${f.lim} permitidos<br>
+          <span class="cl-txt">Na ficha completa (sistema de verdade): contrato, mensalidades, usuários com Ver como, Redefinir senha, Desconectar, Desativar, chamados, últimas ações e LGPD (baixar cópia / apagar tudo).</span>
+          <div style="margin-top:6px;display:flex;gap:6px"><button class="mini" type="button" data-fb-t="Entraria na fábrica (registrado no histórico)">Entrar na fábrica</button><button class="mini" type="button" data-fb-t="Ver como: só leitura por 1 h, faixa amarela">Ver como o administrador</button><button class="mini" type="button" data-fb-t="Marcaria a mensalidade como paga">Marcar mensalidade paga</button></div></td></tr>` : ''}`).join('')}
+        </tbody></table></div>`;
+    };
+    box.addEventListener('click', (e) => { const t = e.target.closest('[data-fb-t]'); if (t) return toast(t.dataset.fbT); const l = e.target.closest('[data-fb]'); if (l) { abre = abre === +l.dataset.fb ? null : +l.dataset.fb; desenha(); } });
+    desenha();
+  },
+  acoesAdm: (box) => {
+    box.classList.add('cl-box'); const st = { fab:'' };
+    const desenha = () => {
+      const daqui = AUDIT.filter(a => (a.onde || '').startsWith('Usuários do sistema')).map(a => ({ quando:a.quando, fab:'Indústria Exemplo', quem:a.quem, oque:a.evento === 'Criou' ? 'Criou ' + a.tipo.toLowerCase() : 'Alterou ' + a.tipo.toLowerCase(), det:a.registro + (a.campos[0] ? ' · ' + a.campos[0][0] + ': ' + (a.campos[0][1] ? a.campos[0][1] + ' → ' : '') + a.campos[0][2] : '') }));
+      const ord = (q) => q.slice(6, 10) + q.slice(3, 5) + q.slice(0, 2) + q.slice(11);
+      const l = daqui.concat(ACOES_ADM).filter(a => !st.fab || a.fab === st.fab).sort((x, y) => ord(y.quando).localeCompare(ord(x.quando)));
+      box.innerHTML = `<div class="cl-topo cl-filtros"><label class="cl-f"><span>Fábrica</span><select data-aa><option value="">Todas</option>${FABRICAS.map(f => `<option${st.fab === f.nome ? ' selected' : ''}>${esc(f.nome)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>O quê</span><select disabled><option>Só Usuários do sistema (administradores)</option></select></label></div>
+        <div class="pd-corpo"><div class="cl-res"><span><b>${l.length}</b> ações</span><span class="cl-txt">tudo o que os administradores das fábricas fazem em Usuários do sistema aparece aqui sozinho · não pode ser apagado</span></div>
+        <table class="pd-tab"><thead><tr><th>Quando</th><th>Fábrica</th><th>Quem</th><th>O que</th><th>Detalhe</th></tr></thead><tbody>
+        ${l.map(a => `<tr><td class="mono">${a.quando}</td><td>${esc(a.fab)}</td><td>${esc(a.quem)}</td><td><b>${esc(a.oque)}</b></td><td class="cl-txt">${esc(a.det)}</td></tr>`).join('') || '<tr><td colspan="5" class="cl-txt">Nenhuma ação.</td></tr>'}</tbody></table></div>`;
+    };
+    box._redesenha = desenha; box.dataset.audit = '';
+    box.addEventListener('change', (e) => { if (e.target.matches('[data-aa]')) { st.fab = e.target.value; desenha(); } });
+    desenha();
+  },
+  errosSeg: (box) => {
+    box.classList.add('cl-box');
+    const Q = [['Erros recentes', '2', 'Erro ao gerar PDF do orçamento (3×, Papelão Modelo) · Tela travou ao filtrar clientes (1×)', 'p-warn'],
+      ['Senhas erradas (24 h)', '7', '5 de usuários que existem · 2 de nomes que não existem (robô?)', 'p-info'],
+      ['Acessos negados (24 h)', '3', 'Pessoas tentando abrir o que o perfil não deixa · nenhuma repetição suspeita', 'p-info'],
+      ['Alarme de invasão', 'tudo calmo', 'Dispara com 20 senhas erradas por hora ou 10 no mesmo usuário; 20 acessos negados ou 10 da mesma pessoa', 'p-ok']];
+    box.innerHTML = `<div class="pd-corpo"><div class="fu-tiles">${Q.map(([t, n, d, c]) => `<div class="tile fu-tile" style="cursor:default"><span class="nm">${t}</span><span class="st">${d}<br><b><span class="pill ${c}">${n}</span></b></span></div>`).join('')}</div>
+      <p class="cl-txt" style="margin-top:10px">Dados fictícios. No sistema de verdade estes números são ao vivo e o aviso também vai para o sino e, se configurado, para o seu e-mail.</p></div>`;
+  },
   fila: (box) => {
     box.dataset.fila = ''; box._filtro = 'todos'; box._sel = '';
     box.addEventListener('click', (e) => cliqueFila(box, e));
@@ -4256,7 +4330,7 @@ function listaClientes(box, soLinhas){
   const NOMES = { rep:'Representante', sup:'Supervisor', area:'Área', uf:'UF', cidade:'Cidade', seg:'Segmento', ult:'Última compra', cred:'Crédito' };
   const valTxt = (k, v) => k === 'rep' && v === '-' ? 'sem representante' : k === 'ult' ? CL_ULT.find(x => x[0] === v)[1] : k === 'cred' ? CL_CRED.find(x => x[0] === v)[1] : v;
   const chips = Object.keys(NOMES).filter(k => f[k]).map(k => `<button type="button" class="cl-chip" data-cf-tira="${k}">${NOMES[k]}: <b>${esc(valTxt(k, f[k]))}</b> ✕</button>`).join('');
-  const btImp = pode('clientesImprimirLista') ? '<button type="button" class="mini" data-cf-imp>Imprimir lista</button>' : '<button type="button" class="mini" disabled title="Sem permissão para imprimir a lista (Suporte › Usuários e permissões)">🔒 Imprimir lista</button>';
+  const btImp = pode('clientesImprimirLista') ? '<button type="button" class="mini" data-cf-imp>Imprimir lista</button>' : '<button type="button" class="mini" disabled title="Sem permissão para imprimir a lista (Usuários do sistema)">🔒 Imprimir lista</button>';
   const resumo = !mostrar ? '' : `<div class="cl-res"><span><b>${l.length}</b> ${l.length === 1 ? 'cadastro' : 'cadastros'}</span>${chips}<button type="button" class="mini" data-cf-limpar>Limpar filtros</button><span class="sa-sp" style="flex:1"></span>${l.length ? btImp + (pode('clientesImprimirLista') ? '<button type="button" class="mini" data-cf-exp>Exportar</button>' : '') : ''}</div>`;
   if (soLinhas) { box.querySelector('.cl-linhas').innerHTML = resumo + linhas; return; }
   box.innerHTML = `<div class="cl-topo cl-filtros">
@@ -4649,7 +4723,7 @@ function cliquePedidos(box, e){
    Todo pedido gerado (de Orçamentos aprovados ou lançado à mão) fica aqui até o Comercial interno aprovar.
    Antes de aprovar dá para CORRIGIR (quantidade, preço, entregas, OC, local de entrega, prazo, frete, observação) — tudo
    vai para o histórico do pedido — ou DEVOLVER para correção com motivo. Aprovar exige a permissão "Aprovar pedidos"
-   (Suporte › Usuários e permissões). Aprovado: prospect / cliente bloqueado → Crédito; os demais → PCP. */
+   (Usuários do sistema). Aprovado: prospect / cliente bloqueado → Crédito; os demais → PCP. */
 TELAS.vendasAprovPed = (box) => {
   box.classList.add('cl-box'); box._sel = null; box._edit = false; box._dev = false;
   const alertas = (p) => { const c = cliDe(p.cli), a = [];
@@ -6941,7 +7015,7 @@ const NIVEIS = ['Não vê','Vê','Edita'], CARTEIRAS = ['Só a própria carteira
 /* SEMPRE ATUALIZADO (regra do usuário, 08/12): módulos e submódulos vêm de MODULOS e as funcionalidades vêm do MENU (TOPICOS),
    os mesmos dados que a busca inteligente lê. Criou módulo, submódulo ou funcionalidade no menu → aparece aqui sozinho.
    Só as AÇÕES ESPECIAIS (botões dentro das telas, ex.: Aprovar pedidos) entram à mão na lista ACOES, com o submódulo dono. */
-const TODAS_AREAS = MODULOS.flatMap(m => m.areas.map(a => ({ k: m.slug + '/' + a.k, mod: m.nome, nome: a.nome })));
+const TODAS_AREAS = MODULOS.filter(m => !m.soMaster).flatMap(m => m.areas.map(a => ({ k: m.slug + '/' + a.k, mod: m.nome, nome: a.nome })));
 const funcsDe = (ctx) => (TOPICOS[ctx] || []).flatMap(tp => (tp.itens || []).filter(it => it && it.t).map(it => ({ key: ctx + '|' + (tp.nome || '') + '|' + it.t, tp: tp.nome || '', t: it.t, d: String(it.d || '') })));
 const TODAS_FUNCS = () => TODAS_AREAS.flatMap(a => funcsDe(a.k).map(f => ({ ...f, area: a })));
 const funcOk = (prf, excF, key) => (excF && (key in excF)) ? !!excF[key] : !((prf.func || {})[key] === false);
@@ -6996,7 +7070,7 @@ function arvoreHTML(prf, exc, modo, excA, excF){
     const ctl = modo === 'pf' ? segPerm(`data-pf-ac="${k}" data-v`, mod ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]) : modo === 'us' ? segPerm(`data-us-ac="${k}" data-v`, v ? 1 : 0, [[1, '✓ Autoriza'], [0, '✕ Não autoriza']]) : `<em class="pill ${v ? 'p-ok' : 'p-bad'}">${v ? '✓ autoriza' : '✕ não autoriza'}</em>`;
     return `<div class="up-ac${v ? ' sim' : ''}${ex ? ' exc' : ''}"><span><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}${ex ? `<i class="up-exc">exceção · no perfil: ${mod ? 'autoriza' : 'não autoriza'}</i>` : ''}</span>${ctl}</div>`; };
   const edit = modo === 'pf' || modo === 'us', px = modo === 'pf' ? 'pf' : 'us';
-  return `<div class="up-arv">${MODULOS.map(m => { const ks = m.areas.map(a => m.slug + '/' + a.k), on = ks.filter(okA).length, nm = on === 0 ? 0 : on === ks.length ? 2 : -1;
+  return `<div class="up-arv">${MODULOS.filter(m => !m.soMaster).map(m => { const ks = m.areas.map(a => m.slug + '/' + a.k), on = ks.filter(okA).length, nm = on === 0 ? 0 : on === ks.length ? 2 : -1;
     const fns = ks.flatMap(funcsDe), nAc = ACOES.filter(a => a[0].startsWith(m.slug + '/')), okAc = nAc.filter(a => okA(a[0]) && (exc && (a[1] in exc) ? exc[a[1]] : prf.acoes[a[1]])).length + fns.filter(f => okA(f.key.split('|')[0]) && funcOk(prf, excF, f.key)).length, exM = ks.some(exA);
     return `<div class="up-modc${nm === 0 ? ' off' : ''}"><div class="up-modh${exM ? ' exc' : ''}"><b>${esc(m.nome)}</b><small>${nm === 0 ? 'não autorizado · tudo de lá bloqueado' : `${on} de ${ks.length} submódulos${nAc.length + fns.length ? ` · ${okAc} de ${nAc.length + fns.length} funcionalidades` : ''}${nm === -1 ? ' · parcial' : ''}`}</small>
       ${edit ? segPerm(`data-${px}-mod="${m.slug}" data-v`, nm, SN) : `<em class="up-niv n${nm === 0 ? 0 : 2}">${nm === -1 ? 'parcial' : nm === 0 ? 'Não autoriza' : 'Autoriza'}</em>`}</div>
@@ -7055,7 +7129,7 @@ TELAS.usuarios = (box) => {
       ${l.map(u => { const rep = repDeUsu(u), ne = nExc(u); return `<tr data-us-abre="${u.id}"><td><span class="au-sig">${esc(u.sigla)}</span><b>${esc(u.nome)}</b><small>${esc(u.email)}</small></td><td>${esc(perfilDeId(u.perfil).nome)}</td><td>${esc(u.setor)}</td><td>${rep ? String(rep.nArea).padStart(2, '0') + ' · ' + esc(rep.nome) : '—'}</td><td class="num">${ne ? `<span class="pill p-warn">${ne}</span>` : '—'}</td><td>${fa2De(u) ? '✓' : '—'}</td><td class="mono">${esc(u.ultimo || '—')}</td><td><span class="pill ${u.status === 'Ativo' ? 'p-ok' : 'p-bad'}">${u.status}</span></td></tr>`; }).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum usuário com esses filtros.</td></tr>'}</tbody></table>`}</div>`;
   };
   box._redesenha = desenha;
-  const ONDE = 'Suporte › Usuários e permissões › Usuários';
+  const ONDE = 'Usuários do sistema › Usuários';
   box.addEventListener('input', (e) => { const t = e.target, st = S();
     if (t.matches('[data-us-q]')) { st.q = t.value; const pos = t.selectionStart; desenha(); const i = box.querySelector('[data-us-q]'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } }
     if (t.dataset.usn && st.novo && t.tagName === 'INPUT') st.novo[t.dataset.usn] = t.value; if (t.dataset.use && st.edit && t.tagName === 'INPUT') st.edit[t.dataset.use] = t.value; });
@@ -7123,7 +7197,7 @@ TELAS.perfis = (box) => {
         </div></div></div>`;
   };
   box._redesenha = desenha;
-  const ONDE = 'Suporte › Usuários e permissões › Perfis e permissões';
+  const ONDE = 'Usuários do sistema › Perfis e permissões';
   box.addEventListener('input', (e) => { const t = e.target, st = S(); if (t.dataset.pfF && st.ed) st.ed[t.dataset.pfF] = t.value; });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x), st = S(), p = PERFIS.find(x => x.id === st.sel);
     const s = q('[data-pf-sel]'); if (s) { if (st.ed) return toast('Salve ou cancele a edição antes de trocar de perfil'); st.sel = s.dataset.pfSel; return desenha(); }
@@ -7157,10 +7231,10 @@ TELAS.perfis = (box) => {
 PERMS.gerirUsuarios = true;
 const PERMS_ORIG = { ...PERMS }, USUARIO_ORIG = { ...USUARIO };
 function verComo(u){
-  ACOES.forEach(([, k]) => { PERMS[k] = autoriza(u, k); }); COMO.u = u; USUARIO.nome = u.nome; USUARIO.setor = u.setor;
+  ACOES.forEach(([, k]) => { PERMS[k] = autoriza(u, k); }); COMO.u = u; USUARIO.nome = u.nome; USUARIO.setor = u.setor; document.querySelectorAll('.tile-master').forEach(t => { t.hidden = true; });
   let b = document.querySelector('.up-como'); if (!b) { b = document.createElement('div'); b.className = 'up-como'; document.body.appendChild(b); }
   b.innerHTML = `👁 Vendo o sistema como <b>${esc(u.nome)}</b> · ${esc(perfilDeId(u.perfil).nome)} <button type="button">Voltar ao meu usuário</button>`;
-  b.querySelector('button').onclick = () => { Object.keys(PERMS).forEach(k => delete PERMS[k]); Object.assign(PERMS, PERMS_ORIG); Object.assign(USUARIO, USUARIO_ORIG); COMO.u = null; b.remove(); document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha()); toast('De volta ao seu usuário'); };
+  b.querySelector('button').onclick = () => { Object.keys(PERMS).forEach(k => delete PERMS[k]); Object.assign(PERMS, PERMS_ORIG); Object.assign(USUARIO, USUARIO_ORIG); COMO.u = null; document.querySelectorAll('.tile-master').forEach(t => { t.hidden = false; }); b.remove(); document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha()); toast('De volta ao seu usuário'); };
   document.querySelectorAll('.jan [data-audit]').forEach(x => x._redesenha && x._redesenha());
   toast(`Agora você vê como ${u.nome}: botões sem permissão ficam bloqueados (ex.: Aprovar pedidos)`);
 }
@@ -7225,7 +7299,7 @@ TELAS.vendasSups = (box) => {
     if (st.novo) { const cand = USUARIOS.filter(u => u.status === 'Ativo' && u.setor !== 'Representante' && !SUPS.some(s => s.nome === u.nome));
       box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-sp-volta>‹ Lista</button><div class="cl-nome"><b>Novo supervisor</b><small>Escolha uma pessoa interna que já tem usuário. Depois coloque os representantes na equipe.</small></div><span class="cl-acoes"><button class="btn2" type="button" data-sp-volta>Cancelar</button><button class="go" type="button" data-sp-gravar>Gravar</button></span></div>
         <div class="pd-corpo"><section class="cl-bloco"><label class="cl-f"><span>Pessoa (usuário interno) *</span><select data-sp-nu><option value="">Escolha…</option>${cand.map(u => `<option value="${u.id}">${esc(u.nome)} · ${esc(u.setor)}</option>`).join('')}</select></label>
-        <p class="cl-txt">O perfil dela passa a ser "Supervisor de vendas" (vê a equipe; pode ajustar em Usuários e permissões). Não tem usuário ainda? Crie em Suporte › Usuários e permissões › Usuários.</p></section></div></div>`; return; }
+        <p class="cl-txt">O perfil dela passa a ser "Supervisor de vendas" (vê a equipe; pode ajustar em Usuários e permissões). Não tem usuário ainda? Crie em Usuários do sistema › Usuários.</p></section></div></div>`; return; }
     if (st.sel) { const s = SUPS.find(x => x.id === st.sel); if (s) { box.innerHTML = ficha(s); return; } st.sel = null; }
     box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Quem cuida de cada grupo de representantes. Cada representante tem um só supervisor.</span><span class="sa-sp" style="flex:1"></span>${pode('repsImprimirLista') ? '<button class="mini" type="button" data-sp-imp>Imprimir lista</button>' : ''}<button class="btn2 cl-novo" type="button" data-sp-novo>＋ Novo supervisor</button></div>
       <div class="pd-corpo"><div class="sp-grid">${SUPS.map(card).join('')}</div>

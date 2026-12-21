@@ -295,7 +295,19 @@ const ro = new ResizeObserver(() => inicia()); ro.observe(cv);
 function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 3200); }
 $("olho").onclick = () => { const i = $("p"), v = i.type === "password"; i.type = v ? "text" : "password"; $("olho").setAttribute("aria-label", v ? "Ocultar senha" : "Mostrar senha"); };
 $("esq").onclick = () => toast("Peça ao administrador da sua fábrica: ele gera uma senha provisória para você.");
-$("f").onsubmit = e => { e.preventDefault(); const ok = $("u").value.trim() && $("p").value; $("erro").hidden = !!ok; if (ok) toast("Entrou. Bom trabalho!"); };
+$("f").onsubmit = e => { e.preventDefault(); const ok = $("u").value.trim() && $("p").value; $("erro").hidden = !!ok; if (ok) entrouSuave(); };
+/* Passagem suave (decisão do usuário, 21/12): o céu escuro escurece a tela e clareia para o sistema, em meio segundo. */
+function entrouSuave(){
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#f2ebdf;color:#2b2119;font:600 22px system-ui,sans-serif;text-align:center";
+  d.innerHTML = '<div>Bom dia! Aqui abre a tela inicial do MV Sirion.<br><small style="font-weight:400;font-size:14px;color:#7a6a5a">A troca do céu escuro para o sistema claro é suave, em meio segundo.</small><br><button type="button" style="margin-top:14px;padding:8px 16px;border-radius:10px;border:1px solid #c9b79f;background:#fff;cursor:pointer">Voltar à entrada</button></div>';
+  const v = document.createElement("div");
+  v.style.cssText = "position:fixed;inset:0;z-index:10000;pointer-events:none;background:radial-gradient(90% 70% at 30% 25%,#0e1220,#05060a 72%);transition:opacity .55s ease-out";
+  document.body.append(d, v);
+  requestAnimationFrame(() => requestAnimationFrame(() => { v.style.opacity = "0"; }));
+  v.addEventListener("transitionend", () => v.remove());
+  d.querySelector("button").onclick = () => d.remove();
+}
 document.addEventListener("click", e => { const b = e.target.closest("[data-a],[data-c]"); if (!b) return; if (b.dataset.a) st.a = b.dataset.a; if (b.dataset.c) st.cel = b.dataset.c === "1"; salvar(); barra(); });
 barra();
 }

@@ -24,7 +24,7 @@ export const cnpjFormatado = (c: string | null | undefined) =>
   c ? c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5") : "—";
 
 /** Cabeçalho de uma seção do centro de controle, com "‹ Voltar". */
-export function Secao({ titulo, voltar = "/plataforma", rotulo = "Centro de controle", acoes, children }: { titulo: string; voltar?: string; rotulo?: string; acoes?: ReactNode; children: ReactNode }) {
+export function Secao({ titulo, voltar = "/plataforma", rotulo = "Suporte", acoes, children }: { titulo: string; voltar?: string; rotulo?: string; acoes?: ReactNode; children: ReactNode }) {
   return (
     <main className="gut painel-plataforma">
       <div className="max">
