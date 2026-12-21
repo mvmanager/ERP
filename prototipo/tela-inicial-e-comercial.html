@@ -1205,6 +1205,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .cr-aviso{position:sticky;top:20px;width:min(560px,100%);background:var(--surface);border:2px solid #c9701c;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:20px 22px;display:grid;gap:12px}
 .cr-aviso h3{margin:0;font-size:19px}.cr-cond{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cr-cond div{border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
 .cr-cond small{color:var(--muted);font-size:12px}.cr-cond s{color:#b3362b;font-size:18px;font-weight:600}.cr-cond b{color:#2e7d4f;font-size:18px}
+.cr-sug{margin-top:8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,#2e7d4f 10%,transparent);font-size:14px}
 .cr-bts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center}.cr-faixa{display:flex;gap:10px;align-items:center}
 .unid-sel{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-size:12px;color:var(--muted)}.unid-sel select{font:inherit;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:99px;padding:3px 10px}
 @media (max-width:760px){.unid-sel>span{display:none}}
@@ -2880,7 +2881,8 @@ const TOPICOS = {
     ]},
     { nome:'Configurações', itens:[
       { ic:'regua', t:'Política de crédito', d:'Regras de crédito, com o histórico de alterações' },
-      { ic:'engrenagem', t:'Parâmetros de crédito', d:'Configurações gerais da área de Crédito' },
+      { ic:'engrenagem', t:'Parâmetros de crédito', d:'Validade da liberação, regras da sugestão automática e fontes da pesquisa do CNPJ (grátis ligadas; bureau pago a contratar)', tela:'creditoParametros',
+        chaves:'parametros de credito regras sugestao pesquisa cnpj serasa boa vista quod bureau score protesto certidao validade 90 dias' },
     ]},
   ],
   /* Comercial › Faturamento (proposta a partir do sistema atual). Eventos → Operações.
@@ -4499,11 +4501,36 @@ function abrirAnaliseCredito(cliId, origem, valor, rep){
   let a = ANALISES_CREDITO.find(x => x.cliId === cliId && x.sit === 'aguardando');
   if (!a) { a = { id: ANALISES_CREDITO.length + 1, cliId, origem, valor, rep, desde: agoraTxt(), sit:'aguardando' }; ANALISES_CREDITO.unshift(a); }
   else a.valor = Math.max(a.valor, valor);
+  a.pesquisa = pesquisaCredito(c, a.valor);
   return a; }
 const creditoDecidido = (cliId) => ANALISES_CREDITO.find(x => x.cliId === cliId && x.sit !== 'aguardando');
 /* Regra de 21/12: prospect sempre passa pelo Crédito ANTES de o orçamento ir ao cliente — só pula quem já pediu
    "à vista antecipado". Liberação vale 90 dias, dentro do limite (Parâmetros de crédito). */
 const CREDITO_VALIDADE_DIAS = 90;
+/* Parâmetros de crédito (por fábrica). Fontes pagas ficam "a contratar" até o fim (decisão do usuário). */
+const CRED_PARAM = { abertMinMeses: 12, prazoEmpresaNova: '28 DD', limiteNovaX: 1.2, limitePadraoX: 2, protestoVai: 'antecipado',
+  fontes: { receita:true, protestos:true, certidoes:true, historico:true, bureau:false } };
+const FONTES_CRED = [ ['receita','Receita (CNPJ)','situação, data de abertura, capital, sócios','grátis'], ['protestos','Protestos em cartório','se existe protesto e em quais cartórios','grátis (detalhe é pago)'],
+  ['certidoes','Certidões federal, FGTS e trabalhista','dívida com o governo, FGTS, dívida trabalhista','grátis'], ['historico','Histórico na fábrica','já foi cliente? como pagava? já foi bloqueado?','grátis'],
+  ['bureau','Bureau de crédito (Serasa, Boa Vista ou Quod)','score, dívidas em atraso, cheques, ações, consultas recentes','pago por consulta · a contratar'] ];
+/* Pesquisa automática quando o orçamento vai ao Crédito (protótipo: resultados fictícios calculados do CNPJ). */
+function pesquisaCredito(c, valor){
+  const dig = String(c.cnpj || '').replace(/\D/g, ''), soma = dig.split('').reduce((x, n) => x + +n, 0), F = CRED_PARAM.fontes;
+  const meses = 4 + (soma % 40), capital = 10000 * (1 + (soma % 9)), protestos = soma % 3 === 0 ? 1 : 0, trab = soma % 5 === 0;
+  const L = [];
+  if (F.receita) L.push(['receita', meses < CRED_PARAM.abertMinMeses ? 'warn' : 'ok', `Ativa · aberta há ${meses} meses · capital ${brl(capital).replace(',00', '')} · ${1 + soma % 2} sócio(s)`]);
+  if (F.protestos) L.push(['protestos', protestos ? 'bad' : 'ok', protestos ? '1 protesto encontrado (cartório de ' + (c.end.cidade || 'São Paulo') + ') · detalhe só na consulta paga' : 'Nenhum protesto encontrado']);
+  if (F.certidoes) L.push(['certidoes', trab ? 'warn' : 'ok', trab ? 'Federal e FGTS ok · trabalhista: não foi possível emitir (site pediu "não sou robô")' : 'Federal ok · FGTS ok · trabalhista ok']);
+  if (F.historico) L.push(['historico', 'ok', 'Nunca comprou desta fábrica']);
+  L.push(['bureau', 'off', F.bureau ? 'Score 620 (médio) · sem dívidas em atraso' : 'A contratar: ligue em Parâmetros de crédito quando a fábrica tiver contrato']);
+  /* Sugestão pelas regras da fábrica (o Crédito decide). */
+  let sug;
+  if (protestos && CRED_PARAM.protestoVai === 'antecipado') sug = { cond:'À vista antecipado', limite:0, porque:'há protesto no CNPJ', antecip:true };
+  else if (meses < CRED_PARAM.abertMinMeses) sug = { cond: CRED_PARAM.prazoEmpresaNova, limite: Math.ceil(valor * CRED_PARAM.limiteNovaX / 1000) * 1000, porque:`empresa aberta há menos de ${CRED_PARAM.abertMinMeses} meses` };
+  else sug = { cond: null, limite: Math.ceil(valor * CRED_PARAM.limitePadraoX / 1000) * 1000, porque:'nenhum ponto de atenção' };
+  const pior = L.some(x => x[1] === 'bad') ? 'bad' : L.some(x => x[1] === 'warn') ? 'warn' : 'ok';
+  return { linhas: L, sug, sinal: pior, quando: agoraTxt() }; }
+const SINAL = { ok:['p-ok','✓ verde'], warn:['p-warn','⚠ amarelo'], bad:['p-bad','✗ vermelho'], off:['p-info','—'] };
 const ehAntecipado = (prazo) => /antecipado/i.test(String(prazo || ''));
 const creditoValido = (cliId, valor) => { const a = ANALISES_CREDITO.find(x => x.cliId === cliId && x.sit === 'liberado'); return a && (!valor || valor <= a.limite) ? a : null; };
 /* Solta para o representante um orçamento que estava esperando o Crédito (e põe no Follow-up). */
@@ -6965,6 +6992,28 @@ TELAS.vendasOrcBusca = (box) => {
   desenha();
 };
 
+/* ════ Comercial › Crédito › Parâmetros de crédito (21/12) ════ */
+TELAS.creditoParametros = (box) => {
+  box.classList.add('cl-box');
+  const desenha = () => { const P = CRED_PARAM;
+    box.innerHTML = `<div class="pd-corpo">
+      <section class="cl-bloco"><h4>Liberação do prospect</h4><div class="apv-grade"><label class="cl-f"><span>Vale por (dias)</span><input data-cp="validade" value="${CREDITO_VALIDADE_DIAS}" disabled></label><span class="cl-txt">Novos orçamentos do mesmo prospect nesse prazo, dentro do limite, não voltam ao Crédito.</span></div></section>
+      <section class="cl-bloco"><h4>Regras da sugestão automática <small>o sistema sugere, o Crédito decide</small></h4><div class="apv-grade">
+        <label class="cl-f"><span>Protesto no CNPJ → sugerir</span><select data-cp="protestoVai"><option value="antecipado"${P.protestoVai === 'antecipado' ? ' selected' : ''}>só pagamento antecipado</option><option value="analisar"${P.protestoVai !== 'antecipado' ? ' selected' : ''}>analisar caso a caso</option></select></label>
+        <label class="cl-f"><span>Empresa nova: menos de (meses)</span><input data-cp="abertMinMeses" value="${P.abertMinMeses}"></label>
+        <label class="cl-f"><span>Empresa nova → prazo máximo</span><select data-cp="prazoEmpresaNova">${PRAZOS_SO.filter(x => !/antecipado/i.test(x)).map(x => `<option${x === P.prazoEmpresaNova ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Empresa nova → limite (× valor do orçamento)</span><input data-cp="limiteNovaX" value="${String(P.limiteNovaX).replace('.', ',')}"></label>
+        <label class="cl-f"><span>Sem pontos de atenção → limite (× valor)</span><input data-cp="limitePadraoX" value="${String(P.limitePadraoX).replace('.', ',')}"></label></div></section>
+      <section class="cl-bloco"><h4>Fontes da pesquisa do CNPJ <small>feita sozinha quando o orçamento vai ao Crédito</small></h4><table class="pd-tab"><tbody>${FONTES_CRED.map(([k, nome, oque, custo]) => `<tr><td><label class="fo-ok${P.fontes[k] ? ' on' : ''}"><input type="checkbox" data-cpf="${k}"${P.fontes[k] ? ' checked' : ''}> ${P.fontes[k] ? 'ligada' : 'desligada'}</label></td><td><b>${nome}</b><small class="cl-txt" style="display:block">${oque}</small></td><td>${k === 'bureau' ? '<span class="pill p-warn">pago por consulta · a contratar</span><small class="cl-txt" style="display:block">a chave do contrato fica no cofre do servidor</small>' : `<span class="pill p-ok">${custo}</span>`}</td></tr>`).join('')}</tbody></table></section></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const t = e.target, k = t.dataset.cp, fk = t.dataset.cpf, antes = JSON.stringify(CRED_PARAM);
+    if (k) CRED_PARAM[k] = /X$|Meses$/.test(k) ? numBR(t.value) : t.value;
+    if (fk) { if (fk === 'bureau' && t.checked) toast('Protótipo: ligaria a consulta paga depois que a fábrica contratar o bureau'); CRED_PARAM.fontes[fk] = t.checked; }
+    if (antes !== JSON.stringify(CRED_PARAM)) registrar('Parâmetros de crédito', 'Regras e fontes', 'Alterou', [[k || 'Fonte ' + fk, '', k ? t.value : (t.checked ? 'ligada' : 'desligada')]], 'Comercial › Crédito › Parâmetros de crédito');
+    desenha(); });
+  desenha();
+};
+
 /* ════ Comercial › Crédito › Aguardando análise (decisão do usuário, 21/12) ════
    Uma tela só: o que está aguardando análise. Decidiu, sai da lista (abaixo, "decididos" recolhido para consulta). */
 TELAS.creditoAnalise = (box) => {
@@ -6974,14 +7023,19 @@ TELAS.creditoAnalise = (box) => {
     const ag = ANALISES_CREDITO.filter(a => a.sit === 'aguardando'), dec = ANALISES_CREDITO.filter(a => a.sit !== 'aguardando');
     if (!box._sel) {
       box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>Aguardando análise</b> · a análise do prospect começa já no aceite do cliente. Decida: <b>liberar</b> (prazo e limite) ou <b>só pagamento antecipado</b>. Liberado com o pedido aprovado, o prospect vira cliente sozinho.</span><span class="sa-sp" style="flex:1"></span><span class="pill ${ag.length ? 'p-warn' : 'p-ok'}">${ag.length} aguardando</span></div>
-      <div class="pd-linhas">${ag.length ? `<table class="pd-tab"><thead><tr><th>Prospect</th><th>CNPJ</th><th>Representante</th><th>Origem</th><th class="num">Valor</th><th>Desde</th><th>Pedido</th></tr></thead><tbody>${ag.map(a => { const c = cliDe(a.cliId), ps = pedidosDe(a.cliId);
-        return `<tr data-cr="${a.id}" style="cursor:pointer"><td><b>${esc(nomeExib(c))}</b> <span class="pill p-info">prospect</span></td><td class="mono">${esc(c.cnpj)}</td><td>${esc(a.rep)}</td><td>${esc(a.origem)}</td><td class="num">${brl(a.valor)}</td><td class="mono">${esc(a.desde)}</td><td>${ps.length ? ps.map(p => `<span class="pill p-warn">${p.n} aguardando</span>`).join(' ') : '<span class="cl-txt">ainda no Comercial</span>'}</td></tr>`; }).join('')}</tbody></table>`
+      <div class="pd-linhas">${ag.length ? `<table class="pd-tab"><thead><tr><th>Prospect</th><th>CNPJ</th><th>Representante</th><th>Origem</th><th class="num">Valor</th><th>Pesquisa</th><th>Desde</th><th>Pedido</th></tr></thead><tbody>${ag.map(a => { const c = cliDe(a.cliId), ps = pedidosDe(a.cliId), pq = a.pesquisa || (a.pesquisa = pesquisaCredito(c, a.valor));
+        return `<tr data-cr="${a.id}" style="cursor:pointer"><td><b>${esc(nomeExib(c))}</b> <span class="pill p-info">prospect</span></td><td class="mono">${esc(c.cnpj)}</td><td>${esc(a.rep)}</td><td>${esc(a.origem)}</td><td class="num">${brl(a.valor)}</td><td><span class="pill ${SINAL[pq.sinal][0]}">${SINAL[pq.sinal][1]}</span></td><td class="mono">${esc(a.desde)}</td><td>${ps.length ? ps.map(p => `<span class="pill p-warn">${p.n} aguardando</span>`).join(' ') : '<span class="cl-txt">ainda no Comercial</span>'}</td></tr>`; }).join('')}</tbody></table>`
         : '<div class="vazio"><b>Nada aguardando análise</b><span>Quando um prospect aceitar um orçamento, ele aparece aqui.</span></div>'}
       <section class="cl-bloco"><button class="mini" type="button" data-cr-dec>${box._dec ? '▾' : '▸'} Decididos (${dec.length})</button>${box._dec ? `<table class="pd-tab" style="margin-top:6px"><tbody>${dec.map(a => `<tr><td><b>${esc(nomeExib(cliDe(a.cliId)))}</b></td><td>${a.sit === 'liberado' ? `<span class="pill p-ok">liberado · ${a.prazo} dias · até ${brl(a.limite)}</span>` : '<span class="pill p-warn">só pagamento antecipado</span>'}</td><td>${esc(a.por)} · ${esc(a.data)}</td><td class="cl-txt">${esc(a.motivo || '')}</td></tr>`).join('') || '<tr><td class="cl-txt">nenhum ainda</td></tr>'}</tbody></table>` : ''}</section></div>`;
       return; }
-    const a = ANALISES_CREDITO.find(x => x.id === box._sel), c = cliDe(a.cliId), ps = pedidosDe(a.cliId), f = box._f || (box._f = { cond: a.pedida || '28 DD', limite: Math.ceil(a.valor * 1.5 / 1000) * 1000, motivo:'' });
+    const a = ANALISES_CREDITO.find(x => x.id === box._sel), c = cliDe(a.cliId), ps = pedidosDe(a.cliId), pq = a.pesquisa || (a.pesquisa = pesquisaCredito(c, a.valor)), sg = pq.sug;
+    const f = box._f || (box._f = { cond: sg.antecip ? (a.pedida || '28 DD') : (sg.cond || a.pedida || '28 DD'), limite: sg.limite || Math.ceil(a.valor * 1.5 / 1000) * 1000, motivo: sg.porque === 'nenhum ponto de atenção' ? '' : 'Sugestão automática: ' + sg.porque });
+    const quadroPesq = `<section class="cl-bloco cr-pesq"><h4>Pesquisa automática do CNPJ <small>feita quando o orçamento veio ao Crédito · ${esc(pq.quando)} · resultados de exemplo</small> <span class="pill ${SINAL[pq.sinal][0]}">${SINAL[pq.sinal][1]}</span></h4>
+      <table class="pd-tab"><tbody>${pq.linhas.map(([k, st, txt]) => { const fo = FONTES_CRED.find(x => x[0] === k); return `<tr><td><span class="pill ${SINAL[st][0]}">${st === 'off' ? 'a contratar' : st === 'ok' ? '✓' : st === 'warn' ? '⚠' : '✗'}</span></td><td><b>${fo[1]}</b><small class="cl-txt" style="display:block">${fo[3]}</small></td><td>${esc(txt)}</td></tr>`; }).join('')}</tbody></table>
+      <div class="cr-sug"><b>Sugestão pelas regras da fábrica:</b> ${sg.antecip ? '<b>só pagamento antecipado</b>' : `<b>${esc(sg.cond || a.pedida || '—')}</b>${sg.cond ? '' : ' (a pedida)'} · limite até <b>${brl(sg.limite)}</b>`} · porque ${esc(sg.porque)}. <span class="cl-txt">A decisão é sua; as regras ficam em Parâmetros de crédito.</span></div></section>`;
     box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-cr-volta>‹ Lista</button><div class="cl-nome"><b>${esc(nomeExib(c))} · análise de crédito</b><small>${esc(c.razao)} · ${esc(c.cnpj)} · rep. ${esc(a.rep)} · desde ${esc(a.desde)}</small></div><span class="pill p-info">prospect</span></div>
       <div class="pd-corpo">
+        ${quadroPesq}
         <section class="cl-bloco"><h4>Cadastro <small>automático: Receita + SEFAZ</small></h4><div class="pa-kv"><span>Razão social</span><b>${esc(c.razao)}</b><span>CNPJ</span><b>${esc(c.cnpj)}</b><span>Inscrição estadual</span><b>${esc(c.ie || '—')}</b><span>Cidade</span><b>${esc(c.end.cidade || '—')}/${esc(c.end.uf || '')}</b><span>Segmento</span><b>${esc(c.segmento || '—')}</b><span>Origem</span><b>${esc(a.origem)}</b></div></section>
         ${a.so ? `<section class="cl-bloco"><h4>Orçamento esperando o Crédito</h4><p><b class="mono">${orcN(SOLICITACOES.find(x => x.p === a.so).orc)}</b> · ${brl(a.valor)} · condição pedida <b>${esc(a.pedida || '—')}</b> · ainda não foi ao cliente: sai com a sua decisão.</p></section>` : ''}${a.so && !ps.length ? '' : `<section class="cl-bloco"><h4>Pedido</h4>`}${a.so && !ps.length ? '' : ps.length ? ps.map(p => `<p><b class="mono">${p.n}</b> · ${brl(totalPed(p))} · ${esc(p.prazo || '')} · ${pillEtapa(p)}</p>`).join('') : `<p class="cl-txt">O Comercial ainda está conferindo o aceite (${brl(a.valor)}). Se você decidir agora, o pedido já sai com a sua decisão.</p>`}${a.so && !ps.length ? '' : '</section>'}
         <section class="cl-bloco"><h4>Decisão</h4><div class="apv-grade">

@@ -1011,6 +1011,16 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Depois do aceite o crédito já está resolvido:** Aprovação de pedidos → **"Gerar e aprovar pedido → PCP"** com a condição
   liberada, e o prospect **vira cliente sozinho** (aviso "convertido automaticamente"). Cliente bloqueado continua passando
   pelo Crédito no pedido.
+- **Pesquisa automática do CNPJ (21/12, fotos 273–275):** quando o orçamento chega ao Crédito, o sistema já pesquisou o
+  CNPJ e entrega a ficha "mastigada": **Receita** (situação, abertura, capital, sócios), **protestos em cartório**,
+  **certidões federal/FGTS/trabalhista**, **histórico na fábrica** (grátis) e **bureau de crédito** (Serasa/Boa Vista/Quod,
+  pago por consulta, **"a contratar"** — fica desligado até a fábrica ter contrato; a chave fica no cofre do servidor).
+  Cada fonte tem um sinal (✓ / ⚠ / ✕), a análise ganha um **semáforo** (verde/amarelo/vermelho, também na lista como
+  coluna "Pesquisa") e uma **sugestão pelas regras da fábrica** (condição + limite + porquê) que já vem preenchida na
+  decisão — **quem decide é o Crédito**. Regras e fontes em **Comercial › Crédito › Configurações › Parâmetros de crédito**:
+  validade da liberação (90 dias), protesto → só antecipado, empresa com menos de 12 meses → prazo máximo 28 DD e limite
+  1,2 × o orçamento, sem pontos de atenção → limite 2 × o orçamento; liga/desliga cada fonte. No sistema de verdade a
+  pesquisa roda no servidor (resultados guardados na análise, com data).
 - Mapa dos 4 caminhos (cliente · prospect liberado · condição reduzida · à vista antecipado): `prototipo/fluxo-orcamento-pedido.html`
   (https://claude.ai/artifact/WYbkzvP1gLbeYjTXT2QLqQ).
 
@@ -1543,6 +1553,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Solicitação (e-mail p/ NF-e e cobrança) | Faturamento (disparo automático da nota e do boleto, a desenhar) | e-mail do cliente |
 | Central › Aprovar e enviar (prospect) | Vendas › Prospects e clientes (cadastro automático: Receita + SEFAZ) | prospect completo |
 | Central › Conferido → enviar ao Crédito (prospect, 21/12) | Comercial › Crédito › Aguardando análise | prospect, valor, condição pedida |
+| Receita, protestos, certidões, histórico da fábrica, bureau (a contratar) | Crédito › Pesquisa automática do CNPJ (21/12) | sinais por fonte, semáforo, sugestão de condição e limite |
 | Crédito (decisão) | Portal › Meus orçamentos (orçamento liberado; aviso se a condição mudou) · Follow-up › Condição do Crédito (se o representante negociar) | condição liberada, limite, motivo |
 | Crédito › Liberar | Pedido → PCP; Prospects e clientes (vira cliente com limite e prazo) | decisão, limite, prazo |
 | Crédito › Só antecipado | Portal › Acompanhar pedidos e Aprovação de pedidos (perguntar ao cliente) | condição; aceitou → PCP e vira cliente; não quis → pedido cancelado |
