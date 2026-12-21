@@ -16,9 +16,9 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
 | | Calculadora de preço (preço rápido sem cadastro, markup por parte) | ✅ |
 | Operações | Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido | ⬜ |
-| Pedidos | Orçamentos aprovados (converter em pedido, confirmação do cliente, itens sem resposta) | ✅ |
+| Pedidos | **Aprovação de pedidos — fila única (21/12)**: aceites do cliente + pedidos lançados à mão; pedido montado e editável, Gerar e aprovar → PCP/Crédito, Devolver ao representante (substituiu Orçamentos aprovados + a aprovação separada) | ✅ |
 | | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
-| | Alterar pedido · Liberação de pedidos · Cancelar item ou entrega | ⬜ |
+| | Alterar pedido · Cancelar item ou entrega | ⬜ |
 | Follow-up | Follow-up (quadradinhos por prazo, faixa por representante, orçamento no layout original, aprovar/reprovar por item, observação, relatórios) | ✅ (falta aprovar 2 regras) |
 | | Atividades dos representantes (visitas, contatos, tarefas) | ⬜ (pode juntar ao Follow-up) |
 | Comissões | Regras de comissão · Notas de crédito · Acerto de comissões · Relatório de comissões | ✅ |

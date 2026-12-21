@@ -993,6 +993,21 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Mudança (08/12):** todo pedido passa antes pela **Aprovação de pedidos** do Comercial interno (abaixo). Só
   depois de aprovado é que o prospect/bloqueado vai para o Crédito; o cliente ativo vai direto para o PCP.
 
+### Uma conferência só: aceite → pedido aprovado (decisão do usuário, 21/12; fotos 262–264)
+- **"Orçamentos aprovados" e "Aprovação de pedidos" viraram uma fila só: Vendas › Pedidos › Aprovação de pedidos.**
+  Nela ficam os **aceites do cliente** (etiqueta "aceite") e os **pedidos lançados à mão** (que sempre passam pela fila).
+- Abrir um aceite mostra o pedido **já montado**: confirmação do cliente (OC, anexos, recado), itens aprovados com
+  **quantidade, preço e 1ª entrega editáveis** (marca "corrigido"), reprovados e sem resposta só como informação,
+  **Condições do pedido** (OC, local de entrega, prazo, frete) e observação com sigla.
+- **"Gerar e aprovar pedido → PCP"** (ou **→ Crédito** se prospect/bloqueado), com "Informações verificadas" e a
+  permissão Aprovar pedidos: num passo só cria os produtos novos, o pedido já aprovado e o histórico com as correções
+  (antes → depois). O representante vê "Virou pedido N".
+- **Devolver ao representante** (motivo obrigatório): o aceite sai da fila e no Portal aparece "↩ Aceite devolvido
+  pela Aprovação de pedidos: motivo" (topo da ficha e "Com quem está: com você") com **Corrigir e reenviar aceite**;
+  reenviado, volta para a fila.
+- Fluxo novo: Solicitação → Central confere e envia → representante envia ao cliente → Follow-up → Cliente aceitou →
+  **Aprovação de pedidos (gera e aprova)** → Crédito (só prospect/bloqueado) → PCP.
+
 ### Fluxo do orçamento ao PCP (decisão do usuário, 08/12)
 1. **Representante** cria a Solicitação de orçamento no Portal (Minhas solicitações mostra só o que está em análise).
 2. **Interno (Central de orçamentos)** confere e revisa os preços gerados e envia.
@@ -1425,7 +1440,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Orçamentos (aprovado) | Pedidos | faixas de preço por cliente + produto |
 | Portal (amostra, clichê, desenvolvimento) | Industrial › Engenharia de produto | solicitações |
 | Central de orçamentos (enviado) | Portal › Meus orçamentos | orçamento pronto para imprimir, baixar PDF, enviar por e-mail |
-| Portal › Meus orçamentos (Cliente aceitou) | Vendas › Pedidos › Orçamentos aprovados | itens fechados + comprovante |
+| Portal › Meus orçamentos (Cliente aceitou) | Vendas › Pedidos › Aprovação de pedidos (fila única, 21/12) | itens fechados + comprovante |
 | Vendas › Pedidos (Gerar pedido / Novo pedido) | Vendas › Pedidos › Aprovação de pedidos | pedido na etapa Aprovação |
 | Aprovação de pedidos (aprovado) | PCP (cliente ativo) ou Crédito (prospect/bloqueado) | pedido liberado |
 | Aprovação de pedidos (devolvido) | Representante / Vendas | motivo da correção |
@@ -1480,8 +1495,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Portal › Pedir alteração (revisão) | Vendas › Central de orçamentos | revisão N com motivo e antes → depois |
 | Central (revisão aprovada) | Portal › Minhas solicitações + Follow-up | nova revisão vigente; anterior substituída; follow-up recomeça |
 | Motivos de revisão | Gerencial › Relatórios (futuro) | por que ganhamos/perdemos |
-| Portal › Cliente aceitou (nº + verificado + confirmação anexada) | Vendas › Pedidos › Orçamentos aprovados | itens/quantidade/preço aceitos, OC, anexos, recado de voz |
-| Orçamentos aprovados › Gerar pedido | Vendas › Pedidos → Crédito → PCP; Engenharia de produto (cadastro do produto novo) | pedido completo, sem redigitar |
+| Portal › Cliente aceitou (nº + verificado + confirmação anexada) | Vendas › Pedidos › Aprovação de pedidos | itens/quantidade/preço aceitos, OC, anexos, recado de voz |
+| Aprovação de pedidos › Gerar e aprovar pedido (21/12) | Vendas › Pedidos já aprovado → Crédito (prospect/bloqueado) ou PCP; Engenharia de produto (cadastro do produto novo) | pedido completo, sem redigitar |
 | Portal › Cliente recusou | Follow-up (perdido) + Relatórios (futuro) | motivo da perda |
 | Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |
@@ -1489,7 +1504,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Custos › Política de preço (por empresa) | Central de orçamentos | máquinas, papéis, mão de obra, margens, impostos |
 | Central de orçamentos (Aprovar e enviar) | Vendas › Follow-up | orçamento enviado entra na fila sozinho (recém enviado) com valor, itens e representante; numa revisão, a contagem recomeça (já funciona no protótipo, 29/11) |
 | Vendas › Follow-up (Registrar contato) | Ficha do cliente › Histórico + Portal do representante | contatos, resultado e próximo contato |
-| Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Orçamentos aprovados | aceite com nº e confirmação do cliente |
+| Vendas › Follow-up (aprovou / item aprovado) | Portal › Cliente aceitou → Vendas › Pedidos › Aprovação de pedidos | aceite com nº e confirmação do cliente |
 | Vendas › Follow-up (reprovou / item reprovado) | Relatório de ganhos e perdas (futuro) | motivo da perda |
 | Vendas › Parâmetros de vendas | Vendas › Follow-up | faixas 24h/48h/72h úteis e prazo final |
 | Vendas › Orçamentos aprovados (Gerar pedido de conjunto) | Engenharia de produto › Produtos + PCP (futuro) | KIT + componentes (CX, DIV, SEP, TAB, CAL) e a etapa de montagem |
