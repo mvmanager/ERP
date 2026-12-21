@@ -1266,6 +1266,17 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Check-up do fluxo solicitação → pedido (21/12; fotos 285–286)
+Roteiro automático passou pelos 5 caminhos (A cliente, B prospect liberado, C condição reduzida: continuar/negociar/
+cancelar, D à vista antecipado, E Orçamento rápido: verde, amarelo, cliente) e pelos casos especiais (revisão, recusa,
+devolver/reenviar, aceite parcial, crédito de 90 dias, cliente bloqueado, pedido à mão, representante sem custo):
+101 passos, 0 erros. Página: `prototipo/checkup-do-fluxo.html`. Corrigido: **cliente bloqueado agora aparece no
+Crédito** ("cliente bloqueado", botão "Liberar este pedido", a decisão vale só para os pedidos analisados); prospect
+anotado uma vez no histórico (quando nasce); nome do prospect sem "Ltda" (antes só a 1ª palavra); **numeração única
+de orçamento** (Central e Orçamento rápido: maior número já usado + 1); textos antigos do Crédito. Decisões pendentes:
+aceite da venda direta pelo Follow-up; liberar só o pedido ou desbloquear o cliente; botão manual "Virar cliente";
+"Revisar" dentro do Orçamento rápido. Do PCP em diante ainda sem telas.
+
 ### Orçamento rápido (Vendas › Orçamentos; decisão do usuário, 21/12; fotos 278–284)
 A Calculadora de preço virou **Orçamento rápido**: preço na hora (telefone, representante na rua, cliente direto) sem
 esperar a Central e sem travar no Crédito. **Só interno** (ação `orcRapido`: Comercial, Supervisor, Diretoria,

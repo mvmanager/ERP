@@ -1,0 +1,104 @@
+<title>Check-up do fluxo</title>
+<meta name="claude:search" content="Check-up de 21/12/2026 do processo de vendas do MV Sirion, da solicitação de orçamento até o pedido no PCP, nos cinco caminhos (cliente, prospect liberado, condição reduzida, à vista antecipado e Orçamento rápido) e nos casos de borda. Mostra passo a passo o que funcionou, o que foi corrigido, o que ainda não tem tela e as decisões pendentes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ede2,#17120d);--card:light-dark(#fffaf2,#221a13);--ink:light-dark(#2a1f16,#f1e7d9);--mut:light-dark(#6f5f50,#b8a794);--line:light-dark(#e2d4bf,#3a2e23);--kraft:#a9743f;--ok:light-dark(#2f7d4f,#5fbf86);--fix:light-dark(#1f6fb8,#6aa8e6);--ask:light-dark(#b0620f,#e8a35a);--wait:light-dark(#7a6a5a,#a8988a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:#2a1f16;color:#f6ecdf;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero h1{font-size:clamp(28px,4.4vw,46px);max-width:22ch}
+.hero p{color:#d9c8b3;max-width:70ch;margin:.7em 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:12px;margin-top:24px}
+.kpis div{background:#3a2c20;border-radius:14px;padding:14px 16px}
+.kpis b{display:block;font:800 34px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.kpis span{font-size:14px;color:#e2d2bf}
+h2{font-size:clamp(22px,2.8vw,30px);margin:0 0 14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.cam{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cam h3{font-size:18px;margin-bottom:8px}
+.cam ul{list-style:none;margin:0;padding:0}
+.cam li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:15px}
+.cam li:first-child{border-top:0}
+.s{font-weight:700}.s.ok{color:var(--ok)}.s.fix{color:var(--fix)}.s.ask{color:var(--ask)}.s.wait{color:var(--wait)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);margin:0 0 16px}
+.lista{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.lista li{padding:8px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:0}
+.lista ol,.lista ul{margin:0;padding-left:20px}
+.nota{font-size:14px;color:var(--mut);margin-top:14px;max-width:80ch}
+a{color:var(--kraft)}
+</style>
+
+<section class="band hero"><div class="wrap">
+  <h1>Check-up do fluxo: da solicitação ao pedido</h1>
+  <p>Passei pelos 5 caminhos e pelos casos especiais clicando nas telas, como um usuário faria (21/12). Tudo funciona até o pedido chegar ao PCP. Achei e corrigi 6 pontos; 4 decisões ficam com você. Do PCP em diante ainda não há telas.</p>
+  <div class="kpis"><div><b>101</b><span>passos testados</span></div><div><b>6</b><span>corrigidos agora</span></div><div><b>4</b><span>decisões suas</span></div><div><b>0</b><span>erros na tela</span></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Os cinco caminhos</h2>
+  <p class="leg"><span><b class="s ok">✓</b> funcionou</span><span><b class="s fix">🔧</b> corrigido agora</span><span><b class="s ask">?</b> decisão sua</span><span><b class="s wait">…</b> ainda sem tela</span></p>
+  <div class="grade" id="cams"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Casos especiais</h2>
+  <div class="grade" id="borda"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grade">
+  <div><h2>Corrigido agora</h2><div class="lista"><ol>
+    <li><b>Cliente bloqueado não aparecia no Crédito.</b> O pedido ficava parado sem ninguém ver. Agora aparece em Aguardando análise com a etiqueta "cliente bloqueado" e o botão "Liberar este pedido".</li>
+    <li><b>Liberação antiga de cliente bloqueado soltava pedidos novos.</b> Agora a decisão vale só para os pedidos que o Crédito analisou.</li>
+    <li><b>Prospect anotado duas vezes no histórico.</b> Agora fica anotado uma vez, quando nasce (Central ou Orçamento rápido).</li>
+    <li><b>Nome do prospect ficava só com a 1ª palavra</b> ("Comercial"). Agora usa o nome sem "Ltda".</li>
+    <li><b>Números de orçamento podiam se repetir</b> entre a Central e o Orçamento rápido. Agora é uma sequência só.</li>
+    <li>Textos antigos do Crédito ("a análise começa no aceite") trocados pela regra atual.</li>
+  </ol></div></div>
+  <div><h2>Decisões suas</h2><div class="lista"><ol>
+    <li><b>Venda direta:</b> sem representante, quem registra o aceite é o interno, no Follow-up. Fica assim?</li>
+    <li><b>Cliente bloqueado:</b> "Liberar este pedido" solta só esse pedido e o cliente continua bloqueado. Ou deve desbloquear o cliente?</li>
+    <li><b>Botão "Virar cliente"</b> na ficha do prospect: a conversão já é automática. Tirar o botão ou deixar só para quem tem permissão?</li>
+    <li><b>Revisar um Orçamento rápido:</b> hoje só pela Solicitação (Pedir alteração → Central). Quer um "Revisar" no próprio Orçamento rápido?</li>
+  </ol></div></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Ainda sem tela (do pedido em diante)</h2>
+  <div class="lista"><ul>
+    <li><b>PCP, Produção, Expedição, Faturamento/NF-e e Entrega:</b> o pedido chega ao PCP e mostra a etapa em Pedidos e em Portal › Acompanhar pedidos, mas essas telas ainda vão ser desenhadas.</li>
+    <li><b>Faturamento:</b> o e-mail para NF-e e cobrança já vem da solicitação, para a nota e o boleto saírem sozinhos.</li>
+  </ul></div>
+  <p class="nota">Exemplos fictícios. Mapa dos caminhos: <a href="https://claude.ai/artifact/WYbkzvP1gLbeYjTXT2QLqQ">fluxo do orçamento ao pedido</a>. Telas: <a href="https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi">protótipo</a>.</p>
+</div></section>
+
+<script>
+{
+const ok = 'ok', fix = 'fix', ask = 'ask', wait = 'wait', SIM = { ok:'✓', fix:'🔧', ask:'?', wait:'…' };
+const CAM = [
+  ['A · Cliente já cadastrado', [[ok,'Representante pede no Portal'],[ok,'Central confere e envia'],[ok,'Meus orçamentos e PDF (só a quantidade pedida)'],[ok,'Entra no Follow-up'],[ok,'Cliente aceitou (nº, itens, confirmação)'],[ok,'Gerar e aprovar → PCP'],[ok,'Acompanhar pedidos no Portal'],[wait,'PCP → entrega']]],
+  ['B · Prospect com a condição liberada', [[ok,'Cadastro automático (Receita)'],[ok,'Central → enviar ao Crédito'],[ok,'Pesquisa do CNPJ + sugestão'],[ok,'Crédito libera o pedido'],[ok,'Representante recebe sem aviso'],[ok,'Aceite → PCP e vira cliente (1 vez)'],[wait,'PCP → entrega']]],
+  ['C · Condição reduzida', [[ok,'Crédito libera menos (28 DD)'],[ok,'Aviso no meio da tela, minimiza da 2ª vez'],[ok,'Continuar: preço recalculado (2,95 → 2,92)'],[ok,'Pedido sai com 28 DD'],[ok,'Negociar: entra no Follow-up "Condição do Crédito"'],[ok,'Cancelar: some da lista do representante']]],
+  ['D · À vista antecipado', [[ok,'Não passa pelo Crédito'],[ok,'Preço sem custo financeiro'],[ok,'Aceite → PCP e vira cliente'],[wait,'PCP → entrega']]],
+  ['E · Orçamento rápido (interno)', [[ok,'Calcula e junta itens'],[ok,'Emite na hora, sem a Central'],[fix,'Número de orçamento único'],[ok,'Verde até R$ 20 mil: libera sozinho → PCP'],[ok,'Amarelo: "sujeito a crédito", pedido espera o Crédito'],[ok,'Cliente com representante fica com ele'],[ask,'Venda direta: aceite pelo Follow-up'],[ask,'Revisar um Orçamento rápido']]]
+];
+const BORDA = [
+  ['Revisão', [[ok,'Pedir alteração → Central → Rev. 1, mesmo número']]],
+  ['Cliente recusou', [[ok,'Motivo gravado e sai do Follow-up']]],
+  ['Devolver e reenviar', [[ok,'Devolvido sai da fila e aparece no Portal'],[ok,'Corrigir e reenviar aceite']]],
+  ['Aceite parcial', [[ok,'Pedido só com o item aprovado']]],
+  ['Crédito de 90 dias', [[ok,'2º orçamento do prospect não volta ao Crédito']]],
+  ['Cliente bloqueado', [[ok,'Pedido vai ao Crédito, não ao PCP'],[fix,'Aparece em Aguardando análise'],[fix,'"Liberar este pedido" → PCP'],[ask,'Desbloquear o cliente ou só o pedido?']]],
+  ['Representante', [[ok,'Não vê custo, margem nem Orçamento rápido'],[ok,'PDF sem custo nem markup']]],
+  ['Histórico', [[fix,'Prospect anotado uma vez só'],[ok,'Conversão em cliente anotada uma vez'],[ask,'Botão "Virar cliente" manual']]]
+];
+const quadro = ([t, ps]) => `<div class="cam"><h3>${t}</h3><ul>${ps.map(([s, x]) => `<li><b class="s ${s}" aria-label="${s}">${SIM[s]}</b><span>${x}</span></li>`).join('')}</ul></div>`;
+document.getElementById('cams').innerHTML = CAM.map(quadro).join('');
+document.getElementById('borda').innerHTML = BORDA.map(quadro).join('');
+}
+</script>

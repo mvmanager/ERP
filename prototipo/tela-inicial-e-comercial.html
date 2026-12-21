@@ -2870,9 +2870,9 @@ const TOPICOS = {
   /* Comercial › Crédito: 9 itens do sistema atual viraram 6. */
   'comercial/credito': [
     { nome:'Análises', itens:[
-      { ic:'cifrao', t:'Análise de crédito', d:'Aguardando análise: prospects (a análise começa no aceite do cliente) · liberar prazo e limite ou só pagamento antecipado', tela:'creditoAnalise',
+      { ic:'cifrao', t:'Análise de crédito', d:'Aguardando análise: prospects antes do orçamento ir ao cliente e pedidos de cliente bloqueado · liberar ou só pagamento antecipado', tela:'creditoAnalise',
         chaves:'analise de credito aguardando analise prospect liberar credito limite prazo pagamento antecipado a vista negar credito vira cliente' },
-      { ic:'check', t:'Liberação de pedidos pelo crédito', d:'Mesma tela da Análise de crédito: o 1º pedido do prospect fica aguardando a decisão do Crédito', tela:'creditoAnalise',
+      { ic:'check', t:'Liberação de pedidos pelo crédito', d:'Mesma tela da Análise de crédito: pedidos de cliente bloqueado esperam a decisão do Crédito', tela:'creditoAnalise',
         chaves:'liberacao de pedidos credito liberar pedido prospect aguardando credito pagamento antecipado' },
       { ic:'doc', t:'Situação da documentação', d:'Conferir os documentos de clientes e grupos (guardados na ficha do cliente)' },
     ]},
@@ -4490,18 +4490,18 @@ const ETAPAS = ['Aprovação','Crédito','PCP','Produção','Expedição','Fatur
    discreta e o Crédito/Financeiro acompanha pela própria área. */
 const creditoBarra = (c) => !c || !ehCli(c) || !!c.bloqCredito;
 /* ════ Crédito do prospect (decisão do usuário, 21/12) ════
-   O Crédito tem UMA tela: "Aguardando análise". A análise do prospect começa já no aceite do cliente (em paralelo
-   com o Comercial). O responsável decide: LIBERA (prazo em dias + limite) ou SÓ PAGAMENTO ANTECIPADO. Nada é
-   encerrado no Crédito. Liberado → pedido aprovado vai ao PCP e o prospect vira cliente sozinho. Só antecipado →
-   volta ao representante e ao Comercial; o cliente aceitou antecipar → segue para o PCP e vira cliente; não quis →
-   pedido cancelado, continua prospect. */
+   O Crédito tem UMA tela: "Aguardando análise". Desde 21/12 o prospect é analisado ANTES de o orçamento ir ao cliente
+   (Central → Crédito → representante); no Orçamento rápido, libera sozinho (verde, até o teto) ou analisa em paralelo.
+   Cliente bloqueado: o pedido aprovado espera aqui; "Liberar este pedido" (vale só para os pedidos analisados) ou só
+   antecipado (pergunta ao cliente: aceitou → PCP; não quis → cancela). */
 const ANALISES_CREDITO = [];
 (() => { const pr = CLIENTES.find(c => c.tipo === 'prospect'); if (pr) ANALISES_CREDITO.push({ id:1, cliId: pr.id, origem:'O-905 · antes de ir ao cliente', valor:18500, rep: pr.rep || 'Rafael', desde:'21/12/2026 08:40', sit:'aguardando', pedida:'28-42-56 DD' }); })();
 function abrirAnaliseCredito(cliId, origem, valor, rep){
-  const c = cliId && cliDe(cliId); if (!c || ehCli(c)) return null;
+  const c = cliId && cliDe(cliId); if (!c || (ehCli(c) && !c.bloqCredito)) return null; /* prospect ou cliente bloqueado (check-up 21/12) */
   let a = ANALISES_CREDITO.find(x => x.cliId === cliId && x.sit === 'aguardando');
-  if (!a) { a = { id: ANALISES_CREDITO.length + 1, cliId, origem, valor, rep, desde: agoraTxt(), sit:'aguardando' }; ANALISES_CREDITO.unshift(a); }
+  if (!a) { a = { id: ANALISES_CREDITO.length + 1, cliId, origem, valor, rep, desde: agoraTxt(), sit:'aguardando', bloq: ehCli(c) }; ANALISES_CREDITO.unshift(a); }
   else a.valor = Math.max(a.valor, valor);
+  const pn = String(origem || '').match(/pedido (\d+)/); if (pn) (a.pedidos = a.pedidos || []).push(pn[1]);
   a.pesquisa = pesquisaCredito(c, a.valor);
   return a; }
 const creditoDecidido = (cliId) => ANALISES_CREDITO.find(x => x.cliId === cliId && x.sit !== 'aguardando');
@@ -4522,7 +4522,7 @@ function pesquisaCredito(c, valor){
   if (F.receita) L.push(['receita', meses < CRED_PARAM.abertMinMeses ? 'warn' : 'ok', `Ativa · aberta há ${meses} meses · capital ${brl(capital).replace(',00', '')} · ${1 + soma % 2} sócio(s)`]);
   if (F.protestos) L.push(['protestos', protestos ? 'bad' : 'ok', protestos ? '1 protesto encontrado (cartório de ' + (c.end.cidade || 'São Paulo') + ') · detalhe só na consulta paga' : 'Nenhum protesto encontrado']);
   if (F.certidoes) L.push(['certidoes', trab ? 'warn' : 'ok', trab ? 'Federal e FGTS ok · trabalhista: não foi possível emitir (site pediu "não sou robô")' : 'Federal ok · FGTS ok · trabalhista ok']);
-  if (F.historico) L.push(['historico', 'ok', 'Nunca comprou desta fábrica']);
+  if (F.historico) L.push(ehCli(c) ? ['historico', c.bloqCredito ? 'warn' : 'ok', `Cliente desde ${c.desde || '—'}${c.bloqCredito ? ' · bloqueado pelo Crédito' : ''}${c.credito && c.credito.atraso ? ' · título em atraso' : ''}`] : ['historico', 'ok', 'Nunca comprou desta fábrica']);
   L.push(['bureau', 'off', F.bureau ? 'Score 620 (médio) · sem dívidas em atraso' : 'Não contratado']);
   /* Sugestão pelas regras da fábrica (o Crédito decide). */
   let sug;
@@ -4532,6 +4532,8 @@ function pesquisaCredito(c, valor){
   const pior = L.some(x => x[1] === 'bad') ? 'bad' : L.some(x => x[1] === 'warn') ? 'warn' : 'ok';
   return { linhas: L, sug, sinal: pior, quando: agoraTxt() }; }
 const SINAL = { ok:['p-ok','✓ verde'], warn:['p-warn','⚠ amarelo'], bad:['p-bad','✗ vermelho'], off:['p-info','—'] };
+/* Numeração única do orçamento (Central e Orçamento rápido): sempre o maior já usado + 1 (check-up 21/12). */
+const proxOrcN = () => 'O-' + (Math.max(0, ...[...SOLICITACOES, ...PEDIDOS, ...(typeof FU !== 'undefined' ? FU : [])].map(s => +String(s.orc || '').replace(/\D/g, '') || 0)) + 1);
 const ehAntecipado = (prazo) => /antecipado/i.test(String(prazo || ''));
 const creditoValido = (cliId, valor) => { const a = ANALISES_CREDITO.find(x => x.cliId === cliId && x.sit === 'liberado'); return a && (!valor || valor <= a.limite) ? a : null; };
 /* Solta para o representante um orçamento que estava esperando o Crédito (e põe no Follow-up). */
@@ -4550,7 +4552,7 @@ function converterEmCliente(c, como, limite, condicao){
 /* Prospect nasce sozinho em Vendas › Prospects e clientes quando a Central envia o orçamento (cadastro automático, 21/12). */
 function criarProspectDaSolicitacao(d, pre, sop){
   const id = Math.max(...CLIENTES.map(c => c.id)) + 1;
-  CLIENTES.push({ id, tipo:'prospect', status:'Ativo', razao: d.nome || 'Prospect', fantasia: (d.nome || '').split(' ')[0], cnpj: d.cnpj || '—', nat:'Sociedade limitada',
+  CLIENTES.push({ id, tipo:'prospect', status:'Ativo', razao: d.nome || 'Prospect', fantasia: (d.nome || '').replace(/\s+(LTDA|S\.?\/?A\.?|ME|EPP|EIRELI)\.?$/i, '').trim(), cnpj: d.cnpj || '—', nat:'Sociedade limitada',
     ieInd: (pre && pre.contrib === 'Sim') ? 'Contribuinte' : 'Não contribuinte', ie: (pre && pre.ie) || '', segmento: d.segmento || '', grupo:'—', rep: d.rep || REP_LOGADO, sup:'Beatriz Lima', area:'', desde:'12/2026',
     origem:'Solicitação ' + sop, codOrig:'', nossoCod:'', end:{ cep: d.cep || '', log: d.end || '', num: d.num || '', comp:'', bairro: d.bairro || '', cidade: d.cidade || '', uf: d.uf || '' },
     entregas:[], cobrancas:[ { nome:'E-mail NF-e/cobrança', end: (pre && pre.finEmail) || d.email || '' } ], unidades:[], contatos: d.comprador ? [ { nome: d.comprador, cargo:'Compras', email: d.email || '', tel: d.tel1 || '' } ] : [],
@@ -4559,7 +4561,7 @@ function criarProspectDaSolicitacao(d, pre, sop){
   return id; }
 /* Aplica no pedido o que o Crédito já decidiu (liberado ou só antecipado). */
 function aplicarCreditoNoPedido(p){
-  const c = cliDe(p.cli), a = creditoDecidido(p.cli); if (!a || p.cancelado || p.etapa !== 1 || p.antecipado) return;
+  const c = cliDe(p.cli), a = ehCli(c) && c.bloqCredito ? ANALISES_CREDITO.find(x => x.cliId === p.cli && x.sit !== 'aguardando' && x.pedidos && x.pedidos.includes(p.n)) : creditoDecidido(p.cli); if (!a || p.cancelado || p.etapa !== 1 || p.antecipado) return;
   if (a.sit === 'liberado') { p.etapa = 2; p.bloqueio = null; p.cred = false;
     p.hist.push(['agora', `Crédito liberado: ${a.prazo} dias · até ${brl(a.limite)} (${a.por})`, 'Crédito'], ['agora', 'Liberado para o PCP planejar', 'Sistema']);
     converterEmCliente(c, `crédito liberado por ${a.por}`, a.limite, a.prazo + ' dias'); }
@@ -5514,7 +5516,6 @@ function enviarSO(box, forcar){
   const n = 'SO-2026-' + String(Math.max(...SOLICITACOES.map(s => +s.p.slice(-4))) + 1).padStart(4, '0'), para = st.outraCarteira ? 'Supervisão' : 'Central de orçamentos';
   SOLICITACOES.unshift({ p:n, tipo:'Orçamento', cli: st.nome || st.cnpj, novo: st.tipo === 'Prospect' && !st.cli, prod: st.itens.map(it => it.ref).join(', '), data:'', etapa:0, resp: para, email: st.email, comprador: st.comprador });
   DADOS_SOL[n] = { ...JSON.parse(JSON.stringify(st)), rep: REP_LOGADO, recebida:'agora', cliId: st.cli, itens: JSON.parse(JSON.stringify(st.itens)) };
-  if (st.tipo === 'Prospect' && !st.cli) registrar('Prospect', st.nome || st.cnpj, 'Criou', [['CNPJ', '', st.cnpj || '—'], ['Comprador', '', st.comprador || '—'], ['Representante', '', REP_LOGADO]], 'Comercial › Portal do representante');
   registrar('Solicitação', n, 'Criou', [['Cliente', '', st.nome || st.cnpj], ['Itens', '', st.itens.map(it => it.ref).join(', ')]], 'Comercial › Portal do representante');
   apagarRascunhoSO(); st._mexeu = false;
   document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
@@ -5934,7 +5935,7 @@ TELAS.custosFila = (box) => {
       const vaiCredito = cliSo && !ehCli(cliSo) && !ehAntecipado(d.prazo) && !creditoValido(cliSo.id, valorSo);
       if (cliSo && !ehCli(cliSo) && !vaiCredito) so.credito = ehAntecipado(d.prazo) ? { pedida: d.prazo, liberada: d.prazo, igual: true, motivo:'à vista antecipado: não passa pelo Crédito' } : (() => { const a = creditoValido(cliSo.id, valorSo); return { pedida: d.prazo, liberada: d.prazo, igual: true, limite: a.limite, motivo: `crédito liberado em ${a.data.slice(0, 10)} (vale ${CREDITO_VALIDADE_DIAS} dias)` }; })();
       if (vaiCredito) { so.noCredito = true; so.etapa = 1; so.resp = 'Crédito (análise antes de ir ao cliente)'; }
-      const orc = so.orc || 'O-' + (800 + (+so.p.slice(-3))), revN = so.revPend ? so.revPend.n : 0;
+      const orc = so.orc || proxOrcN(), revN = so.revPend ? so.revPend.n : 0;
       so.orc = orc; so.rev = revN; so.revs = (so.revs || []).concat({ n: revN, data: '28/11', motivo: so.revPend ? so.revPend.motivo : 'Orçamento original' }); so.revPend = null; delete FILA_ESTADO[so.p];
       if (vaiCredito) { const a = abrirAnaliseCredito(d.cliId, orc + ' · antes de ir ao cliente', valorSo, d.rep || REP_LOGADO); a.so = so.p; a.pedida = d.prazo;
         registrar('Orçamento', orc, 'Criou', [['Situação', '', 'conferido · enviado ao Crédito (prospect)'], ['Cliente', '', d.nome || so.cli], ['Condição pedida', '', d.prazo || '—']], 'Comercial › Vendas › Central de orçamentos');
@@ -6970,7 +6971,7 @@ TELAS.vendasCalc = (box) => {
     if (!f.cnpj || !(c0 || f.nome)) return toast('Informe o CNPJ e busque o cliente');
     const atend = c0 && repDe(c0) ? repDe(c0) : f.atend; if (!atend) return toast('Escolha quem atende (venda direta)');
     if (!f.email) return toast('Informe o e-mail');
-    const n = SOLICITACOES.length + 1, p = 'SO-2026-' + String(300 + n).padStart(4, '0'), hoje = agoraTxt().slice(0, 5);
+    const n = Math.max(...SOLICITACOES.map(s => +s.p.slice(-4))) + 1, p = 'SO-2026-' + String(n).padStart(4, '0'), hoje = agoraTxt().slice(0, 5);
     const [cid, uf] = String(f.cidade || '').split('/');
     const d = DADOS_SOL[p] = { rep: atend, recebida: agoraTxt(), cliId: c0 ? c0.id : null, tipo: c0 && ehCli(c0) ? 'Cliente' : 'Prospect', cnpj: f.cnpj, nome: c0 ? c0.razao : f.nome, cidade: c0 ? c0.end.cidade : (cid || '').trim(), uf: c0 ? c0.end.uf : (uf || 'SP').trim(),
       comprador: f.comprador || '', email: f.email, segmento:'', ...(c0 ? {} : { end:'Av. Brasil', num:'1500', bairro:'Centro', cep:'13010-000' }), prazo: st.prazo, usarEnd:true, dist: String(st.dist || 0), paletizado: st.pal, frete: st.frete, rapido: USUARIO.nome,
@@ -6982,7 +6983,7 @@ TELAS.vendasCalc = (box) => {
     if (paraCentral) { Object.assign(so, { etapa:1, resp:'Central de orçamentos', motivoCentral:'abaixo da margem mínima' });
       registrar('Orçamento', p, 'Criou', [['Origem', '', 'Orçamento rápido · ' + USUARIO.nome], ['Situação', '', 'na Central (abaixo da margem mínima)']], 'Comercial › Vendas › Orçamento rápido');
       st.prop = []; st.form = null; box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Enviado à <b>Central de orçamentos</b> para aprovar o preço (${p}).</span></div><div><button class="btn2" type="button" data-rp-novo>Novo orçamento rápido</button></div></div>`; return; }
-    const orc = 'O-' + (950 + n);
+    const orc = proxOrcN();
     Object.assign(so, { etapa:2, resp:'Representante', visto:false, orc, revs:[ { n:0, data: hoje, motivo:'Orçamento rápido' } ], follow:{ cobrarEm:'—', rev:0 },
       itensOrc: st.prop.map((x, i) => ({ n: i + 1, ref: x.ref, cod: codProduto(x.tipo, p + '|' + (i + 1)), desc: x.desc, qtd: x.qtd, pesoUn: x.pesoUn || 0, faixas: x.faixas })) });
     const valor = st.prop.reduce((t, x) => t + x.qtd * x.preco, 0);
@@ -7120,8 +7121,8 @@ TELAS.creditoAnalise = (box) => {
     if (!box._sel) {
       box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>Aguardando análise</b> · decida: <b>liberar</b> (prazo e limite) ou <b>só pagamento antecipado</b>.</span><span class="sa-sp" style="flex:1"></span><span class="pill ${ag.length ? 'p-warn' : 'p-ok'}">${ag.length} aguardando</span></div>
       <div class="pd-linhas">${ag.length ? `<table class="pd-tab"><thead><tr><th>Prospect</th><th>CNPJ</th><th>Representante</th><th>Origem</th><th class="num">Valor</th><th>Pesquisa</th><th>Desde</th><th>Pedido</th></tr></thead><tbody>${ag.map(a => { const c = cliDe(a.cliId), ps = pedidosDe(a.cliId), pq = a.pesquisa || (a.pesquisa = pesquisaCredito(c, a.valor));
-        return `<tr data-cr="${a.id}" style="cursor:pointer"><td><b>${esc(nomeExib(c))}</b> <span class="pill p-info">prospect</span></td><td class="mono">${esc(c.cnpj)}</td><td>${esc(a.rep)}</td><td>${esc(a.origem)}${a.rapido ? ' <span class="pill p-warn">já enviado</span>' : ''}</td><td class="num">${brl(a.valor)}</td><td><span class="pill ${SINAL[pq.sinal][0]}">${SINAL[pq.sinal][1]}</span></td><td class="mono">${esc(a.desde)}</td><td>${ps.length ? ps.map(p => `<span class="pill p-warn">${p.n} aguardando</span>`).join(' ') : '<span class="cl-txt">ainda no Comercial</span>'}</td></tr>`; }).join('')}</tbody></table>`
-        : '<div class="vazio"><b>Nada aguardando análise</b><span>Quando um prospect aceitar um orçamento, ele aparece aqui.</span></div>'}
+        return `<tr data-cr="${a.id}" style="cursor:pointer"><td><b>${esc(nomeExib(c))}</b> ${a.bloq ? '<span class="pill p-bad">cliente bloqueado</span>' : '<span class="pill p-info">prospect</span>'}</td><td class="mono">${esc(c.cnpj)}</td><td>${esc(a.rep)}</td><td>${esc(a.origem)}${a.rapido ? ' <span class="pill p-warn">já enviado</span>' : ''}</td><td class="num">${brl(a.valor)}</td><td><span class="pill ${SINAL[pq.sinal][0]}">${SINAL[pq.sinal][1]}</span></td><td class="mono">${esc(a.desde)}</td><td>${ps.length ? ps.map(p => `<span class="pill p-warn">${p.n} aguardando</span>`).join(' ') : '<span class="cl-txt">ainda no Comercial</span>'}</td></tr>`; }).join('')}</tbody></table>`
+        : '<div class="vazio"><b>Nada aguardando análise</b><span>Prospects antes do orçamento ir ao cliente e pedidos de cliente bloqueado aparecem aqui.</span></div>'}
       <section class="cl-bloco"><button class="mini" type="button" data-cr-dec>${box._dec ? '▾' : '▸'} Decididos (${dec.length})</button>${box._dec ? `<table class="pd-tab" style="margin-top:6px"><tbody>${dec.map(a => `<tr><td><b>${esc(nomeExib(cliDe(a.cliId)))}</b></td><td>${a.sit === 'liberado' ? `<span class="pill p-ok">${a.auto ? 'liberado automaticamente' : 'liberado'} · ${a.prazo} · até ${brl(a.limite)}</span>` : '<span class="pill p-warn">só pagamento antecipado</span>'}</td><td>${esc(a.por)} · ${esc(a.data)}</td><td class="cl-txt">${esc(a.motivo || '')}</td></tr>`).join('') || '<tr><td class="cl-txt">nenhum ainda</td></tr>'}</tbody></table>` : ''}</section></div>`;
       return; }
     const a = ANALISES_CREDITO.find(x => x.id === box._sel), c = cliDe(a.cliId), ps = pedidosDe(a.cliId), pq = a.pesquisa || (a.pesquisa = pesquisaCredito(c, a.valor)), sg = pq.sug;
@@ -7129,7 +7130,7 @@ TELAS.creditoAnalise = (box) => {
     const quadroPesq = `<section class="cl-bloco cr-pesq"><h4>Pesquisa automática do CNPJ <small>${esc(pq.quando)}</small> <span class="pill ${SINAL[pq.sinal][0]}">${SINAL[pq.sinal][1]}</span></h4>
       <table class="pd-tab"><tbody>${pq.linhas.map(([k, st, txt]) => { const fo = FONTES_CRED.find(x => x[0] === k); return `<tr><td><span class="pill ${SINAL[st][0]}">${st === 'off' ? '—' : st === 'ok' ? '✓' : st === 'warn' ? '⚠' : '✗'}</span></td><td><b>${fo[1]}</b></td><td>${esc(txt)}</td></tr>`; }).join('')}</tbody></table>
       <div class="cr-sug"><b>Sugestão:</b> ${sg.antecip ? '<b>só antecipado</b>' : `<b>${esc(sg.cond || a.pedida || '—')}</b> · limite <b>${brl(sg.limite)}</b>`} · ${esc(sg.porque)}</div></section>`;
-    box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-cr-volta>‹ Lista</button><div class="cl-nome"><b>${esc(nomeExib(c))} · análise de crédito</b><small>${esc(c.razao)} · ${esc(c.cnpj)} · rep. ${esc(a.rep)} · desde ${esc(a.desde)}</small></div><span class="pill p-info">prospect</span></div>
+    box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-cr-volta>‹ Lista</button><div class="cl-nome"><b>${esc(nomeExib(c))} · análise de crédito</b><small>${esc(c.razao)} · ${esc(c.cnpj)} · rep. ${esc(a.rep)} · desde ${esc(a.desde)}</small></div>${a.bloq ? '<span class="pill p-bad">cliente bloqueado</span>' : '<span class="pill p-info">prospect</span>'}</div>
       <div class="pd-corpo">
         ${quadroPesq}
         <section class="cl-bloco"><h4>Cadastro <small>automático: Receita + SEFAZ</small></h4><div class="pa-kv"><span>Razão social</span><b>${esc(c.razao)}</b><span>CNPJ</span><b>${esc(c.cnpj)}</b><span>Inscrição estadual</span><b>${esc(c.ie || '—')}</b><span>Cidade</span><b>${esc(c.end.cidade || '—')}/${esc(c.end.uf || '')}</b><span>Segmento</span><b>${esc(c.segmento || '—')}</b><span>Origem</span><b>${esc(a.origem)}</b></div></section>
@@ -7139,7 +7140,7 @@ TELAS.creditoAnalise = (box) => {
           <label class="cl-f"><span>Condição liberada</span><select data-cr-f="cond">${PRAZOS_SO.filter(x => !/antecipado/i.test(x)).map(x => `<option${x === f.cond ? ' selected' : ''}>${x}${x === a.pedida ? ' (pedida)' : ''}</option>`).join('')}</select></label>
           <label class="cl-f"><span>Limite de crédito (R$)</span><input data-cr-f="limite" value="${f.limite.toLocaleString('pt-BR')}"></label>
           <label class="cl-f" style="grid-column:span 2"><span>Motivo (vai ao representante)</span><input data-cr-f="motivo" value="${esc(f.motivo)}" placeholder="Ex.: empresa aberta há 6 meses, sem referências"></label></div>
-          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn2" type="button" data-cr-ant>Não libero · só pagamento antecipado</button><button class="go" type="button" data-cr-lib>Liberar crédito</button></div></section>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn2" type="button" data-cr-ant>Não libero · só pagamento antecipado</button><button class="go" type="button" data-cr-lib>${a.bloq ? 'Liberar este pedido' : 'Liberar crédito'}</button></div></section>
       </div></div>`;
   };
   box._redesenha = desenha;
@@ -7154,6 +7155,7 @@ TELAS.creditoAnalise = (box) => {
       const a = ANALISES_CREDITO.find(x => x.id === box._sel), c = cliDe(a.cliId), f = box._f;
       if (lib && !(f.cond && f.limite > 0)) return toast('Informe a condição e o limite');
       const liberada = lib ? f.cond : 'À vista antecipado';
+      if (a.bloq) a.pedidos = PEDIDOS.filter(p => p.cli === a.cliId && p.etapa === 1 && !p.cancelado).map(p => p.n);
       Object.assign(a, { sit: lib ? 'liberado' : 'antecipado', prazo: liberada, limite: lib ? f.limite : 0, motivo: f.motivo, por: USUARIO.nome, data: agoraTxt() });
       registrar('Prospect', nomeExib(c), 'Alterou', [['Crédito', 'aguardando análise', lib ? `liberado: ${liberada} · até ${brl(f.limite)}` : 'só pagamento antecipado'], ...(f.motivo ? [['Observação', '', f.motivo]] : [])], 'Comercial › Crédito');
       if (a.so) { const so = SOLICITACOES.find(x => x.p === a.so); if (so && so.rapido && !so.noCredito && !so.credito) { const igual = liberada === (a.pedida || liberada);
