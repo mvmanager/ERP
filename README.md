@@ -1273,9 +1273,14 @@ devolver/reenviar, aceite parcial, crédito de 90 dias, cliente bloqueado, pedid
 101 passos, 0 erros. Página: `prototipo/checkup-do-fluxo.html`. Corrigido: **cliente bloqueado agora aparece no
 Crédito** ("cliente bloqueado", botão "Liberar este pedido", a decisão vale só para os pedidos analisados); prospect
 anotado uma vez no histórico (quando nasce); nome do prospect sem "Ltda" (antes só a 1ª palavra); **numeração única
-de orçamento** (Central e Orçamento rápido: maior número já usado + 1); textos antigos do Crédito. Decisões pendentes:
-aceite da venda direta pelo Follow-up; liberar só o pedido ou desbloquear o cliente; botão manual "Virar cliente";
-"Revisar" dentro do Orçamento rápido. Do PCP em diante ainda sem telas.
+de orçamento** (Central e Orçamento rápido: maior número já usado + 1); textos antigos do Crédito. **Decidido pelo usuário (21/12, fotos 287–289):** venda direta → o orçamento vai ao Portal do
+supervisor que atende e ele registra o aceite (perfil Supervisor ganhou pedir orçamento e registrar aceite);
+cliente bloqueado → ao liberar aparece o aviso "Cliente bloqueado" (Desbloquear e seguir / Cancelar e manter
+bloqueado, que fica na tela): só libera desbloqueado; botão "Virar cliente" só Administrador e Master (ação
+`virarCliente`); **Revisar** no Orçamento rápido (na tela do emitido e em Buscar orçamento): volta à calculadora
+com itens, cliente e condição, ✎ edita o item, emite Rev. n com o mesmo número (crédito refeito se o prospect
+passar do limite ou mudar a condição). Também: e-mail do cliente cadastrado não puxa mais o endereço de cobrança.
+Do PCP em diante ainda sem telas.
 
 ### Orçamento rápido (Vendas › Orçamentos; decisão do usuário, 21/12; fotos 278–284)
 A Calculadora de preço virou **Orçamento rápido**: preço na hora (telefone, representante na rua, cliente direto) sem

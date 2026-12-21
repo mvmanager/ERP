@@ -36,8 +36,8 @@ a{color:var(--kraft)}
 
 <section class="band hero"><div class="wrap">
   <h1>Check-up do fluxo: da solicitação ao pedido</h1>
-  <p>Passei pelos 5 caminhos e pelos casos especiais clicando nas telas, como um usuário faria (21/12). Tudo funciona até o pedido chegar ao PCP. Achei e corrigi 6 pontos; 4 decisões ficam com você. Do PCP em diante ainda não há telas.</p>
-  <div class="kpis"><div><b>101</b><span>passos testados</span></div><div><b>6</b><span>corrigidos agora</span></div><div><b>4</b><span>decisões suas</span></div><div><b>0</b><span>erros na tela</span></div></div>
+  <p>Passei pelos 5 caminhos e pelos casos especiais clicando nas telas, como um usuário faria (21/12). Tudo funciona até o pedido chegar ao PCP. Achei e corrigi 6 pontos, e suas 4 decisões já estão aplicadas. Do PCP em diante ainda não há telas.</p>
+  <div class="kpis"><div><b>101</b><span>passos testados</span></div><div><b>6</b><span>corrigidos agora</span></div><div><b>4</b><span>decisões aplicadas</span></div><div><b>0</b><span>erros na tela</span></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -60,11 +60,11 @@ a{color:var(--kraft)}
     <li><b>Números de orçamento podiam se repetir</b> entre a Central e o Orçamento rápido. Agora é uma sequência só.</li>
     <li>Textos antigos do Crédito ("a análise começa no aceite") trocados pela regra atual.</li>
   </ol></div></div>
-  <div><h2>Decisões suas</h2><div class="lista"><ol>
-    <li><b>Venda direta:</b> sem representante, quem registra o aceite é o interno, no Follow-up. Fica assim?</li>
-    <li><b>Cliente bloqueado:</b> "Liberar este pedido" solta só esse pedido e o cliente continua bloqueado. Ou deve desbloquear o cliente?</li>
-    <li><b>Botão "Virar cliente"</b> na ficha do prospect: a conversão já é automática. Tirar o botão ou deixar só para quem tem permissão?</li>
-    <li><b>Revisar um Orçamento rápido:</b> hoje só pela Solicitação (Pedir alteração → Central). Quer um "Revisar" no próprio Orçamento rápido?</li>
+  <div><h2>Decidido por você (21/12)</h2><div class="lista"><ol>
+    <li><b>Venda direta:</b> o orçamento vai para o Portal do supervisor que atende, e ele registra o aceite lá. ✓ feito</li>
+    <li><b>Cliente bloqueado:</b> ao liberar aparece o aviso "Cliente bloqueado": <i>Desbloquear e seguir</i> ou <i>Cancelar e manter bloqueado</i> (fica na tela). Só libera desbloqueado. ✓ feito</li>
+    <li><b>Botão "Virar cliente":</b> só Administrador e Master. ✓ feito</li>
+    <li><b>Revisar um Orçamento rápido:</b> botão Revisar (na tela do emitido e em Buscar orçamento): volta à calculadora, ✎ edita o item, emite Rev. 1 com o mesmo número. ✓ feito</li>
   </ol></div></div>
 </div></section>
 
@@ -85,7 +85,7 @@ const CAM = [
   ['B · Prospect com a condição liberada', [[ok,'Cadastro automático (Receita)'],[ok,'Central → enviar ao Crédito'],[ok,'Pesquisa do CNPJ + sugestão'],[ok,'Crédito libera o pedido'],[ok,'Representante recebe sem aviso'],[ok,'Aceite → PCP e vira cliente (1 vez)'],[wait,'PCP → entrega']]],
   ['C · Condição reduzida', [[ok,'Crédito libera menos (28 DD)'],[ok,'Aviso no meio da tela, minimiza da 2ª vez'],[ok,'Continuar: preço recalculado (2,95 → 2,92)'],[ok,'Pedido sai com 28 DD'],[ok,'Negociar: entra no Follow-up "Condição do Crédito"'],[ok,'Cancelar: some da lista do representante']]],
   ['D · À vista antecipado', [[ok,'Não passa pelo Crédito'],[ok,'Preço sem custo financeiro'],[ok,'Aceite → PCP e vira cliente'],[wait,'PCP → entrega']]],
-  ['E · Orçamento rápido (interno)', [[ok,'Calcula e junta itens'],[ok,'Emite na hora, sem a Central'],[fix,'Número de orçamento único'],[ok,'Verde até R$ 20 mil: libera sozinho → PCP'],[ok,'Amarelo: "sujeito a crédito", pedido espera o Crédito'],[ok,'Cliente com representante fica com ele'],[ask,'Venda direta: aceite pelo Follow-up'],[ask,'Revisar um Orçamento rápido']]]
+  ['E · Orçamento rápido (interno)', [[ok,'Calcula e junta itens'],[ok,'Emite na hora, sem a Central'],[fix,'Número de orçamento único'],[ok,'Verde até R$ 20 mil: libera sozinho → PCP'],[ok,'Amarelo: "sujeito a crédito", pedido espera o Crédito'],[ok,'Cliente com representante fica com ele'],[fix,'Venda direta: aceite no Portal do supervisor'],[fix,'Revisar: Rev. 1 com o mesmo número']]]
 ];
 const BORDA = [
   ['Revisão', [[ok,'Pedir alteração → Central → Rev. 1, mesmo número']]],
@@ -93,9 +93,9 @@ const BORDA = [
   ['Devolver e reenviar', [[ok,'Devolvido sai da fila e aparece no Portal'],[ok,'Corrigir e reenviar aceite']]],
   ['Aceite parcial', [[ok,'Pedido só com o item aprovado']]],
   ['Crédito de 90 dias', [[ok,'2º orçamento do prospect não volta ao Crédito']]],
-  ['Cliente bloqueado', [[ok,'Pedido vai ao Crédito, não ao PCP'],[fix,'Aparece em Aguardando análise'],[fix,'"Liberar este pedido" → PCP'],[ask,'Desbloquear o cliente ou só o pedido?']]],
+  ['Cliente bloqueado', [[ok,'Pedido vai ao Crédito, não ao PCP'],[fix,'Aparece em Aguardando análise'],[fix,'Aviso: desbloquear e seguir, ou manter bloqueado'],[fix,'Só libera desbloqueado → PCP']]],
   ['Representante', [[ok,'Não vê custo, margem nem Orçamento rápido'],[ok,'PDF sem custo nem markup']]],
-  ['Histórico', [[fix,'Prospect anotado uma vez só'],[ok,'Conversão em cliente anotada uma vez'],[ask,'Botão "Virar cliente" manual']]]
+  ['Histórico', [[fix,'Prospect anotado uma vez só'],[ok,'Conversão em cliente anotada uma vez'],[fix,'"Virar cliente" só Administrador e Master']]]
 ];
 const quadro = ([t, ps]) => `<div class="cam"><h3>${t}</h3><ul>${ps.map(([s, x]) => `<li><b class="s ${s}" aria-label="${s}">${SIM[s]}</b><span>${x}</span></li>`).join('')}</ul></div>`;
 document.getElementById('cams').innerHTML = CAM.map(quadro).join('');
