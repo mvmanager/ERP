@@ -38,7 +38,9 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Registrar visita ou contato | 🟡 formulário simples (não aparece ainda em Vendas) |
 | Meus números | Minhas comissões · Minhas vendas × meta | ✅ |
 
-## 3. Crédito — 0 de 6
+## 3. Crédito — tela única "Aguardando análise" desenhada (21/12)
+**21/12:** Análise de crédito e Liberação de pedidos abrem a mesma tela (liberar prazo/limite ou só antecipado; liberado → prospect vira cliente sozinho). Faltam: Situação da documentação, Itens reprovados, Política e Parâmetros de crédito.
+
 Regra **já decidida** (28/11): o Crédito só barra **prospect no 1º pedido** e **cliente bloqueado manualmente**;
 cliente ativo segue direto para o PCP (atraso/limite só como informação). Falta desenhar as telas:
 Análise de crédito · Liberação de pedidos pelo crédito · Situação da documentação · Itens reprovados pelo crédito ·

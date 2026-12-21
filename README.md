@@ -993,6 +993,28 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Mudança (08/12):** todo pedido passa antes pela **Aprovação de pedidos** do Comercial interno (abaixo). Só
   depois de aprovado é que o prospect/bloqueado vai para o Crédito; o cliente ativo vai direto para o PCP.
 
+### Prospect com cadastro automático e Crédito que vira o prospect em cliente (decisão do usuário, 21/12; fotos 265–268)
+- **Cadastro automático (sem pré-cadastro à mão):** Receita pelo CNPJ (razão social, endereço, situação) + **SEFAZ
+  "Consulta Cadastro"** com o certificado digital A1 da fábrica (inscrição estadual, contribuinte); se a SEFAZ do estado
+  não responder, um **serviço de reserva cobrado por consulta** (só quando faltar). Na Central aparece "✓ Cadastro
+  automático" com a origem de cada dado e "corrigir"; ela só mexe nas exceções (CNPJ inapto barra, IE não encontrada,
+  outra carteira). **Ao enviar o orçamento, o prospect entra sozinho em Vendas › Prospects e clientes.**
+  **Certificados e serviços pagos ficam por último** (decisão do usuário): o sistema fica pronto, liga quando estiver quase
+  pronto; até lá a IE é exceção que a Central completa.
+- **Solicitação:** campo **"E-mail p/ NF-e e cobrança"** (padrão: o do comprador); "Contribuinte ICMS" virou automático
+  (SEFAZ). Esse e-mail serve para o **Faturamento disparar sozinho a nota e o boleto** (desenhar junto com o Faturamento).
+- **Comercial › Crédito = uma tela só, "Aguardando análise"** ("Análise de crédito" e "Liberação de pedidos" abrem a mesma).
+  A análise do prospect **começa no aceite do cliente** (em paralelo com o Comercial). Decisão: **Liberar** (prazo em dias +
+  limite R$) ou **Não libero, só pagamento antecipado** (com observação). Decidiu, sai da lista ("Decididos" recolhido).
+  O Crédito não espera mais nada e nada é encerrado ali.
+- **Aprovação de pedidos com prospect:** "Gerar pedido → Crédito" (fica aguardando); se o Crédito já liberou, "Gerar e
+  aprovar → PCP". **Crédito liberado + pedido → aprovado, vai ao PCP e o prospect vira cliente sozinho.**
+- **Só antecipado:** volta ao **representante** (Portal › Acompanhar pedidos) e ao **Comercial** (bloco na Aprovação de
+  pedidos), com "Cliente aceitou antecipado → PCP" (condição à vista antecipado; vira cliente) ou "Cliente não quis"
+  (pedido cancelado, continua prospect).
+- **Aviso pequeno "✓ convertido automaticamente em cliente · data"** na ficha (e "convertido" na lista), histórico
+  "Convertido automaticamente em cliente · motivo" e toast na hora.
+
 ### Uma conferência só: aceite → pedido aprovado (decisão do usuário, 21/12; fotos 262–264)
 - **"Orçamentos aprovados" e "Aprovação de pedidos" viraram uma fila só: Vendas › Pedidos › Aprovação de pedidos.**
   Nela ficam os **aceites do cliente** (etiqueta "aceite") e os **pedidos lançados à mão** (que sempre passam pela fila).
@@ -1497,6 +1519,11 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Motivos de revisão | Gerencial › Relatórios (futuro) | por que ganhamos/perdemos |
 | Portal › Cliente aceitou (nº + verificado + confirmação anexada) | Vendas › Pedidos › Aprovação de pedidos | itens/quantidade/preço aceitos, OC, anexos, recado de voz |
 | Aprovação de pedidos › Gerar e aprovar pedido (21/12) | Vendas › Pedidos já aprovado → Crédito (prospect/bloqueado) ou PCP; Engenharia de produto (cadastro do produto novo) | pedido completo, sem redigitar |
+| Solicitação (e-mail p/ NF-e e cobrança) | Faturamento (disparo automático da nota e do boleto, a desenhar) | e-mail do cliente |
+| Central › Aprovar e enviar (prospect) | Vendas › Prospects e clientes (cadastro automático: Receita + SEFAZ) | prospect completo |
+| Cliente aceitou (prospect) | Comercial › Crédito › Aguardando análise | prospect, valor, representante |
+| Crédito › Liberar | Pedido → PCP; Prospects e clientes (vira cliente com limite e prazo) | decisão, limite, prazo |
+| Crédito › Só antecipado | Portal › Acompanhar pedidos e Aprovação de pedidos (perguntar ao cliente) | condição; aceitou → PCP e vira cliente; não quis → pedido cancelado |
 | Portal › Cliente recusou | Follow-up (perdido) + Relatórios (futuro) | motivo da perda |
 | Central de orçamentos (passo Cliente) | Vendas › Prospects e clientes | pré-cadastro aprovado vira prospect |
 | Central de orçamentos (passo Produto) | Engenharia de produto › Produtos | produto cadastrado (código, ficha, roteiro de máquinas) |

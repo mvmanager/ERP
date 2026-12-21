@@ -56,6 +56,7 @@ Papéis no ERP:
 - Toda função de fábrica (`naFabrica`) liga a tranca com as unidades da pessoa (`trancarNasUnidades`); o seletor da barra escolhe uma delas e é conferido no servidor (`exigirUnidade`). Teste: `testes/unidades.db.test.ts` prova que a pessoa da filial não vê o movimento da matriz.
 
 ## 3. Segredos e configuração
+- **Certificado digital A1 da fábrica (e-CNPJ, para SEFAZ e NF-e):** guardado só no cofre do servidor, criptografado, com a senha separada; nunca na tela, no navegador nem no repositório; o da matriz serve às filiais; aviso 30 dias antes de vencer. Serviço de consulta de reserva com chave no cofre e cobrança por consulta (decisão 21/12; ligar só no fim).
 *Aprendido: senha fixa do admin escrita no código, rota de tarefas sem senha, variáveis do banco valendo no ambiente de teste.*
 - Nenhum segredo no código, no repositório, no navegador ou no chat: certificado digital da NF-e, senha da SEFAZ,
   banco, e-mail, chaves de API ficam só nas variáveis da Vercel/Supabase.
