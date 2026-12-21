@@ -285,7 +285,7 @@ const LISTA: [string, string, string, string][] = [
   ["comercial/vendas", "Cadastros", "Parâmetros de vendas", "Configurações da área de Vendas decididas pela empresa: metas (ligar/desligar, por valor faturado ou por peso), atributos extras, validade, faixas, prazos do follow-up"],
   ["comercial/vendas", "Orçamentos", "Central de orçamentos", "Solicitações dos representantes: conferir cliente, máquina e preço montados pelo sistema e enviar"],
   ["comercial/vendas", "Orçamentos", "Buscar orçamento", "Pelo nº do orçamento ou cliente: todas as revisões, qual está ativa"],
-  ["comercial/vendas", "Orçamentos", "Calculadora de preço", "Preço rápido sem cadastro: medidas, qualidade, impressão, prazo, ICMS e markup"],
+  ["comercial/vendas", "Orçamentos", "Orçamento rápido", "Calcula o preço na hora e emite o orçamento em PDF, sem passar pela Central (só interno)"],
   ["comercial/vendas", "Operações", "Negociação de preço", "Negociar preço com o cliente"],
   ["comercial/vendas", "Operações", "Tabela de preços", "Preços vigentes por produto e cliente"],
   ["comercial/vendas", "Operações", "Preço por intervalo de m²", "Faixas de preço conforme a metragem"],

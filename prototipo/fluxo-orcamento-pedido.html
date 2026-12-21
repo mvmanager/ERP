@@ -44,7 +44,7 @@ table{border-collapse:collapse;width:100%;background:var(--card);border-radius:1
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600}
 td:first-child{font-weight:600}
-.cA{color:var(--a)}.cB{color:var(--b)}.cC{color:var(--c)}.cD{color:#7a5ea8}
+.cA{color:var(--a)}.cB{color:var(--b)}.cC{color:var(--c)}.cD{color:#7a5ea8}.cE{color:#2b7a8c}
 .nota{font-size:14px;color:var(--mut);margin-top:14px;max-width:80ch}
 a{color:var(--kraft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
@@ -54,7 +54,7 @@ a{color:var(--kraft)}
 
 <section class="band hero"><div class="wrap">
   <h1>Da solicitação ao pedido: o crédito resolvido antes do cliente</h1>
-  <p>Todos começam iguais: o representante pede, o sistema monta, a Central confere. Se for prospect (e não pediu à vista antecipado), o Crédito decide <b>antes</b> de o orçamento ir ao cliente, para ele nunca receber uma condição que depois cai. Depois do aceite há uma conferência só, e o pedido vai ao PCP.</p>
+  <p>Todos começam iguais: o representante pede, o sistema monta, a Central confere. Se for prospect (e não pediu à vista antecipado), o Crédito decide <b>antes</b> de o orçamento ir ao cliente, para ele nunca receber uma condição que depois cai. Depois do aceite há uma conferência só, e o pedido vai ao PCP. Para preço na hora, o interno tem o <b>Orçamento rápido</b> (caminho E).</p>
   <div class="mapa" aria-label="Mapa das três linhas do processo">
     <svg viewBox="0 0 1200 330" role="img">
       <g font-family="Inter, sans-serif" font-size="13" fill="#f6ecdf">
@@ -81,7 +81,7 @@ a{color:var(--kraft)}
       </g>
     </svg>
   </div>
-  <div class="leg"><span><i style="background:#a9743f"></i>Igual para todos</span><span><i style="background:#2f7d4f"></i>A · Cliente já cadastrado</span><span><i style="background:#1f6fb8"></i>B · Prospect com a condição liberada</span><span><i style="background:#c9701c"></i>C · Prospect com condição reduzida</span><span><i style="background:#7a5ea8"></i>D · Prospect à vista antecipado</span></div>
+  <div class="leg"><span><i style="background:#a9743f"></i>Igual para todos</span><span><i style="background:#2f7d4f"></i>A · Cliente já cadastrado</span><span><i style="background:#1f6fb8"></i>B · Prospect com a condição liberada</span><span><i style="background:#c9701c"></i>C · Prospect com condição reduzida</span><span><i style="background:#7a5ea8"></i>D · Prospect à vista antecipado</span><span><i style="background:#2b7a8c"></i>E · Orçamento rápido (interno)</span></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -93,17 +93,17 @@ a{color:var(--kraft)}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>O que muda entre os quatro</h2>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Ponto</th><th class="cA">A · Cliente</th><th class="cB">B · Prospect liberado</th><th class="cC">C · Condição reduzida</th><th class="cD">D · Antecipado</th></tr></thead>
+    <thead><tr><th>Ponto</th><th class="cA">A · Cliente</th><th class="cB">B · Prospect liberado</th><th class="cC">C · Condição reduzida</th><th class="cD">D · Antecipado</th><th class="cE">E · Orçamento rápido</th></tr></thead>
     <tbody>
-      <tr><td>Cadastro</td><td>Já existe</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita + SEFAZ)</td></tr>
-      <tr><td>Crédito</td><td>Não passa (só se bloqueado)</td><td>Entre a Central e o representante: libera o que foi pedido</td><td>Entre a Central e o representante: libera menos ou só antecipado</td><td>Não passa</td></tr>
-      <tr><td>Pesquisa do CNPJ</td><td>—</td><td colspan="2">Automática ao chegar ao Crédito: sinal + sugestão (o Crédito decide)</td><td>—</td></tr>
-      <tr><td>O representante vê</td><td>O orçamento</td><td>"✓ Crédito liberado"</td><td>Aviso no meio da tela: pedida riscada, liberada embaixo</td><td>"à vista antecipado: sem Crédito"</td></tr>
-      <tr><td>Condição no cliente</td><td>A do cliente</td><td>A pedida</td><td>A liberada (preço recalculado)</td><td>À vista antecipado</td></tr>
-      <tr><td>Aprovação de pedidos</td><td colspan="4">Gerar e aprovar → PCP (o crédito já está resolvido)</td></tr>
-      <tr><td>Vira cliente</td><td>—</td><td colspan="3">Sozinho, quando o pedido é aprovado (aviso "convertido automaticamente")</td></tr>
-      <tr><td>Pode parar antes do cliente</td><td>Não</td><td>Não</td><td>Sim: negociar (Follow-up cobra) ou cancelar</td><td>Não</td></tr>
-      <tr><td>Próximos orçamentos do mesmo prospect</td><td>—</td><td colspan="2">Crédito vale 90 dias dentro do limite: não volta ao Crédito</td><td>—</td></tr>
+      <tr><td>Cadastro</td><td>Já existe</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita)</td></tr>
+      <tr><td>Crédito</td><td>Não passa (só se bloqueado)</td><td>Entre a Central e o representante: libera o que foi pedido</td><td>Entre a Central e o representante: libera menos ou só antecipado</td><td>Não passa</td><td>Verde até R$ 20 mil: sozinho · senão em paralelo</td></tr>
+      <tr><td>Pesquisa do CNPJ</td><td>—</td><td colspan="2">Automática ao chegar ao Crédito: sinal + sugestão (o Crédito decide)</td><td>—</td><td>Na hora, ao emitir</td></tr>
+      <tr><td>O representante vê</td><td>O orçamento</td><td>"✓ Crédito liberado"</td><td>Aviso no meio da tela: pedida riscada, liberada embaixo</td><td>"à vista antecipado: sem Crédito"</td><td>Em Meus orçamentos (não vê a calculadora)</td></tr>
+      <tr><td>Condição no cliente</td><td>A do cliente</td><td>A pedida</td><td>A liberada (preço recalculado)</td><td>À vista antecipado</td><td>A pedida (ou "sujeita a crédito")</td></tr>
+      <tr><td>Aprovação de pedidos</td><td colspan="4">Gerar e aprovar → PCP (o crédito já está resolvido)</td><td>Gerar e aprovar (espera o Crédito se ainda analisa)</td></tr>
+      <tr><td>Vira cliente</td><td>—</td><td colspan="4">Sozinho, quando o pedido é aprovado (aviso "convertido automaticamente")</td></tr>
+      <tr><td>Pode parar antes do cliente</td><td>Não</td><td>Não</td><td>Sim: negociar (Follow-up cobra) ou cancelar</td><td>Não</td><td>Não</td></tr>
+      <tr><td>Próximos orçamentos do mesmo prospect</td><td>—</td><td colspan="2">Crédito vale 90 dias dentro do limite: não volta ao Crédito</td><td>—</td><td>Crédito vale 90 dias</td></tr>
     </tbody>
   </table></div>
   <p class="nota">Exemplos fictícios. A liberação do prospect vale 90 dias (Parâmetros de crédito). A consulta à SEFAZ e o serviço de reserva ligam no fim, quando a fábrica carregar o certificado digital; até lá a inscrição estadual é a exceção que a Central completa. Veja as telas no <a href="https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi">protótipo</a>.</p>
@@ -138,7 +138,15 @@ const C = {
     ult:[ ['Sistema','automático','Pedido no PCP e prospect vira cliente','Com a condição liberada pelo Crédito.',true,true] ] },
   D: { cor:'#7a5ea8', nome:'D · Prospect à vista antecipado', intro:'O representante já pediu "À vista antecipado": não há risco de crédito, então não passa pela análise.',
     meio:[ ['Comercial interno','Vendas › Central de orçamentos','Aprova e envia direto','Etiqueta "à vista antecipado: sem Crédito".',true] ],
-    ult:[ ['Sistema','automático','Pedido no PCP e prospect vira cliente','Condição "à vista antecipado".',true,true] ] }
+    ult:[ ['Sistema','automático','Pedido no PCP e prospect vira cliente','Condição "à vista antecipado".',true,true] ] },
+  E: { cor:'#2b7a8c', nome:'E · Orçamento rápido (interno)', intro:'Preço na hora, por telefone ou para cliente direto. Só o interno usa; o representante continua pela Solicitação.',
+    todos:[ ['Comercial interno','Vendas › Orçamentos › Orçamento rápido','Calcula e junta os itens','Mesmo cálculo da Central. Vários itens numa proposta.',true],
+      ['Comercial interno','Orçamento rápido','Formaliza e emite na hora','CNPJ (Receita), comprador e e-mail. Cliente sem representante fica com o supervisor (venda direta). Nasce o O-nº sem passar pela Central; PDF ou e-mail.',true],
+      ['Sistema','automático','Crédito sem travar (prospect)','Pesquisa do CNPJ na hora. Verde e até R$ 20 mil: libera sozinho. Senão sai "sujeito à aprovação de crédito" e o Crédito analisa em paralelo.',true],
+      ['Quem atende','Follow-up','Cobra a resposta','Entra no Follow-up como qualquer orçamento.'],
+      ['Quem atende','Cliente aceitou','Registra o aceite','Itens aprovados e confirmação do cliente.'],
+      ['Comercial interno','Vendas › Pedidos › Aprovação de pedidos','Gera e aprova','Se o Crédito ainda estiver analisando, o pedido espera a decisão.'],
+      ['Sistema','automático','Pedido no PCP','Prospect vira cliente sozinho.',true,true] ] }
 };
 const tabs = document.getElementById('tabs'), passos = document.getElementById('passos'), intro = document.getElementById('intro');
 const card = (n, [quem, onde, tit, txt, dif, fim, ramo], extra) => `<li class="passo${dif ? ' dif' : ''}${fim ? ' fim' : ''}"><b class="n">${n}</b><div class="c">
@@ -149,13 +157,13 @@ function mostra(k){
   const c = C[k]; document.documentElement.style.setProperty('--cor', c.cor);
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   intro.textContent = c.intro;
-  const todos = [...comuns, ...c.meio, ...fim, ...c.ult];
+  const todos = c.todos || [...comuns, ...c.meio, ...fim, ...c.ult];
   passos.innerHTML = todos.map((p, i) => card(i + 1, p)).join('');
   if (history.replaceState) history.replaceState(null, '', '#' + 'caminho-' + k.toLowerCase());
 }
 tabs.innerHTML = Object.entries(C).map(([k, c]) => `<button type="button" id="tab-${k}" data-k="${k}" style="--cor:${c.cor}">${c.nome}</button>`).join('');
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(b.dataset.k); });
-const ini = (location.hash.match(/caminho-([abcd])/) || [])[1];
+const ini = (location.hash.match(/caminho-([abcde])/) || [])[1];
 mostra(ini ? ini.toUpperCase() : 'A');
 }
 </script>

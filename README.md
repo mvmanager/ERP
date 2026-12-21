@@ -1266,7 +1266,27 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
-### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11)
+### Orçamento rápido (Vendas › Orçamentos; decisão do usuário, 21/12; fotos 278–284)
+A Calculadora de preço virou **Orçamento rápido**: preço na hora (telefone, representante na rua, cliente direto) sem
+esperar a Central e sem travar no Crédito. **Só interno** (ação `orcRapido`: Comercial, Supervisor, Diretoria,
+Administrador); o representante não vê essa precificação e continua pela Solicitação.
+- **Calcula e junta itens:** mesmo cálculo da Central; "+ Pôr na proposta" (vários itens, mesmo prazo).
+- **Formaliza:** CNPJ → cliente/prospect cadastrado ou dados da Receita (vira prospect ao emitir), comprador, e-mail
+  (orçamento, NF-e e cobrança). **Atendido por:** o representante do cliente; sem representante → **supervisor que
+  também atende clientes (venda direta)**.
+- **Emite na hora:** nasce o O-nº sem passar pela Central; PDF/Imprimir/e-mail; entra no Follow-up e segue o fluxo
+  normal (aceite → Aprovação de pedidos → PCP). Assinatura do documento: quem emitiu.
+- **Margem:** markup abaixo da margem C só emite com a ação `aprovarDesconto` (Supervisor, Diretoria); sem ela vira
+  "Mandar à Central".
+- **Crédito sem travar (prospect):** pesquisa do CNPJ na hora. **Verde e até R$ 20.000** (Parâmetros de crédito ›
+  "Libera sozinho até") → liberado automaticamente (vale 90 dias). Senão o orçamento sai com **"Condição sujeita à
+  aprovação de crédito"** e o Crédito analisa em paralelo (etiqueta "já enviado"); o pedido espera a decisão na
+  Aprovação de pedidos. Liberou menos → aviso a quem atende (condição do Crédito).
+- **Venda direta:** Parâmetros de vendas › Comissão › "Supervisor nos clientes diretos: recebe a comissão do cadastro
+  dele / não recebe" (por fábrica). Lista e ficha do cliente mostram "venda direta".
+- Mapa: caminho **E** em `prototipo/fluxo-orcamento-pedido.html`.
+
+### Calculadora de preço (Vendas › Orçamentos; usuário, 29/11) — hoje parte do Orçamento rápido
 - Preço **rápido, sem cadastro** e sem solicitação: alguém de Vendas digita e o preço sai na hora,
   **pelo mesmo motor da Central** (Parâmetros do motor). Não grava nada; para mandar ao cliente, faz a
   solicitação de orçamento normal.
@@ -1553,6 +1573,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Solicitação (e-mail p/ NF-e e cobrança) | Faturamento (disparo automático da nota e do boleto, a desenhar) | e-mail do cliente |
 | Central › Aprovar e enviar (prospect) | Vendas › Prospects e clientes (cadastro automático: Receita + SEFAZ) | prospect completo |
 | Central › Conferido → enviar ao Crédito (prospect, 21/12) | Comercial › Crédito › Aguardando análise | prospect, valor, condição pedida |
+| Vendas › Orçamento rápido (interno, 21/12) | Follow-up + Meus orçamentos de quem atende + Crédito (prospect: automático ou em paralelo) + Aprovação de pedidos | orçamento O-nº sem a Central, itens, condição, quem atende |
 | Receita, protestos, certidões, histórico da fábrica, bureau (a contratar) | Crédito › Pesquisa automática do CNPJ (21/12) | sinais por fonte, semáforo, sugestão de condição e limite |
 | Crédito (decisão) | Portal › Meus orçamentos (orçamento liberado; aviso se a condição mudou) · Follow-up › Condição do Crédito (se o representante negociar) | condição liberada, limite, motivo |
 | Crédito › Liberar | Pedido → PCP; Prospects e clientes (vira cliente com limite e prazo) | decisão, limite, prazo |

@@ -14,7 +14,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Parâmetros de vendas (validade do pedido, faixas de quantidade, prazos do follow-up 24/48/72h e prazo final) | ⬜ (regras já decididas, falta a tela) |
 | Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
-| | Calculadora de preço (preço rápido sem cadastro, markup por parte) | ✅ |
+| | Orçamento rápido (ex-Calculadora; só interno: calcula, junta itens, emite PDF sem a Central, crédito automático/paralelo, venda direta pelo supervisor; 21/12) | ✅ |
 | Operações | Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido | ⬜ |
 | Pedidos | **Aprovação de pedidos — fila única (21/12)**: aceites do cliente + pedidos lançados à mão; pedido montado e editável, Gerar e aprovar → PCP/Crédito, Devolver ao representante (substituiu Orçamentos aprovados + a aprovação separada) | ✅ |
 | | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
