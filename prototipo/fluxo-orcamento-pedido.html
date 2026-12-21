@@ -1,5 +1,5 @@
 <title>Fluxo orçamento ao pedido</title>
-<meta name="claude:search" content="Mapa do processo de vendas do MV Sirion, da solicitação de orçamento até o pedido no PCP. Três caminhos lado a lado: cliente já cadastrado, prospect novo com prazo liberado pelo Crédito e prospect só com pagamento antecipado. Cada passo mostra quem faz, em que tela e o que acontece. Parece um diagrama de linhas de metrô com uma tabela comparativa.">
+<meta name="claude:search" content="Mapa do processo de vendas do MV Sirion, da solicitação de orçamento até o pedido no PCP. Quatro caminhos: cliente já cadastrado, prospect com a condição liberada pelo Crédito, prospect com condição reduzida e prospect à vista antecipado. Cada passo mostra quem faz, em que tela e o que acontece. Parece um diagrama de linhas de metrô com uma tabela comparativa.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +44,7 @@ table{border-collapse:collapse;width:100%;background:var(--card);border-radius:1
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{font-size:13px;color:var(--mut);font-weight:600}
 td:first-child{font-weight:600}
-.cA{color:var(--a)}.cB{color:var(--b)}.cC{color:var(--c)}
+.cA{color:var(--a)}.cB{color:var(--b)}.cC{color:var(--c)}.cD{color:#7a5ea8}
 .nota{font-size:14px;color:var(--mut);margin-top:14px;max-width:80ch}
 a{color:var(--kraft)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
@@ -53,38 +53,35 @@ a{color:var(--kraft)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
 <section class="band hero"><div class="wrap">
-  <h1>Da solicitação ao pedido: três caminhos, uma conferência só</h1>
-  <p>Todos começam iguais: o representante pede, o sistema monta, a Central confere, o cliente responde. A diferença aparece depois do aceite: quem já é cliente vai direto ao PCP; o prospect passa pelo Crédito, que libera prazo ou pede pagamento antecipado.</p>
+  <h1>Da solicitação ao pedido: o crédito resolvido antes do cliente</h1>
+  <p>Todos começam iguais: o representante pede, o sistema monta, a Central confere. Se for prospect (e não pediu à vista antecipado), o Crédito decide <b>antes</b> de o orçamento ir ao cliente, para ele nunca receber uma condição que depois cai. Depois do aceite há uma conferência só, e o pedido vai ao PCP.</p>
   <div class="mapa" aria-label="Mapa das três linhas do processo">
-    <svg viewBox="0 0 1200 300" role="img">
+    <svg viewBox="0 0 1200 330" role="img">
       <g font-family="Inter, sans-serif" font-size="13" fill="#f6ecdf">
-        <!-- tronco comum -->
-        <path d="M30 80 H560" stroke="#a9743f" stroke-width="14" stroke-linecap="round" fill="none"/>
-        <!-- A cliente -->
-        <path d="M560 80 H1170" stroke="#2f7d4f" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <!-- B prospect liberado -->
-        <path d="M560 80 L620 140 H1170" stroke="#1f6fb8" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- C prospect antecipado -->
-        <path d="M560 80 L620 140 L680 200 H1000 L1040 160 H1170" stroke="#c9701c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M1000 200 L1040 240 H1110" stroke="#b3362b" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/>
-        <!-- estações comuns -->
+        <path d="M30 80 H330" stroke="#a9743f" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M330 80 H1170" stroke="#2f7d4f" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M330 80 L380 130 H560 L610 90 H1170" stroke="#1f6fb8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M330 80 L380 130 L430 180 H700 L760 110" stroke="#c9701c" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M700 180 L750 230 H860" stroke="#8a5a1f" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <path d="M700 180 L750 280 H860" stroke="#b3362b" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <path d="M150 80 L200 40 H330" stroke="#7a5ea8" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
         <g fill="#2a1f16" stroke="#f6ecdf" stroke-width="4">
-          <circle cx="40" cy="80" r="11"/><circle cx="150" cy="80" r="11"/><circle cx="270" cy="80" r="11"/><circle cx="390" cy="80" r="11"/><circle cx="500" cy="80" r="11"/>
-          <circle cx="760" cy="80" r="11"/><circle cx="1160" cy="80" r="13"/>
-          <circle cx="760" cy="140" r="11"/><circle cx="900" cy="140" r="11"/>
-          <circle cx="760" cy="200" r="11"/><circle cx="900" cy="200" r="11"/><circle cx="1110" cy="240" r="11"/>
+          <circle cx="40" cy="80" r="11"/><circle cx="150" cy="80" r="11"/><circle cx="300" cy="80" r="11"/>
+          <circle cx="470" cy="130" r="11"/><circle cx="560" cy="180" r="11"/><circle cx="700" cy="180" r="11"/>
+          <circle cx="760" cy="80" r="11"/><circle cx="880" cy="80" r="11"/><circle cx="1010" cy="80" r="11"/><circle cx="1160" cy="80" r="13"/>
+          <circle cx="860" cy="230" r="10"/><circle cx="860" cy="280" r="10"/>
         </g>
         <g text-anchor="middle">
-          <text x="40" y="52">Solicitação</text><text x="150" y="52">Sistema monta</text><text x="270" y="52">Central confere</text><text x="390" y="52">Cliente recebe</text><text x="500" y="52">Aceite</text>
-          <text x="760" y="52">Aprovação de pedidos</text><text x="1150" y="52" font-weight="700">PCP</text>
-          <text x="760" y="170" fill="#cfe2f5">Aprovação → Crédito</text><text x="900" y="122" fill="#cfe2f5">Crédito libera</text>
-          <text x="760" y="230" fill="#f3d2ad">Aprovação → Crédito</text><text x="900" y="230" fill="#f3d2ad">Só antecipado</text>
-          <text x="1110" y="272" fill="#f0b5ad">Não quis: cancela</text><text x="1060" y="148" fill="#f3d2ad">Aceitou</text>
+          <text x="40" y="52">Solicitação</text><text x="150" y="108">Sistema monta</text><text x="300" y="58">Central confere</text>
+          <text x="470" y="158" fill="#cfe2f5">Crédito libera o pedido</text><text x="560" y="208" fill="#f3d2ad">Crédito libera menos</text><text x="700" y="208" fill="#f3d2ad">Representante decide</text>
+          <text x="760" y="58">Cliente recebe</text><text x="880" y="58">Aceite</text><text x="1010" y="58">Aprovação</text><text x="1150" y="58" font-weight="700">PCP</text>
+          <text x="940" y="235" fill="#e8cfa8" text-anchor="start">Negociar · Follow-up</text><text x="940" y="285" fill="#f0b5ad" text-anchor="start">Cancelar</text>
+          <text x="240" y="30" fill="#d6c6ee">à vista antecipado: sem Crédito</text>
         </g>
       </g>
     </svg>
   </div>
-  <div class="leg"><span><i style="background:#a9743f"></i>Igual para todos</span><span><i style="background:#2f7d4f"></i>A · Cliente já cadastrado</span><span><i style="background:#1f6fb8"></i>B · Prospect com prazo liberado</span><span><i style="background:#c9701c"></i>C · Prospect só antecipado</span></div>
+  <div class="leg"><span><i style="background:#a9743f"></i>Igual para todos</span><span><i style="background:#2f7d4f"></i>A · Cliente já cadastrado</span><span><i style="background:#1f6fb8"></i>B · Prospect com a condição liberada</span><span><i style="background:#c9701c"></i>C · Prospect com condição reduzida</span><span><i style="background:#7a5ea8"></i>D · Prospect à vista antecipado</span></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -94,67 +91,68 @@ a{color:var(--kraft)}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>O que muda entre os três</h2>
+  <h2>O que muda entre os quatro</h2>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Ponto</th><th class="cA">A · Cliente</th><th class="cB">B · Prospect liberado</th><th class="cC">C · Prospect só antecipado</th></tr></thead>
+    <thead><tr><th>Ponto</th><th class="cA">A · Cliente</th><th class="cB">B · Prospect liberado</th><th class="cC">C · Condição reduzida</th><th class="cD">D · Antecipado</th></tr></thead>
     <tbody>
-      <tr><td>Cadastro</td><td>Já existe</td><td>Automático (Receita + SEFAZ) quando a Central envia</td><td>Automático (Receita + SEFAZ) quando a Central envia</td></tr>
-      <tr><td>Crédito</td><td>Não passa (só se estiver bloqueado)</td><td>Analisa desde o aceite e libera prazo e limite</td><td>Analisa desde o aceite e libera só antecipado</td></tr>
-      <tr><td>Aprovação de pedidos</td><td>Gerar e aprovar → PCP</td><td>Gerar pedido → Crédito (ou → PCP se o Crédito já liberou)</td><td>Gerar pedido → Crédito</td></tr>
-      <tr><td>Condição de pagamento</td><td>A do cliente</td><td>Prazo liberado pelo Crédito</td><td>À vista antecipado</td></tr>
-      <tr><td>Vira cliente</td><td>—</td><td>Sozinho, quando o pedido é aprovado</td><td>Sozinho, se o cliente aceitar o antecipado</td></tr>
-      <tr><td>Pode terminar sem pedido</td><td>Não (depois do aceite)</td><td>Não</td><td>Sim: cliente não quis antecipar → pedido cancelado, segue prospect</td></tr>
+      <tr><td>Cadastro</td><td>Já existe</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita + SEFAZ)</td><td>Automático (Receita + SEFAZ)</td></tr>
+      <tr><td>Crédito</td><td>Não passa (só se bloqueado)</td><td>Entre a Central e o representante: libera o que foi pedido</td><td>Entre a Central e o representante: libera menos ou só antecipado</td><td>Não passa</td></tr>
+      <tr><td>O representante vê</td><td>O orçamento</td><td>"✓ Crédito liberado"</td><td>Aviso no meio da tela: pedida riscada, liberada embaixo</td><td>"à vista antecipado: sem Crédito"</td></tr>
+      <tr><td>Condição no cliente</td><td>A do cliente</td><td>A pedida</td><td>A liberada (preço recalculado)</td><td>À vista antecipado</td></tr>
+      <tr><td>Aprovação de pedidos</td><td colspan="4">Gerar e aprovar → PCP (o crédito já está resolvido)</td></tr>
+      <tr><td>Vira cliente</td><td>—</td><td colspan="3">Sozinho, quando o pedido é aprovado (aviso "convertido automaticamente")</td></tr>
+      <tr><td>Pode parar antes do cliente</td><td>Não</td><td>Não</td><td>Sim: negociar (Follow-up cobra) ou cancelar</td><td>Não</td></tr>
+      <tr><td>Próximos orçamentos do mesmo prospect</td><td>—</td><td colspan="2">Crédito vale 90 dias dentro do limite: não volta ao Crédito</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <p class="nota">Exemplos fictícios. A consulta à SEFAZ e o serviço de reserva ligam no fim, quando a fábrica carregar o certificado digital; até lá a inscrição estadual é a exceção que a Central completa. Veja as telas no <a href="https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi">protótipo</a>.</p>
+  <p class="nota">Exemplos fictícios. A liberação do prospect vale 90 dias (Parâmetros de crédito). A consulta à SEFAZ e o serviço de reserva ligam no fim, quando a fábrica carregar o certificado digital; até lá a inscrição estadual é a exceção que a Central completa. Veja as telas no <a href="https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi">protótipo</a>.</p>
 </div></section>
 
 <script>
 {
 const comuns = [
-  ['Representante', 'Portal › Solicitar orçamento', 'Pede o orçamento', 'Uma digitação só: cliente ou prospect (CNPJ), comprador, e-mail para NF-e e cobrança, itens com desenho. Pode puxar produto que o cliente já compra.'],
+  ['Representante', 'Portal › Solicitar orçamento', 'Pede o orçamento', 'Uma digitação só: cliente ou prospect (CNPJ), comprador, e-mail para NF-e e cobrança, condição de pagamento, itens com desenho.'],
   ['Sistema', 'automático', 'Monta tudo sozinho', 'Produto (código, chapa, bobina), máquina mais barata, tinta e preço por quantidade. Para prospect: cadastro pela Receita e pela SEFAZ.'],
-  ['Comercial interno', 'Vendas › Central de orçamentos', 'Confere e envia', 'Confere máquina, tinta, markup e preço de cada item e clica em Aprovar e enviar. Nasce o O-nº e o representante é avisado.'],
-  ['Representante', 'Portal › Meus orçamentos · Follow-up', 'Manda ao cliente e cobra a resposta', 'PDF ou e-mail só com a quantidade pedida. O Follow-up cobra em 24h, 48h, 72h, prazo final e vencido. Mudança pedida pelo cliente vira revisão.'],
-  ['Representante', 'Portal › Cliente aceitou', 'Registra o aceite', 'Confirma o nº do orçamento, aprova ou reprova item a item e anexa a confirmação do cliente (obrigatória).']
+  ['Comercial interno', 'Vendas › Central de orçamentos', 'Confere o preço', 'Confere máquina, tinta, markup e preço de cada item.']
+];
+const fim = [
+  ['Representante', 'Portal › Meus orçamentos · Follow-up', 'Manda ao cliente e cobra a resposta', 'PDF ou e-mail só com a quantidade pedida. O Follow-up cobra em 24h, 48h, 72h, prazo final e vencido.'],
+  ['Representante', 'Portal › Cliente aceitou', 'Registra o aceite', 'Confirma o nº do orçamento, aprova ou reprova item a item e anexa a confirmação do cliente.'],
+  ['Comercial interno', 'Vendas › Pedidos › Aprovação de pedidos', 'Gera e aprova numa vez', 'Abre o aceite com o pedido montado, corrige se precisar e clica em Gerar e aprovar pedido → PCP. O crédito já foi resolvido antes.']
 ];
 const C = {
-  A: { cor:'#2f7d4f', nome:'A · Cliente já cadastrado', intro:'Exemplo: Embalagens Horizonte, que já compra da fábrica, aceita 2 de 3 itens. Sem Crédito no caminho: uma conferência e o pedido está no PCP.',
-    dif:{4:'Cliente já cadastrado: só confere o preço do que já compra.'},
-    passos:[
-      ['Comercial interno','Vendas › Pedidos › Aprovação de pedidos','Gera e aprova numa vez','Abre o aceite com o pedido montado, corrige o que precisar (quantidade, preço, entrega, OC, prazo, frete), marca "Informações verificadas" e clica em Gerar e aprovar pedido → PCP.',true],
-      ['PCP','Industrial › PCP','Recebe o pedido','O pedido chega aprovado para planejar. O representante vê "Virou pedido N".',false,true]
-    ] },
-  B: { cor:'#1f6fb8', nome:'B · Prospect com prazo liberado', intro:'Exemplo: Doces Bela Vista, empresa nova para a fábrica. O cadastro nasce sozinho e o Crédito analisa em paralelo desde o aceite.',
-    dif:{1:'Prospect: o cadastro sai da Receita (dados da empresa) e da SEFAZ (inscrição estadual e contribuinte).',2:'Ao enviar, o prospect entra sozinho em Prospects e clientes.',4:'No aceite, o Crédito já recebe a análise.'},
-    passos:[
-      ['Comercial interno','Vendas › Pedidos › Aprovação de pedidos','Confere e manda ao Crédito','Mesma conferência do pedido montado. Para prospect o botão é Gerar pedido → Crédito: o pedido fica aguardando. Se o Crédito já tiver liberado, sai Gerar e aprovar → PCP.',true],
-      ['Crédito','Comercial › Crédito › Aguardando análise','Libera prazo e limite','Ex.: 28 dias e até R$ 30 mil. Decidiu, sai da lista do Crédito.',true],
-      ['Sistema','automático','Aprova o pedido e converte em cliente','O pedido vai ao PCP e o prospect vira cliente sozinho, com o aviso "convertido automaticamente em cliente" na ficha.',true,true]
-    ] },
-  C: { cor:'#c9701c', nome:'C · Prospect só antecipado', intro:'Exemplo: prospect sem histórico. O Crédito não dá prazo, mas também não encerra nada: devolve a decisão ao representante e ao Comercial.',
-    dif:{1:'Prospect: o cadastro sai da Receita e da SEFAZ.',2:'Ao enviar, o prospect entra sozinho em Prospects e clientes.',4:'No aceite, o Crédito já recebe a análise.'},
-    passos:[
-      ['Comercial interno','Vendas › Pedidos › Aprovação de pedidos','Confere e manda ao Crédito','Gerar pedido → Crédito: o pedido fica aguardando a decisão.',true],
-      ['Crédito','Comercial › Crédito › Aguardando análise','Não libera prazo: só pagamento antecipado','Escreve o motivo (ex.: empresa aberta há 6 meses). O representante e o Comercial são avisados.',true],
-      ['Representante (ou Comercial)','Portal › Acompanhar pedidos · Aprovação de pedidos','Pergunta ao cliente',null,true,false,true]
-    ] }
+  A: { cor:'#2f7d4f', nome:'A · Cliente já cadastrado', intro:'Exemplo: Embalagens Horizonte, que já compra da fábrica. Sem Crédito no caminho.',
+    meio:[ ['Comercial interno','Vendas › Central de orçamentos','Aprova e envia','O O-nº nasce e o orçamento vai ao representante.'] ],
+    ult:[ ['PCP','Industrial › PCP','Recebe o pedido','Chega aprovado para planejar.',false,true] ] },
+  B: { cor:'#1f6fb8', nome:'B · Prospect com a condição liberada', intro:'Exemplo: Doces Bela Vista pediu 28/42/56 dias e o Crédito liberou exatamente isso.',
+    meio:[ ['Comercial interno','Vendas › Central de orçamentos','Conferido → enviar ao Crédito','Prospect que não pediu à vista antecipado vai primeiro ao Crédito.',true],
+      ['Crédito','Comercial › Crédito › Aguardando análise','Libera a condição pedida','Escolhe a condição e o limite. O orçamento vai sozinho ao representante, com "✓ Crédito liberado".',true] ],
+    ult:[ ['Sistema','automático','Pedido no PCP e prospect vira cliente','Aviso "convertido automaticamente em cliente" na ficha. O crédito vale 90 dias para os próximos orçamentos.',true,true] ] },
+  C: { cor:'#c9701c', nome:'C · Prospect com condição reduzida', intro:'Exemplo: pediu 28/42/56 dias, o Crédito liberou só 28 dias (ou só antecipado). O representante decide antes de falar com o cliente.',
+    meio:[ ['Comercial interno','Vendas › Central de orçamentos','Conferido → enviar ao Crédito','Vai primeiro ao Crédito.',true],
+      ['Crédito','Comercial › Crédito › Aguardando análise','Libera menos do que foi pedido','Ex.: 28 dias, com o motivo. O orçamento vai ao representante com o aviso.',true],
+      ['Representante','Portal › Meus orçamentos','Aviso no meio da tela (fundo embaçado)','A condição pedida aparece riscada e a liberada embaixo. Aparece toda vez que abrir; da 2ª vez em diante pode minimizar.',true,false,true] ],
+    ult:[ ['Sistema','automático','Pedido no PCP e prospect vira cliente','Com a condição liberada pelo Crédito.',true,true] ] },
+  D: { cor:'#7a5ea8', nome:'D · Prospect à vista antecipado', intro:'O representante já pediu "À vista antecipado": não há risco de crédito, então não passa pela análise.',
+    meio:[ ['Comercial interno','Vendas › Central de orçamentos','Aprova e envia direto','Etiqueta "à vista antecipado: sem Crédito".',true] ],
+    ult:[ ['Sistema','automático','Pedido no PCP e prospect vira cliente','Condição "à vista antecipado".',true,true] ] }
 };
 const tabs = document.getElementById('tabs'), passos = document.getElementById('passos'), intro = document.getElementById('intro');
 const card = (n, [quem, onde, tit, txt, dif, fim, ramo], extra) => `<li class="passo${dif ? ' dif' : ''}${fim ? ' fim' : ''}"><b class="n">${n}</b><div class="c">
   <div class="quem"><strong>${quem}</strong><span>${onde}</span>${dif ? '<span class="tag">diferente</span>' : ''}</div><h3>${tit}</h3>
   ${txt ? `<p>${txt}</p>` : ''}${extra ? `<p><span class="tag">neste caminho</span> ${extra}</p>` : ''}
-  ${ramo ? `<div class="ramo"><div class="ok"><b>Cliente aceitou antecipar</b><br>O pedido vai ao PCP como à vista antecipado e o prospect vira cliente sozinho.</div><div class="no"><b>Cliente não quis</b><br>O pedido é cancelado e ele continua prospect (orçamento perdido).</div></div>` : ''}</div></li>`;
+  ${ramo ? `<div class="ramo"><div class="ok"><b>Continuar com a nova condição</b><br>O preço é recalculado e segue para o cliente.</div><div><b>Negociar com o cliente</b><br>Fica parado em Meus orçamentos e entra no Follow-up como "Condição do Crédito", para o interno cobrar.</div><div class="no"><b>Cancelar solicitação</b><br>Sai da lista; ele continua prospect.</div></div>` : ''}</div></li>`;
 function mostra(k){
   const c = C[k]; document.documentElement.style.setProperty('--cor', c.cor);
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   intro.textContent = c.intro;
-  passos.innerHTML = comuns.map((p, i) => card(i + 1, p, c.dif[i])).join('') + c.passos.map((p, i) => card(comuns.length + i + 1, p)).join('');
+  const todos = [...comuns, ...c.meio, ...fim, ...c.ult];
+  passos.innerHTML = todos.map((p, i) => card(i + 1, p)).join('');
   if (history.replaceState) history.replaceState(null, '', '#' + 'caminho-' + k.toLowerCase());
 }
 tabs.innerHTML = Object.entries(C).map(([k, c]) => `<button type="button" id="tab-${k}" data-k="${k}" style="--cor:${c.cor}">${c.nome}</button>`).join('');
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(b.dataset.k); });
-const ini = (location.hash.match(/caminho-([abc])/) || [])[1];
+const ini = (location.hash.match(/caminho-([abcd])/) || [])[1];
 mostra(ini ? ini.toUpperCase() : 'A');
 }
 </script>

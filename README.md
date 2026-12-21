@@ -993,6 +993,27 @@ ICMS 7,000000000000001). Ao salvar, a Fila de solicitações já calcula com a n
 - **Mudança (08/12):** todo pedido passa antes pela **Aprovação de pedidos** do Comercial interno (abaixo). Só
   depois de aprovado é que o prospect/bloqueado vai para o Crédito; o cliente ativo vai direto para o PCP.
 
+### Crédito do prospect ANTES de o orçamento chegar ao cliente (decisão do usuário, 21/12; fotos 269–272)
+**Substitui a parte "análise no aceite / só antecipado depois do aceite" da seção abaixo.**
+- **Prospect sempre passa pelo Crédito**, e antes do cliente: Solicitação → Central confere o preço → **"Conferido → enviar
+  ao Crédito"** → Crédito decide → só então o orçamento vai ao representante. Assim o cliente nunca recebe uma condição
+  que depois cai. **Exceção:** o representante já pediu **"À vista antecipado"** (vai direto, etiqueta "sem Crédito").
+- **Crédito › Aguardando análise:** mostra a condição pedida pelo representante; o Crédito escolhe a **condição liberada**
+  e o **limite** (ou "só pagamento antecipado"), com motivo.
+- **Liberou o que foi pedido:** o orçamento chega ao representante com "✓ Crédito liberado".
+- **Liberou menos (ou só antecipado):** ao abrir o orçamento, **aviso no meio da tela com o fundo embaçado**: condição
+  pedida **riscada**, a liberada embaixo, "o Crédito liberou apenas esta condição", e os botões **Continuar com a nova
+  condição** (preço recalculado com o prazo novo), **Negociar com o cliente** (fica parado em Meus orçamentos, filtro
+  "Negociando condição", e **entra no Follow-up no quadradinho "Condição do Crédito"** para o interno cobrar — fonte nova do
+  Follow-up) e **Cancelar solicitação**. Aparece toda vez que abrir; da 2ª vez em diante pode **minimizar** (vira uma faixa).
+- **A liberação vale 90 dias** dentro do limite: novos orçamentos do mesmo prospect não voltam ao Crédito (Parâmetros de
+  crédito).
+- **Depois do aceite o crédito já está resolvido:** Aprovação de pedidos → **"Gerar e aprovar pedido → PCP"** com a condição
+  liberada, e o prospect **vira cliente sozinho** (aviso "convertido automaticamente"). Cliente bloqueado continua passando
+  pelo Crédito no pedido.
+- Mapa dos 4 caminhos (cliente · prospect liberado · condição reduzida · à vista antecipado): `prototipo/fluxo-orcamento-pedido.html`
+  (https://claude.ai/artifact/WYbkzvP1gLbeYjTXT2QLqQ).
+
 ### Prospect com cadastro automático e Crédito que vira o prospect em cliente (decisão do usuário, 21/12; fotos 265–268)
 - **Cadastro automático (sem pré-cadastro à mão):** Receita pelo CNPJ (razão social, endereço, situação) + **SEFAZ
   "Consulta Cadastro"** com o certificado digital A1 da fábrica (inscrição estadual, contribuinte); se a SEFAZ do estado
@@ -1521,7 +1542,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Aprovação de pedidos › Gerar e aprovar pedido (21/12) | Vendas › Pedidos já aprovado → Crédito (prospect/bloqueado) ou PCP; Engenharia de produto (cadastro do produto novo) | pedido completo, sem redigitar |
 | Solicitação (e-mail p/ NF-e e cobrança) | Faturamento (disparo automático da nota e do boleto, a desenhar) | e-mail do cliente |
 | Central › Aprovar e enviar (prospect) | Vendas › Prospects e clientes (cadastro automático: Receita + SEFAZ) | prospect completo |
-| Cliente aceitou (prospect) | Comercial › Crédito › Aguardando análise | prospect, valor, representante |
+| Central › Conferido → enviar ao Crédito (prospect, 21/12) | Comercial › Crédito › Aguardando análise | prospect, valor, condição pedida |
+| Crédito (decisão) | Portal › Meus orçamentos (orçamento liberado; aviso se a condição mudou) · Follow-up › Condição do Crédito (se o representante negociar) | condição liberada, limite, motivo |
 | Crédito › Liberar | Pedido → PCP; Prospects e clientes (vira cliente com limite e prazo) | decisão, limite, prazo |
 | Crédito › Só antecipado | Portal › Acompanhar pedidos e Aprovação de pedidos (perguntar ao cliente) | condição; aceitou → PCP e vira cliente; não quis → pedido cancelado |
 | Portal › Cliente recusou | Follow-up (perdido) + Relatórios (futuro) | motivo da perda |

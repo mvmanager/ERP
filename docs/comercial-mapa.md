@@ -39,7 +39,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Meus números | Minhas comissões · Minhas vendas × meta | ✅ |
 
 ## 3. Crédito — tela única "Aguardando análise" desenhada (21/12)
-**21/12:** Análise de crédito e Liberação de pedidos abrem a mesma tela (liberar prazo/limite ou só antecipado; liberado → prospect vira cliente sozinho). Faltam: Situação da documentação, Itens reprovados, Política e Parâmetros de crédito.
+**21/12 (regra nova):** o prospect passa pelo Crédito antes de o orçamento ir ao cliente (condição pedida × liberada; aviso ao representante; Follow-up › Condição do Crédito). Análise de crédito e Liberação de pedidos abrem a mesma tela (liberar prazo/limite ou só antecipado; liberado → prospect vira cliente sozinho). Faltam: Situação da documentação, Itens reprovados, Política e Parâmetros de crédito.
 
 Regra **já decidida** (28/11): o Crédito só barra **prospect no 1º pedido** e **cliente bloqueado manualmente**;
 cliente ativo segue direto para o PCP (atraso/limite só como informação). Falta desenhar as telas:
