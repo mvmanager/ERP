@@ -120,6 +120,9 @@ esta seção para a conversa seguinte saber de onde continuar.
   `MODULOS` e as funcionalidades saem do menu (`TOPICOS`) automaticamente — por isso todo item novo precisa estar no menu
   (com `t`, `d`, `chaves`). Botão/ação especial nova dentro de uma tela (aprovar, liberar, imprimir, ver custo…) entra na
   lista `ACOES` com o submódulo dono e é conferida com `pode('chave')`. Conferir a cada entrega: busca + tela de permissões.
+- **Regra: textos de tela curtos e objetivos** (usuário, 21/12): sugestões, avisos e explicações em poucas palavras
+  (ex.: "Sugestão: 28 DD · limite R$ 23.000 · empresa com menos de 12 meses"). Informação que é só para o usuário
+  (custo das fontes, "grátis", "resultados de exemplo") vai no chat/README, **nunca na tela do sistema**.
 - **Regra: listas de consulta começam vazias** (usuário, 30/11): telas de consulta (clientes, produtos e as próximas)
   abrem sem nada; a pessoa escolhe os filtros e clica em **Filtrar** (ou digita na busca); "Limpar filtros" volta ao vazio.
   Toda lista de consulta tem **Imprimir lista** (o que está filtrado, filtros no topo, A4 horizontal branca, com permissão).
