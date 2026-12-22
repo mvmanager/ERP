@@ -6549,7 +6549,7 @@ function pmSecao(sec, box){
       <div class="pm-sub">Palete</div><div class="pm-grade">${pmCampo('Caixas por palete (proporcional)', 'emb.cxPalete', PM.emb.cxPalete, '', 0)}${pmCampo('Filme stretch por palete', 'emb.filmeKg', PM.emb.filmeKg, 'kg')}
       ${pmCampo('Fita de arquear por palete', 'emb.arqM', PM.emb.arqM, 'm')}${pmCampo('Paletizadora por palete', 'emb.palMin', PM.emb.palMin, 'min')}</div>
       <div class="pm-eqrot">Equipe da paletizadora · R$ ${pmN(moHora(PM, PM.emb.palEquipe))}/h</div>${equipe('emb.palEquipe', PM.emb.palEquipe)}`;
-    case 'margens': return `<p class="pm-desc">Percentuais que formam o preço em cada margem. A <b>A</b> é a normal; B e C aparecem como opção na Fila e na análise do preço-alvo.</p>
+    case 'margens': return `<p class="pm-desc">Percentuais que formam o preço. <b>A</b> normal · <b>B</b> negociação · <b>C</b> mínima (abaixo dela só com aprovação de desconto) · <b>D</b> só no BID.</p>
       <table class="pd-tab pm-tab"><thead><tr><th>Margem</th><th class="num">Administrativa %</th><th class="num">Indireta %</th><th class="num">Comissão %</th><th class="num">Lucro %</th><th class="num">Total %</th><th>Uso</th></tr></thead><tbody>
       ${['A','B','C','D'].map(m => `<tr><td><b>${m}</b></td>${['adm','ind','com','lucro'].map(k => `<td class="num">${pmIn(`margens.${m}.${k}`, PM.margens[m][k], 2)}</td>`).join('')}<td class="num"><b>${pmN(somaMg(PM.margens[m]))}</b></td><td class="cl-txt">${m === 'D' ? 'BID (concorrência, contrato)' : m === 'A' ? 'normal' : m === 'B' ? 'negociação' : 'mínima'}</td></tr>`).join('')}</tbody></table>
       <p class="cl-txt">Mais o custo financeiro do prazo (Frete e financeiro).</p>`;
