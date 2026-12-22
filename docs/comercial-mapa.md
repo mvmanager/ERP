@@ -1,17 +1,18 @@
-# Comercial — o que já temos e o que falta (30/11/2026)
+# Comercial — o que já temos e o que falta (atualizado 22/12/2026)
 
-Módulo Comercial: **6 áreas · 93 funcionalidades** · **22 já desenhadas por dentro no protótipo (24%)**.
+Módulo Comercial: **6 áreas · 93 funcionalidades** · **30 já desenhadas por dentro no protótipo (32%)** — Vendas 15/35, Portal 12/12, Crédito 3/6, Faturamento 0/10, NF-e 0/7, Expedição 0/23.
 Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mais definição) · ⬜ só o nome no menu.
 
-## 1. Vendas — 12 de 36
+## 1. Vendas — 15 de 35
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
 | Cadastros | Prospects e clientes (ficha completa, quadro de filtros, imprimir lista e ficha com permissão) | ✅ |
 | | Representantes (lista com filtros, ficha, comissão padrão, carteira, transferir, inativar) | ✅ |
 | | Áreas de vendas → resolvido: **código** dentro do cadastro do representante (nome "área" não é usado) | ✅ |
-| | Supervisores de vendas · Metas de vendas · Prazos de pagamento | ⬜ |
-| | Parâmetros de vendas (validade do pedido, faixas de quantidade, prazos do follow-up 24/48/72h e prazo final) | ⬜ (regras já decididas, falta a tela) |
+| | Supervisores de vendas (equipe, comissão, também vende) + Painel do supervisor (Follow-up) | ✅ |
+| | Metas de vendas · Prazos de pagamento | ⬜ |
+| | Parâmetros de vendas (metas, comissão padrão, painel do supervisor, comissão nos clientes diretos) | ✅ (faltam: validade do pedido, faixas de quantidade, prazos do follow-up) |
 | Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
 | | Orçamento rápido (ex-Calculadora; só interno: calcula, junta itens, emite PDF sem a Central, crédito automático/paralelo, venda direta pelo supervisor; 21/12) | ✅ |
@@ -25,7 +26,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Consultas | Entregas · Atendimentos (SAC) · Ocorrências e alterações | ⬜ |
 | Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF | ⬜ |
 
-## 2. Portal do representante — 11 de 11
+## 2. Portal do representante — 12 de 12 (3 ainda simples)
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
@@ -38,7 +39,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Registrar visita ou contato | 🟡 formulário simples (não aparece ainda em Vendas) |
 | Meus números | Minhas comissões · Minhas vendas × meta | ✅ |
 
-## 3. Crédito — tela única "Aguardando análise" desenhada (21/12)
+## 3. Crédito — 3 de 6 (Aguardando análise com pesquisa do CNPJ, Liberação de pedidos, Parâmetros de crédito); faltam Situação da documentação, Itens reprovados, Política de crédito
 **21/12 (regra nova):** o prospect passa pelo Crédito antes de o orçamento ir ao cliente (condição pedida × liberada; aviso ao representante; Follow-up › Condição do Crédito). Análise de crédito e Liberação de pedidos abrem a mesma tela (liberar prazo/limite ou só antecipado; liberado → prospect vira cliente sozinho). **Pesquisa automática do CNPJ** (Receita, protestos, certidões, histórico; bureau a contratar) com semáforo e sugestão, e **Parâmetros de crédito** desenhados (21/12). Faltam: Situação da documentação, Itens reprovados, Política de crédito.
 
 Regra **já decidida** (28/11): o Crédito só barra **prospect no 1º pedido** e **cliente bloqueado manualmente**;
