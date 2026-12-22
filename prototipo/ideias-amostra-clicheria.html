@@ -1,0 +1,286 @@
+<title>Visuais de amostra e clicheria</title>
+<meta name="claude:search" content="Três propostas de visual para as telas de Pedir amostra e Pedir clichê do MV Sirion e para os setores Amostras e Clicheria. A: cartões por item com desenho da caixa; B: passo a passo com resumo ao lado; C: planilha rápida para vários itens com painel do item escolhido. Cada opção mostra a tela do representante e a do setor, com exemplos fictícios.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f4,#3a3937);--sf:light-dark(#fff,#1f1e1d);--sf2:light-dark(#f8f8f7,#262524);--ink:light-dark(#1c1917,#f5f5f4);--mut:light-dark(#57534e,#cfcac4);--line:light-dark(#e4e2df,#141312);--line2:light-dark(#d3d0cc,#0d0c0c);--k:#a9743f;--kd:light-dark(#7a4a1f,#d9a774);--ks:light-dark(#f4e6d3,#3b2d1f);--bad:#b3261e;--ok:#3f7d4e;--warn:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:450 15px/1.45 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+b,strong,th,h1,h2,h3,h4{font-weight:650}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:0}
+.intro{color:var(--mut);max-width:80ch;margin:.5em 0 0}
+button,select,label:has(>input),[data-k]{cursor:pointer}button:disabled{cursor:not-allowed}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:18px}
+.op{border:2px solid var(--line2);border-radius:12px;background:var(--sf);padding:12px 14px;text-align:left;font:inherit;color:inherit}
+.op[aria-pressed=true]{border-color:var(--k);background:var(--ks)}
+.op b{font-size:16px;display:block}.op small{color:var(--mut)}
+.vistas{display:flex;gap:6px;margin:16px 0 10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;background:var(--sf);flex-wrap:wrap}
+.seg button{border:0;background:none;font:inherit;font-size:13px;padding:6px 11px;min-height:32px;color:var(--ink)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--sf);font-weight:650}
+.jan{background:var(--sf);border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);overflow:hidden}
+.jcab{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.jcab h3{margin:0;font-size:16px}.jcab small{color:var(--mut)}
+.go{background:linear-gradient(#b98045,#8f5a28);color:#fff;border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:650;min-height:36px}
+.b2{background:var(--sf);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;font:inherit;color:var(--ink);min-height:34px}
+.mini{font-size:12px;padding:3px 8px;min-height:26px}
+input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--line2);border-radius:7px;padding:6px 8px;background:var(--sf);color:var(--ink);min-height:34px;width:100%}
+textarea{min-height:70px}
+label.f{display:grid;gap:3px;font-size:12px;color:var(--mut)}label.f>span{font-weight:600}
+.gt{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--kd)}
+.q{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sf)}
+.grid{display:grid;gap:8px}
+.pill{display:inline-block;font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:99px;background:var(--sf2);border:1px solid var(--line)}
+.p-k{background:var(--ks);border-color:transparent;color:var(--kd)}.p-bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);border-color:transparent}.p-ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border-color:transparent}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.rod{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line);background:var(--sf2);flex-wrap:wrap;position:sticky;bottom:0}
+.rod .falta{flex:1;font-size:13.5px}.falta b{color:var(--bad)}
+.etapas{display:flex;gap:0;padding:8px 14px;border-bottom:1px solid var(--line);overflow-x:auto}
+.etapas span{flex:1;min-width:110px;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px;border-top:3px solid var(--line);padding-top:5px}
+.etapas span.on{color:var(--ink);border-top-color:var(--k);font-weight:650}
+.etapas i{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:10px;flex:none}
+.serv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sv{border:1.5px solid var(--line2);border-radius:10px;padding:9px 10px;background:var(--sf);text-align:left;font:inherit;color:var(--ink);display:grid;grid-template-columns:28px 1fr;gap:2px 8px;align-items:start}
+.sv svg{grid-row:span 2;width:26px;height:26px;stroke:var(--k);fill:none;stroke-width:1.7}
+.sv b{font-size:13.5px}.sv small{font-size:11.5px;color:var(--mut)}
+.sv[aria-pressed=true]{border-color:var(--k);background:var(--ks)}
+.drop{border:1.5px dashed var(--line2);border-radius:10px;padding:12px;text-align:center;color:var(--mut);font-size:13px}
+.arqs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.arq{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);border-radius:8px;padding:4px 8px;font-size:12.5px;background:var(--sf2)}
+.arq em{font-style:normal;font-weight:700;font-size:10px;background:var(--k);color:#fff;border-radius:4px;padding:1px 4px}
+/* A */
+.it{border:1px solid var(--line2);border-radius:11px;overflow:hidden;margin-top:10px}
+.ih{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--ks);flex-wrap:wrap}
+.ih b{font-size:14px}.ih input{width:220px;min-height:30px}
+.ib{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1.2fr) 190px;gap:8px;padding:8px 10px;align-items:stretch}
+.cx{border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;background:var(--sf2);padding:4px}
+.cx svg{width:100%;height:120px}
+.med{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.med input{text-align:center}
+@media(max-width:1000px){.ib{grid-template-columns:1fr 1fr}.cx{grid-column:span 2}}
+@media(max-width:560px){.ib{grid-template-columns:1fr}.cx{grid-column:auto}}
+/* B */
+.wiz{display:grid;grid-template-columns:220px minmax(0,1fr) 280px;min-height:480px}
+.passos{border-right:1px solid var(--line);padding:12px;display:grid;align-content:start;gap:4px;background:var(--sf2)}
+.passos button{display:flex;gap:10px;align-items:center;border:0;background:none;font:inherit;text-align:left;padding:8px;border-radius:8px;color:var(--mut)}
+.passos button i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line2);font-style:normal;font-weight:700;font-size:12px;flex:none}
+.passos button[aria-current=true]{background:var(--sf);color:var(--ink);font-weight:650;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.passos button[aria-current=true] i{border-color:var(--k);background:var(--k);color:#fff}
+.passos button.ok i{border-color:var(--ok);color:var(--ok)}
+.miolo{padding:14px 16px;display:grid;gap:10px;align-content:start}
+.miolo h4{margin:0;font-size:18px}
+.res{border-left:1px solid var(--line);padding:12px;background:var(--sf2);display:grid;gap:8px;align-content:start}
+.res .q{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line2);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;background:var(--sf);color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--k);background:var(--ks);font-weight:650}
+@media(max-width:1000px){.wiz{grid-template-columns:1fr}.passos{grid-auto-flow:column;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.res{border-left:0;border-top:1px solid var(--line)}}
+/* C */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.tab{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:11px;color:var(--mut);font-weight:650;background:var(--sf2)}
+td input,td select{min-height:28px;padding:3px 6px;font-size:13px}
+tr.sel td{background:var(--ks)}
+.lado{border-left:1px solid var(--line);padding:12px;display:grid;gap:8px;align-content:start;background:var(--sf2)}
+.lado .cx svg{height:150px}
+@media(max-width:1000px){.plan{grid-template-columns:1fr}.lado{border-left:0;border-top:1px solid var(--line)}}
+/* setor */
+.kan{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:10px;padding:12px;overflow-x:auto}
+.col{background:var(--sf2);border-radius:10px;padding:8px;display:grid;gap:8px;align-content:start;min-height:220px}
+.col h5{margin:0;font-size:12.5px;display:flex;justify-content:space-between;color:var(--kd)}
+.card{background:var(--sf);border:1px solid var(--line2);border-left:4px solid var(--k);border-radius:9px;padding:8px;display:grid;grid-template-columns:1fr 54px;gap:2px 8px;font-size:12.5px;text-align:left;font:inherit;color:inherit}
+.card.atr{border-left-color:var(--bad)}
+.card svg{grid-row:span 3;width:54px;height:44px}
+.card small{color:var(--mut)}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.ficha .esq{padding:12px;display:grid;gap:10px;align-content:start}
+.ficha .dir{border-left:1px solid var(--line);padding:12px;display:grid;gap:10px;align-content:start;background:var(--sf2)}
+.tot{border:1px solid var(--line2);border-radius:10px;background:var(--sf);padding:10px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px}
+.tot b.big{font-size:22px;color:var(--kd)}
+.tempo{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.tempo li{display:grid;grid-template-columns:82px 1fr;gap:8px}.tempo li span{color:var(--kd)}
+.lista{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.lista table tr{cursor:pointer}
+@media(max-width:1000px){.ficha,.lista{grid-template-columns:1fr}.ficha .dir{border-left:0;border-top:1px solid var(--line)}}
+.nota{font-size:12.5px;color:var(--mut);margin-top:10px}
+.compara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.compara div{background:var(--sf);border:1px solid var(--line2);border-radius:10px;padding:12px}
+.compara ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.op,.sv,.chip{transition:background .15s,border-color .15s}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Pedir amostra e clichê: escolha o visual</h1>
+  <p class="intro">Três jeitos de montar a mesma solicitação. Em cada opção, veja a tela do representante e a do setor (Amostras ou Clicheria). Os campos são os mesmos nas três; muda o encaixe e a forma de preencher. Exemplos fictícios.</p>
+  <div class="opcoes" id="opcoes"></div>
+  <div class="vistas"><span class="seg" id="tipo"></span><span class="seg" id="vista"></span></div>
+  <div id="tela"></div>
+  <p class="nota">Clique nos botões, cartões e itens: as telas respondem como no sistema.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:22px;margin:0 0 10px">Para quem cada uma funciona melhor</h2>
+  <div class="compara">
+    <div><b>A · Cartões com desenho</b><ul><li>Cada item com o desenho da caixa ao lado</li><li>Mesmo estilo da Solicitação de orçamento</li><li>Bom para 1 a 3 itens com detalhe</li></ul></div>
+    <div><b>B · Passo a passo</b><ul><li>Uma coisa de cada vez, com resumo sempre à vista</li><li>Difícil esquecer campo; bom no celular</li><li>Mais cliques para muitos itens</li></ul></div>
+    <div><b>C · Planilha rápida</b><ul><li>Todos os itens numa tabela, digitando em linha</li><li>Ideal para o cliente com 5 itens de uma vez</li><li>Desenho e detalhes no painel do item escolhido</li></ul></div>
+  </div>
+</div></section>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const brl = (v) => 'R$ ' + (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ICON = {
+  custo:'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>', produzir:'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>',
+  desenho:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', cliche:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>', faca:'<path d="M4 20L20 4M9 4h11v11"/>' };
+const SERV = { 'Amostra': [['Custo','custo','a fábrica calcula e devolve o valor'], ['Desenho (A4)','desenho','layout em A4 para o cliente'], ['Produzir amostra','produzir','faz a peça para teste']],
+  'Clichê': [['Custo','custo','valor do clichê e da faca'], ['Produzir','produzir','encomenda depois do aceite'], ['Desenho (A4)','desenho','prova da arte em A4'], ['Clichê','cliche','gravação da arte'], ['Faca','faca','faca de corte e vinco']] };
+const ETAPAS = ['Enviada', 'Custo', 'Cliente aprova', 'Desenho/produção', 'Concluída'];
+const st = { op: 'A', tipo: 'Amostra', vista: 'rep', passo: 0, selIt: 0, ficha: null,
+  cab: { cli: 'Embalagens Horizonte', cnpj: '12.345.678/0001-90', comp: 'Fernanda Alves', email: 'fernanda@horizonte.exemplo', pag: '28 DD', quando: '15/01/2027' },
+  itens: [ { ref:'Caixa 12 un. linha A', c:300, l:200, a:150, tipo:'Caixa maleta', onda:'C', qual:'C-04', fech:'Cola', cores:'2', quais:'preto + vermelho', sol:'Item novo', alt:'', conj:false, comps:[] },
+    { ref:'Kit colmeia', c:400, l:300, a:250, tipo:'Caixa maleta', onda:'BC', qual:'', fech:'Cola', cores:'Sem', quais:'', sol:'Item novo', alt:'', conj:true, comps:[{ d:'Divisória longa', m:'390×240', q:'2' }, { d:'Divisória curta', m:'290×240', q:'3' }] } ],
+  serv: ['Custo', 'Produzir amostra'], arqs: ['projeto-cliente.pdf'], obs: '',
+  calc: { cl:'Novo', mat:'Cyrel', fc:'Plana', arr:'2', vCl:400, vFc:600 } };
+const caixa = (it, w = 170, h = 120) => { const C = +it.c || 0, L = +it.l || 0, plano = it.tipo === 'Chapa' || it.tipo === 'Acessório', A = plano ? Math.max(4, (C + L) * .015) : (+it.a || 0);
+  if (!C || !L || (!plano && !A)) return `<svg viewBox="0 0 ${w} ${h}"><text x="50%" y="50%" text-anchor="middle" font-size="11" fill="var(--mut)">digite as medidas</text></svg>`;
+  const s = Math.min((w - 20) / ((C + L) * .87), (h - 20) / ((C + L) * .5 + A)), cx = w / 2, cos = .87 * s, sin = .5 * s;
+  const P = (x, y, z) => [cx + (x - y) * cos, h - 10 - (x + y) * sin - z * s + (C + L) * sin * .0];
+  const base = h - 10 - 0, off = ((C + L) * sin) / 2; const Q = (x, y, z) => { const [a, b] = P(x, y, z); return [a, b - off + (A * s) / 2 - 4]; };
+  const pt = (arr) => arr.map(p => Q(...p).map(n => n.toFixed(1)).join(',')).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}"><polygon points="${pt([[0,0,0],[C,0,0],[C,L,0],[0,L,0]])}" fill="rgba(0,0,0,.12)" transform="translate(6,6)"/>
+    <polygon points="${pt([[C,0,0],[C,L,0],[C,L,A],[C,0,A]])}" fill="#8f5a28"/><polygon points="${pt([[0,0,0],[C,0,0],[C,0,A],[0,0,A]])}" fill="#b98045"/>
+    <polygon points="${pt([[0,0,A],[C,0,A],[C,L,A],[0,L,A]])}" fill="#d9a774"/>${plano ? '' : `<line x1="${Q(0, L / 2, A)[0]}" y1="${Q(0, L / 2, A)[1]}" x2="${Q(C, L / 2, A)[0]}" y2="${Q(C, L / 2, A)[1]}" stroke="#8f5a28" stroke-width="1"/>`}
+    ${w < 100 ? '' : `<text x="${w / 2}" y="${h - 2}" text-anchor="middle" font-size="9" fill="var(--mut)" font-family="JetBrains Mono">${C}×${L}${plano ? '' : '×' + A}</text>`}</svg>`; };
+const seg = (k, v, ops, i) => `<span class="seg">${ops.map(o => `<button type="button" data-set="${k}" data-i="${i ?? ''}" data-v="${esc(o)}" aria-pressed="${String(v) === String(o)}">${esc(o)}</button>`).join('')}</span>`;
+const falta = () => { const f = []; const c = st.cab; if (!c.cli) f.push('cliente'); if (!c.cnpj) f.push('CNPJ'); if (!c.pag) f.push('pagamento'); if (!st.serv.length) f.push('serviço');
+  st.itens.forEach((it, i) => { const x = []; if (!it.ref) x.push('referência'); if (!it.c || !it.l || (!['Chapa', 'Acessório'].includes(it.tipo) && !it.a)) x.push('medidas'); if (!it.onda) x.push('onda'); if (it.sol === 'Alteração' && !it.alt) x.push('o que muda'); if (x.length) f.push(`item ${i + 1}: ${x.join(', ')}`); });
+  if (st.tipo === 'Clichê' && st.serv.some(s => s === 'Produzir' || s === 'Clichê') && !st.arqs.length) f.push('arte do cliente'); return f; };
+const rodape = () => { const f = falta(); return `<div class="rod"><span class="falta">${f.length ? `<b>Falta:</b> ${esc(f.join(' · '))}` : '<span class="pill p-ok">✓ pronto para enviar</span>'}</span><span style="font-size:13px;color:var(--mut)">${st.itens.length} itens · ${esc(st.serv.join(' + ') || '—')} · ${st.arqs.length} arquivo(s)</span><button class="go" type="button" data-enviar ${f.length ? 'disabled' : ''}>Enviar para ${st.tipo === 'Amostra' ? 'Amostras' : 'Clicheria'}</button></div>`; };
+const etapas = (n) => `<div class="etapas">${ETAPAS.map((e, i) => `<span class="${i <= n ? 'on' : ''}"><i>${i < n ? '✓' : i + 1}</i>${e}</span>`).join('')}</div>`;
+const servHTML = () => `<div class="serv">${SERV[st.tipo].map(([t, ic, d]) => `<button class="sv" type="button" data-serv="${esc(t)}" aria-pressed="${st.serv.includes(t)}"><svg viewBox="0 0 24 24">${ICON[ic]}</svg><b>${esc(t)}</b><small>${esc(d)}</small></button>`).join('')}</div>`;
+const arqHTML = () => { const precisa = st.tipo === 'Clichê' && st.serv.some(s => s === 'Produzir' || s === 'Clichê');
+  return `<div class="drop" style="${precisa && !st.arqs.length ? 'border-color:var(--bad);color:var(--bad)' : ''}">Arraste os arquivos aqui ou <button class="b2 mini" type="button" data-arq>escolher</button> · ${st.arqs.length}/5${st.tipo === 'Clichê' ? '<br><small>Arte em curva (PDF, AI, CDR, EPS)</small>' : ''}</div>
+    <div class="arqs">${st.arqs.map((a, k) => `<span class="arq"><em>${esc(a.split('.').pop().toUpperCase())}</em>${esc(a)}<button class="b2 mini" type="button" data-arqrm="${k}" aria-label="Remover">×</button></span>`).join('')}</div>`; };
+const cab3 = () => { const c = st.cab, fi = (k, l, w) => `<label class="f"><span>${l}</span><input data-cab="${k}" value="${esc(c[k])}"></label>`;
+  return `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))"><div class="q"><div class="gt">1 · Cliente</div><div class="grid" style="grid-template-columns:1.4fr 1fr">${fi('cli', 'Cliente ou prospect *')}${fi('cnpj', 'CNPJ *')}</div></div>
+    <div class="q"><div class="gt">2 · Contato</div><div class="grid" style="grid-template-columns:1fr 1.3fr">${fi('comp', 'Comprador')}${fi('email', 'E-mail do cliente')}</div></div>
+    <div class="q"><div class="gt">3 · Condições</div><div class="grid" style="grid-template-columns:1fr 1fr">${fi('pag', 'Pagamento *')}${fi('quando', 'Cliente precisa até')}</div></div></div>`; };
+const compsHTML = (it, i) => !it.conj ? '' : `<div class="q" style="margin:0 10px 10px"><div class="gt">Componentes do conjunto</div><table><thead><tr><th>Componente</th><th>Medidas</th><th>Qtd/conj.</th><th></th></tr></thead><tbody>${it.comps.map((c, k) => `<tr><td><input data-comp="${i}.${k}.d" value="${esc(c.d)}"></td><td><input data-comp="${i}.${k}.m" value="${esc(c.m)}" style="width:110px"></td><td><input data-comp="${i}.${k}.q" value="${esc(c.q)}" style="width:70px"></td><td><button class="b2 mini" type="button" data-comprm="${i}.${k}">×</button></td></tr>`).join('')}</tbody></table><button class="b2 mini" type="button" data-compadd="${i}" style="margin-top:6px">＋ Componente</button></div>`;
+const fi = (k, i, v, ph, extra) => `<input data-it="${i}.${k}" value="${esc(v)}" placeholder="${ph || ''}"${extra || ''}>`;
+/* ── Opção A: cartões com desenho ── */
+const telaA = () => `${etapas(0)}<div style="padding:12px 14px">${cab3()}
+  ${st.itens.map((it, i) => `<div class="it"><div class="ih"><b>Item ${i + 1}</b>${fi('ref', i, it.ref, 'Referência *')}${seg('tipo', it.tipo, ['Caixa maleta', 'Corte e vinco', 'Chapa', 'Acessório', 'Outro'], i)}${seg('conj', it.conj ? 'Conjunto' : 'Único', ['Único', 'Conjunto'], i)}${seg('sol', it.sol, ['Item novo', 'Alteração'], i)}<span style="flex:1"></span><button class="b2 mini" type="button" data-dup="${i}">Duplicar</button>${st.itens.length > 1 ? `<button class="b2 mini" type="button" data-rm="${i}">Remover</button>` : ''}</div>
+    ${it.sol === 'Alteração' ? `<div style="padding:8px 10px 0"><label class="f"><span>O que está sendo alterado *</span>${fi('alt', i, it.alt, 'Ex.: altura de 150 para 180')}</label></div>` : ''}
+    <div class="ib"><div class="q"><div class="gt">1 · Medidas internas (mm)</div><div class="med">${fi('c', i, it.c, 'C')}${fi('l', i, it.l, 'L')}${['Chapa', 'Acessório'].includes(it.tipo) ? '<input disabled placeholder="—">' : fi('a', i, it.a, 'A')}</div></div>
+      <div class="q"><div class="gt">2 · Material e fechamento</div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px">Onda ${seg('onda', it.onda, ['B', 'C', 'BC', 'E', 'F'], i)}<span style="width:90px">${fi('qual', i, it.qual, 'Qualidade')}</span></div><div style="margin-top:6px">${seg('fech', it.fech, ['Sem', 'Cola', 'Grampo'], i)}</div></div>
+      <div class="q"><div class="gt">3 · Impressão</div><div style="margin-top:4px">${seg('cores', it.cores, ['Sem', '1', '2', '3', '4'], i)}</div><div style="margin-top:6px">${fi('quais', i, it.quais, 'Quais cores')}</div></div>
+      <div class="cx">${caixa(it)}</div></div>${compsHTML(it, i)}</div>`).join('')}
+  <button class="b2" type="button" data-add style="margin-top:10px">＋ Item</button>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:10px"><div class="q"><div class="gt">4 · Serviço a executar *</div><div style="margin-top:6px">${servHTML()}</div></div>
+    <div class="q"><div class="gt">5 · Arquivos e observações</div><div style="margin-top:6px">${arqHTML()}</div><textarea data-obs placeholder="Observações" style="margin-top:8px">${esc(st.obs)}</textarea></div></div></div>${rodape()}`;
+/* ── Opção B: passo a passo ── */
+const PASSOS = ['Cliente', 'Itens', 'Serviços', 'Arquivos', 'Revisar e enviar'];
+const telaB = () => { const p = st.passo, it = st.itens[st.selIt] || st.itens[0], i = st.itens.indexOf(it);
+  const corpo = p === 0 ? `<h4>Para quem é?</h4>${cab3()}`
+    : p === 1 ? `<h4>Itens <small style="font-weight:450;color:var(--mut)">um de cada vez</small></h4><div class="chips">${st.itens.map((x, k) => `<button class="chip" type="button" data-selit="${k}" aria-pressed="${k === i}">${k + 1} · ${esc(x.ref || 'sem nome')}</button>`).join('')}<button class="chip" type="button" data-add>＋ Item</button></div>
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) 220px"><div class="grid"><label class="f"><span>Referência *</span>${fi('ref', i, it.ref)}</label>
+        <label class="f"><span>Tipo de caixa</span><span class="chips">${['Caixa maleta', 'Corte e vinco', 'Chapa', 'Acessório', 'Outro'].map(o => `<button class="chip" type="button" data-set="tipo" data-i="${i}" data-v="${o}" aria-pressed="${it.tipo === o}">${o}</button>`).join('')}</span></label>
+        <label class="f"><span>Medidas internas (mm) *</span><span class="med">${fi('c', i, it.c, 'C')}${fi('l', i, it.l, 'L')}${fi('a', i, it.a, 'A')}</span></label>
+        <label class="f"><span>Onda *</span><span class="chips">${['B', 'C', 'BC', 'E', 'F'].map(o => `<button class="chip" type="button" data-set="onda" data-i="${i}" data-v="${o}" aria-pressed="${it.onda === o}">${o}</button>`).join('')}</span></label>
+        <label class="f"><span>Fechamento</span><span class="chips">${['Sem', 'Cola', 'Grampo'].map(o => `<button class="chip" type="button" data-set="fech" data-i="${i}" data-v="${o}" aria-pressed="${it.fech === o}">${o}</button>`).join('')}</span></label>
+        <label class="f"><span>Cores</span><span class="chips">${['Sem', '1', '2', '3', '4'].map(o => `<button class="chip" type="button" data-set="cores" data-i="${i}" data-v="${o}" aria-pressed="${it.cores === o}">${o}</button>`).join('')}</span>${fi('quais', i, it.quais, 'Quais cores')}</label>
+        <label class="f"><span>É</span><span class="chips">${['Item novo', 'Alteração'].map(o => `<button class="chip" type="button" data-set="sol" data-i="${i}" data-v="${o}" aria-pressed="${it.sol === o}">${o}</button>`).join('')}${['Único', 'Conjunto'].map(o => `<button class="chip" type="button" data-set="conj" data-i="${i}" data-v="${o}" aria-pressed="${(it.conj ? 'Conjunto' : 'Único') === o}">${o}</button>`).join('')}</span></label>
+        ${it.sol === 'Alteração' ? `<label class="f"><span>O que está sendo alterado *</span>${fi('alt', i, it.alt)}</label>` : ''}</div><div class="cx">${caixa(it, 200, 160)}</div></div>${compsHTML(it, i)}`
+    : p === 2 ? `<h4>O que a fábrica deve fazer?</h4>${servHTML()}`
+    : p === 3 ? `<h4>Arquivos e observações</h4>${arqHTML()}<textarea data-obs placeholder="Observações">${esc(st.obs)}</textarea>`
+    : `<h4>Revisar</h4><table><thead><tr><th>Item</th><th>Medidas</th><th>Onda</th><th>Tipo</th><th>Cores</th></tr></thead><tbody>${st.itens.map(x => `<tr><td><b>${esc(x.ref)}</b>${x.conj ? ' <span class="pill p-k">conjunto</span>' : ''}</td><td class="mono">${x.c}×${x.l}×${x.a}</td><td>${esc(x.onda)}</td><td>${esc(x.tipo)}</td><td>${esc(x.cores)}</td></tr>`).join('')}</tbody></table>`;
+  const ok = [!!(st.cab.cli && st.cab.cnpj && st.cab.pag), st.itens.every(x => x.ref && x.c && x.l && x.onda), st.serv.length > 0, !(st.tipo === 'Clichê' && !st.arqs.length), falta().length === 0];
+  return `${etapas(0)}<div class="wiz"><nav class="passos">${PASSOS.map((t, k) => `<button type="button" data-passo="${k}" aria-current="${k === p}" class="${ok[k] && k !== p ? 'ok' : ''}"><i>${ok[k] && k !== p ? '✓' : k + 1}</i>${t}</button>`).join('')}</nav>
+    <div class="miolo">${corpo}<div style="display:flex;gap:8px">${p ? '<button class="b2" type="button" data-passo="' + (p - 1) + '">‹ Voltar</button>' : ''}<span style="flex:1"></span>${p < 4 ? '<button class="go" type="button" data-passo="' + (p + 1) + '">Continuar ›</button>' : ''}</div></div>
+    <aside class="res"><div class="gt">Resumo</div><div class="q"><b>${esc(st.cab.cli || '—')}</b><br><small>${esc(st.cab.cnpj)} · ${esc(st.cab.pag)}</small></div>${st.itens.map(x => `<div class="q" style="display:grid;grid-template-columns:1fr 60px;gap:6px;align-items:center"><span><b>${esc(x.ref || 'sem nome')}</b><br><small class="mono">${x.c}×${x.l}×${x.a} · ${esc(x.onda || '—')}</small></span>${caixa(x, 60, 46)}</div>`).join('')}
+      <div class="q">${st.serv.map(s => `<span class="pill p-k">${esc(s)}</span>`).join(' ') || '<small>sem serviço</small>'}</div><div class="q"><small>📎 ${st.arqs.length} arquivo(s)</small></div></aside></div>${rodape()}`; };
+/* ── Opção C: planilha rápida ── */
+const telaC = () => { const i = Math.min(st.selIt, st.itens.length - 1), it = st.itens[i], sl = (k, x, j, ops) => `<select data-it="${j}.${k}">${ops.map(o => `<option${x[k] === o ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+  return `${etapas(0)}<div style="padding:12px 14px 0">${cab3()}</div><div class="plan"><div style="padding:12px 14px"><div class="gt" style="margin-bottom:6px">4 · Itens <small style="text-transform:none;letter-spacing:0;color:var(--mut)">digite direto na linha · clique na linha para ver o desenho</small></div>
+    <div class="tab"><table><thead><tr><th>#</th><th>Referência *</th><th>C</th><th>L</th><th>A</th><th>Tipo</th><th>Onda *</th><th>Qualid.</th><th>Fecham.</th><th>Cores</th><th>Novo/Alt.</th><th>Conj.</th><th></th></tr></thead><tbody>
+    ${st.itens.map((x, j) => `<tr data-selrow="${j}" class="${j === i ? 'sel' : ''}"><td>${j + 1}</td><td>${fi('ref', j, x.ref, '', ' style="width:170px"')}</td><td>${fi('c', j, x.c, '', ' style="width:62px"')}</td><td>${fi('l', j, x.l, '', ' style="width:62px"')}</td><td>${fi('a', j, x.a, '', ' style="width:62px"')}</td>
+      <td>${sl('tipo', x, j, ['Caixa maleta', 'Corte e vinco', 'Chapa', 'Acessório', 'Outro'])}</td><td>${sl('onda', x, j, ['', 'B', 'C', 'BC', 'E', 'F'])}</td><td>${fi('qual', j, x.qual, '', ' style="width:70px"')}</td><td>${sl('fech', x, j, ['Sem', 'Cola', 'Grampo'])}</td><td>${sl('cores', x, j, ['Sem', '1', '2', '3', '4'])}</td><td>${sl('sol', x, j, ['Item novo', 'Alteração'])}</td><td>${x.conj ? '<span class="pill p-k">sim</span>' : '—'}</td><td><button class="b2 mini" type="button" data-dup="${j}">⧉</button></td></tr>`).join('')}
+    </tbody></table></div><div style="display:flex;gap:8px;margin-top:8px"><button class="b2" type="button" data-add>＋ Linha</button><button class="b2" type="button" data-cola>Colar da planilha do cliente</button></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-top:10px"><div class="q"><div class="gt">5 · Serviço a executar *</div><div style="margin-top:6px">${servHTML()}</div></div><div class="q"><div class="gt">6 · Arquivos e observações</div><div style="margin-top:6px">${arqHTML()}</div><textarea data-obs placeholder="Observações" style="margin-top:8px">${esc(st.obs)}</textarea></div></div></div>
+    <aside class="lado"><div class="gt">Item ${i + 1} · ${esc(it.ref || 'sem nome')}</div><div class="cx">${caixa(it, 260, 150)}</div>
+      <div class="q" style="font-size:13px"><b>${esc(it.tipo)}</b> · onda ${esc(it.onda || '—')} · ${esc(it.fech)}<br>Cores: ${esc(it.cores)} ${esc(it.quais)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${seg('sol', it.sol, ['Item novo', 'Alteração'], i)}${seg('conj', it.conj ? 'Conjunto' : 'Único', ['Único', 'Conjunto'], i)}</div>
+      ${it.sol === 'Alteração' ? `<label class="f"><span>O que está sendo alterado *</span>${fi('alt', i, it.alt)}</label>` : ''}<label class="f"><span>Quais cores</span>${fi('quais', i, it.quais)}</label>${it.conj ? compsHTML(it, i).replace('margin:0 10px 10px', 'margin:0') : ''}</aside></div>${rodape()}`; };
+/* ── Setor (a mesma informação, três encaixes) ── */
+const SOLS = [ { n:'CC-0003', cli:'Horizonte', rep:'Rafael', itens:2, serv:['Custo', 'Clichê'], dias:1, et:0, it:{ c:300, l:200, a:150 } }, { n:'CC-0004', cli:'Doces Bela Vista', rep:'Bruno', itens:1, serv:['Custo', 'Faca'], dias:3, et:0, it:{ c:250, l:180, a:90 } },
+  { n:'CC-0002', cli:'Serra Azul', rep:'Rafael', itens:3, serv:['Custo', 'Clichê', 'Faca'], dias:7, et:1, atr:true, it:{ c:500, l:300, a:300 } }, { n:'CC-0001', cli:'Horizonte', rep:'Rafael', itens:1, serv:['Custo'], dias:4, et:2, it:{ c:390, l:290, a:0, tipo:'Chapa' } },
+  { n:'CC-0005', cli:'Mercado Popular', rep:'Bruno', itens:2, serv:['Produzir', 'Clichê'], dias:2, et:3, it:{ c:350, l:250, a:200 } }, { n:'CC-0006', cli:'Serra Azul', rep:'Eduardo', itens:1, serv:['Custo'], dias:5, et:4, dev:'sem arquivo da arte', it:{ c:300, l:300, a:300 } } ];
+const COLS = ['Novas', 'Em custo', 'Aguardando cliente', 'Em desenho/produção', 'Devolvidas'];
+const calcHTML = () => { const c = st.calc, ac = 1.2, tc = (+c.vCl || 0) * ac, tf = (+c.vFc || 0) * ac;
+  return st.tipo === 'Clichê' ? `<div class="gt">Cálculos da Clicheria</div><div class="q"><b>Clichê</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${seg('cl', c.cl, ['Novo', 'Aproveitamento'], 'calc')}${seg('mat', c.mat, ['Borracha', 'Cyrel'], 'calc')}</div><label class="f"><span>Valor sem acréscimo</span><input data-calc="vCl" value="${c.vCl}"></label></div>
+    <div class="q"><b>Faca</b><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${seg('fc', c.fc, ['Plana', 'Rotativa'], 'calc')}</div><div class="grid" style="grid-template-columns:1fr 1fr"><label class="f"><span>Arranjos/batida</span><input data-calc="arr" value="${c.arr}"></label><label class="f"><span>Valor sem acréscimo</span><input data-calc="vFc" value="${c.vFc}"></label></div></div>
+    <div class="tot"><span>Clichê + 20%</span><b data-t="cl">${brl(tc)}</b><span>Faca + 20%</span><b data-t="fc">${brl(tf)}</b><span>Total ao representante</span><b class="big" data-t="tot">${brl(tc + tf)}</b></div>`
+    : `<div class="gt">Execução da amostra</div><div class="q grid" style="grid-template-columns:1fr 1fr"><label class="f"><span>Quem faz</span><input value="Carla"></label><label class="f"><span>Previsto</span><input value="08/01"></label><label class="f"><span>Peças</span><input value="3"></label><label class="f"><span>Custo (R$)</span><input data-calc="vCl" value="${c.vCl}"></label></div><div class="tot"><span>Total ao representante</span><b class="big" data-t="tot">${brl(c.vCl)}</b></div>`; };
+const acoesSetor = () => `<div class="q"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="go" type="button">Custo pronto → representante</button><button class="b2" type="button">Concluir</button></div>
+  <div class="gt" style="margin-top:10px">Devolver ao representante</div><div class="chips" style="margin-top:4px">${['Medidas incorretas', 'Sem arquivo da arte', 'Falta informação', 'Outro'].map(m => `<button class="chip" type="button">${m}</button>`).join('')}</div></div>`;
+const itensLeitura = () => st.itens.map(x => `<div class="q" style="display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;align-items:center"><div><b>${esc(x.ref)}</b> ${x.conj ? '<span class="pill p-k">conjunto</span>' : ''} <span class="pill">${esc(x.sol)}</span><br><small class="mono">${x.c}×${x.l}×${x.a}</small> · onda ${esc(x.onda)} · ${esc(x.tipo)} · ${esc(x.fech)} · cores ${esc(x.cores)} ${esc(x.quais)}${x.conj ? `<br><small>${x.comps.map(c => esc(c.d + ' ×' + c.q)).join(' · ')}</small>` : ''}</div>${caixa(x, 110, 80)}</div>`).join('');
+const historico = () => `<ul class="tempo"><li><span>22/12 09:10</span>Enviada por Rafael</li><li><span>22/12 10:02</span>Assumida por Carla</li></ul>`;
+const fichaHTML = (s) => `<div class="jcab"><button class="b2 mini" type="button" data-ficha="">‹ Voltar</button><h3><span class="mono">${s.n}</span> · ${esc(s.cli)}</h3><small>${esc(s.rep)} · há ${s.dias} dia(s) · CNPJ 12.345.678/0001-90 · Fernanda Alves · 28 DD</small><span style="flex:1"></span><span class="pill p-k">${COLS[s.et]}</span></div>${etapas(Math.min(s.et, 3))}
+  <div class="ficha"><div class="esq">${itensLeitura()}<div class="q"><div class="gt">Serviços</div>${s.serv.map(x => `<span class="pill p-k">${x}</span>`).join(' ')}</div><div class="q"><div class="gt">Arquivos</div><div class="arqs">${st.arqs.map(a => `<span class="arq"><em>${esc(a.split('.').pop().toUpperCase())}</em>${esc(a)}</span>`).join('') || '—'}</div></div><div class="q"><div class="gt">Histórico</div>${historico()}</div></div>
+    <aside class="dir">${calcHTML()}${acoesSetor()}</aside></div>`;
+const setorA = () => { if (st.ficha) return fichaHTML(SOLS.find(x => x.n === st.ficha));
+  return `<div class="kan">${COLS.map((t, k) => { const l = SOLS.filter(s => (k === 4 ? !!s.dev : !s.dev && s.et === k)); return `<div class="col"><h5>${t}<span>${l.length}</span></h5>${l.map(s => `<button class="card${s.atr ? ' atr' : ''}" type="button" data-ficha="${s.n}"><b class="mono">${s.n}</b>${caixa(s.it, 54, 44)}<span>${esc(s.cli)} · ${s.itens} it.</span><small>${esc(s.rep)} · ${s.atr ? '<b style="color:var(--bad)">' + s.dias + ' dias</b>' : 'há ' + s.dias + ' d'}</small><span style="grid-column:span 2">${s.serv.map(x => `<span class="pill">${x}</span>`).join(' ')}</span></button>`).join('')}</div>`; }).join('')}</div>`; };
+const setorB = () => { const s = SOLS.find(x => x.n === (st.ficha || 'CC-0003'));
+  return `<div class="lista"><div style="padding:12px"><div class="chips" style="margin-bottom:8px">${COLS.map((t, k) => `<button class="chip" type="button" aria-pressed="${k === 0}">${t} · ${SOLS.filter(x => k === 4 ? !!x.dev : !x.dev && x.et === k).length}</button>`).join('')}</div>
+    <div class="tab"><table><thead><tr><th>Nº</th><th>Cliente</th><th>Rep.</th><th>Itens</th><th>Serviços</th><th>Há</th><th>Situação</th></tr></thead><tbody>${SOLS.map(x => `<tr data-ficha="${x.n}" class="${x.n === s.n ? 'sel' : ''}"><td class="mono"><b>${x.n}</b></td><td>${esc(x.cli)}</td><td>${esc(x.rep)}</td><td>${x.itens}</td><td>${x.serv.join(', ')}</td><td>${x.atr ? '<span class="pill p-bad">' + x.dias + ' d</span>' : x.dias + ' d'}</td><td><span class="pill ${x.dev ? 'p-bad' : 'p-k'}">${x.dev ? 'Devolvida' : COLS[x.et]}</span></td></tr>`).join('')}</tbody></table></div></div>
+    <aside class="dir" style="border-left:1px solid var(--line);padding:12px;display:grid;gap:10px;align-content:start;background:var(--sf2)"><div><b class="mono">${s.n}</b> · ${esc(s.cli)} <small style="color:var(--mut)">${esc(s.rep)}</small></div>${itensLeitura()}${calcHTML()}${acoesSetor()}</aside></div>`; };
+const setorC = () => { if (st.ficha) return fichaHTML(SOLS.find(x => x.n === st.ficha));
+  return `<div style="padding:12px;display:grid;gap:10px"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${COLS.concat('Atrasadas').map((t, k) => { const n = k === 5 ? SOLS.filter(x => x.atr).length : SOLS.filter(x => k === 4 ? !!x.dev : !x.dev && x.et === k).length; return `<div class="q" style="border-left:5px solid ${k === 5 && n ? 'var(--bad)' : 'var(--k)'}"><b class="mono" style="font-size:26px;${k === 5 && n ? 'color:var(--bad)' : ''}">${n}</b> <b>${t}</b></div>`; }).join('')}</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr))">${SOLS.map(s => `<button class="q" type="button" data-ficha="${s.n}" style="text-align:left;font:inherit;color:inherit;display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;${s.atr ? 'border-color:var(--bad)' : ''}">${caixa(s.it, 90, 70)}<span><b class="mono">${s.n}</b> <span class="pill ${s.dev ? 'p-bad' : 'p-k'}">${s.dev ? 'Devolvida' : COLS[s.et]}</span><br><b>${esc(s.cli)}</b><br><small style="color:var(--mut)">${esc(s.rep)} · ${s.itens} item(ns) · há ${s.dias} d</small><br>${s.serv.map(x => `<span class="pill">${x}</span>`).join(' ')}</span></button>`).join('')}</div></div>`; };
+const OPS = { A: ['A · Cartões com desenho', 'Cada item é um cartão com o desenho da caixa; painel do setor em colunas por etapa.', telaA, setorA],
+  B: ['B · Passo a passo', 'Cliente → Itens → Serviços → Arquivos → Revisar, com resumo sempre ao lado; setor em lista com prévia.', telaB, setorB],
+  C: ['C · Planilha rápida', 'Itens numa tabela, digitando em linha; desenho do item escolhido ao lado; setor em fichas com desenho.', telaC, setorC] };
+const desenha = () => {
+  $('#opcoes').innerHTML = Object.entries(OPS).map(([k, [t, d]]) => `<button class="op" type="button" data-op="${k}" aria-pressed="${st.op === k}"><b>${t}</b><small>${d}</small></button>`).join('');
+  $('#tipo').innerHTML = ['Amostra', 'Clichê'].map(t => `<button type="button" data-tipo="${t}" aria-pressed="${st.tipo === t}">Pedir ${t.toLowerCase()}</button>`).join('');
+  $('#vista').innerHTML = [['rep', 'Tela do representante'], ['setor', st.tipo === 'Amostra' ? 'Setor Amostras' : 'Setor Clicheria']].map(([k, t]) => `<button type="button" data-vista="${k}" aria-pressed="${st.vista === k}">${t}</button>`).join('');
+  const [t, , rep, setor] = OPS[st.op];
+  $('#tela').innerHTML = `<div class="jan"><div class="jcab"><h3>${st.vista === 'rep' ? 'Pedir ' + st.tipo.toLowerCase() : st.tipo === 'Amostra' ? 'Amostras' : 'Clicheria'}</h3><small>${st.vista === 'rep' ? 'Comercial › Portal do representante · Rafael · 22/12/2026' : 'Industrial › Engenharia de produto'}</small><span style="flex:1"></span><span class="pill p-k">${t}</span></div>${st.vista === 'rep' ? rep() : setor()}</div>`; };
+const ajusta = (it, k, v) => { if (k === 'conj') { it.conj = v === 'Conjunto'; if (it.conj && !it.comps.length) it.comps.push({ d:'', m:'', q:'' }); } else it[k] = v; };
+document.addEventListener('click', (e) => { const q = (s) => e.target.closest(s); let x;
+  if ((x = q('[data-op]'))) { st.op = x.dataset.op; st.ficha = null; st.passo = 0; return desenha(); }
+  if ((x = q('[data-tipo]'))) { st.tipo = x.dataset.tipo; st.serv = st.tipo === 'Amostra' ? ['Custo', 'Produzir amostra'] : ['Custo', 'Clichê']; st.ficha = null; return desenha(); }
+  if ((x = q('[data-vista]'))) { st.vista = x.dataset.vista; st.ficha = null; return desenha(); }
+  if ((x = q('[data-set]'))) { if (x.dataset.i === 'calc') st.calc[x.dataset.set] = x.dataset.v; else ajusta(st.itens[+x.dataset.i], x.dataset.set, x.dataset.v); return desenha(); }
+  if ((x = q('[data-serv]'))) { const s = x.dataset.serv; st.serv = st.serv.includes(s) ? st.serv.filter(y => y !== s) : st.serv.concat(s); return desenha(); }
+  if (q('[data-add]')) { st.itens.push({ ref:'', c:'', l:'', a:'', tipo:'Caixa maleta', onda:'', qual:'', fech:'Cola', cores:'Sem', quais:'', sol:'Item novo', alt:'', conj:false, comps:[] }); st.selIt = st.itens.length - 1; return desenha(); }
+  if ((x = q('[data-dup]'))) { st.itens.splice(+x.dataset.dup + 1, 0, JSON.parse(JSON.stringify(st.itens[+x.dataset.dup]))); return desenha(); }
+  if ((x = q('[data-rm]'))) { st.itens.splice(+x.dataset.rm, 1); st.selIt = 0; return desenha(); }
+  if ((x = q('[data-compadd]'))) { st.itens[+x.dataset.compadd].comps.push({ d:'', m:'', q:'' }); return desenha(); }
+  if ((x = q('[data-comprm]'))) { const [a, b] = x.dataset.comprm.split('.'); st.itens[+a].comps.splice(+b, 1); return desenha(); }
+  if (q('[data-arq]')) { if (st.arqs.length < 5) st.arqs.push(st.tipo === 'Clichê' ? 'arte-cliente-' + (st.arqs.length + 1) + '.ai' : 'foto-produto-' + (st.arqs.length + 1) + '.jpg'); return desenha(); }
+  if ((x = q('[data-arqrm]'))) { st.arqs.splice(+x.dataset.arqrm, 1); return desenha(); }
+  if ((x = q('[data-passo]'))) { st.passo = +x.dataset.passo; return desenha(); }
+  if ((x = q('[data-selit]'))) { st.selIt = +x.dataset.selit; return desenha(); }
+  if ((x = q('[data-selrow]')) && !e.target.closest('input,select,button')) { st.selIt = +x.dataset.selrow; return desenha(); }
+  if (q('[data-cola]')) { [['Caixa 6 un.', 260, 180, 160], ['Caixa display', 600, 420, 120]].forEach(([r, c, l, a]) => st.itens.push({ ref:r, c, l, a, tipo:'Caixa maleta', onda:'C', qual:'', fech:'Cola', cores:'1', quais:'', sol:'Item novo', alt:'', conj:false, comps:[] })); return desenha(); }
+  if ((x = q('[data-ficha]'))) { st.ficha = x.dataset.ficha || null; return desenha(); }
+  if (q('[data-enviar]')) { $('#tela').querySelector('.rod .falta').innerHTML = '<span class="pill p-ok">✓ Enviada · ' + (st.tipo === 'Amostra' ? 'AM-0004' : 'CC-0007') + '</span>'; } });
+document.addEventListener('change', (e) => { const t = e.target; let m;
+  if (t.dataset.it) { const [i, k] = t.dataset.it.split('.'); st.itens[+i][k] = t.value; return desenha(); }
+  if (t.dataset.cab) { st.cab[t.dataset.cab] = t.value; return desenha(); }
+  if (t.dataset.comp) { const [i, k, f] = t.dataset.comp.split('.'); st.itens[+i].comps[+k][f] = t.value; return; }
+  if (t.dataset.obs !== undefined) { st.obs = t.value; return; }
+  if (t.dataset.calc) { st.calc[t.dataset.calc] = parseFloat(String(t.value).replace(',', '.')) || 0; return desenha(); } });
+desenha();
+}
+</script>
