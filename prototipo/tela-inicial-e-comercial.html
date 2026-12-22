@@ -2855,7 +2855,6 @@ const TOPICOS = {
       { ic:'doc', t:'Meus orçamentos', d:'Todos os orçamentos prontos: imprimir, baixar PDF, enviar por e-mail; cliente aceitou (itens + comprovante), recusou ou pediu alteração', tela:'portalOrcamentos', chaves:'orcamentos prontos preco pdf baixar imprimir enviar email cliente aceitou fechou comprovante recusou alteracao revisao' },
       { ic:'caixa', t:'Pedir amostra', d:'Amostra de item novo: vários itens, serviços (custo, desenho, produzir), anexos; vai ao setor Amostras', tela:'portalAmostra', chaves:'amostra pedir amostra prototipo item novo' },
       { ic:'impr', t:'Pedir clichê', d:'Clichê/faca de item novo ou alteração, com a arte do cliente; vai à Clicheria', tela:'portalCliche', chaves:'cliche pedir cliche arte faca clicheria' },
-      { ic:'regua', t:'Pedir desenvolvimento de produto', d:'Faca, caixa nova ou mudança de projeto', tela:'portalDesenv' },
       { ic:'fone', t:'Atendimento ao cliente', d:'Reclamação ou pedido de alteração do cliente (SAC): abrir, acompanhar e encerrar', tela:'portalSAC', chaves:'sac atendimento reclamacao defeito alteracao pedido cliente' },
       { ic:'lupa', t:'Minhas solicitações', d:'O que ainda está em análise: orçamento na Central, amostra, clichê, desenvolvimento', tela:'portalSolicitacoes' },
     ]},
@@ -5256,7 +5255,7 @@ const SOLICITACOES = [
   { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509', orc:'O-897', rev:2, revs:[ { n:0, data:'05/11', motivo:'Orçamento original' }, { n:1, data:'08/11', motivo:'Cliente pediu desconto' }, { n:2, data:'12/11', motivo:'Mudou quantidade' } ] },
   { p:'SO-2026-0090', tipo:'Clichê', cli:'Serra Azul', prod:'Nova arte: logo 2027', data:'29/10', etapa:3, resp:'Engenharia de produto' },
 ];
-const ETAPAS_SOL = { 'Orçamento':['Enviada','Em análise','Preço pronto','Aprovada','Virou pedido'], 'Amostra':['Enviada','Em custo','Aguardando cliente','Em desenho/produção','Concluída'], 'Clichê':['Enviada','Em custo','Aguardando cliente','Em desenho/produção','Concluída'], 'Desenvolvimento':['Enviada','Em análise','Projeto pronto','Concluído'] };
+const ETAPAS_SOL = { 'Orçamento':['Enviada','Em análise','Preço pronto','Aprovada','Virou pedido'], 'Amostra':['Enviada','Em custo','Aguardando cliente','Em desenho/produção','Concluída'], 'Clichê':['Enviada','Em custo','Aguardando cliente','Em desenho/produção','Concluída'] };
 
 const TIPOS_CAIXA = [
   ['normal','Caixa normal','<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>'],
@@ -5853,27 +5852,6 @@ function enviarSO(box, forcar){
 }
 
 /* ── Pedir amostra / clichê / desenvolvimento (mesmo formulário, tipo diferente) ── */
-const telaPedidoSimples = (tipo, oQue, para) => (box) => {
-  box.classList.add('cl-box');
-  const desenha = () => { box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><div class="cl-nome"><b>Pedir ${tipo.toLowerCase()}</b><small>Vai para ${para}</small></div><span class="cl-acoes"><button class="go" type="button" data-ps-enviar>Enviar</button></span></div>
-    <div class="pd-corpo"><section class="cl-bloco"><div class="cl-grade">
-      <label class="cf"><span>Cliente</span><select>${minhaCarteira().filter(c => c.status === 'Ativo').map(c => `<option>${esc(nomeExib(c))}</option>`).join('')}</select></label>
-      ${f('Produto', '', { ph:'Qual produto (ou descreva o novo)' })}${f('Para quando', '')}${f('Quantidade', tipo === 'Amostra' ? '3' : '')}
-      ${f(oQue, '', { texto:true, larga:true })}</div>
-      <div class="po-anexos"><button type="button" class="pd-mais" data-po-anexo>+ Anexar arquivo</button></div></section></div></div>`;
-    box.querySelectorAll('input,select,textarea').forEach(el => el.disabled = false); };
-  box.addEventListener('click', (e) => {
-    if (e.target.closest('[data-po-anexo]')) return toast('Abriria a escolha de arquivo');
-    if (e.target.closest('[data-ps-enviar]')) {
-      const n = 'SO-2026-' + String(Math.max(...SOLICITACOES.map(s => +s.p.slice(-4))) + 1).padStart(4, '0');
-      SOLICITACOES.unshift({ p:n, tipo, cli: box.querySelector('select').value, prod: box.querySelector('input').value || tipo, data:'27/11', etapa:0, resp: para.replace(/^a |^à /, '') });
-      document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
-      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Solicitação <b class="proto">${n}</b> enviada para ${para}.</span></div></div>`;
-    }
-  });
-  desenha();
-};
-TELAS.portalDesenv = telaPedidoSimples('Desenvolvimento', 'O que precisa ser desenvolvido', 'a Engenharia de produto');
 
 /* ── Aviso da condição do Crédito no orçamento do representante (decisão do usuário, 21/12) ──
    Condição pedida riscada, a liberada embaixo, no meio da tela com o fundo embaçado, toda vez que abrir;

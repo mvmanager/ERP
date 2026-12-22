@@ -1734,7 +1734,7 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - Lista **ordenada pela urgência**: atrasadas → data que o cliente precisa → mais antiga. Colunas Precisa até, Com quem, Na etapa (dias).
   - Prévia com quadro **Prazo** e **Mensagem ao representante** (aparece na solicitação dele e no sino).
   - Aviso no sino quando passa do prazo. Prazos por etapa em **Parâmetros de engenharia de produto**: assumir 1, custo 2, desenho/produção 5 dias úteis; acréscimo da clicheria 20%.
-- **Pedir desenvolvimento** continua simples, esperando a definição do usuário.
+- **Pedir desenvolvimento saiu do menu** (usuário, 22/12): Pedir amostra (item novo ou alteração, custo, desenho, produzir) e Pedir clichê (clichê e faca) já cobrem.
 
 ### Escopo das entregas (decisão do usuário, 15/12)
 - **Entrega 1 · primeiro cliente** (a empresa onde o usuário trabalha, que usa contabilidade e RH por fora): todos os

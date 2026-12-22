@@ -27,13 +27,12 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Atendimentos (SAC) · Ocorrências e alterações (22/12) | ✅ |
 | Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF · Completo do cliente · Clientes por representante/supervisor · Faturamento bruto e líquido · Comissões % e valor · Pedidos e orçamentos · Conversão · Curva ABC · Inativos · Margem · Mix (22/12) | ✅ |
 
-## 2. Portal do representante — 12 de 12 (Pedir amostra/clichê/desenvolvimento ainda simples)
+## 2. Portal do representante — 11 de 11 (Pedir desenvolvimento saiu em 22/12: amostra e clichê já cobrem)
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
 | Solicitações | Solicitar orçamento (prospect com CNPJ, itens com desenho e peso, revisões, Cliente aceitou/recusou) | ✅ |
 | | Pedir amostra · Pedir clichê (vários itens, serviços, anexos; setores Amostras e Clicheria na Engenharia de produto; 22/12) | ✅ |
-| | Pedir desenvolvimento de produto | 🟡 formulário simples (falta definir) |
 | | Minhas solicitações (etapas, preço pronto, PDF, aceite) | ✅ |
 | Meus clientes | Carteira de clientes (só os dele, gerar orçamento de produtos já cadastrados) | ✅ |
 | Meus pedidos | Acompanhar pedidos (etapa de cada pedido) | ✅ |
