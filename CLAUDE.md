@@ -116,6 +116,7 @@ esta seção para a conversa seguinte saber de onde continuar.
   dê descrição clara e sinônimos no campo `chaves` do item; se a tela tem partes internas (abas, quadradinhos,
   seções, listas prontas), cadastre cada parte em `subs` do item (`{ t, d, chaves, prep(box) }`, e a tela
   precisa ter `box._redesenha`) para a busca abrir direto nela. Conferir com um teste de busca a cada entrega.
+- **Regra: Painel Sirion em todas as telas** (usuário, 22/12): todo módulo e toda tela nova, no protótipo e no sistema de verdade, mostram o botão Sirion no canto inferior direito (no protótipo é fixo na página, bloco `Painel Sirion`; com janela aberta sobe para não cobrir o canto de esticar; some só na impressão). Todo aviso novo entra por `NOTIF_FIXAS` + `marcarNotif()` e toda funcionalidade nova entra no menu (`TOPICOS`) para a busca achar. No sistema, o botão fica no layout geral (`sistema/tela/src/Aplicativo.tsx`), não em cada tela.
 - **Regra: Usuários e permissões sempre atualizado junto com a busca** (usuário, 08/12): módulos/submódulos saem de
   `MODULOS` e as funcionalidades saem do menu (`TOPICOS`) automaticamente — por isso todo item novo precisa estar no menu
   (com `t`, `d`, `chaves`). Botão/ação especial nova dentro de uma tela (aprovar, liberar, imprimir, ver custo…) entra na
