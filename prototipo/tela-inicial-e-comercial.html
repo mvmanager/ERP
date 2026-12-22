@@ -3406,14 +3406,14 @@ const TOPICOS = {
     { nome:'Operações', itens:[
       { grupo:'Preços' },
       { ic:'etiqueta', t:'Negociação de preço', d:'Pedidos de desconto dos representantes: mexer em despesa, comissão e lucro, aceitar, contrapropor ou recusar', tela:'custosFila', chaves:'negociacao desconto preco alvo contraproposta comissao lucro despesa', subs:[{ t:'Negociações', d:'Central de orçamentos · aba Negociações', chaves:'negociacoes desconto', prep:(b) => { b._aba = 'neg'; } }] },
-      { ic:'tabela', t:'Tabela de preços', d:'Preços dos produtos: R$/un, R$/kg e R$/m² por faixa, como o preço é formado (processo, quantidade, perfil do cliente)', tela:'vendasPrecos', chaves:'tabela de precos preco por kg preco por m2 metro quadrado perfil do cliente faixas' },
+      { ic:'tabela', t:'Preços vigentes', d:'Último preço válido por cliente e produto (contrato ou pedido), R$/un, R$/kg e R$/m²; reajuste em lote', tela:'vendasPrecos', chaves:'tabela de precos precos vigentes reajuste aumento do papel preco por kg preco por m2 ultimo preco' },
       { ic:'doc', t:'Contratos (BID)', d:'BID ganho vira contrato com preço fixo no período; pedidos contra o contrato e consumo × previsto', tela:'vendasContratos', chaves:'contrato bid concorrencia preco fixo programacao anual semestral' },
             { grupo:'Programas do cliente' },
       { ic:'importar', t:'Importação de pedidos por EDI', d:'Para depois: o cliente manda o arquivo da programação e vira pedido sozinho', novo:'depois' },
       { ic:'grafico', t:'Analisador de programas do cliente', d:'Para depois: compara a programação nova com a anterior (EDI)', novo:'depois' },
       { grupo:'Bloqueios' },
-      { ic:'cadeado', t:'Bloqueio de entrega de produto', d:'Bloquear ou desbloquear a entrega de um produto' },
-      { ic:'cadeado', t:'Bloqueio em item de pedido', d:'Bloquear ou desbloquear um item do pedido' },
+      { ic:'cadeado', t:'Bloqueio de entrega de produto', d:'Segurar a entrega de um produto em todos os pedidos (arte, cliente, ferramenta, qualidade); PCP avisado', tela:'vendasBloqueioProduto', chaves:'bloquear segurar entrega produto bloqueio desbloquear liberar' },
+      { ic:'cadeado', t:'Bloqueio em item de pedido', d:'Segurar um item de um pedido sem cancelar; PCP avisado', tela:'vendasBloqueioItem', chaves:'bloquear segurar item pedido bloqueio desbloquear liberar' },
     ]},
     /* Pedidos: sem "Importar pedidos via arquivo EDI" (já está em Operações) e sem "Gerar
        entrega a partir de pedido horizonte planejado". As 13 alterações do sistema atual
@@ -3672,7 +3672,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.bloquearEntrega = true; PERMS.reajustarPrecos = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -4791,6 +4791,7 @@ function abrirPedido(box){
     ${etapasHTML(p)}
     ${p.etapa === 0 ? `<div class="cl-aviso">${IAVISO}<span><b>${p.devolvido ? 'Devolvido para correção' : 'Aguardando aprovação do Comercial interno'}</b>${p.devolvido ? ': ' + esc(p.devolvido) : ''} · revise, corrija e aprove em <b>Vendas › Pedidos › Aprovação de pedidos</b>. Só depois vai ao PCP.</span></div>` : ''}
     ${p.bloqueio ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Bloqueado:</b> ${esc(p.bloqueio)}</span></div>` : ''}
+    ${(() => { const bs = p.itens.map((i, k) => [k, i, bloqueioDe(p.n, k, i.cod)]).filter(x => x[2] && !x[1].cancelado); return bs.length && p.etapa < ETAPA_FATURADO ? `<div class="cl-aviso apv-warn">${IAVISO}<span><b>🔒 Entrega bloqueada:</b> ${bs.map(([k, i, b]) => `item ${k + 1} (${esc(i.cod)}) · ${esc(b.motivo)}`).join(' · ')}</span></div>` : ''; })()}
     ${c.advert.vendas ? `<div class="cl-aviso">${IAVISO}<span><b>Aviso do cliente:</b> ${esc(c.advert.vendas)}</span></div>` : ''}
     <div class="pd-corpo">
       ${box._alt ? altPedidoHTML(box, p) : box._canc ? cancPedidoHTML(box, p) : pedidoDocHTML(p)}
@@ -4947,7 +4948,7 @@ function cliquePedidos(box, e){
   if (t('[data-add-prod]')) {
     const pr = prodDe(box._novo.cli, t('[data-add-prod]').dataset.addProd);
     lerNovo(box);
-    box._novo.itens.push({ cod: pr.cod, qtd: 1000, preco: precoFaixa(pr, 1000).preco, ents: [ { data:'15/12/2026', qtd:1000 } ] });
+    { const vg = box._novo.cli && precoVigenteDe(box._novo.cli, pr.cod); box._novo.itens.push({ cod: pr.cod, qtd: 1000, preco: vg && diasEntre(HOJE_ATV, vg.ate) >= 0 ? vg.preco : precoFaixa(pr, 1000).preco, ents: [ { data:'15/12/2026', qtd:1000 } ] }); if (vg && diasEntre(HOJE_ATV, vg.ate) >= 0) toast('Preço vigente: ' + brl4(vg.preco) + ' (' + vg.origem + ')'); }
     return recalcNovo(box, true);
   }
   if (t('[data-eadd]')) {
@@ -7439,6 +7440,88 @@ TELAS.relComissaoRecusada = (box) => relatorioTela(box, { titulo:'Comissão recu
     return { kpis: [['Recusas', String(l.length)], ['Em tratativa', String(l.filter(x => /^Em /.test(x.desfecho)).length)], ['Representantes', String(new Set(l.map(x => x.rep)).size)]],
       cols: ['Data', 'Orçamento', 'Cliente', 'Representante', 'Comissão pedida', 'Fábrica baixou (markup)', 'Decisão da empresa'],
       linhas: l.map(x => [x.data, orcN(x.orc), esc(x.cli), `<b>${esc(x.rep)}</b>`, n2(x.comDe, 1) + '% → ' + n2(x.comPara, 1) + '%', '−' + n2(x.empBaixou, 1) + ' p.p.', esc(x.desfecho)]) }; } });
+/* ════ Preços vigentes + reajuste (usuário, 22/12): o último preço válido por cliente e produto (contrato BID > pedido),
+   R$/un, R$/kg e R$/m² só informativo; reajuste em lote por % com motivo (contratos ficam de fora). ════ */
+const REAJUSTES = [], PRECO_AJ = {};
+const m2Prod = (pr) => { const [c, l, a] = String(pr && pr.med || '').split('×').map(Number); if (!c || !l) return 0; return a ? (2 * (c + l) + 30) * (l + a) / 1e6 : c * l / 1e6; };
+function precosVigentes(){ const m = {}, put = (k, o) => { const x = m[k]; if (!x || o.prio > x.prio || (o.prio === x.prio && dataNumA(o.data) > dataNumA(x.data))) m[k] = o; };
+  PEDIDOS.filter(p => !p.cancelado).forEach(p => (p.itens || []).filter(i => !i.cancelado && i.preco).forEach(i => { const d = dataPed(p.data), v = dataDe(d); v.setMonth(v.getMonth() + (PV.validadeOrc || 3));
+    put(p.cli + '|' + i.cod, { cli: p.cli, cod: i.cod, preco: i.preco, data: d, ate: v.toLocaleDateString('pt-BR'), origem: 'Pedido ' + p.n, prio: 1 }); }));
+  CONTRATOS.forEach(ct => ct.itens.forEach(i => put(ct.cli + '|' + i.cod, { cli: ct.cli, cod: i.cod, preco: i.preco, data: ct.inicio, ate: ct.fim, origem: 'Contrato ' + ct.n, prio: 3, contrato: true })));
+  return Object.entries(m).map(([k, o]) => { const a = PRECO_AJ[k]; return { k, ...o, ...(a && !o.contrato ? { preco: a.preco, origem: a.origem, reaj: a.data, ate: a.ate } : {}) }; }); }
+const precoVigenteDe = (cli, cod) => precosVigentes().find(x => x.cli === cli && x.cod === cod);
+TELAS.vendasPrecos = (box) => { const st0 = { pct: '', mot: '', prev: false };
+  const filtra = (st) => precosVigentes().filter(x => { const c = cliDe(x.cli); return c && (!st.cli || nomeExib(c) === st.cli) && (!st.rep || repDe(c) === st.rep) && (!st.prod || (x.cod + ' ' + ((todosProdutos().find(p => p.cod === x.cod) || {}).desc || '')).toLowerCase().includes(st.prod.toLowerCase())); });
+  relatorioTela(box, { titulo:'Preços vigentes', semPeriodo:true, dica:'Último preço válido por cliente e produto.',
+    onClick: (e, st) => { const q = (x) => e.target.closest(x), rj = box._rj || (box._rj = { ...st0 }); const ler = () => { box.querySelectorAll('[data-rj]').forEach(el => { rj[el.dataset.rj] = el.value; }); box.querySelectorAll('[data-pv]').forEach(el => { st[el.dataset.pv] = el.value; }); };
+      if (q('[data-rl-f]')) { ler(); return false; }
+      if (q('[data-rl-l]')) { ['cli', 'rep', 'prod'].forEach(k => { st[k] = ''; }); box._rj = { ...st0 }; return false; }
+      if (q('[data-rj-prev]')) { ler(); const v = parseBR(rj.pct); if (!v) { toast('Informe o % do reajuste'); return false; } if (!rj.mot) { toast('Escolha o motivo'); return false; } rj.prev = true; return true; }
+      if (q('[data-rj-x]')) { box._rj = { ...st0 }; return true; }
+      if (q('[data-rj-ok]')) { const v = parseBR(rj.pct), l = filtra(st).filter(x => !x.contrato), f = 1 + v / 100, dt = HOJE_ATV, ate = dataDe(dt); ate.setMonth(ate.getMonth() + (PV.validadeOrc || 3));
+        const reps = new Set(); l.forEach(x => { PRECO_AJ[x.k] = { preco: Math.round(x.preco * f * 10000) / 10000, origem: `Reajuste ${dt.slice(0, 5)} (${v > 0 ? '+' : ''}${n2(v, 1)}%)`, data: dt, ate: ate.toLocaleDateString('pt-BR') }; reps.add(repDe(cliDe(x.cli)) || '—'); });
+        REAJUSTES.unshift({ data: dt, pct: v, motivo: rj.mot, por: USUARIO.nome, linhas: l.length });
+        registrar('Preços', 'Reajuste ' + dt, 'Alterou', [['Reajuste', '', `${n2(v, 1)}% · ${rj.mot} · ${l.length} preço(s)`]], 'Comercial › Vendas › Operações › Preços vigentes');
+        reps.forEach(r => NOTIF_FIXAS.unshift({ t: 'Preços reajustados ' + (v > 0 ? '+' : '') + n2(v, 1) + '%', d: r + ' · ' + rj.mot, tela: 'vendasPrecos' })); marcarNotif();
+        toast(l.length + ' preço(s) reajustado(s)'); box._rj = { ...st0 }; return true; }
+      return false; },
+    calc: (st) => { const l = filtra(st), rj = box._rj || (box._rj = { ...st0 }), v = parseBR(rj.pct) || 0, nCt = l.filter(x => x.contrato).length;
+      const linha = (x) => { const pr = todosProdutos().find(p => p.cod === x.cod), kg = pr && pr.peso ? x.preco / pr.peso : 0, m2 = m2Prod(pr), dias = diasEntre(HOJE_ATV, x.ate);
+        return [`<b>${esc(nomeExib(cliDe(x.cli)))}</b>`, `<b class="mono">${esc(pr ? codVer(pr) : x.cod)}</b> ${esc(pr ? pr.desc : '')}`, esc(x.origem), brl4(x.preco), kg ? brl(kg) : '—', m2 ? brl(x.preco / m2) : '—', `${x.ate} ${dias < 0 ? '<span class="pill p-bad">vencido</span>' : dias <= 30 ? '<span class="pill p-warn">vence em ' + dias + ' d</span>' : ''}`,
+          rj.prev && !x.contrato ? `<b>${brl4(x.preco * (1 + v / 100))}</b>` : x.contrato ? '<span class="pill p-info">preço fixo</span>' : (x.reaj || '—')]; };
+      const filtros = `<section class="cl-bloco"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="cl-f"><span>Cliente</span><select data-pv="cli"><option value="">Todos</option>${[...new Set(precosVigentes().map(x => nomeExib(cliDe(x.cli))))].sort().map(o => `<option${st.cli === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Representante</span><select data-pv="rep"><option value="">Todos</option>${[...new Set(precosVigentes().map(x => repDe(cliDe(x.cli))).filter(Boolean))].sort().map(o => `<option${st.rep === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Produto</span><input data-pv="prod" value="${esc(st.prod || '')}" placeholder="código ou descrição"></label></div></section>`;
+      const reaj = !pode('reajustarPrecos') ? '' : `<section class="cl-bloco"><h4>Reajuste em lote <small>${l.length - nCt} preço(s) deste filtro</small></h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <label class="cl-f"><span>Reajuste %</span><input data-rj="pct" value="${esc(rj.pct)}" placeholder="ex.: 8" style="width:90px"></label>
+        <label class="cl-f"><span>Motivo *</span><select data-rj="mot"><option value="">—</option>${['Aumento do papel', 'Energia', 'Frete', 'Mão de obra', 'Outro'].map(o => `<option${rj.mot === o ? ' selected' : ''}>${o}</option>`).join('')}</select></label>
+        ${rj.prev ? `<button class="go" type="button" data-rj-ok>Confirmar reajuste</button><button class="btn2" type="button" data-rj-x>Cancelar</button>` : '<button class="btn2" type="button" data-rj-prev>Ver prévia</button>'}</div>
+        ${nCt ? `<p class="cl-txt" style="margin:6px 0 0">${nCt} preço(s) de contrato não são reajustados.</p>` : ''}${REAJUSTES.length ? `<p class="cl-txt" style="margin:4px 0 0">Último: ${REAJUSTES[0].data} · ${n2(REAJUSTES[0].pct, 1)}% · ${esc(REAJUSTES[0].motivo)} · ${esc(REAJUSTES[0].por)}</p>` : ''}</section>`;
+      const tot = l.reduce((t, x) => t + x.preco, 0);
+      return { kpis: [['Preços vigentes', String(l.length)], ['Vencendo em 30 dias', String(l.filter(x => { const d = diasEntre(HOJE_ATV, x.ate); return d >= 0 && d <= 30; }).length)], ['De contrato', String(nCt)]].concat(rj.prev ? [['Prévia', `${v > 0 ? '+' : ''}${n2(v, 1)}% em ${l.length - nCt}`]] : []),
+        html: filtros + reaj, cols: ['Cliente', 'Produto', 'Origem', 'R$/un', 'R$/kg', 'R$/m²', 'Válido até', rj.prev ? 'Depois do reajuste' : 'Reajuste'], linhas: l.sort((a, b) => nomeExib(cliDe(a.cli)).localeCompare(nomeExib(cliDe(b.cli)))).map(linha), _tot: tot }; } });
+};
+/* ════ Bloqueios (usuário, 22/12): Comercial e PCP bloqueiam a entrega de um produto ou um item de pedido.
+   Não cancela; avisa o PCP; aparece em Entregas, no pedido e no Portal. Desbloquear exige motivo. ════ */
+const BLOQUEIOS = [];
+const MOTIVOS_BLOQ = ['Arte em revisão', 'Cliente pediu para segurar', 'Ferramenta (clichê/faca)', 'Qualidade', 'Outro'];
+const bloqueioDe = (ped, idx, cod) => BLOQUEIOS.find(b => b.ativo && ((b.tipo === 'produto' && b.cod === cod) || (b.tipo === 'item' && b.ped === ped && b.item === idx)));
+function bloquear(b){ BLOQUEIOS.unshift({ ...b, por: USUARIO.nome, data: HOJE_ATV, ativo: true });
+  const alvo = b.tipo === 'produto' ? 'Produto ' + b.cod : 'Pedido ' + b.ped + ' · item ' + (b.item + 1) + ' (' + b.cod + ')';
+  registrar(b.tipo === 'produto' ? 'Produto' : 'Pedido', alvo, 'Alterou', [['Entrega', 'liberada', 'bloqueada: ' + b.motivo + (b.obs ? ' · ' + b.obs : '')]], 'Comercial › Vendas › Operações › Bloqueios');
+  NOTIF_FIXAS.unshift({ t: 'PCP · entrega bloqueada', d: alvo + ' · ' + b.motivo, tela: b.tipo === 'produto' ? 'vendasBloqueioProduto' : 'vendasBloqueioItem' }); marcarNotif(); }
+function desbloquear(b, mot){ b.ativo = false; b.desbloqueio = { por: USUARIO.nome, data: HOJE_ATV, motivo: mot };
+  const alvo = b.tipo === 'produto' ? 'Produto ' + b.cod : 'Pedido ' + b.ped + ' · item ' + (b.item + 1) + ' (' + b.cod + ')';
+  registrar(b.tipo === 'produto' ? 'Produto' : 'Pedido', alvo, 'Alterou', [['Entrega', 'bloqueada', 'liberada: ' + mot]], 'Comercial › Vendas › Operações › Bloqueios');
+  NOTIF_FIXAS.unshift({ t: 'PCP · entrega liberada', d: alvo + ' · ' + mot, tela: b.tipo === 'produto' ? 'vendasBloqueioProduto' : 'vendasBloqueioItem' }); marcarNotif(); }
+function telaBloqueio(box, tipo){
+  box.classList.add('cl-box'); const st = box._bq || (box._bq = { cod: '', ped: '', item: '', mot: '', obs: '', desb: null });
+  const pedsAbertos = PEDIDOS.filter(p => !p.cancelado && p.etapa < ETAPA_FATURADO);
+  const desenha = () => { const pd = pode('bloquearEntrega'), ativos = BLOQUEIOS.filter(b => b.tipo === tipo && b.ativo), enc = BLOQUEIOS.filter(b => b.tipo === tipo && !b.ativo);
+    const ped = pedsAbertos.find(p => p.n === st.ped), alvoTxt = (b) => tipo === 'produto' ? `<b class="mono">${esc(b.cod)}</b> ${esc((todosProdutos().find(p => p.cod === b.cod) || {}).desc || '')}` : `Pedido <b>${esc(b.ped)}</b> · item ${b.item + 1} · <span class="mono">${esc(b.cod)}</span>`;
+    const form = !pd ? '' : `<section class="cl-bloco"><h4>Bloquear</h4><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      ${tipo === 'produto' ? `<label class="cl-f"><span>Produto *</span><select data-bq="cod"><option value="">—</option>${todosProdutos().filter(p => p.sit !== 'Inativo').map(p => `<option value="${esc(p.cod)}"${st.cod === p.cod ? ' selected' : ''}>${esc(codVer(p))} · ${esc(p.desc)}</option>`).join('')}</select></label>`
+        : `<label class="cl-f"><span>Pedido *</span><select data-bq="ped"><option value="">—</option>${pedsAbertos.map(p => `<option${st.ped === p.n ? ' selected' : ''}>${p.n}</option>`).join('')}</select></label><label class="cl-f"><span>Item *</span><select data-bq="item"><option value="">—</option>${ped ? ped.itens.map((i, k) => i.cancelado ? '' : `<option value="${k}"${st.item === String(k) ? ' selected' : ''}>${k + 1} · ${esc(i.cod)}</option>`).join('') : ''}</select></label>`}
+      <label class="cl-f"><span>Motivo *</span><select data-bq="mot"><option value="">—</option>${MOTIVOS_BLOQ.map(o => `<option${st.mot === o ? ' selected' : ''}>${o}</option>`).join('')}</select></label>
+      <label class="cl-f" style="flex:1"><span>Observação</span><input data-bq="obs" value="${esc(st.obs)}"></label><button class="go" type="button" data-bq-ok>Bloquear</button></div><p class="cl-txt" style="margin:6px 0 0">O PCP será avisado. ${tipo === 'item' ? 'O item não é cancelado.' : 'Vale para todos os pedidos deste produto.'}</p></section>`;
+    const tab = (l, ativo) => `<table class="pd-tab"><thead><tr><th>${tipo === 'produto' ? 'Produto' : 'Pedido / item'}</th><th>Motivo</th><th>Bloqueado por</th>${ativo ? '<th></th>' : '<th>Liberado</th>'}</tr></thead><tbody>${l.map(b => { const i = BLOQUEIOS.indexOf(b);
+      return `<tr><td>${alvoTxt(b)}</td><td>${esc(b.motivo)}${b.obs ? ' <small class="cl-txt">' + esc(b.obs) + '</small>' : ''}</td><td>${esc(b.por)} · ${esc(b.data)}</td><td>${ativo ? (pd ? (st.desb === i ? `<input data-bq-dmot placeholder="Motivo da liberação" style="width:180px"> <button class="go mini" type="button" data-bq-dok="${i}">Liberar</button>` : `<button class="mini" type="button" data-bq-d="${i}">Desbloquear</button>`) : '<span class="pill p-bad">🔒 bloqueado</span>') : esc(b.desbloqueio.por + ' · ' + b.desbloqueio.data + ' · ' + b.desbloqueio.motivo)}</td></tr>`; }).join('') || `<tr><td colspan="4" class="cl-txt">Nenhum.</td></tr>`}</tbody></table>`;
+    box.innerHTML = `<div class="pd-corpo">${form}<section class="cl-bloco"><h4>Bloqueados agora <small>${ativos.length}</small></h4>${tab(ativos, true)}</section>${enc.length ? `<section class="cl-bloco"><h4>Liberados</h4>${tab(enc, false)}</section>` : ''}</div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const k = e.target.dataset.bq; if (k) { st[k] = e.target.value; if (k === 'ped') st.item = ''; if (k === 'ped' || k === 'cod') desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x); if (!pode('bloquearEntrega')) return;
+    if (q('[data-bq-ok]')) { box.querySelectorAll('[data-bq]').forEach(el => { st[el.dataset.bq] = el.value; });
+      if (tipo === 'produto' ? !st.cod : (!st.ped || st.item === '')) return toast(tipo === 'produto' ? 'Escolha o produto' : 'Escolha o pedido e o item'); if (!st.mot) return toast('Escolha o motivo');
+      if (tipo === 'produto') { if (BLOQUEIOS.some(b => b.ativo && b.tipo === 'produto' && b.cod === st.cod)) return toast('Já está bloqueado'); bloquear({ tipo, cod: st.cod, motivo: st.mot, obs: st.obs }); }
+      else { const p = PEDIDOS.find(x => x.n === st.ped), k = +st.item; if (bloqueioDe(p.n, k, '__')) return toast('Já está bloqueado'); bloquear({ tipo, ped: p.n, item: k, cod: p.itens[k].cod, motivo: st.mot, obs: st.obs }); p.hist.push(['agora', 'Item ' + (k + 1) + ' bloqueado: ' + st.mot, USUARIO.nome]); }
+      toast('Bloqueado · PCP avisado'); Object.assign(st, { cod: '', ped: '', item: '', mot: '', obs: '' }); return desenha(); }
+    const d = q('[data-bq-d]'); if (d) { st.desb = +d.dataset.bqD; return desenha(); }
+    const ok = q('[data-bq-dok]'); if (ok) { const m = (box.querySelector('[data-bq-dmot]') || {}).value || ''; if (!m.trim()) return toast('Escreva o motivo da liberação'); const b = BLOQUEIOS[+ok.dataset.bqDok]; desbloquear(b, m.trim());
+      if (b.tipo === 'item') { const p = PEDIDOS.find(x => x.n === b.ped); if (p) p.hist.push(['agora', 'Item ' + (b.item + 1) + ' liberado: ' + m.trim(), USUARIO.nome]); } st.desb = null; toast('Liberado · PCP avisado'); return desenha(); } });
+  desenha();
+}
+TELAS.vendasBloqueioProduto = (box) => telaBloqueio(box, 'produto');
+TELAS.vendasBloqueioItem = (box) => telaBloqueio(box, 'item');
 TELAS.relInativos = (box) => relatorioTela(box, { titulo:'Clientes inativos e perdidos', semPeriodo:true, rotAgrupar:'Sem comprar há', dica:'Quem parou de comprar, com o valor que comprava.',
   agrupar:[['60', '60 dias ou mais'], ['90', '90 dias ou mais'], ['180', '180 dias ou mais']],
   onClick: (e) => { const b = e.target.closest('[data-rl-agenda]'); if (!b) return false; const c = cliDe(+b.dataset.rlAgenda); ATIVIDADES.push({ id: ATIVIDADES.length + 1, rep: repDe(c) || REP_LOGADO, cli: nomeExib(c), data: HOJE_ATV, hora:'', tipo:'Visita', txt:'Reativar cliente (sem comprar)', feita:false });
@@ -7462,11 +7545,11 @@ TELAS.relMix = (box) => relatorioTela(box, { titulo:'Mix de produtos', de:'01/07
 
 /* ── Vendas › Consultas › Entregas (usuário, 22/12): pelas datas dos pedidos; quando a Expedição existir, ganha
    embarque e nota. Começa vazia; Filtrar, Limpar, Imprimir lista. ── */
-const entregasDosPedidos = () => PEDIDOS.filter(p => !p.cancelado).flatMap(p => (p.itens || []).filter(it => !it.cancelado).flatMap(it => (it.ents || []).filter(e => !e.cancelada).map(e => {
+const entregasDosPedidos = () => PEDIDOS.filter(p => !p.cancelado).flatMap(p => (p.itens || []).flatMap((it, idx) => it.cancelado ? [] : (it.ents || []).filter(e => !e.cancelada).map(e => {
   const pr = todosProdutos().find(x => x.cod === it.cod), c = cliDe(p.cli), feito = p.etapa >= ETAPA_FATURADO;
   const dias = diasEntre(HOJE_ATV, String(e.data).length <= 5 ? e.data + '/2026' : e.data);
   return { data: String(e.data).length <= 5 ? e.data + '/2026' : e.data, ped: p.n, cli: c ? nomeExib(c) : '—', rep: p.rep || (c && repDe(c)) || '—', cod: it.cod, desc: pr ? pr.desc : it.cod, qtd: e.qtd, etapa: ETAPAS[p.etapa] || '—',
-    sit: p.etapa >= ETAPAS.indexOf('Entregue') ? 'Entregue' : feito ? 'Faturado' : dias < 0 ? 'Atrasada' : dias <= 7 ? 'Esta semana' : 'Programada', dias }; })));
+    sit: p.etapa >= ETAPAS.indexOf('Entregue') ? 'Entregue' : feito ? 'Faturado' : dias < 0 ? 'Atrasada' : dias <= 7 ? 'Esta semana' : 'Programada', dias, bloq: !feito && typeof BLOQUEIOS !== 'undefined' ? bloqueioDe(p.n, idx, it.cod) : null }; })));
 TELAS.vendasEntregas = (box) => {
   box.classList.add('cl-box'); const st = box._en || (box._en = { de:'', ate:'', cli:'', rep:'', sit:'', mostrar:false });
   const filtra = () => entregasDosPedidos().filter(x => (!st.cli || x.cli === st.cli) && (!st.rep || x.rep === st.rep) && (!st.sit || x.sit === st.sit) && (!st.de || dataNumA(x.data) >= dataNumA(st.de)) && (!st.ate || dataNumA(x.data) <= dataNumA(st.ate))).sort((a, b) => dataNumA(a.data) - dataNumA(b.data));
@@ -7478,7 +7561,7 @@ TELAS.vendasEntregas = (box) => {
       <button class="go" type="button" data-en-f>Filtrar</button><button class="btn2" type="button" data-en-l>Limpar filtros</button><span style="flex:1"></span>
       <button class="mini" type="button" data-en-rap="Atrasada">${atras} atrasada(s)</button><button class="mini" type="button" data-en-rap="Esta semana">${sem} esta semana</button>${st.mostrar ? '<button class="mini" type="button" data-en-imp>Imprimir lista</button>' : ''}</div>
       <div class="pd-corpo">${!st.mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Ou use os atalhos: atrasadas, esta semana.</span></div>'
-        : `<section class="cl-bloco"><h4>${l.length} entrega(s) <small>${un(l.reduce((t, x) => t + x.qtd, 0))} un.</small></h4><table class="pd-tab"><thead><tr><th>Data</th><th>Pedido</th><th>Cliente</th><th>Produto</th><th class="num">Qtde</th><th>Representante</th><th>Etapa do pedido</th><th>Situação</th></tr></thead><tbody>${l.map(x => `<tr data-en-ped="${x.ped}"><td class="mono">${x.data.slice(0, 5)}</td><td class="mono">${x.ped}</td><td><b>${esc(x.cli)}</b></td><td><span class="mono">${esc(x.cod)}</span> <small class="cl-txt">${esc(x.desc)}</small></td><td class="num">${un(x.qtd)}</td><td>${esc(x.rep)}</td><td class="cl-txt">${esc(x.etapa)}</td><td>${pill(x.sit)}${x.sit === 'Atrasada' ? ` <small class="cl-txt">${-x.dias} dia(s)</small>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada com esses filtros.</td></tr>'}</tbody></table></section>`}</div>`; };
+        : `<section class="cl-bloco"><h4>${l.length} entrega(s) <small>${un(l.reduce((t, x) => t + x.qtd, 0))} un.</small></h4><table class="pd-tab"><thead><tr><th>Data</th><th>Pedido</th><th>Cliente</th><th>Produto</th><th class="num">Qtde</th><th>Representante</th><th>Etapa do pedido</th><th>Situação</th></tr></thead><tbody>${l.map(x => `<tr data-en-ped="${x.ped}"><td class="mono">${x.data.slice(0, 5)}</td><td class="mono">${x.ped}</td><td><b>${esc(x.cli)}</b></td><td><span class="mono">${esc(x.cod)}</span> <small class="cl-txt">${esc(x.desc)}</small></td><td class="num">${un(x.qtd)}</td><td>${esc(x.rep)}</td><td class="cl-txt">${esc(x.etapa)}</td><td>${pill(x.sit)}${x.bloq ? ` <span class="pill p-bad" title="${esc(x.bloq.motivo)}">🔒 bloqueado</span>` : ''}${x.sit === 'Atrasada' ? ` <small class="cl-txt">${-x.dias} dia(s)</small>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada com esses filtros.</td></tr>'}</tbody></table></section>`}</div>`; };
   box._redesenha = desenha;
   const ler = () => box.querySelectorAll('[data-en]').forEach(el => { st[el.dataset.en] = el.value; });
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.en) { ler(); st.mostrar = true; desenha(); } });
@@ -8289,7 +8372,7 @@ TELAS.portalPedidos = (box) => {
     <div class="pd-linhas po-peds">${lista.map(({ c, ps }) => { const ab = !!box._abertos[c.id], emAberto = ps.filter(p => p.etapa < 6).length;
       return `<section class="po-cli${ab ? ' aberto' : ''}"><button type="button" class="po-cli-cab" data-pp-cli="${c.id}" aria-expanded="${ab}"><span class="po-seta">${ab ? '▾' : '▸'}</span><b>${esc(nomeExib(c))}</b><span class="cl-txt">${esc(c.razao)} · ${ps.length} pedido(s) · ${emAberto} em andamento · último ${ps[0].data.slice(0,5)}</span><span class="sa-sp"></span>${pillEtapa(ps[0])}</button>
       ${ab ? ps.map(p => `<div class="po-ped">
-        <div class="po-ped-cab"><b class="mono">${p.n}</b> <span class="cl-txt">emitido ${p.data.slice(0,5)} · entrega ${p.itens[0].ents[0].data.slice(0,5)} · ${brl(totalPed(p))}</span> ${pillEtapa(p)}</div>
+        <div class="po-ped-cab"><b class="mono">${p.n}</b> <span class="cl-txt">emitido ${p.data.slice(0,5)} · entrega ${p.itens[0].ents[0].data.slice(0,5)} · ${brl(totalPed(p))}</span> ${pillEtapa(p)}${p.etapa < ETAPA_FATURADO && p.itens.some((i, k) => !i.cancelado && bloqueioDe(p.n, k, i.cod)) ? ' <span class="pill p-bad">🔒 entrega bloqueada</span>' : ''}</div>
         ${p.antecipado === 'pergunta' && !p.cancelado ? `<div class="cl-aviso apv-warn">${IAVISO}<span><b>O Crédito liberou só com pagamento antecipado.</b> Pergunte ao cliente: </span><button class="go" type="button" data-pp-ant-sim="${p.n}">Cliente aceitou antecipado</button><button class="btn2" type="button" data-pp-ant-nao="${p.n}">Cliente não quis</button></div>` : ''}
         ${etapasHTML(p)}</div>`).join('') : ''}</section>`; }).join('') || '<p class="cl-txt">Nenhum pedido.</p>'}</div>`;
   };
@@ -8438,6 +8521,8 @@ const ACOES = [
   ['comercial/credito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
   ['comercial/credito','alterarLimite','Alterar limite de crédito',''],
   ['comercial/vendas','verComissoesTodas','Ver as comissões de todos','Sem ela, cada um vê só a sua'],
+  ['comercial/vendas','bloquearEntrega','Bloquear entrega de produto ou item de pedido','O PCP é avisado'],
+  ['comercial/vendas','reajustarPrecos','Reajustar preços vigentes em lote','Contratos de preço fixo ficam de fora'],
   ['comercial/vendas','atenderSAC','Atender SAC (responder, encaminhar, resolver)',''],
   ['comercial/credito','editarPolitica','Mudar a política de crédito','Só o Administrador'],
   ['comercial/credito','liberarAcimaDiretoria','Liberar pedido muito acima do limite','Acima do % do Crédito (Diretoria)'],
@@ -8468,12 +8553,12 @@ function perfilDe(id, nome, d, areas, acoes, cart, fa2){
 }
 const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026 */
   perfilDe('adm', 'Administrador', 'Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)', '*:2', '*', 2, true),
-  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'verComissoesTodas atenderSAC gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
+  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'verComissoesTodas atenderSAC bloquearEntrega gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
   perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'atenderSAC aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista alterarPedidoPCP', 2),
   perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
-  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'verComissoesTodas atenderSAC liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
+  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'verComissoesTodas atenderSAC reajustarPrecos liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
   perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
   perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente docsCredito', 2),
 ];

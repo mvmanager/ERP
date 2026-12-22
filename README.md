@@ -1687,6 +1687,24 @@ Administrador); o representante não vê essa precificação e continua pela Sol
 - **Preço por m²:** saiu do menu. O preço é por unidade e por kg; o m² fica só como informação.
 - **EDI** (o cliente manda o arquivo da programação e vira pedido sozinho): **para depois**.
 
+### Preços vigentes, reajuste e bloqueios (usuário, 22/12; fotos 384–389)
+
+- **Preços vigentes** (Vendas › Operações; antes "Tabela de preços"). O preço continua saindo do cálculo (produto/processo → quantidade → cliente); esta tela só junta o **último preço válido** por cliente e produto.
+  - Origem: **Contrato (BID)**, válido até o fim do contrato; ou o **último pedido**, válido por 3 meses.
+  - Colunas: R$/un, R$/kg e R$/m² (só informativo), válido até ("vence em X d" / "vencido") e último reajuste.
+  - Começa vazia, com filtros de cliente, representante e produto e botão Imprimir.
+  - **Pedido lançado à mão** puxa o preço vigente sozinho, com aviso da origem.
+- **Reajuste em lote** (só com `reajustarPrecos`: Administrador e Diretoria).
+  - Funciona sobre o que está filtrado: % + motivo obrigatório (papel, energia, frete, mão de obra, outro).
+  - **Prévia** antes × depois, depois **Confirmar**.
+  - **Contratos de preço fixo ficam de fora**.
+  - Os representantes afetados recebem aviso, e tudo vai para o histórico.
+- **Bloqueio de entrega de produto** e **Bloqueio em item de pedido** (só com `bloquearEntrega`: Administrador, Comercial e PCP).
+  - Pedem o motivo (arte em revisão, cliente pediu para segurar, ferramenta, qualidade, outro) e uma observação.
+  - **Não cancelam** nada. O **PCP é avisado** ao bloquear e ao liberar.
+  - A etiqueta **🔒 bloqueado** aparece nas Entregas, na ficha do pedido e no Portal › Acompanhar pedidos.
+  - Liberar exige motivo. Sem a permissão, a tela mostra só a lista.
+
 ### Escopo das entregas (decisão do usuário, 15/12)
 - **Entrega 1 · primeiro cliente** (a empresa onde o usuário trabalha, que usa contabilidade e RH por fora): todos os
   módulos, menos Contabilidade e Folha/Treinamento. **RH › Cargos e salários entra**, feito por último.
@@ -1827,6 +1845,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central › Negociações | Revisão do orçamento (Rev. n com preço novo), aviso ao representante, histórico | Política de preço (margens A/C, comissão) |
 | Solicitação marcada BID | Central › aba BID com margem D | Planilha do cliente (itens) |
 | Aprovação de pedidos (BID ganho) | Contratos (BID): preço fixo no período, consumo × previsto, pedidos contra o contrato → PCP | Aceite do cliente |
+| Preços vigentes | Preço puxado no pedido lançado à mão; aviso de reajuste aos representantes | Pedidos, Contratos (BID) |
+| Bloqueios (produto / item) | Aviso ao PCP; etiqueta em Entregas, ficha do pedido e Portal › Acompanhar pedidos; histórico | Produtos, Pedidos |
 
 ## Ligação com equipamentos da fábrica (plano)
 - O sistema poderá receber dados de **máquinas** (velocidade, metros, caixas, paradas),
