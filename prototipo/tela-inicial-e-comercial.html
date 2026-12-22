@@ -33,7 +33,7 @@ button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=
 .ps-sir{display:flex;gap:12px;align-items:flex-start}.ps-av0{width:30px;height:30px;border-radius:9px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}.ps-av0 img{width:20px;height:20px}
 .ps-cont{flex:1;min-width:0}.ps-nome{font-size:12px;font-weight:650;color:var(--muted);margin:5px 0 6px}
 .ps-txt{margin:0 0 8px}.ps-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(28,25,23,.05)}
-.ps-intro{max-width:640px}.ps-intro p{margin:0;line-height:1.55}.ps-intro p+p{margin-top:6px;color:var(--muted)}
+.ps-intro{max-width:640px}.ps-lrel{padding:4px 14px}.ps-lr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0}.ps-lr+.ps-lr{border-top:1px solid var(--line)}.ps-intro p{margin:0;line-height:1.55}.ps-intro p+p{margin-top:6px;color:var(--muted)}
 .ps-ch{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}.ps-tit b{display:block;font-size:14.5px;font-weight:650}
 .ps-ic{width:34px;height:34px;border-radius:9px;background:var(--warn-soft,#f4e6d3);color:var(--warn,#7a4a1f);display:grid;place-items:center;flex:none}
 .ps-cam{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:2px}.ps-cam i{font-style:normal;color:#a9743f}
@@ -9306,12 +9306,21 @@ mostrarTela();
   const PARAR = new Set('o a os as de do da dos das e em no na nos nas por para pra um uma com que qual quais tem ter onde aonde fica eu como posso consigo quero queria preciso ver mostrar sistema me meu minha la isso se'.split(' '));
   const lev = (a, b) => { if (a === b) return 0; let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
   const toks = (s) => norm(String(s)).split(/\s+/).filter(w => w && !PARAR.has(w));
-  const casa = (w, n, k) => { const alts = [w].concat(SIN[w] || []).map(raiz); let m = 0;
-    alts.forEach((a, ai) => { const peso = ai ? .9 : 1;
-      if (n.includes(a)) m = Math.max(m, 1 * peso); else if (k.has(a)) m = Math.max(m, .8 * peso);
-      else if ([...k].some(x => x.length > 3 && a.length > 3 && Math.min(x.length, a.length) / Math.max(x.length, a.length) >= .6 && (x.startsWith(a) || a.startsWith(x)))) m = Math.max(m, .55 * peso);
-      else { const pa = (x) => Math.abs(x.length - a.length) <= 2 && lev(a, x) <= (a.length >= 8 ? 2 : 1); if (a.length >= 5 && n.some(pa)) m = Math.max(m, .75 * peso); else if (a.length >= 5 && [...k].some(pa)) m = Math.max(m, .5 * peso); } });
+  const casa = (w, n, k) => { const alts = [w, raiz(w)].concat((SIN[w] || []).map(raiz)); let m = 0; const ks = [...k];
+    const perto = (a, x) => a.length >= 4 && Math.abs(x.length - a.length) <= 2 && lev(a, x) <= (a.length >= 7 || (a.length >= 5 && a[0] === x[0] && a[1] === x[1]) ? 2 : 1);
+    alts.forEach((a, ai) => { const peso = ai > 1 ? .9 : 1;
+      if (n.includes(a)) m = Math.max(m, 1 * peso);
+      else if (k.has(a)) m = Math.max(m, .8 * peso);
+      else if (a.length >= 4 && n.some(x => x.startsWith(a) && a.length / x.length >= .6)) m = Math.max(m, .85 * peso);
+      else if (n.some(x => perto(a, x))) m = Math.max(m, .75 * peso);
+      else if (ks.some(x => x.length > 3 && a.length > 3 && Math.min(x.length, a.length) / Math.max(x.length, a.length) >= .6 && (x.startsWith(a) || a.startsWith(x)))) m = Math.max(m, .6 * peso);
+      else if (ks.some(x => perto(a, x))) m = Math.max(m, .5 * peso); });
     return m; };
+  /* nomes do dia a dia que apontam para uma tela certa */
+  const APELIDOS = { clientes:'Prospects e clientes', cliente:'Prospects e clientes', prospects:'Prospects e clientes', prospect:'Prospects e clientes', cadastro_de_clientes:'Prospects e clientes',
+    representantes:'Representantes', representante:'Representantes', vendedores:'Representantes', pedidos:'Pedidos', pedido:'Pedidos', orcamento:'Solicitar orçamento', orcamentos:'Meus orçamentos',
+    entregas:'Entregas', prazos:'Prazos de pagamento', metas:'Metas de vendas', meta:'Metas de vendas', curva_abc:'Curva ABC de clientes', comissoes:'Minhas comissões', comissao:'Minhas comissões' };
+  const ehRelat = (w) => w.startsWith('relat') || (w.length >= 7 && lev(w, 'relatorio') <= 2) || (w.length >= 7 && lev(w, 'relatorios') <= 2);
   const registros = () => {
     const l = [];
     FU.filter(o => !o.rep || o.rep === REP_LOGADO || true).forEach(o => l.push({ tipo:'Registro', nome: o.orc, modulo: 'Orçamento · ' + o.cli + ' · ' + o.rep, abrir: () => abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: fuFaixa(o), orc:null, reg:null, dec:null, fechados:{} }; }) }));
@@ -9320,15 +9329,30 @@ mostrarTela();
     Object.values(ENG_SOL).forEach(e => l.push({ tipo:'Registro', nome: e.n, modulo: e.tipo + ' · ' + e.cli, abrir: () => abrirTela(e.tipo === 'Amostra' ? 'engAmostras' : 'engClicheria') }));
     l.forEach(r => { r._n = toks(r.nome).map(raiz); r._k = new Set(toks(r.nome + ' ' + r.modulo).map(raiz)); r._id = norm(r.nome).replace(/[^a-z0-9]/g, ''); });
     return l; };
-  const procurar = (q) => { const qt = toks(q); if (!qt.length) return []; const qid = norm(q).replace(/[^a-z0-9]/g, '');
+  const procurar = (q) => { let qt = toks(q); if (!qt.length) return []; const qid = norm(q).replace(/[^a-z0-9]/g, '');
+    const relHint = qt.some(ehRelat); qt = qt.filter(w => !ehRelat(w)); if (!qt.length) qt = ['relatorio'];
+    const chaveQ = qt.join('_'); let apel = APELIDOS[chaveQ];
+    if (!apel) { const k2 = Object.keys(APELIDOS).find(k => k.length >= 5 && Math.abs(k.length - chaveQ.length) <= 2 && lev(k, chaveQ) <= 2); if (k2) apel = APELIDOS[k2]; }
+    const qn = qt.map(raiz).join(' ');
     const itens = catalogo().map(c => ({ c, tipo: c.tipo })).concat(registros().map(c => ({ c, tipo:'Registro' })));
     return itens.map(o => { const c = o.c; let s = 0, ok = 0; qt.forEach(w => { const m = casa(w, c._n, c._k); if (m) ok++; s += m; });
-      let sc = ok / qt.length >= .5 ? s / qt.length : 0; if (o.tipo === 'Registro' && c._id && qid.includes(c._id) && c._id.length >= 3) sc = Math.max(sc, 1.2);
-      if (o.tipo === 'Relatório' && /relat/.test(norm(q)) && sc) sc += .15; if (o.tipo === 'Registro' && !/\d/.test(q) && sc < .9) sc *= .6;
+      let sc = ok / qt.length >= .5 ? s / qt.length : 0;
+      if (sc && c._n.length) { const cobre = c._n.filter(x => qt.some(w => casa(w, [x], new Set([x])) >= .7)).length / c._n.length; sc += .3 * cobre; }
+      if (c._n.join(' ') === qn && (!relHint || o.tipo === 'Relatório')) sc += 1;
+      if (o.tipo === 'Registro' && c._id && qid.includes(c._id) && c._id.length >= 3) sc = Math.max(sc, 1.6);
+      if (o.tipo === 'Registro' && !/\d/.test(q) && sc < 1.2) sc *= .6;
+      if (relHint) sc = o.tipo === 'Relatório' ? (sc ? sc + .35 : 0) : sc * .7;
+      if (apel && !relHint && norm(c.nome).trim() === norm(apel).trim()) sc += 1.5;
       return { ...o, s: sc }; }).filter(o => o.s >= .45).sort((a, b) => b.s - a.s); };
   const camDe = (c) => String(c.modulo || '').split(' › ');
   const resposta = (q) => { const r = procurar(q);
     if (!r.length) return `<p class="ps-txt">Não encontrei nada parecido com <b>"${E(q)}"</b>.</p><div class="ps-card"><div class="ps-ch"><span class="ps-ic">${ic('ajuda')}</span><div class="ps-tit"><b>Pedir ao suporte</b><span class="ps-cam">Se for um relatório ou uma tela que ainda não existe, o suporte analisa se dá para fazer.</span></div><button class="ps-go" type="button" data-ps-sup="${E(q)}">Pedir ao suporte</button></div></div>`;
+    const idx0 = S.chat.length; S._res = S._res || {}; S._res[idx0] = r;
+    const rels = r.filter(x => x.tipo === 'Relatório' && x.s >= r[0].s - .25);
+    if (toks(q).some(ehRelat) && r[0].tipo === 'Relatório' && rels.length >= 2) {
+      const mais = r.filter(x => !rels.includes(x)).slice(0, 3);
+      return `<p class="ps-txt">Encontrei ${rels.length > 6 ? 'estes' : rels.length} relatórios:</p><div class="ps-card ps-lrel">${rels.slice(0, 6).map(x => `<div class="ps-lr"><span class="ps-ic">${ic('rel')}</span><div class="ps-tit"><b>${E(x.c.nome)}</b><span class="ps-cam">${camDe(x.c).map(E).join('<i>›</i>')}</span></div><button class="ps-go" type="button" data-ps-ir="${idx0}:${r.indexOf(x)}">Abrir ${ic('seta')}</button></div>`).join('')}</div>
+        ${mais.length ? `<div class="ps-tamb"><span>Também pode ser</span>${mais.map(t => `<button type="button" data-ps-ir="${idx0}:${r.indexOf(t)}">${E(t.c.nome)}${ic('seta')}</button>`).join('')}</div>` : ''}`; }
     const o = r[0], c = o.c, rel = o.tipo === 'Relatório', reg = o.tipo === 'Registro', outros = r.slice(1, 4);
     const lead = rel ? 'Encontrei este relatório:' : reg ? 'Encontrei este registro:' : 'Encontrei esta tela:';
     const cam = reg ? `<span class="ps-cam">${E(c.modulo)}</span>` : `<span class="ps-cam">${camDe(c).map(E).join('<i>›</i>')}</span>`;
@@ -9399,7 +9423,7 @@ mostrarTela();
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.aberto) { e.stopPropagation(); fechar(); } }, true);
   const mn0 = marcarNotif; marcarNotif = function () { mn0(); atualizaFab(); };
   lembretes(); setTimeout(() => { marcarNotif(); }, 0);
-  window.painelSirion = { abrir, fechar, S };
+  window.painelSirion = { abrir, fechar, S, procurar };
 }
 
 </script>
