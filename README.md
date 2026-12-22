@@ -1266,6 +1266,22 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### SAC · Atendimento ao cliente e Ocorrências (decisões do usuário, 22/12; fotos 347–351)
+- **Portal › Solicitações › Atendimento ao cliente** (representante; também "Registrar atendimento" na ficha do cliente):
+  cliente (só da carteira), pedido ou orçamento do cliente, **Reclamação** (qualidade, erro na caixa/especificação,
+  quantidade, atraso, avaria, nota/cobrança, devolução) ou **Pedido de alteração** (data, quantidade, local, prazo de
+  pagamento, preço), o que o cliente disse e fotos. Acompanha a conversa e **encerra** depois de resolvido (ou "Não resolveu").
+- **Vendas › Consultas › Atendimentos (SAC)** (interno, ação `atenderSAC`): fila por equipe do supervisor, situação e tipo,
+  atrasados em destaque. No atendimento: conversa, dados do pedido (Abrir pedido / **Alterar pedido** para alterações),
+  **Encaminhar** (área sugerida pelo tipo: qualidade → **Qualidade com RNC**, erro de caixa/preço → **Central de
+  orçamentos**, atraso/data/quantidade → PCP, pagamento/nota → fica no **Comercial**; a área é avisada no sino e responde
+  no próprio atendimento), Pedir informação, **Resolver** (solução obrigatória).
+- Situações: Aberto · Em análise · Encaminhado · Aguardando representante · Resolvido · Encerrado. Prazos (Parâmetros de
+  vendas): 1ª resposta 1 dia útil, solução 5 (qualidade 10), encerra sozinho 5 dias após resolvido. Atrasados também no
+  **Painel do supervisor** (quadradinho "Atendimentos (SAC) atrasados"). Devolução: só registra (nota fica para o Faturamento).
+- **Vendas › Consultas › Ocorrências e alterações**: junta sozinha, por cliente ou pedido, os atendimentos e o histórico
+  (pedidos, crédito, cliente, orçamento). Começa vazia; Filtrar; Imprimir lista.
+
 ### Vendas › Consultas › Entregas (decisão do usuário, 22/12; foto 346)
 - Entregas programadas **pelas datas dos pedidos** (até a Expedição existir): data, pedido, cliente, produto, quantidade,
   representante, etapa do pedido e situação (**Atrasada** com dias, **Esta semana**, Programada, Faturado, Entregue).
@@ -1711,6 +1727,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Solicitação de orçamento (envio) | Engenharia › Produtos | produto novo Em desenvolvimento / versão nova (v2) / produto existente do grupo |
 | Vendas › Aprovação de pedidos (pedido gerado) | Engenharia › Produtos | produto e versão passam a Ativo |
 | Portal › Revisar (3 modos) | Central de orçamentos, Follow-up | Rev. n com o modo (só preço / produto / condição) e o antes → depois |
+| Portal › Atendimento ao cliente / Vendas › Atendimentos (SAC) | Qualidade (RNC), Central de orçamentos, PCP, Vendas › Alterar pedido, Painel do supervisor, Ocorrências | reclamação/alteração, área responsável, conversa, solução |
 | Crédito › Política de crédito | Liberação de pedidos, Aprovação de pedidos, ficha do cliente (limite) | regras de atraso, revisão/aumento do limite, quem libera acima do limite |
 | Crédito › Itens reprovados | Follow-up, Painel do supervisor, Relatórios | o que foi segurado, motivo e desfecho |
 | Vendas › Pedidos › Alterar / Cancelar | PCP (aviso), Portal › Acompanhar pedidos, Registro de ações | o que mudou (antes → depois), motivo, item/entrega cancelados |

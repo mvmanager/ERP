@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* Mãozinha em tudo que é clicável (usuário, 22/12); desabilitado/travado = "não permitido" */
 button,select,summary,a[href],[role=button],label:has(> input[type=checkbox]),label:has(> input[type=radio]),label:has(> input[type=file]),input[type=checkbox],input[type=radio],input[type=file],input[type=submit],input[type=button],.tile,[data-mod],[data-area],.rv-card,
-tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],tr[data-cr],tr[data-fb],tr[data-fo],tr[data-pc],tr[data-ped],tr[data-pr-abre],tr[data-ps],tr[data-rp-abre],tr[data-us-abre],tr[data-en-ped],[data-pr-abre],[data-at-fazer],[data-pc-orcab]{cursor:pointer}
+tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],tr[data-cr],tr[data-fb],tr[data-fo],tr[data-pc],tr[data-ped],tr[data-pr-abre],tr[data-ps],tr[data-rp-abre],tr[data-us-abre],tr[data-en-ped],tr[data-sac],[data-pr-abre],[data-at-fazer],[data-pc-orcab]{cursor:pointer}
 tr[data-ap]:hover,tr[data-apa]:hover,tr[data-apv]:hover,tr[data-au-abre]:hover,tr[data-ca]:hover,tr[data-cli]:hover,tr[data-cr]:hover,tr[data-fb]:hover,tr[data-fo]:hover,tr[data-pc]:hover,tr[data-ped]:hover,tr[data-pr-abre]:hover,tr[data-ps]:hover,tr[data-rp-abre]:hover,tr[data-us-abre]:hover{background:var(--surface-2)}
 button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=true],.rv-trav{cursor:not-allowed}
 </style>
@@ -2839,6 +2839,7 @@ const TOPICOS = {
       { ic:'caixa', t:'Pedir amostra', d:'Amostra de caixa para o cliente aprovar', tela:'portalAmostra' },
       { ic:'impr', t:'Pedir clichê', d:'Clichê novo ou alteração de arte', tela:'portalCliche' },
       { ic:'regua', t:'Pedir desenvolvimento de produto', d:'Faca, caixa nova ou mudança de projeto', tela:'portalDesenv' },
+      { ic:'fone', t:'Atendimento ao cliente', d:'Reclamação ou pedido de alteração do cliente (SAC): abrir, acompanhar e encerrar', tela:'portalSAC', chaves:'sac atendimento reclamacao defeito alteracao pedido cliente' },
       { ic:'lupa', t:'Minhas solicitações', d:'O que ainda está em análise: orçamento na Central, amostra, clichê, desenvolvimento', tela:'portalSolicitacoes' },
     ]},
     { nome:'Meus clientes', itens:[
@@ -3461,8 +3462,8 @@ const TOPICOS = {
        ficha do cliente. Relação de entregas geradas de pedidos HP sai. */
     { nome:'Consultas', itens:[
       { ic:'caminhao', t:'Entregas', d:'Entregas programadas nos pedidos: data, cliente, quantidade, atrasadas, desta semana', tela:'vendasEntregas', chaves:'entregas programadas datas de entrega atrasadas semana plano de entregas cronograma' },
-      { ic:'fone', t:'Atendimentos (SAC)', d:'Atendimentos e reclamações dos clientes' },
-      { ic:'alerta', t:'Ocorrências e alterações', d:'Ocorrências, bloqueios e mudanças de datas e preços' },
+      { ic:'fone', t:'Atendimentos (SAC)', d:'Fila de reclamações e pedidos de alteração dos clientes: encaminhar à Qualidade, Central ou PCP, responder e resolver', tela:'vendasSAC', chaves:'sac atendimento reclamacao cliente qualidade rnc defeito alteracao de pedido encaminhar' },
+      { ic:'alerta', t:'Ocorrências e alterações', d:'Tudo o que aconteceu com o cliente ou pedido: atendimentos, bloqueios, mudanças de data, preço e quantidade', tela:'vendasOcorrencias', chaves:'ocorrencias alteracoes historico cliente pedido mudancas bloqueios cancelamentos' },
     ]},
     { nome:'Relatórios', itens:[
       { ic:'grafico', t:'Análise de vendas', d:'Por representante, supervisor, grupo ou cliente; meta × real e ranking' },
@@ -3656,7 +3657,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -4723,7 +4724,7 @@ TELAS.pedidos = (box) => {
     if (e.target.matches('[data-qtd],[data-preco]')) recalcNovo(box);
   });
   box.addEventListener('change', (e) => { if (e.target.matches('#pdCli')) montarNovo(box, +e.target.value); });
-  if (box._abrirNovo) novoPedido(box, box._abrirNovo); else if (box._abrirPed) { box._sel = box._abrirPed; abrirPedido(box); } else listaPedidos(box);
+  if (box._abrirNovo) novoPedido(box, box._abrirNovo); else if (box._abrirPed) { box._sel = box._abrirPed; abrirPedido(box); if (box._altDireto) setTimeout(() => { const b = box.querySelector('[data-alterar]'); if (b) b.click(); }, 0); } else listaPedidos(box);
 };
 const FILTROS_PD = [ ['abertos','Em aberto', p => !p.cancelado && p.etapa < 5], ['aprov','Aguardando aprovação', p => p.etapa === 0], ['credito','No crédito', p => p.etapa === 1 || (p.bloqueio && p.etapa > 0)], ['producao','Em produção', p => p.etapa >= 2 && p.etapa <= 4], ['faturados','Faturados', p => p.etapa >= 5], ['todos','Todos', () => true] ];
 function listaPedidos(box, soLinhas){
@@ -5091,7 +5092,7 @@ const REPS = [
    das notas fiscais emitidas (devolução e cancelamento descontam); a meta vem de Vendas › Cadastros › Metas de vendas. */
 REPS.forEach(r => { r.fatT = Math.round(r.fat / 6200 * 10) / 10; r.metaT = Math.round(r.meta / 6200); });
 /* Parâmetros de vendas (decisão da empresa). Metas: opcional; a empresa escolhe se mede por valor faturado ou por peso. */
-const PV = { metas: { ligado:true, base:'valor' }, comissao: { externo:5, interno:2, supDireto:true }, validadeOrc: 3, faixasMult: [1.5, 2, 3], semVisita: 60 };
+const PV = { metas: { ligado:true, base:'valor' }, comissao: { externo:5, interno:2, supDireto:true }, validadeOrc: 3, faixasMult: [1.5, 2, 3], semVisita: 60, sac: { resp: 1, sol: 5, solQual: 10, autoEnc: 5 } };
 const comPadrao = (tipo) => tipo === 'Vendedor interno' ? PV.comissao.interno : PV.comissao.externo;
 const REGRAS = [
   { quem:'Eduardo Nunes', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
@@ -6977,10 +6978,11 @@ TELAS.vendasParam = (box) => {
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="cl-f"><span>Validade do orçamento (meses)</span><input data-pv-g="validadeOrc" value="${PV.validadeOrc}" style="width:110px"></label><label class="cl-f"><span>Validade do pedido (meses)</span><input data-pv-g="validadePed" value="${validadeMeses()}" style="width:110px"></label>
           <label class="cl-f"><span>Faixas além da pedida (×)</span><input data-pv-g="faixas" value="${PV.faixasMult.map(m => String(m).replace('.', ',')).join(' / ')}" style="width:150px"></label><span class="cl-txt" style="flex:1;min-width:200px">Ex.: pediu 5.000 → ${faixasDe({ qtd:5000 }).map(un).join(' · ')}</span><button class="go" type="button" data-pv-gsalvar>Salvar</button></div></section>
       <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Follow-up <small>cobrar a resposta do orçamento</small></h4>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">${[['h24','1ª cobrança'],['h48','2ª cobrança'],['h72','3ª cobrança'],['prazo','Prazo final']].map(([k, t]) => `<label class="cl-f"><span>${t} (${k === 'prazo' ? 'dias úteis' : 'horas'})</span><input data-pv-fu="${k}" value="${k === 'prazo' ? FU_REGRAS[k] : FU_REGRAS[k] * 24}" style="width:110px"></label>`).join('')}<button class="go" type="button" data-pv-fusalvar>Salvar</button></div></section></div>`; };
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">${[['h24','1ª cobrança'],['h48','2ª cobrança'],['h72','3ª cobrança'],['prazo','Prazo final']].map(([k, t]) => `<label class="cl-f"><span>${t} (${k === 'prazo' ? 'dias úteis' : 'horas'})</span><input data-pv-fu="${k}" value="${k === 'prazo' ? FU_REGRAS[k] : FU_REGRAS[k] * 24}" style="width:110px"></label>`).join('')}<button class="go" type="button" data-pv-fusalvar>Salvar</button></div></section>
+      <section class="cl-bloco"><h4>Atendimento ao cliente (SAC)</h4><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">${[['resp', '1ª resposta (dias úteis)'], ['sol', 'Solução (dias úteis)'], ['solQual', 'Solução de qualidade (dias úteis)'], ['autoEnc', 'Encerra sozinho após resolvido (dias)']].map(([k, t]) => `<label class="cl-f"><span>${t}</span><input data-pv-sac="${k}" value="${PV.sac[k]}" style="width:110px"></label>`).join('')}<button class="go" type="button" data-pv-sacsalvar>Salvar</button></div></section></div>`; };
   box._redesenha = () => { st.ed = { ...PV.metas }; st.cm = { ...PV.comissao }; desenha(); };
   box.addEventListener('input', (ev) => { const t = ev.target; if (t.dataset.pvCom) st.cm[t.dataset.pvCom] = parseBR(t.value) || 0; });
-  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.pvCom || t.dataset.pvPs || t.dataset.pvPsc || t.dataset.pvG || t.dataset.pvFu) return; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
+  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.pvCom || t.dataset.pvPs || t.dataset.pvPsc || t.dataset.pvG || t.dataset.pvFu || t.dataset.pvSac) return; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
   box.addEventListener('click', (ev) => { if (ev.target.closest('[data-pv-desf]')) { st.ed = { ...PV.metas }; return desenha(); }
     if (ev.target.closest('[data-pv-pssalvar]')) { const mud = [], nm = { semComprar:'Cliente sem comprar há (dias)', caiu:'Queda de compras %', resumo:'Resumo semanal por e-mail', sino:'Aviso no sininho' };
       box.querySelectorAll('[data-pv-ps]').forEach(i => { const k = i.dataset.pvPs, v = Math.round(parseBR(i.value)); if (v > 0 && v !== PV.painel[k]) { mud.push([nm[k], String(PV.painel[k]), String(v)]); PV.painel[k] = v; } });
@@ -6992,6 +6994,7 @@ TELAS.vendasParam = (box) => {
       const mud = []; if (vo !== PV.validadeOrc) mud.push(['Validade do orçamento', PV.validadeOrc + ' meses', vo + ' meses']); if (vp !== validadeMeses()) mud.push(['Validade do pedido', validadeMeses() + ' meses', vp + ' meses']);
       if (fx.join() !== PV.faixasMult.join()) mud.push(['Faixas além da pedida', PV.faixasMult.join(' / '), fx.join(' / ')]); if (!mud.length) return toast('Nada foi alterado');
       PV.validadeOrc = vo; PM.gerais.validade = vp; PV.faixasMult = fx; registrar('Parâmetros de vendas', 'Orçamentos e pedidos', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); desenha(); return toast('Parâmetros salvos'); }
+    if (ev.target.closest('[data-pv-sacsalvar]')) { const mud = []; box.querySelectorAll('[data-pv-sac]').forEach(i => { const k = i.dataset.pvSac, v = Math.round(parseBR(i.value)); if (v > 0 && v !== PV.sac[k]) { mud.push(['SAC ' + k, String(PV.sac[k]), String(v)]); PV.sac[k] = v; } }); if (mud.length) registrar('Parâmetros de vendas', 'SAC', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); toast(mud.length ? 'Prazos do SAC salvos' : 'Nada mudou'); return; }
     if (ev.target.closest('[data-pv-fusalvar]')) { const mud = [], nm = { h24:'1ª cobrança', h48:'2ª cobrança', h72:'3ª cobrança', prazo:'Prazo final' };
       box.querySelectorAll('[data-pv-fu]').forEach(i => { const k = i.dataset.pvFu, v = parseBR(i.value), nv = k === 'prazo' ? Math.round(v) : Math.max(1, Math.round(v / 24)); if (v > 0 && nv !== FU_REGRAS[k]) { mud.push([nm[k], k === 'prazo' ? FU_REGRAS[k] + ' dias' : FU_REGRAS[k] * 24 + 'h', k === 'prazo' ? nv + ' dias' : nv * 24 + 'h']); FU_REGRAS[k] = nv; } });
       if (!mud.length) return toast('Nada foi alterado'); registrar('Parâmetros de vendas', 'Follow-up', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); document.querySelectorAll('.jan-corpo').forEach(b => b !== box && b._redesenha && b._redesenha()); desenha(); return toast('Prazos do follow-up salvos'); }
@@ -7003,6 +7006,132 @@ TELAS.vendasParam = (box) => {
       if (st.ed.base !== PV.metas.base) mud.push(['Meta medida por', nm[PV.metas.base], nm[st.ed.base]]);
       Object.assign(PV.metas, st.ed); registrar('Parâmetros de vendas', 'Metas', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas');
       document.querySelectorAll('.jan-corpo').forEach(b => b !== box && b._rp && b._redesenha && b._redesenha()); desenha(); return toast('Parâmetros de metas salvos'); } });
+  desenha();
+};
+
+/* ════ SAC · Atendimento ao cliente (usuário, 22/12) ════
+   Representante abre (Portal) só para os clientes/pedidos dele; interno (supervisora/Comercial, ação atenderSAC) atende
+   na fila e encaminha: qualidade → Qualidade (RNC), erro de caixa/especificação → Central de orçamentos (confere produto
+   e preço), pagamento/nota → fica com o Comercial; atraso/data → PCP. A área responde no próprio atendimento. */
+const SAC_TIPOS = { 'Reclamação': ['Qualidade', 'Erro na caixa / especificação', 'Quantidade', 'Atraso na entrega', 'Avaria no transporte', 'Nota fiscal / cobrança', 'Devolução'],
+  'Pedido de alteração': ['Data de entrega', 'Quantidade', 'Local de entrega', 'Prazo de pagamento', 'Preço'] };
+const SAC_AREA_SUG = { 'Qualidade':'Qualidade', 'Erro na caixa / especificação':'Central de orçamentos', 'Avaria no transporte':'Qualidade', 'Atraso na entrega':'PCP', 'Data de entrega':'PCP', 'Quantidade':'PCP', 'Preço':'Central de orçamentos' };
+const SAC_AREAS = ['Qualidade', 'Central de orçamentos', 'PCP', 'Comercial'];
+const SAC_ABERTO = ['Aberto', 'Em análise', 'Encaminhado', 'Aguardando representante'];
+const duEntre = (a, b) => { let d = dataDe(a), f = dataDe(b), n = 0; while (d < f) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n++; } return n; };
+const prazoSol = (a) => a.tipo === 'Qualidade' ? PV.sac.solQual : PV.sac.sol;
+const sacAtrasado = (a) => SAC_ABERTO.includes(a.sit) && (duEntre(a.aberto, HOJE_ATV) > prazoSol(a) || (a.sit === 'Aberto' && duEntre(a.aberto, HOJE_ATV) > PV.sac.resp));
+const ATENDIMENTOS = [
+  { n:'AT-0101', cli:'Serra Azul', ped:'4509', rep:'Rafael', grupo:'Reclamação', tipo:'Qualidade', desc:'Cola soltando na aba de fechamento em parte do lote.', sit:'Encaminhado', area:'Qualidade', rnc:'RNC-0031', aberto:'18/12/2026', fotos:['aba-solta.jpg'],
+    conversa:[['18/12 09:10', 'Rafael', 'Cliente mandou fotos: cola soltando em ~5% das caixas.'], ['18/12 11:30', 'Beatriz Lima', 'Encaminhado à Qualidade (RNC-0031).'], ['19/12 15:00', 'Qualidade', 'Amostra do lote recolhida para teste de colagem.']] },
+  { n:'AT-0102', cli:'Horizonte', ped:'4521', rep:'Rafael', grupo:'Pedido de alteração', tipo:'Data de entrega', desc:'Cliente pede antecipar a entrega de 19/12 para 22/12... na verdade adiar para 08/01.', sit:'Aberto', area:'', aberto:'22/12/2026', fotos:[], conversa:[['22/12 08:40', 'Rafael', 'Cliente pediu adiar a entrega do item CX-01042 para 08/01.']] },
+  { n:'AT-0103', cli:'Serra Azul', ped:'4534', rep:'Eduardo Nunes', grupo:'Reclamação', tipo:'Nota fiscal / cobrança', desc:'Boleto veio com vencimento errado.', sit:'Em análise', area:'Comercial', aberto:'12/12/2026', fotos:[], conversa:[['12/12 10:00', 'Eduardo Nunes', 'Boleto da NF 88412 veio para 28 dias, o combinado era 28-42.'], ['12/12 14:20', 'Beatriz Lima', 'Verificando com o Financeiro.']] },
+  { n:'AT-0104', cli:'Mercado Bom Preço', ped:'', orc:'O-1192', rep:'Camila Duarte', grupo:'Reclamação', tipo:'Erro na caixa / especificação', desc:'Medida interna não cabe o produto.', sit:'Resolvido', area:'Central de orçamentos', aberto:'10/12/2026', fotos:['medida.jpg'], solucao:'Revisão com medida 312×232×250 (Rev. 1).',
+    conversa:[['10/12 09:00', 'Camila Duarte', 'Produto não cabe: faltam 2 mm no comprimento.'], ['10/12 16:00', 'Central de orçamentos', 'Medida corrigida e preço revisto na Rev. 1.']] } ];
+const pillSac = (a) => `<span class="pill ${a.sit === 'Encerrado' || a.sit === 'Resolvido' ? 'p-ok' : a.sit === 'Aguardando representante' ? 'p-warn' : 'p-info'}">${a.sit}</span>${sacAtrasado(a) ? ' <span class="pill p-bad">atrasado</span>' : ''}`;
+const sacDetalheHTML = (a, interno) => { const p = a.ped && PEDIDOS.find(x => x.n === a.ped);
+  return `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-sac-volta>‹ Lista</button><div class="cl-nome"><b><span class="mono">${a.n}</span> · ${esc(a.tipo)}</b><small>${esc(a.grupo)} · ${esc(a.cli)}${a.ped ? ' · pedido ' + a.ped : a.orc ? ' · ' + esc(a.orc) : ''} · ${esc(a.rep)} · aberto em ${a.aberto}</small></div>${pillSac(a)}</div>
+    <div class="pd-corpo"><div class="apv-grade" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="cl-kpi"><span>Área</span><b>${esc(a.area || '—')}</b></div><div class="cl-kpi"><span>RNC</span><b>${esc(a.rnc || '—')}</b></div><div class="cl-kpi"><span>Prazo de solução</span><b>${prazoSol(a)} dias úteis</b></div><div class="cl-kpi"><span>Dias úteis aberto</span><b>${duEntre(a.aberto, HOJE_ATV)}</b></div></div>
+      ${p ? `<section class="cl-bloco"><h4>Pedido ${p.n} <small>${ETAPAS[p.etapa] || ''}</small> <button class="mini" type="button" data-sac-ped="${p.n}" style="margin-left:auto">Abrir pedido</button>${interno && a.grupo === 'Pedido de alteração' ? `<button class="mini" type="button" data-sac-alt="${p.n}">Alterar pedido</button>` : ''}</h4><p class="cl-txt" style="margin:0">${(p.itens || []).map(it => `${esc(it.cod)} · ${un(it.qtd)} un. · entregas ${(it.ents || []).map(e => e.data).join(', ')}`).join(' — ')}</p></section>` : ''}
+      <section class="cl-bloco"><h4>Conversa</h4><ul class="cl-tempo">${a.conversa.map(c => `<li><span class="mono">${esc(c[0])}</span><div>${esc(c[2])}<small>${esc(c[1])}</small></div></li>`).join('')}</ul>${a.fotos.length ? `<p class="cl-txt" style="margin:4px 0 0">📎 ${a.fotos.map(esc).join(' · ')}</p>` : ''}${a.solucao ? `<p style="margin:6px 0 0"><b>Solução:</b> ${esc(a.solucao)}</p>` : ''}
+        ${a.sit !== 'Encerrado' ? `<div class="apv-grade" style="margin-top:8px;grid-template-columns:1fr auto"><input data-sac-msg placeholder="${interno ? 'Responder ao representante…' : 'Escrever ao interno…'}"><button class="btn2" type="button" data-sac-env>Enviar</button></div>` : ''}</section>
+      ${interno && a.sit !== 'Encerrado' && a.sit !== 'Resolvido' ? `<section class="cl-bloco"><h4>Tratativa</h4><div class="apv-grade" style="grid-template-columns:auto 1fr auto auto auto">
+        <select data-sac-area>${SAC_AREAS.map(x => `<option${(a.area || SAC_AREA_SUG[a.tipo] || 'Comercial') === x ? ' selected' : ''}>${x}</option>`).join('')}</select><span class="cl-txt">sugerido: ${esc(SAC_AREA_SUG[a.tipo] || 'Comercial')}</span>
+        <button class="btn2" type="button" data-sac-enc>Encaminhar</button><button class="btn2" type="button" data-sac-info>Pedir informação</button>${a.area && a.area !== 'Comercial' ? `<button class="btn2" type="button" data-sac-resparea>Resposta da área</button>` : ''}</div>
+        <div class="apv-grade" style="margin-top:6px;grid-template-columns:1fr auto"><input data-sac-sol placeholder="Solução (obrigatória para resolver)"><button class="go" type="button" data-sac-resolver>Resolver</button></div></section>` : ''}
+      ${!interno && a.sit === 'Resolvido' ? `<section class="cl-bloco"><h4>O cliente ficou satisfeito?</h4><div style="display:flex;gap:8px"><button class="go" type="button" data-sac-fim>Encerrar</button><button class="btn2" type="button" data-sac-reabre>Não resolveu</button></div></section>` : ''}
+    </div></div>`; };
+function sacAcoes(box, a, interno, e){ const q = (x) => e.target.closest(x), g = (k) => ((box.querySelector(`[data-sac-${k}]`) || {}).value || '').trim(), quem = USUARIO.nome, ag = HOJE_ATV.slice(0, 5) + ' ' + agoraTxt().slice(-5);
+  const fala = (txt, por) => a.conversa.push([ag, por || quem, txt]);
+  if (q('[data-sac-env]')) { const m = g('msg'); if (!m) return toast('Escreva a mensagem'); fala(m); if (!interno && a.sit === 'Aguardando representante') a.sit = 'Em análise'; if (interno && a.sit === 'Aberto') a.sit = 'Em análise'; return true; }
+  const ped = q('[data-sac-ped]') || q('[data-sac-alt]'); if (ped) { abrirTelaEm('comercial/vendas', 'pedidos', (n) => { n._abrirPed = ped.dataset.sacPed || ped.dataset.sacAlt; if (ped.dataset.sacAlt) n._altDireto = true; }); return false; }
+  if (!interno) {
+    if (q('[data-sac-fim]')) { a.sit = 'Encerrado'; fala('Encerrado: cliente satisfeito.'); registrar('Atendimento', a.n, 'Alterou', [['Situação', 'Resolvido', 'Encerrado']], 'Comercial › Portal › Atendimento ao cliente'); return true; }
+    if (q('[data-sac-reabre]')) { a.sit = 'Em análise'; fala('Cliente diz que não resolveu.'); return true; }
+    return false; }
+  if (!pode('atenderSAC')) { toast('Sem a permissão "Atender SAC"'); return false; }
+  if (q('[data-sac-enc]')) { const ar = box.querySelector('[data-sac-area]').value; const antes = a.area || '—'; a.area = ar;
+    if (ar === 'Comercial') { a.sit = 'Em análise'; fala('Fica com o Comercial.'); }
+    else { a.sit = 'Encaminhado'; if (ar === 'Qualidade' && !a.rnc) a.rnc = 'RNC-' + String(31 + ATENDIMENTOS.filter(x => x.rnc).length).padStart(4, '0'); fala('Encaminhado à ' + ar + (a.rnc && ar === 'Qualidade' ? ' (' + a.rnc + ')' : '') + '.');
+      NOTIF_FIXAS.unshift({ t: ar + ' · SAC ' + a.n, d: a.cli + ' · ' + a.tipo, tela: 'vendasSAC' }); marcarNotif(); }
+    registrar('Atendimento', a.n, 'Alterou', [['Área', antes, ar], ...(a.rnc ? [['RNC', '', a.rnc]] : [])], 'Comercial › Vendas › Atendimentos (SAC)'); toast(ar === 'Comercial' ? 'Fica com o Comercial' : 'Encaminhado · ' + ar + ' avisada'); return true; }
+  if (q('[data-sac-info]')) { const m = g('msg'); a.sit = 'Aguardando representante'; fala(m || 'Precisamos de mais informações (fotos, lote, quantidade).'); return true; }
+  if (q('[data-sac-resparea]')) { const m = g('msg'); if (!m) return toast('Escreva a resposta da área no campo da conversa'); fala(m, a.area); a.sit = 'Em análise'; return true; }
+  if (q('[data-sac-resolver]')) { const sl = g('sol'); if (!sl) return toast('Escreva a solução'); a.solucao = sl; a.sit = 'Resolvido'; fala('Resolvido: ' + sl);
+    registrar('Atendimento', a.n, 'Alterou', [['Situação', '', 'Resolvido'], ['Solução', '', sl]], 'Comercial › Vendas › Atendimentos (SAC)'); toast('Resolvido · o representante confirma com o cliente'); return true; }
+  return false; }
+TELAS.portalSAC = (box) => {
+  box.classList.add('cl-box'); const st = box._sc || (box._sc = { sel: box._abrirAt || null, novo: box._preCliSac ? { cli: box._preCliSac, grupo:'Reclamação', tipo:'', ped:'', desc:'', foto:'' } : null });
+  const meus = () => ATENDIMENTOS.filter(a => a.rep === REP_LOGADO);
+  const desenha = () => {
+    if (st.sel) { box.innerHTML = sacDetalheHTML(ATENDIMENTOS.find(a => a.n === st.sel), false); return; }
+    if (st.novo) { const n = st.novo, c = cliDe(+n.cli), peds = c ? PEDIDOS.filter(p => p.cli === c.id && !p.cancelado) : [], orcs = c ? SOLICITACOES.filter(x => x.orc && (DADOS_SOL[x.p] || {}).cliId === c.id) : [];
+      box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><button class="voltar" type="button" data-sac-volta>‹ Lista</button><div class="cl-nome"><b>Novo atendimento</b></div><span class="cl-acoes"><button class="go" type="button" data-sac-abrir>Enviar</button></span></div><div class="pd-corpo"><section class="cl-bloco"><div class="apv-grade">
+        <label class="cl-f"><span>Cliente *</span><select data-sacf="cli"><option value="">Escolha…</option>${minhaCarteira().map(x => `<option value="${x.id}"${+n.cli === x.id ? ' selected' : ''}>${esc(nomeExib(x))}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Pedido ou orçamento</span><select data-sacf="ped"><option value="">—</option>${peds.map(p => `<option value="P:${p.n}"${n.ped === 'P:' + p.n ? ' selected' : ''}>Pedido ${p.n} · ${ETAPAS[p.etapa] || ''}</option>`).join('')}${orcs.map(x => `<option value="O:${x.orc}"${n.ped === 'O:' + x.orc ? ' selected' : ''}>${orcN(x.orc).replace(/<[^>]+>/g, '')}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Do que se trata *</span><select data-sacf="grupo">${Object.keys(SAC_TIPOS).map(g => `<option${n.grupo === g ? ' selected' : ''}>${g}</option>`).join('')}</select></label>
+        <label class="cl-f"><span>Tipo *</span><select data-sacf="tipo"><option value="">Escolha…</option>${SAC_TIPOS[n.grupo].map(t => `<option${n.tipo === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label class="cl-f" style="grid-column:span 4"><span>O que o cliente disse *</span><textarea data-sacf="desc" rows="3" style="font:inherit;padding:8px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink)">${esc(n.desc)}</textarea></label>
+        <label class="btn2 ps-file">📎 Fotos<input type="file" data-sacf-foto hidden accept="image/*,.pdf"></label><span class="cl-txt">${esc(n.foto || '')}</span></div></section></div></div>`; return; }
+    const l = meus();
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt" style="flex:1"><b>${l.filter(a => SAC_ABERTO.includes(a.sit)).length}</b> em aberto · ${l.filter(a => a.sit === 'Resolvido').length} para confirmar</span><button class="go cl-novo" type="button" data-sac-novo>＋ Novo atendimento</button></div>
+      <div class="pd-corpo"><section class="cl-bloco"><table class="pd-tab"><thead><tr><th>Nº</th><th>Cliente</th><th>Tipo</th><th>Pedido</th><th>Aberto</th><th>Situação</th></tr></thead><tbody>${l.map(a => `<tr data-sac="${a.n}"><td class="mono">${a.n}</td><td><b>${esc(a.cli)}</b></td><td>${esc(a.tipo)}<small class="cl-txt" style="display:block">${esc(a.grupo)}</small></td><td class="mono">${esc(a.ped || a.orc || '—')}</td><td class="mono">${a.aberto.slice(0, 5)}</td><td>${pillSac(a)}</td></tr>`).join('') || '<tr><td class="cl-txt">Nenhum atendimento.</td></tr>'}</tbody></table></section></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const t = e.target; if (!st.novo) return; if (t.matches('[data-sacf-foto]')) { st.novo.foto = (t.files[0] || {}).name || ''; return desenha(); }
+    const k = t.dataset.sacf; if (k) { st.novo[k] = t.value; if (k === 'grupo') st.novo.tipo = ''; if (k === 'cli') st.novo.ped = ''; if (['cli', 'grupo'].includes(k)) desenha(); } });
+  box.addEventListener('input', (e) => { const k = e.target.dataset.sacf; if (k && st.novo) st.novo[k] = e.target.value; });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-sac-volta]')) { st.sel = null; st.novo = null; return desenha(); }
+    if (q('[data-sac-novo]')) { st.novo = { cli:'', grupo:'Reclamação', tipo:'', ped:'', desc:'', foto:'' }; return desenha(); }
+    const r = q('tr[data-sac]'); if (r) { st.sel = r.dataset.sac; return desenha(); }
+    if (q('[data-sac-abrir]')) { const n = st.novo, c = cliDe(+n.cli); if (!c || !n.tipo || !n.desc.trim()) return toast('Escolha cliente, tipo e escreva o que o cliente disse');
+      const num = 'AT-' + String(Math.max(...ATENDIMENTOS.map(a => +a.n.slice(3))) + 1).padStart(4, '0');
+      ATENDIMENTOS.unshift({ n: num, cli: nomeExib(c), ped: n.ped.startsWith('P:') ? n.ped.slice(2) : '', orc: n.ped.startsWith('O:') ? n.ped.slice(2) : '', rep: REP_LOGADO, grupo: n.grupo, tipo: n.tipo, desc: n.desc.trim(), sit:'Aberto', area:'', aberto: HOJE_ATV, fotos: n.foto ? [n.foto] : [], conversa: [[HOJE_ATV.slice(0, 5) + ' ' + agoraTxt().slice(-5), REP_LOGADO, n.desc.trim()]] });
+      registrar('Atendimento', num, 'Criou', [['Cliente', '', nomeExib(c)], ['Tipo', '', n.grupo + ' · ' + n.tipo], ...(n.ped ? [['Referência', '', n.ped.slice(2)]] : [])], 'Comercial › Portal › Atendimento ao cliente');
+      NOTIF_FIXAS.unshift({ t:'SAC · ' + num + ' · ' + n.tipo, d: nomeExib(c) + ' · ' + REP_LOGADO, tela:'vendasSAC' }); marcarNotif();
+      st.novo = null; st.sel = num; toast('Atendimento ' + num + ' enviado ao Comercial'); return desenha(); }
+    if (st.sel) { const a = ATENDIMENTOS.find(x => x.n === st.sel); if (sacAcoes(box, a, false, e)) desenha(); } });
+  desenha();
+};
+TELAS.vendasSAC = (box) => {
+  box.classList.add('cl-box'); const st = box._sv || (box._sv = { sel:null, eq:'', sit:'abertos', tipo:'' });
+  const desenha = () => {
+    if (st.sel) { box.innerHTML = sacDetalheHTML(ATENDIMENTOS.find(a => a.n === st.sel), true); return; }
+    const sups = SUPS.filter(x => x.status === 'Ativo'), daEq = (a) => !st.eq || REPS.some(r => r.sup === st.eq && r.nome === a.rep);
+    const l = ATENDIMENTOS.filter(a => daEq(a) && (st.sit === 'abertos' ? SAC_ABERTO.includes(a.sit) : st.sit === 'atrasados' ? sacAtrasado(a) : !st.sit || a.sit === st.sit) && (!st.tipo || a.tipo === st.tipo));
+    box.innerHTML = `<div class="cl-topo"><span class="sa-seg"><button type="button" data-sv-eq="" aria-pressed="${!st.eq}">Todas as equipes</button>${sups.map(x => `<button type="button" data-sv-eq="${esc(x.nome)}" aria-pressed="${st.eq === x.nome}">Equipe ${esc(x.nome.split(' ')[0])}</button>`).join('')}</span>
+      <label class="cl-f"><span>Situação</span><select data-sv="sit">${[['abertos', 'Em aberto'], ['atrasados', 'Atrasados'], ['', 'Todos'], ['Resolvido', 'Resolvidos'], ['Encerrado', 'Encerrados']].map(([v, t]) => `<option value="${v}"${st.sit === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label class="cl-f"><span>Tipo</span><select data-sv="tipo"><option value="">Todos</option>${Object.values(SAC_TIPOS).flat().filter((x, i, a) => a.indexOf(x) === i).map(t => `<option${st.tipo === t ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+      <span style="flex:1"></span><span class="pill ${ATENDIMENTOS.filter(sacAtrasado).length ? 'p-bad' : 'p-ok'}">${ATENDIMENTOS.filter(sacAtrasado).length} atrasado(s)</span></div>
+      <div class="pd-corpo"><section class="cl-bloco"><table class="pd-tab"><thead><tr><th>Nº</th><th>Cliente</th><th>Tipo</th><th>Pedido</th><th>Representante</th><th>Área</th><th>Aberto</th><th>Situação</th></tr></thead><tbody>${l.map(a => `<tr data-sac="${a.n}"><td class="mono">${a.n}</td><td><b>${esc(a.cli)}</b></td><td>${esc(a.tipo)}<small class="cl-txt" style="display:block">${esc(a.grupo)}</small></td><td class="mono">${esc(a.ped || a.orc || '—')}</td><td>${esc(a.rep)}</td><td>${esc(a.area || '—')}</td><td class="mono">${a.aberto.slice(0, 5)}</td><td>${pillSac(a)}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nenhum atendimento.</td></tr>'}</tbody></table></section></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const k = e.target.dataset.sv; if (k) { st[k] = e.target.value; desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-sac-volta]')) { st.sel = null; return desenha(); }
+    const eq = q('[data-sv-eq]'); if (eq) { st.eq = eq.dataset.svEq; return desenha(); }
+    const r = q('tr[data-sac]'); if (r) { st.sel = r.dataset.sac; return desenha(); }
+    if (st.sel) { const a = ATENDIMENTOS.find(x => x.n === st.sel); if (sacAcoes(box, a, true, e)) desenha(); } });
+  desenha();
+};
+/* ── Vendas › Consultas › Ocorrências e alterações: junta sozinha atendimentos e o histórico (pedidos, crédito, cliente). ── */
+TELAS.vendasOcorrencias = (box) => {
+  box.classList.add('cl-box'); const st = box._oc || (box._oc = { cli:'', ped:'', mostrar:false });
+  const linhas = () => { const c = st.cli, pd = st.ped.trim(), out = [];
+    ATENDIMENTOS.filter(a => (!c || a.cli === c) && (!pd || a.ped === pd)).forEach(a => out.push({ q: a.aberto, origem: 'Atendimento ' + a.n, oque: a.grupo + ' · ' + a.tipo + ' — ' + a.sit, quem: a.rep }));
+    AUDIT.filter(x => ['Pedido', 'Cliente', 'Prospect', 'Orçamento', 'Atendimento'].includes(x.tipo)).filter(x => (!c || String(x.registro).includes(c) || (x.tipo === 'Pedido' && PEDIDOS.some(p => String(x.registro).includes(p.n) && cliDe(p.cli) && nomeExib(cliDe(p.cli)) === c))) && (!pd || String(x.registro).includes(pd)) && x.tipo !== 'Atendimento')
+      .forEach(x => out.push({ q: x.quando, origem: x.tipo + ' ' + x.registro, oque: x.evento + (x.campos.length ? ': ' + x.campos.map(cp => cp[0] + (cp[2] ? ' → ' + cp[2] : '')).join(' · ') : ''), quem: x.quem }));
+    return out; };
+  const desenha = () => { const l = st.mostrar ? linhas() : [], clis = [...new Set(CLIENTES.filter(ehCli).map(nomeExib))].sort();
+    box.innerHTML = `<div class="cl-topo"><label class="cl-f"><span>Cliente</span><select data-oc="cli"><option value="">Todos</option>${clis.map(x => `<option${st.cli === x ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label><label class="cl-f"><span>Pedido</span><input data-oc="ped" value="${esc(st.ped)}" placeholder="Ex.: 4509"></label>
+      <button class="go" type="button" data-oc-f>Filtrar</button><button class="btn2" type="button" data-oc-l>Limpar filtros</button><span style="flex:1"></span>${st.mostrar ? '<button class="mini" type="button" data-oc-imp>Imprimir lista</button>' : ''}</div>
+      <div class="pd-corpo">${!st.mostrar ? '<div class="vazio cl-inicio"><b>Escolha um cliente ou pedido e clique em Filtrar</b><span>Atendimentos, bloqueios, mudanças de data, preço e quantidade, cancelamentos.</span></div>'
+        : `<section class="cl-bloco"><h4>${l.length} ocorrência(s)</h4><table class="pd-tab"><thead><tr><th>Quando</th><th>Origem</th><th>O que aconteceu</th><th>Quem</th></tr></thead><tbody>${l.map(x => `<tr><td class="mono">${esc(x.q)}</td><td>${esc(x.origem)}</td><td>${esc(x.oque)}</td><td>${esc(x.quem)}</td></tr>`).join('') || '<tr><td colspan="4" class="cl-txt">Nada com esses filtros.</td></tr>'}</tbody></table></section>`}</div>`; };
+  box._redesenha = desenha;
+  const ler = () => box.querySelectorAll('[data-oc]').forEach(el => { st[el.dataset.oc] = el.value; });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-oc-f]')) { ler(); st.mostrar = true; return desenha(); }
+    if (q('[data-oc-l]')) { Object.assign(st, { cli:'', ped:'', mostrar:false }); return desenha(); }
+    if (q('[data-oc-imp]')) { const l = linhas(); return imprimirDoc(`<div class="a4"><h2>Ocorrências e alterações</h2><p class="pa-nota">${esc([st.cli, st.ped && 'pedido ' + st.ped].filter(Boolean).join(' · ') || 'todos')}</p><table class="pd-tab"><tbody>${l.map(x => `<tr><td>${esc(x.q)}</td><td>${esc(x.origem)}</td><td>${esc(x.oque)}</td><td>${esc(x.quem)}</td></tr>`).join('')}</tbody></table></div>`, 'Ocorrências e alterações'); } });
   desenha();
 };
 
@@ -7788,7 +7917,7 @@ TELAS.portalCarteira = (box) => {
     if (box._sel) {
       const c = cliDe(box._sel), peds = PEDIDOS.filter(p => p.cli === c.id);
       box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-pc-volta>‹ Carteira</button><span class="av grande">${esc(nomeExib(c)).slice(0,2).toUpperCase()}</span><div class="cl-nome"><b>${esc(nomeExib(c))}</b><small>${esc(c.razao)} · ${esc(c.end.cidade)}/${c.end.uf}</small></div>
-        <span class="cl-acoes"><button class="go" type="button" data-pc-orc>＋ Nova solicitação</button></span></div>
+        <span class="cl-acoes"><button class="btn2" type="button" data-pc-sac>Registrar atendimento</button><button class="go" type="button" data-pc-orc>＋ Nova solicitação</button></span></div>
         ${c.advert.vendas ? `<div class="cl-aviso">${IAVISO}<span><b>Aviso:</b> ${esc(c.advert.vendas)}</span></div>` : ''}
         <div class="pd-corpo">
           ${ehCli(c) ? `<div class="cl-kpis"><div class="cl-kpi"><span>Compras 12 meses</span><b>${c.resumo.fat12}</b></div><div class="cl-kpi"><span>Último pedido</span><b>${c.resumo.ultimo}</b></div><div class="cl-kpi"><span>Pedidos em aberto</span><b>${c.resumo.abertos}</b></div><div class="cl-kpi${c.credito.atraso ? ' ruim' : ''}"><span>Crédito</span><b>${c.credito.atraso ? 'Atenção' : 'Ok'}</b></div></div>` : ''}
@@ -7809,6 +7938,7 @@ TELAS.portalCarteira = (box) => {
     const r = e.target.closest('[data-pc]'); if (r) { box._sel = +r.dataset.pc; return desenha(); }
     if (e.target.closest('[data-pc-volta]')) { box._sel = null; return desenha(); }
     if (e.target.closest('[data-pc-orc]')) abrirOrcamentoCom(box._sel);
+    if (e.target.closest('[data-pc-sac]')) { const id = box._sel; return abrirTelaPortal('portalSAC', (n) => { n._preCliSac = id; }); }
     const oab = e.target.closest('[data-pc-orcab]'); if (oab) return abrirTelaPortal('portalOrcamentos', (n) => { n._abrir = oab.dataset.pcOrcab; });
     if (e.target.matches('[data-pc-prod]')) { const n = box.querySelectorAll('[data-pc-prod]:checked').length; box.querySelector('[data-pc-cont]').textContent = n ? `${n} produto(s) marcado(s).` : 'Nenhum produto marcado.'; return; }
     if (e.target.closest('[data-pc-gerar]')) { const cods = [...box.querySelectorAll('[data-pc-prod]:checked')].map(x => x.dataset.pcProd), id = box._sel;
@@ -7981,6 +8111,7 @@ const ACOES = [
   ['comercial/representantes','registrarAceite','Registrar aceite do cliente','Itens fechados + comprovante'],
   ['comercial/credito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
   ['comercial/credito','alterarLimite','Alterar limite de crédito',''],
+  ['comercial/vendas','atenderSAC','Atender SAC (responder, encaminhar, resolver)',''],
   ['comercial/credito','editarPolitica','Mudar a política de crédito','Só o Administrador'],
   ['comercial/credito','liberarAcimaDiretoria','Liberar pedido muito acima do limite','Acima do % do Crédito (Diretoria)'],
   ['comercial/credito','docsCredito','Ver e anexar documentos do crédito','Acesso restrito (LGPD); cada abertura registrada'],
@@ -8010,12 +8141,12 @@ function perfilDe(id, nome, d, areas, acoes, cart, fa2){
 }
 const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026 */
   perfilDe('adm', 'Administrador', 'Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)', '*:2', '*', 2, true),
-  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
+  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'atenderSAC gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
-  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
+  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'atenderSAC aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista alterarPedidoPCP', 2),
   perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
-  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
+  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'atenderSAC liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
   perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
   perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente docsCredito', 2),
 ];
@@ -8414,6 +8545,9 @@ TELAS.vendasPainelSup = (box) => {
       rows: () => reps().map(r => { const l = FU.filter(o => mesmo(o.rep, r.nome) && fuPend(o).length && ['venc', 'prazo'].includes(fuFaixa(o))); return { r, n: l.length, mais: Math.max(0, ...l.map(o => o.du)), sem: l.filter(o => !o.contatos.length).length }; }).filter(x => x.n),
       cols:['Representante','Orçamentos atrasados','Mais antigo (dias úteis)','Sem nenhum contato',''], tr: (x) => [`<b>${esc(x.r.nome)}</b>`, `<b>${x.n}</b>`, x.mais, x.sem, btnCob('fu' + x.r.id, x.r.nome, x.n + ' orçamento(s) com follow-up atrasado')],
       sub: (l) => l.length ? l.length + ' representante(s)' : 'todos em dia', alerta: (l) => l.length > 0 },
+    { k:'sac', g:'Clientes', t:'Atendimentos (SAC) atrasados', d:'reclamações e alterações fora do prazo',
+      rows: () => ATENDIMENTOS.filter(a => sacAtrasado(a) && reps().some(r => mesmo(r.nome, a.rep))), cols:['Nº','Cliente','Tipo','Representante','Área','Dias úteis'],
+      tr: (a) => [`<b>${a.n}</b>`, esc(a.cli), esc(a.tipo), esc(a.rep), esc(a.area || '—'), duEntre(a.aberto, HOJE_ATV)], sub: (l) => l.length ? 'cobrar a área' : 'todos no prazo', alerta: (l) => l.length > 0 },
   ];
   const vis = () => Q.filter(q => !(q.hide && q.hide()));
   const dTxt = (q) => typeof q.d === 'function' ? q.d() : q.d;
