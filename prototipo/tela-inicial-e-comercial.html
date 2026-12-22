@@ -77,6 +77,25 @@ body:has(.jan) .ps-fab:not(.movido){bottom:64px}
 .ps-fab.esq .ps-n{right:auto;left:-4px}
 .ps-veu.esq .ps-jan{transform-origin:0% 100%}
 @media print{.ps-fab,.ps-veu{display:none!important}}
+
+/* aba Plano do Follow-up */
+.pl{padding:18px 22px 22px;display:grid;gap:14px;max-width:1080px;margin:0 auto;width:100%}
+.pl-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}.pl-cab h3{margin:0;font-weight:800;font-size:19px}.pl-cab small{color:var(--muted)}.pl-cab-d{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pl-eq{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted)}.pl-eq select{border:1px solid var(--line);border-radius:8px;min-height:34px;padding:0 8px;background:var(--surface);color:var(--ink)}
+.pl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pl-kpis>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.pl-kpis span{display:block;font-size:12px;color:var(--muted)}.pl-kpis b{display:block;font-size:22px;font-weight:800;margin:2px 0;color:var(--warn,#7a4a1f)}.pl-kpis small{color:var(--muted);font-size:12px}.pl-kpis .ruim b{color:var(--bad,#b0432f)}
+.pl-sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.pl-sec h4{margin:0 0 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pl-rep{margin:0;padding-left:18px;display:grid;gap:4px}.pl-rep b{font-weight:700}.pl-rep .neg{color:var(--bad,#b0432f)}
+.pl-2c{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.pl-bar{display:grid;grid-template-columns:120px minmax(0,1fr) 92px 26px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:5px 2px;text-align:left;color:var(--ink);border-radius:6px}.pl-bar:hover{background:var(--paper)}
+.pl-bar i{height:10px;border-radius:5px;background:var(--paper);overflow:hidden}.pl-bar em{display:block;height:100%;background:#a9743f;border-radius:5px}.pl-bar.ruim em{background:var(--bad,#b0432f)}.pl-bar b{text-align:right;font-size:13px}.pl-bar small{color:var(--muted);text-align:right}
+.pl-cli{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.pl-cli:last-child{border:0}.pl-cli small{color:var(--muted)}.pl-cli span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-tab{width:100%;border-collapse:collapse;font-size:13px}.pl-tab th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:650;padding:6px 8px;border-bottom:1px solid var(--line)}.pl-tab td{padding:7px 8px;border-bottom:1px solid var(--line)}.pl-tab tr:last-child td{border:0}.pl-tab .num{text-align:right}
+.pl-mini{display:inline-block;width:80px;height:8px;border-radius:4px;background:var(--paper);margin-right:8px;vertical-align:middle;overflow:hidden}.pl-mini i{display:block;height:100%;background:#a9743f}.pl-v{background:var(--bad-soft,#f6dfd8);color:var(--bad,#b0432f);border-radius:99px;padding:1px 8px;font-weight:700;font-size:12px}
+.pl-gr{font-size:12px;font-weight:650;color:var(--warn,#7a4a1f);margin:8px 0 4px}
+.pl-ac{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.pl-ac b{display:block;font-size:13.5px}.pl-ac small{color:var(--muted);font-size:12px}
+.pl-chk{width:26px;height:26px;border-radius:7px;border:1.5px solid var(--line);background:var(--surface);display:grid;place-items:center;color:transparent;padding:0}.pl-chk svg{width:15px;height:15px}.pl-chk:hover{border-color:#a9743f}
+.pl-ac.feito .pl-chk{background:var(--ok,#3d7a4c);border-color:var(--ok,#3d7a4c);color:#fff}.pl-ac.feito b{text-decoration:line-through;color:var(--muted)}
+@media(max-width:760px){.pl{padding:12px}.pl-kpis{grid-template-columns:1fr 1fr}.pl-2c{grid-template-columns:1fr}.pl-bar{grid-template-columns:90px minmax(0,1fr) 80px}.pl-bar small{display:none}.pl-tab th:nth-child(4),.pl-tab td:nth-child(4){display:none}}
 </style>
 <title>MV Sirion · Tela inicial</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -9402,21 +9421,79 @@ mostrarTela();
     return `<div class="ps-avtop"><div class="ps-filt">${[['todos', 'Todos'], ['pend', 'Pendentes · ' + nPend()]].concat(cats.map(c => [c, c])).map(([k, t]) => `<button type="button" data-ps-fil="${E(k)}" aria-pressed="${S.filtro === k}">${E(t)}</button>`).join('')}</div>${nPend() ? `<button class="ps-b2" type="button" data-ps-todos>${ic('ok')} Marcar todos como lidos</button>` : ''}</div>
       <div class="ps-split"><div class="ps-lista">${lista}</div><div class="ps-prev">${det}</div></div>`; };
 
+  /* ── Aba Plano (só com o Follow-up aberto; usuário, 22/12): quanto está parado, o que representa e o que fazer hoje ── */
+  const ctxFU = () => JANELAS.some(j => /›Follow-up$/.test(j.chave) && j.el && j.el.isConnected);
+  const brl0 = (v) => brl(v).replace(/,\d\d$/, '');
+  const FX_NOME = { recem:'Recém enviados', '24':'24 h úteis', '48':'48 h úteis', '72':'72 h úteis', prazo:'Prazo final', venc:'Vencidos', agend:'Agendados', cred:'Condição do Crédito' };
+  const escopo = () => { const sup = supDoUsuario(USUARIO.nome); if (sup) return { tipo:'equipe', titulo:'Equipe ' + sup.nome.split(' ')[0], reps: REPS.filter(r => r.sup === sup.nome).map(r => r.nome) };
+    const r = REPS.find(x => x.nome === USUARIO.nome); if (r) return { tipo:'meus', titulo:'Seus orçamentos', reps:[r.nome] };
+    const eq = S.planoEq ? SUPS.find(s => s.id === S.planoEq) : null; return { tipo:'empresa', titulo: eq ? 'Equipe ' + eq.nome.split(' ')[0] : 'Empresa toda', reps: eq ? REPS.filter(r => r.sup === eq.nome).map(r => r.nome) : null }; };
+  const dadosPlano = () => { const e = escopo(), dentro = (rep) => !e.reps || e.reps.includes(rep), L = FU.filter(o => fuPend(o).length && dentro(o.rep));
+    const soma = (l) => l.reduce((a, o) => a + fuValor(o), 0), ton = L.reduce((a, o) => a + fuPend(o).reduce((x, k) => x + o.itens[k][1] * 0.4, 0), 0) / 1000;
+    const parado = L.filter(o => o.du >= FU_REGRAS.h24), venc = L.filter(o => fuFaixa(o) === 'venc'), semana = L.filter(o => fuFaixa(o) !== 'venc' && FU_REGRAS.prazo - o.du >= 0 && FU_REGRAS.prazo - o.du <= 4 && o.du >= FU_REGRAS.h24);
+    const conc = FU_CONCL.concat(fuConcluidos()).filter(o => dentro(o.rep)), ganho = conc.filter(o => o.res !== 'perdido').reduce((a, o) => a + o.valor, 0), totC = conc.reduce((a, o) => a + o.valor, 0), conv = totC ? ganho / totC : 0;
+    const repsObj = REPS.filter(r => r.status === 'Ativo' && (!e.reps || e.reps.includes(r.nome)));
+    const meta = PV.metas.ligado ? repsObj.reduce((a, r) => a + (metasDe(r).valor[MES_ATUAL] || 0), 0) : 0;
+    const mesTxt = '/' + String(MES_ATUAL + 1).padStart(2, '0') + '/' + ANO_META, real = HIST_VENDAS.filter(h => h.data.endsWith(mesTxt) && (!e.reps || e.reps.includes(h.rep))).reduce((a, h) => a + h.qtd * h.preco, 0);
+    const porFx = ['24', '48', '72', 'prazo', 'venc', 'agend'].map(k => { const l = L.filter(o => fuFaixa(o) === k); return { k, n: l.length, v: soma(l) }; }).filter(x => x.n);
+    const porRep = [...new Set(L.map(o => o.rep))].map(r => { const l = L.filter(o => o.rep === r); return { r, n: l.length, v: soma(l), dias: l.reduce((a, o) => a + o.du, 0) / l.length, venc: l.filter(o => fuFaixa(o) === 'venc').length, vv: soma(l.filter(o => fuFaixa(o) === 'venc')) }; }).sort((a, b) => b.v - a.v);
+    const porCli = [...new Set(L.map(o => o.cli))].map(c => { const l = L.filter(o => o.cli === c); return { c, n: l.length, v: soma(l) }; }).sort((a, b) => b.v - a.v).slice(0, 5);
+    const cobrar = L.filter(o => fuFaixa(o) !== 'venc' && o.du >= FU_REGRAS.h24).sort((a, b) => fuValor(b) * (1 + b.du / 3) - fuValor(a) * (1 + a.du / 3)).slice(0, 5);
+    const decidir = venc.slice().sort((a, b) => fuValor(b) - fuValor(a)).slice(0, 5);
+    const conversar = e.tipo === 'meus' ? [] : porRep.filter(x => x.venc).sort((a, b) => b.vv - a.vv).slice(0, 2);
+    return { e, L, soma, ton, parado, venc, semana, conv, meta, real, porFx, porRep, porCli, cobrar, decidir, conversar }; };
+  const dias = (n) => n + (n === 1 ? ' dia útil' : ' dias úteis');
+  const orcs = (n) => n + (n === 1 ? ' orçamento' : ' orçamentos');
+  const S_FEITO = S.feitos || (S.feitos = new Set());
+  const linhaAcao = (k0, txt, sub, abrir, k = USUARIO.nome + '|' + k0) => `<div class="pl-ac${S_FEITO.has(k) ? ' feito' : ''}"><button type="button" class="pl-chk" data-pl-feito="${E(k)}" aria-pressed="${S_FEITO.has(k)}" aria-label="Feito">${ic('ok')}</button><div><b>${txt}</b><small>${sub}</small></div>${abrir ? `<button class="ps-b2" type="button" ${abrir}>Abrir ${ic('seta')}</button>` : ''}</div>`;
+  const planoHTML = () => { const d = dadosPlano(), e = d.e, vP = d.soma(d.parado), vL = d.soma(d.L), pctMeta = d.meta ? vP / d.meta * 100 : 0, aMeta = d.meta ? d.real / d.meta * 100 : 0, bMeta = d.meta ? (d.real + vP / 2) / d.meta * 100 : 0;
+    const maxFx = Math.max(1, ...d.porFx.map(x => x.v)), maxR = Math.max(1, ...d.porRep.map(x => x.v));
+    const sel = e.tipo === 'empresa' ? `<label class="pl-eq">Ver <select data-pl-eq><option value="">Empresa toda</option>${SUPS.filter(s => s.status === 'Ativo').map(s => `<option value="${s.id}"${S.planoEq === s.id ? ' selected' : ''}>Equipe ${E(s.nome)}</option>`).join('')}</select></label>` : '';
+    if (!d.L.length) return `<div class="pl"><div class="pl-cab"><div><h3>Plano do Follow-up</h3><small>${E(e.titulo)}</small></div>${sel}</div><p class="ps-nada">Nenhum orçamento esperando resposta.</p></div>`;
+    return `<div class="pl"><div class="pl-cab"><div><h3>Plano do Follow-up</h3><small>${E(e.titulo)} · hoje</small></div><div class="pl-cab-d">${sel}<button class="ps-b2" type="button" data-pl-imp>${ic('imp')} Imprimir plano</button></div></div>
+      <div class="pl-kpis"><div><span>Em aberto</span><b>${brl0(vL)}</b><small>${orcs(d.L.length)} · ${n2(d.ton, 1)} t</small></div><div><span>Parado há 24 h úteis ou mais</span><b>${brl0(vP)}</b><small>${orcs(d.parado.length)}</small></div><div><span>Vence esta semana</span><b>${brl0(d.soma(d.semana))}</b><small>${orcs(d.semana.length)}</small></div><div class="ruim"><span>Vencidos</span><b>${brl0(d.soma(d.venc))}</b><small>${orcs(d.venc.length)}</small></div></div>
+      <section class="pl-sec"><h4>O que isso representa</h4><ul class="pl-rep">
+        ${d.meta ? `<li>O parado é <b>${n2(pctMeta, 0)}% da meta do mês</b> (${brl0(d.meta)}).</li>` : ''}
+        <li>Pela conversão do Follow-up (<b>${n2(d.conv * 100, 0)}%</b>), deve virar <b>${brl0(vL * d.conv)}</b> em pedidos.</li>
+        ${d.meta ? `<li>Fechando metade do parado, a meta do mês vai de <b>${n2(aMeta, 0)}%</b> para <b>${n2(bMeta, 0)}%</b>.</li>` : ''}
+        ${d.semana.length ? `<li>Se os que vencem esta semana se perderem: <b class="neg">−${brl0(d.soma(d.semana))}</b>.</li>` : ''}</ul></section>
+      <div class="pl-2c"><section class="pl-sec"><h4>Onde está parado</h4>${d.porFx.map(x => `<button type="button" class="pl-bar${x.k === 'venc' ? ' ruim' : ''}" data-pl-fx="${x.k}"><span>${FX_NOME[x.k]}</span><i><em style="width:${Math.max(4, x.v / maxFx * 100)}%"></em></i><b>${brl0(x.v)}</b><small>${x.n}</small></button>`).join('')}</section>
+        <section class="pl-sec"><h4>Maiores clientes parados</h4>${d.porCli.map(x => `<div class="pl-cli"><span>${E(x.c)}</span><small>${x.n} orç.</small><b>${brl0(x.v)}</b></div>`).join('')}</section></div>
+      ${e.tipo !== 'meus' ? `<section class="pl-sec"><h4>Por representante</h4><table class="pl-tab"><thead><tr><th>Representante</th><th>Parado</th><th class="num">Orç.</th><th class="num">Dias sem resposta</th><th class="num">Vencidos</th></tr></thead><tbody>${d.porRep.map(x => `<tr><td><b>${E(x.r)}</b></td><td><div class="pl-mini"><i style="width:${Math.max(4, x.v / maxR * 100)}%"></i></div>${brl0(x.v)}</td><td class="num">${x.n}</td><td class="num">${n2(x.dias, 1)}</td><td class="num">${x.venc ? `<span class="pl-v">${x.venc}</span>` : '0'}</td></tr>`).join('')}</tbody></table></section>` : ''}
+      <section class="pl-sec"><h4>Plano de ação de hoje</h4>
+        ${d.cobrar.length ? `<div class="pl-gr">Cobrar hoje</div>${d.cobrar.map(o => linhaAcao('c' + o.orc, `${E(o.orc)} · ${E(o.cli)}`, `${brl0(fuValor(o))} · ${dias(o.du)} sem resposta${e.tipo !== 'meus' ? ' · ' + E(o.rep) : ''}`, `data-pl-orc="${FU.indexOf(o)}"`)).join('')}` : ''}
+        ${d.decidir.length ? `<div class="pl-gr">Decidir os vencidos: aprovar ou reprovar</div>${d.decidir.map(o => linhaAcao('v' + o.orc, `${E(o.orc)} · ${E(o.cli)}`, `${brl0(fuValor(o))} · vencido há ${dias(o.du - FU_REGRAS.prazo)}${e.tipo !== 'meus' ? ' · ' + E(o.rep) : ''}`, `data-pl-orc="${FU.indexOf(o)}"`)).join('')}` : ''}
+        ${d.conversar.length ? `<div class="pl-gr">Conversar com</div>${d.conversar.map(x => linhaAcao('r' + x.r, E(x.r), `${x.venc} ${x.venc === 1 ? 'vencido' : 'vencidos'} · ${brl0(x.vv)} · ${brl0(x.v)} parado no total`, '')).join('')}` : ''}
+      </section></div>`; };
+  const imprimirPlano = () => { const d = dadosPlano(), tb = (cab, ls) => `<table><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${ls.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    imprimirDoc(`<h2>Plano do Follow-up · ${E(d.e.titulo)}</h2>${tb(['Em aberto', 'Parado 24 h+', 'Vence esta semana', 'Vencidos'], [[brl0(d.soma(d.L)), brl0(d.soma(d.parado)), brl0(d.soma(d.semana)), brl0(d.soma(d.venc))]])}
+      <h3>Cobrar hoje</h3>${tb(['Orçamento', 'Cliente', 'Representante', 'Valor', 'Dias'], d.cobrar.map(o => [E(o.orc), E(o.cli), E(o.rep), brl0(fuValor(o)), o.du]))}
+      <h3>Decidir os vencidos</h3>${tb(['Orçamento', 'Cliente', 'Representante', 'Valor'], d.decidir.map(o => [E(o.orc), E(o.cli), E(o.rep), brl0(fuValor(o))]))}
+      ${d.e.tipo !== 'meus' ? `<h3>Por representante</h3>${tb(['Representante', 'Parado', 'Orç.', 'Vencidos'], d.porRep.map(x => [E(x.r), brl0(x.v), x.n, x.venc]))}` : ''}`, 'Plano do Follow-up'); };
+  /* o mesmo plano como relatório (Vendas › Relatórios), para a Diretoria abrir e imprimir */
+  TELAS.vendasPlanoFU = (box) => { box.classList.add('cl-box'); const desenha = () => { box.innerHTML = planoHTML(); }; desenha(); box._redesenha = desenha;
+    box.addEventListener('click', (e) => { const g = (q) => e.target.closest(q); let x;
+      if ((x = g('[data-pl-feito]'))) { const k = x.dataset.plFeito; S_FEITO.has(k) ? S_FEITO.delete(k) : S_FEITO.add(k); return desenha(); }
+      if (g('[data-pl-imp]')) return imprimirPlano();
+      if ((x = g('[data-pl-orc]'))) { const o = FU[+x.dataset.plOrc]; return abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: fuFaixa(o), orc: FU.indexOf(o), reg:null, dec:null, fechados:{} }; }); }
+      if ((x = g('[data-pl-fx]'))) { const k = x.dataset.plFx; return abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: k, orc:null, reg:null, dec:null, fechados:{} }; }); } });
+    box.addEventListener('change', (e) => { if (e.target.matches('[data-pl-eq]')) { S.planoEq = e.target.value; desenha(); } }); };
+  { const tpR = (TOPICOS['comercial/vendas'] || []).find(t => /relat/i.test(t.nome)); if (tpR && !tpR.itens.some(i => i.tela === 'vendasPlanoFU')) tpR.itens.unshift({ ic:'grafico', t:'Plano do Follow-up', d:'Quanto está parado, o que representa (meta, conversão) e o plano de ação de hoje', tela:'vendasPlanoFU', chaves:'plano follow up parado resumo orcamentos em aberto vencidos meta conversao acao cobrar hoje' }); CAT_AUTO = null; }
   /* ── montagem ── */
   const introHTML = `<div class="ps-sir"><span class="ps-av0"><img alt="" src="${LOGO_SRC}"></span><div class="ps-cont"><div class="ps-nome">Sirion</div><div class="ps-card ps-intro"><p>Aqui você encontra relatórios, telas, módulos e funcionalidades do sistema, e também clientes, pedidos, orçamentos, amostras e clichês pelo número ou pelo nome.</p><p>Pergunte do seu jeito. Eu mostro o caminho e levo você até lá. Se não existir, você pode pedir ao suporte.</p></div></div></div>`;
   const buscarHTML = () => `<div class="ps-col"><div class="ps-msgs" id="psMsgs">${introHTML}${S.chat.map(m => m.eu ? `<div class="ps-eu"><span>${E(m.t)}</span></div>` : `<div class="ps-sir"><span class="ps-av0"><img alt="" src="${LOGO_SRC}"></span><div class="ps-cont"><div class="ps-nome">Sirion</div>${m.html}</div></div>`).join('')}</div>
     <form class="ps-comp" data-ps-form><div class="ps-barra">${ic('lupa')}<input id="psQ" placeholder="Pergunte ao Sirion…" autocomplete="off" aria-label="Pergunte ao Sirion"><button class="ps-env" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div><div class="ps-dica"><span><kbd>Enter</kbd> envia</span><span>Não achou? <button type="button" data-ps-aba="suporte">Pedir ao suporte</button></span></div></form></div>`;
   const suporteHTML = () => `<div class="ps-supw"><h3>Pedir ao suporte</h3><p>Um relatório novo, uma tela que falta ou uma dúvida. A resposta chega nos seus avisos.</p><div class="ps-form"><label>O que você precisa<textarea id="psSupT">${E(S.sup)}</textarea></label><label>Para que vai usar<input id="psSupP" placeholder="Ex.: reunião mensal com a diretoria"></label><button class="ps-go" type="button" data-ps-enviasup>Enviar ao suporte</button></div></div>`;
-  const navHTML = () => `<button type="button" data-ps-aba="buscar" aria-pressed="${S.aba === 'buscar'}">${ic('lupa')}<span>Buscar</span></button><button type="button" data-ps-aba="avisos" aria-pressed="${S.aba === 'avisos'}">${ic('sino')}<span>Avisos</span>${nPend() ? `<em>${nPend()}</em>` : ''}</button><button type="button" data-ps-aba="suporte" aria-pressed="${S.aba === 'suporte'}">${ic('ajuda')}<span>Suporte</span></button>`;
+  const navHTML = () => `${S.temPlano ? `<button type="button" data-ps-aba="plano" aria-pressed="${S.aba === 'plano'}">${ic('rel')}<span>Plano</span></button>` : ''}<button type="button" data-ps-aba="buscar" aria-pressed="${S.aba === 'buscar'}">${ic('lupa')}<span>Buscar</span></button><button type="button" data-ps-aba="avisos" aria-pressed="${S.aba === 'avisos'}">${ic('sino')}<span>Avisos</span>${nPend() ? `<em>${nPend()}</em>` : ''}</button><button type="button" data-ps-aba="suporte" aria-pressed="${S.aba === 'suporte'}">${ic('ajuda')}<span>Suporte</span></button>`;
   const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'ps-fab'; fab.setAttribute('aria-label', 'Abrir o painel Sirion: buscar e avisos'); fab.title = 'Sirion · buscar e avisos · arraste para mudar de lugar';
   document.body.appendChild(fab);
   const veu = document.createElement('div'); veu.className = 'ps-veu'; veu.hidden = true; document.body.appendChild(veu);
   const saud = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
   const atualizaFab = () => { const n = nPend(); fab.innerHTML = `<img alt="" src="${LOGO_SRC}">${n ? `<span class="ps-n">${n}</span>` : ''}`; fab.classList.toggle('tem', !!n); fab.setAttribute('aria-label', n ? `Abrir o painel Sirion: ${n} avisos pendentes` : 'Abrir o painel Sirion'); const nv = veu.querySelector('.ps-nav'); if (nv) nv.innerHTML = navHTML(); };
-  const corpo = () => S.aba === 'avisos' ? avisosHTML() : S.aba === 'suporte' ? suporteHTML() : buscarHTML();
+  const corpo = () => S.aba === 'plano' && S.temPlano ? planoHTML() : S.aba === 'avisos' ? avisosHTML() : S.aba === 'suporte' ? suporteHTML() : buscarHTML();
   const rola = () => { const m = veu.querySelector('#psMsgs'); if (m) m.scrollTop = m.scrollHeight; };
   const redesenha = (foco) => { const m = veu.querySelector('.ps-main'); if (!m) return; m.innerHTML = corpo(); veu.querySelector('.ps-nav').innerHTML = navHTML(); rola(); if (foco) { const q2 = veu.querySelector('#psQ'); if (q2) q2.focus(); } };
-  const abrir = () => { lembretes(); S.aberto = true; veu.hidden = false; veu.classList.remove('sai');
+  const abrir = () => { lembretes(); S.temPlano = ctxFU(); if (S.temPlano) S.aba = 'plano'; else if (S.aba === 'plano') S.aba = 'buscar'; S.aberto = true; veu.hidden = false; veu.classList.remove('sai');
     veu.innerHTML = `<div class="ps-jan" role="dialog" aria-modal="true" aria-label="Painel Sirion"><header class="ps-top"><div class="ps-marca"><img alt="" src="${LOGO_SRC}"><div><b>Sirion</b><small>${saud()}, ${E(USUARIO.nome)}</small></div></div><nav class="ps-nav" aria-label="Painel">${navHTML()}</nav><button class="ps-x" type="button" data-ps-fechar aria-label="Fechar">${ic('x')}</button></header><section class="ps-main">${corpo()}</section></div>`;
     rola(); const q2 = veu.querySelector('#psQ'); if (q2) setTimeout(() => q2.focus(), 30); };
   const fechar = (depois) => { if (!S.aberto) return; S.aberto = false; const j = veu.querySelector('.ps-jan'); if (MOVE && j) { j.classList.add('min'); veu.classList.add('sai'); setTimeout(() => { veu.hidden = true; veu.innerHTML = ''; if (depois) depois(); }, 270); } else { veu.hidden = true; veu.innerHTML = ''; if (depois) depois(); } };
@@ -9445,10 +9522,15 @@ mostrarTela();
     if (g('[data-ps-enviasup]')) { const t = (veu.querySelector('#psSupT') || {}).value || ''; if (!t.trim()) return toast('Diga o que você precisa');
       NOTIF_FIXAS.unshift({ t:'Suporte recebeu seu pedido', d: t.trim().slice(0, 80) + ' · resposta chega aqui', tela:'', h:'agora' }); marcarNotif(); S.sup = ''; S.aba = 'avisos'; S.filtro = 'todos'; toast('Pedido enviado ao suporte'); return redesenha(); }
     if ((x = g('[data-ps-fil]'))) { S.filtro = x.dataset.psFil; return redesenha(); }
+    if ((x = g('[data-pl-feito]'))) { const k = x.dataset.plFeito; S_FEITO.has(k) ? S_FEITO.delete(k) : S_FEITO.add(k); return redesenha(); }
+    if (g('[data-pl-imp]')) return imprimirPlano();
+    if ((x = g('[data-pl-orc]'))) { const o = FU[+x.dataset.plOrc]; return fechar(() => abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: fuFaixa(o), orc: FU.indexOf(o), reg:null, dec:null, fechados:{} }; })); }
+    if ((x = g('[data-pl-fx]'))) { const k = x.dataset.plFx; return fechar(() => abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: k, orc:null, reg:null, dec:null, fechados:{} }; })); }
     if ((x = g('[data-ps-av]'))) { S.sel = x.dataset.psAv; const it = todos().find(y => chave(y.n) === S.sel); if (it && !it.lido) marcarLido(it.n); return redesenha(); }
     if ((x = g('[data-ps-lido]'))) { const it = todos().find(y => chave(y.n) === x.dataset.psLido); if (it) marcarLido(it.n); return redesenha(); }
     if (g('[data-ps-todos]')) { pendentes().forEach(marcarLido); toast('Tudo marcado como lido'); return redesenha(); }
     if ((x = g('[data-ps-abrav]'))) { const it = todos().find(y => chave(y.n) === x.dataset.psAbrav); if (!it) return; if (!it.lido) marcarLido(it.n); return fechar(() => abrirAviso(it.n)); } });
+  veu.addEventListener('change', (e) => { if (e.target.matches('[data-pl-eq]')) { S.planoEq = e.target.value; redesenha(); } });
   veu.addEventListener('submit', (e) => { if (e.target.matches('[data-ps-form]')) { e.preventDefault(); pergunta(veu.querySelector('#psQ').value); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.aberto) { e.stopPropagation(); fechar(); } }, true);
   const mn0 = marcarNotif; marcarNotif = function () { mn0(); atualizaFab(); };
