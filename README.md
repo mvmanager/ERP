@@ -1674,7 +1674,8 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - **Mandar contraproposta** com o preço possível;
   - **Aceitar o preço do cliente**;
   - **Recusar** com motivo.
-- **Comissão menor:** o representante precisa aceitar antes. Ele vê "Sua comissão cai de 5% para 4%" e escolhe entre "Aceitar e gerar a revisão" e "Recusar", que devolve à Central.
+- **O representante só pede o desconto** (preço que o cliente quer); não vê markup nem despesas e não escolhe de onde sai.
+- **Comissão menor:** a Central decide; o representante só recebe o aviso "Sua comissão cai de 5% para 4%" e aceita (fecha e segue) ou recusa. **Recusou:** a comissão fica travada no valor original, a Central segue baixando só despesas, indiretos e lucro, e a recusa é registrada para a **Diretoria** (aviso + Relatórios › **Comissão recusada em negociação**: quem, comissão pedida, quanto a fábrica baixou, desfecho; filtro por representante; só com `verComissoesTodas`).
 - **Abaixo da margem mínima (C)**, só quem tem *aprovar desconto* decide. Os outros mandam para aprovação.
 - **Fim da negociação:** a **revisão** do orçamento (Rev. n) é gerada sozinha com o preço novo. O preço muda só nos itens que tiveram pedido de desconto. Tudo fica no histórico do orçamento e o representante recebe aviso.
 - **BID** é a concorrência de um cliente grande que cota todos os produtos para um contrato semestral ou anual.

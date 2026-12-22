@@ -57,7 +57,7 @@ button,select,summary,a[href],[role=button],input[type=checkbox],input[type=radi
 
 <section class="band hero"><div class="wrap">
   <h1>Pedido de desconto e BID: da conversa com o cliente à revisão do orçamento</h1>
-  <p>O cliente pede desconto, o representante leva o pedido para a fábrica pelo <b>Revisar › Pedir desconto</b> e a <b>Central de orçamentos</b> negocia numa aba própria, mexendo em <b>despesa, indiretos, comissão e lucro</b>. Quando fecha, a revisão do orçamento sai sozinha com o preço novo. O <b>BID</b> (cliente grande cotando tudo para contrato) segue o mesmo caminho, destacado e com margem própria.</p>
+  <p>O cliente pede desconto e o representante só informa o preço que o cliente quer, pelo <b>Revisar › Pedir desconto</b> (ele não vê markup nem despesas). A <b>Central de orçamentos</b> negocia por dentro, numa aba própria, mexendo em <b>despesa, indiretos, comissão e lucro</b>. Se precisar baixar a comissão, o representante só recebe o aviso para aceitar. Quando fecha, a revisão do orçamento sai sozinha com o preço novo. O <b>BID</b> (cliente grande cotando tudo para contrato) segue o mesmo caminho, destacado e com margem própria.</p>
   <div class="mapa" aria-label="Mapa das linhas do processo de desconto">
     <svg viewBox="0 0 1300 350" role="img">
       <g font-family="Inter, sans-serif" font-size="13" fill="#f6ecdf">
@@ -104,9 +104,10 @@ button,select,summary,a[href],[role=button],input[type=checkbox],input[type=radi
     <tbody>
       <tr><td>Como entra</td><td colspan="5">Portal › Meus orçamentos › Revisar… › Pedir desconto (produto travado; preço-alvo, concorrente e motivo por item)</td><td>Solicitação marcada "BID" + planilha do cliente</td></tr>
       <tr><td>Onde a Central vê</td><td colspan="5">Central de orçamentos › aba Negociações</td><td>Central de orçamentos › aba BID (destacada)</td></tr>
+      <tr><td>O representante informa</td><td colspan="5">Só o preço que o cliente quer (não vê markup, despesas nem de onde sai o desconto)</td><td>Itens e volumes da planilha</td></tr>
       <tr><td>Onde mexe</td><td>Nada: aceita o preço pedido</td><td>Despesa, indiretos e lucro</td><td>Também na comissão</td><td>Abaixo da margem C</td><td>—</td><td>Margem BID (D) já aplicada; ajusta item a item</td></tr>
       <tr><td>Quem decide</td><td>Central</td><td>Central</td><td>Central + representante aceita a comissão</td><td>Quem tem "aprovar desconto" (Diretoria/Administrador)</td><td>Central</td><td>Central (abaixo da C: aprovação)</td></tr>
-      <tr><td>O representante vê</td><td>Rev. n com o preço do cliente</td><td>Rev. n com o preço possível</td><td>"Sua comissão cai de 5% para 4%" · Aceitar ou Recusar</td><td>"na aprovação" até decidirem</td><td>"recusado" + motivo</td><td>Orçamento do BID</td></tr>
+      <tr><td>O representante vê</td><td>Rev. n com o preço do cliente</td><td>Rev. n com o preço possível</td><td>Só o aviso "Sua comissão cai de 5% para 4%" · Aceitar ou Recusar (recusa vai para a Diretoria)</td><td>"na aprovação" até decidirem</td><td>"recusado" + motivo</td><td>Orçamento do BID</td></tr>
       <tr><td>Resultado</td><td colspan="4">Revisão nova (Rev. n) sozinha, preço novo só nos itens pedidos, aviso e histórico</td><td>Orçamento continua com o preço antigo</td><td>Ganhou: contrato de preço fixo (semestral/anual); pedidos contra o contrato</td></tr>
     </tbody>
   </table></div>
@@ -117,7 +118,7 @@ button,select,summary,a[href],[role=button],input[type=checkbox],input[type=radi
 {
 const comuns = [
   ['Cliente', 'conversa com o representante', 'Pede desconto', 'Ex.: "o concorrente faz a CX CONG 8KG por R$ 3,51; consegue R$ 3,59?"'],
-  ['Representante', 'Portal › Meus orçamentos › Revisar… › Pedir desconto', 'Registra o pedido', 'O produto fica travado. Por item: preço que o cliente quer, preço do concorrente (opcional) e motivo (concorrente, volume, fidelidade, outro).'],
+  ['Representante', 'Portal › Meus orçamentos › Revisar… › Pedir desconto', 'Registra o pedido', 'Só o desconto: por item, o preço que o cliente quer, o preço do concorrente (opcional) e o motivo. Ele não vê nem escolhe de onde sai o desconto.'],
   ['Comercial interno', 'Vendas › Central de orçamentos › aba Negociações', 'Analisa', 'Por item: preço atual, o que o cliente quer, concorrente, preço possível e quanto falta. Mexe em despesa administrativa, indiretos, comissão e lucro; o preço possível se recalcula na hora.']
 ];
 const fim = [
@@ -129,9 +130,11 @@ const C = {
     meio:[ ['Comercial interno','Central › Negociações','Aceitar o preço do cliente','Um clique. Se o preço pedido ficar abaixo da margem mínima, vira o caminho D.',true] ] },
   B: { cor:'#1f6fb8', nome:'B · Contraproposta', intro:'Não dá para chegar no preço pedido, mas dá para chegar perto tirando de despesa, indiretos ou lucro.',
     meio:[ ['Comercial interno','Central › Negociações','Mexe nas partes e manda a contraproposta','Ex.: lucro de 10% para 8% → R$ 3,69 (o cliente queria R$ 3,59). A comissão não mudou, então vai direto.',true] ] },
-  C: { cor:'#c9701c', nome:'C · Contraproposta com comissão menor', intro:'Para chegar no preço, a Central também tira da comissão do representante. Ele precisa concordar antes.',
+  C: { cor:'#c9701c', nome:'C · Contraproposta com comissão menor', intro:'Para chegar no preço, a fábrica baixa a margem dela e pede que o representante também baixe a comissão. Ele só recebe o aviso.',
     meio:[ ['Comercial interno','Central › Negociações','Mexe também na comissão','Aviso na tela: "Comissão de 5% para 4%: o representante precisa aceitar."',true],
-      ['Representante','Portal › Meus orçamentos','Aceita ou recusa a comissão menor','Vê o preço possível por item e "Sua comissão cai de 5% para 4% neste orçamento".',true,false,true] ] },
+      ['Representante','Portal › Meus orçamentos (aviso)','Aceita ou recusa a comissão menor','Vê só o preço possível por item e "Sua comissão cai de 5% para 4% neste orçamento".',true,false,true],
+      ['Comercial interno','Central › Negociações','Se recusou: segue só com as despesas','A comissão fica travada no valor original. A Central baixa só o que é cabível em despesa, indiretos e lucro e manda o preço possível.',true],
+      ['Diretoria','Relatórios › Comissão recusada em negociação','Recebe o aviso da recusa','Fica registrado: quem recusou, a comissão pedida, quanto a fábrica baixou e o desfecho. Filtra por representante para a empresa tomar providência.',true] ] },
   D: { cor:'#7a5ea8', nome:'D · Abaixo da margem mínima', intro:'O preço só fecha abaixo da margem mínima (C). A Central não decide sozinha.',
     meio:[ ['Comercial interno','Central › Negociações','Enviar para aprovação','O botão muda sozinho para "Enviar para aprovação" quando o markup fica abaixo da margem C.',true],
       ['Diretoria / Administrador','Central › Negociações (com "aprovar desconto")','Aprova, contrapropõe ou recusa','Mesma tela, mesmas três saídas.',true] ] },
@@ -151,7 +154,7 @@ const tabs = document.getElementById('tabs'), passos = document.getElementById('
 const card = (n, [quem, onde, tit, txt, dif, fim, ramo]) => `<li class="passo${dif ? ' dif' : ''}${fim ? ' fim' : ''}"><b class="n">${n}</b><div class="c">
   <div class="quem"><strong>${quem}</strong><span>${onde}</span>${dif ? '<span class="tag">neste caminho</span>' : ''}</div><h3>${tit}</h3>
   ${txt ? `<p>${txt}</p>` : ''}
-  ${ramo ? `<div class="ramo"><div class="ok"><b>Aceitar e gerar a revisão</b><br>A Rev. n sai com o preço possível e a comissão menor fica registrada.</div><div class="no"><b>Recusar</b><br>Volta para a Central, que pode negociar de outro jeito.</div></div>` : ''}</div></li>`;
+  ${ramo ? `<div class="ramo"><div class="ok"><b>Aceitou</b><br>Fecha: a Rev. n sai com o preço possível e a comissão menor.</div><div class="no"><b>Recusou</b><br>A Central segue só com as despesas (passos 6 e 7) e a Diretoria é avisada.</div></div>` : ''}</div></li>`;
 function mostra(k){
   const c = C[k]; document.documentElement.style.setProperty('--cor', c.cor);
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
