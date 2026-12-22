@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* Mãozinha em tudo que é clicável (usuário, 22/12); desabilitado/travado = "não permitido" */
+button,select,summary,a[href],[role=button],label:has(> input[type=checkbox]),label:has(> input[type=radio]),label:has(> input[type=file]),input[type=checkbox],input[type=radio],input[type=file],input[type=submit],input[type=button],.tile,[data-mod],[data-area],.rv-card,
+tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],tr[data-cr],tr[data-fb],tr[data-fo],tr[data-pc],tr[data-ped],tr[data-pr-abre],tr[data-ps],tr[data-rp-abre],tr[data-us-abre],[data-pr-abre],[data-at-fazer],[data-pc-orcab]{cursor:pointer}
+tr[data-ap]:hover,tr[data-apa]:hover,tr[data-apv]:hover,tr[data-au-abre]:hover,tr[data-ca]:hover,tr[data-cli]:hover,tr[data-cr]:hover,tr[data-fb]:hover,tr[data-fo]:hover,tr[data-pc]:hover,tr[data-ped]:hover,tr[data-pr-abre]:hover,tr[data-ps]:hover,tr[data-rp-abre]:hover,tr[data-us-abre]:hover{background:var(--surface-2)}
+button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=true],.rv-trav{cursor:not-allowed}
+</style>
 <title>MV Sirion · Tela inicial</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
