@@ -1,10 +1,10 @@
 /* Visual aprovado no protótipo (prototipo/tela-inicial-e-comercial.html). Copiado como está; ajustes do sistema ficam em sistema.css. */
 /* Layout: tela inicial de ERP em "papel kraft" — barra superior, saudação + assistente de busca, grade de módulos (estilo 1), retomada e faixa da fábrica */
 :root{
-  --paper:#f3ece1; --paper-2:#e9dece; --surface:#fffaf2; --surface-2:#f8f0e4;
-  --ink:#1a120b; --muted:#5e4b39; --line:#dccbb2; --line-2:#cdb898;
-  --kraft:#a8692e; --kraft-deep:#6b4120; --kraft-soft:#f0dbbd; --kraft-hi:#d39a5c;
-  --glow:rgba(226,170,105,.16); --shadow:rgba(80,50,20,.16);
+  --paper:#f5f5f4; --paper-2:#e9e8e6; --surface:#ffffff; --surface-2:#f8f8f7;
+  --ink:#1c1917; --muted:#57534e; --line:#e4e2df; --line-2:#d3d0cc;
+  --kraft:#a8692e; --kraft-deep:#6b4120; --kraft-soft:#f4e6d3; --kraft-hi:#d39a5c;
+  --glow:rgba(168,105,46,.06); --shadow:rgba(28,25,23,.10);
   --k1:#e2b47a; --k2:#c88a48; --k3:#a8692e; --k4:#7d4c22; --k5:#5a3517; --tape:#d9c39b; --hole:#4a2c12;
   --info:#3d5f7c; --info-soft:#dfe8ef; --ok:#3d7a4c; --ok-soft:#dcebdc; --warn:#a96d12; --warn-soft:#f5e3bf; --bad:#b0432f; --bad-soft:#f4d8cf;
   --f-display:"Archivo","Segoe UI",Arial,sans-serif;
@@ -14,16 +14,16 @@
   --flute:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Cpath d='M0 6 Q5.5 -1 11 6 T22 6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#16110c; --paper-2:#1d160f; --surface:#241b13; --surface-2:#2b2117;
-  --ink:#f2e7d7; --muted:#cbb79f; --line:#3b2e22; --line-2:#4d3c2b;
+  --paper:#151413; --paper-2:#1b1a18; --surface:#222120; --surface-2:#2a2826;
+  --ink:#f5f5f4; --muted:#c4bfb9; --line:#383533; --line-2:#4a4643;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
   --info:#93b6d3; --info-soft:#1f2d3a; --ok:#7cc38f; --ok-soft:#1d3324; --warn:#e6ad4e; --warn-soft:#3a2c14; --bad:#ea8670; --bad-soft:#3d1f18;
   color-scheme:dark }}
 :root[data-theme="dark"]{
-  --paper:#16110c; --paper-2:#1d160f; --surface:#241b13; --surface-2:#2b2117;
-  --ink:#f2e7d7; --muted:#cbb79f; --line:#3b2e22; --line-2:#4d3c2b;
+  --paper:#151413; --paper-2:#1b1a18; --surface:#222120; --surface-2:#2a2826;
+  --ink:#f5f5f4; --muted:#c4bfb9; --line:#383533; --line-2:#4a4643;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
@@ -33,8 +33,8 @@
 *{box-sizing:border-box}
 html,body{min-height:100%}
 /* Fundo mais claro dentro dos módulos e funcionalidades (usuário, 07/12); a tela inicial fica como está. Só no tema claro. */
-@media (prefers-color-scheme: light){ html:not([data-theme="dark"]) body.modo-modulo{ --paper:#fbf8f3; --paper-2:#f4eee5; --surface-2:#faf5ee } }
-html[data-theme="light"] body.modo-modulo{ --paper:#fbf8f3; --paper-2:#f4eee5; --surface-2:#faf5ee }
+@media (prefers-color-scheme: light){ html:not([data-theme="dark"]) body.modo-modulo{ --paper:#f8f8f7; --paper-2:#efeeec; --surface-2:#fafaf9 } }
+html[data-theme="light"] body.modo-modulo{ --paper:#f8f8f7; --paper-2:#efeeec; --surface-2:#fafaf9 }
 @media print{ body{zoom:1!important;--z:1!important} } /* o tamanho da letra da tela não muda a impressão */
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;font-weight:450;font-optical-sizing:auto;text-rendering:optimizeLegibility}
 b,strong,th{font-weight:650} /* letra firme (usuário, 22/12): sem grão atrás do texto, sem afinamento, fonte para letra pequena */

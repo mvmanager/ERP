@@ -1308,6 +1308,12 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   inteligente em linguagem natural ("onde está o orçamento O-912", "quero alterar tal coisa") que mostra onde está e leva
   até a tela; o mesmo painel é a **caixa de avisos** do módulo (ex.: PCP recebe "pedido cancelado"). Não fazer ainda.
 
+### Base cinza neutra e módulos sem números (decisão do usuário, 22/12; fotos 319–325)
+- Base em branco e cinza neutro ("pedra"), como os sistemas de gestão; o cobre/kraft fica só nos detalhes (ícones,
+  botões principais, nome da área, data, onda do papelão, borda das janelas). Tema escuro também neutro.
+- Os números de aviso em cima dos módulos e das áreas saíram: os avisos importantes vão para o painel de avisos
+  (ideia guardada). Ficam as etiquetas "só você" e "novo" e as contagens dentro das telas.
+
 ### Letra firme (decisão do usuário, 22/12; fotos 316–318)
 - A letra parecia "rasurada": fundo com grão de papel atrás do texto, afinamento automático e fonte fina.
 - Agora: fundo liso atrás do texto, sem afinamento, fonte Inter na versão para letra pequena (tamanho óptico), texto
