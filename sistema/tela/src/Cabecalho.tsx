@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { Logo } from "./visual/Desenhos";
+import { LETRAS, escolherLetra, modoGuardado, type ModoLetra } from "./visual/letra";
 
 type Pessoa = {
   nome: string;
@@ -27,6 +28,47 @@ function alternarTema() {
   } catch {
     /* sem armazenamento: vale só nesta visita */
   }
+}
+
+/** Painel "Ajuste de tela" (botão AA): Automático + 4 tamanhos, cada um com "Aa" no tamanho real. */
+function AjusteDeTela() {
+  const [aberto, setAberto] = useState(false);
+  const [modo, setModo] = useState<ModoLetra>(modoGuardado);
+  const caixa = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!aberto) return;
+    const fora = (e: PointerEvent) => { if (caixa.current && !caixa.current.contains(e.target as Node)) setAberto(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setAberto(false); };
+    document.addEventListener("pointerdown", fora, true);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", fora, true); document.removeEventListener("keydown", esc); };
+  }, [aberto]);
+  const opcoes: { m: ModoLetra; nome: string; amostra: number; d: string }[] = [
+    { m: "auto", nome: "Automático", amostra: 15, d: "segue a tela" },
+    ...LETRAS.map((l, i) => ({ m: String(i) as ModoLetra, nome: l.nome, amostra: l.amostra, d: Math.round(l.zoom * 100) + "%" })),
+  ];
+  return (
+    <div className="ajuste-tela" ref={caixa}>
+      <button className="iconbtn aa" type="button" aria-label="Ajuste de tela (tamanho da letra)" title="Ajuste de tela" aria-expanded={aberto} onClick={() => setAberto(v => !v)}>
+        A<small>A</small>
+      </button>
+      {aberto && (
+        <div className="aj-painel" role="dialog" aria-label="Ajuste de tela">
+          <div className="aj-cab"><b>Ajuste de tela</b><span>Esc fecha</span></div>
+          <div className="aj-ops">
+            {opcoes.map(o => (
+              <button key={o.m} type="button" aria-pressed={modo === o.m} onClick={() => { escolherLetra(o.m); setModo(o.m); }}>
+                <span className="aa" style={{ fontSize: o.amostra + 6 }}>Aa</span>
+                <span className="nm">{o.nome}{modo === o.m ? " ✓" : ""}</span>
+                <span className="pc">{o.d}</span>
+              </button>
+            ))}
+          </div>
+          <p>No notebook o Automático usa a Grande; em monitor grande, a Média.</p>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
@@ -120,6 +162,7 @@ export function Cabecalho({ pessoa }: { pessoa: Pessoa }) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4" /><circle cx="12" cy="16.8" r=".6" fill="currentColor" /></svg>
             </Link>
           )}
+          <AjusteDeTela />
           <button className="iconbtn" type="button" aria-label="Alternar tema claro e escuro" onClick={alternarTema}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
               <circle cx="12" cy="12" r="4.2" />

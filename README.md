@@ -1266,6 +1266,21 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Legibilidade no notebook e Ajuste de tela (decisão do usuário, 22/12; fotos 294–303)
+Muitos representantes usam notebook (1366×768) e são mais velhos. Aprovado e aplicado no protótipo e no sistema:
+- **Letra automática pela tela:** sem ninguém mexer, notebook (até 1440 px) abre na **Grande** e monitor maior na
+  **Média**; acompanha o tamanho da janela. A escolha de cada pessoa fica guardada (no sistema, hoje no aparelho;
+  depois no usuário).
+- **Ajuste de tela** no botão **AA**: Automático (padrão), Pequena 82%, Média 90%, Grande 100%, **Extra grande 110%**,
+  cada opção com "Aa" no tamanho real; Esc ou clicar fora fecha. A impressão (A4) não muda.
+- **Mais contraste:** cor dos textos secundários mais escura (claro #5e4b39 / escuro #cbb79f), textos de exemplo
+  dos campos sem transparência, rótulos em negrito.
+- **Campos e botões mais altos:** campos 34 px, botões 32 px, botões pequenos 28 px.
+- Letra grande: o menu de cima pode ocupar 2 linhas, some a palavra "Unidade" e os quadros do item da solicitação
+  quebram de linha (não ficam por baixo do desenho).
+- Ficaram para depois (o usuário volta ao assunto se achar necessário): representante sempre na Grande, janela inteira,
+  passo a passo na solicitação, aviso no primeiro acesso (fotos 290–293).
+
 ### Check-up do fluxo solicitação → pedido (21/12; fotos 285–286)
 Roteiro automático passou pelos 5 caminhos (A cliente, B prospect liberado, C condição reduzida: continuar/negociar/
 cancelar, D à vista antecipado, E Orçamento rápido: verde, amarelo, cliente) e pelos casos especiais (revisão, recusa,

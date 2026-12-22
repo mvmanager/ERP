@@ -2,7 +2,7 @@
 /* Layout: tela inicial de ERP em "papel kraft" — barra superior, saudação + assistente de busca, grade de módulos (estilo 1), retomada e faixa da fábrica */
 :root{
   --paper:#f3ece1; --paper-2:#e9dece; --surface:#fffaf2; --surface-2:#f8f0e4;
-  --ink:#2a1f16; --muted:#7a6652; --line:#dccbb2; --line-2:#cdb898;
+  --ink:#2a1f16; --muted:#5e4b39; --line:#dccbb2; --line-2:#cdb898;
   --kraft:#a8692e; --kraft-deep:#6b4120; --kraft-soft:#f0dbbd; --kraft-hi:#d39a5c;
   --glow:rgba(226,170,105,.16); --shadow:rgba(80,50,20,.16);
   --k1:#e2b47a; --k2:#c88a48; --k3:#a8692e; --k4:#7d4c22; --k5:#5a3517; --tape:#d9c39b; --hole:#4a2c12;
@@ -15,7 +15,7 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#16110c; --paper-2:#1d160f; --surface:#241b13; --surface-2:#2b2117;
-  --ink:#f2e7d7; --muted:#b39c82; --line:#3b2e22; --line-2:#4d3c2b;
+  --ink:#f2e7d7; --muted:#cbb79f; --line:#3b2e22; --line-2:#4d3c2b;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
@@ -23,7 +23,7 @@
   color-scheme:dark }}
 :root[data-theme="dark"]{
   --paper:#16110c; --paper-2:#1d160f; --surface:#241b13; --surface-2:#2b2117;
-  --ink:#f2e7d7; --muted:#b39c82; --line:#3b2e22; --line-2:#4d3c2b;
+  --ink:#f2e7d7; --muted:#cbb79f; --line:#3b2e22; --line-2:#4d3c2b;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;

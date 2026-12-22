@@ -7,8 +7,10 @@ import { api, criarClienteDaApi } from "./api";
 import { Aplicativo } from "./Aplicativo";
 import { ProtecaoContraErro } from "./ProtecaoContraErro";
 import { vigiarErrosDaTela } from "./avisarErro";
+import { iniciarLetra } from "./visual/letra";
 
 vigiarErrosDaTela();
+iniciarLetra();
 
 function Raiz() {
   const [consultas] = useState(

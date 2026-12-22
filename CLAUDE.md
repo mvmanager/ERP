@@ -123,6 +123,11 @@ esta seção para a conversa seguinte saber de onde continuar.
 - **Regra: textos de tela curtos e objetivos** (usuário, 21/12): sugestões, avisos e explicações em poucas palavras
   (ex.: "Sugestão: 28 DD · limite R$ 23.000 · empresa com menos de 12 meses"). Informação que é só para o usuário
   (custo das fontes, "grátis", "resultados de exemplo") vai no chat/README, **nunca na tela do sistema**.
+- **Regra: legibilidade (usuário, 22/12)**: letra **Automática** pela tela (notebook ≤1440 px → Grande; maior → Média),
+  painel **Ajuste de tela** no botão AA (Automático/Pequena/Média/Grande/Extra grande), contraste maior (`--muted` #5e4b39 /
+  #cbb79f) e altura mínima de campos 34 px / botões 32 px. Telas novas precisam funcionar na Grande e na Extra grande a
+  1366 px (quadros quebram de linha, nada por cima). O usuário pode voltar ao assunto (pendentes: representante sempre na
+  Grande, janela inteira, passo a passo, aviso no 1º acesso). Sistema: `sistema/tela/src/visual/letra.ts` + `AjusteDeTela` no Cabecalho.
 - **Regra: listas de consulta começam vazias** (usuário, 30/11): telas de consulta (clientes, produtos e as próximas)
   abrem sem nada; a pessoa escolhe os filtros e clica em **Filtrar** (ou digita na busca); "Limpar filtros" volta ao vazio.
   Toda lista de consulta tem **Imprimir lista** (o que está filtrado, filtros no topo, A4 horizontal branca, com permissão).
