@@ -3466,11 +3466,11 @@ const TOPICOS = {
       { ic:'alerta', t:'Ocorrências e alterações', d:'Tudo o que aconteceu com o cliente ou pedido: atendimentos, bloqueios, mudanças de data, preço e quantidade', tela:'vendasOcorrencias', chaves:'ocorrencias alteracoes historico cliente pedido mudancas bloqueios cancelamentos' },
     ]},
     { nome:'Relatórios', itens:[
-      { ic:'grafico', t:'Análise de vendas', d:'Por representante, supervisor, grupo ou cliente; meta × real e ranking' },
-      { ic:'calendario', t:'Previsão de faturamento', d:'Quanto deve ser faturado nos próximos dias' },
-      { ic:'tendencia', t:'Evolução de preços', d:'Como o preço mudou, por produto ou por cliente' },
-      { ic:'caixa', t:'Produtos não vendidos', d:'Produtos sem venda no período' },
-      { ic:'alvo', t:'Indicador OTIF', d:'Entregas no prazo e completas (On Time In Full)' },
+      { ic:'grafico', t:'Análise de vendas', d:'Por representante, supervisor, grupo ou cliente; meta × real e ranking', tela:'relAnaliseVendas', chaves:'analise vendas faturado ranking por cliente representante supervisor produto mes toneladas' },
+      { ic:'calendario', t:'Previsão de faturamento', d:'Quanto deve ser faturado nos próximos dias', tela:'relPrevisaoFaturamento', chaves:'previsao faturamento carteira a faturar entregas futuras semana mes' },
+      { ic:'tendencia', t:'Evolução de preços', d:'Como o preço mudou, por produto ou por cliente', tela:'relEvolucaoPrecos', chaves:'evolucao precos variacao reajuste historico preco produto cliente' },
+      { ic:'caixa', t:'Produtos não vendidos', d:'Produtos sem venda no período', tela:'relProdutosNaoVendidos', chaves:'produtos nao vendidos sem venda orcados recusados em desenvolvimento' },
+      { ic:'alvo', t:'Indicador OTIF', d:'Entregas no prazo e completas (On Time In Full)', tela:'relOTIF', chaves:'otif entrega no prazo completa indicador pontualidade' },
     ]},
   ],
 };
@@ -7134,6 +7134,88 @@ TELAS.vendasOcorrencias = (box) => {
     if (q('[data-oc-imp]')) { const l = linhas(); return imprimirDoc(`<div class="a4"><h2>Ocorrências e alterações</h2><p class="pa-nota">${esc([st.cli, st.ped && 'pedido ' + st.ped].filter(Boolean).join(' · ') || 'todos')}</p><table class="pd-tab"><tbody>${l.map(x => `<tr><td>${esc(x.q)}</td><td>${esc(x.origem)}</td><td>${esc(x.oque)}</td><td>${esc(x.quem)}</td></tr>`).join('')}</tbody></table></div>`, 'Ocorrências e alterações'); } });
   desenha();
 };
+
+/* ════ Vendas › Relatórios (22/12): mesmo esqueleto — filtros, Filtrar (começa vazio), Limpar, Imprimir; dados fictícios
+   dos pedidos e orçamentos do protótipo. No sistema de verdade saem do faturamento real. ════ */
+const pesoProd = (cod) => { const pr = todosProdutos().find(x => x.cod === cod); return pr ? pr.peso || 0 : 0; };
+const ehFaturado = (p) => p.etapa >= ETAPA_FATURADO;
+const dataPed = (d) => String(d).length <= 5 ? d + '/2026' : d;
+const barra = (v, max) => `<span class="ps-bar"><i style="width:${max ? Math.min(100, v / max * 100) : 0}%;background:var(--kraft)"></i></span>`;
+function relatorioTela(box, cfg){
+  box.classList.add('cl-box'); const st = box._rel || (box._rel = { de: cfg.de || '', ate: cfg.ate || '', por: cfg.agrupar ? cfg.agrupar[0][0] : '', mostrar:false });
+  const desenha = () => { const res = st.mostrar ? cfg.calc(st) : null;
+    box.innerHTML = `<div class="cl-topo">${cfg.semPeriodo ? '' : `<label class="cl-f"><span>De</span><input data-rl="de" value="${esc(st.de)}" placeholder="dd/mm/aaaa"></label><label class="cl-f"><span>Até</span><input data-rl="ate" value="${esc(st.ate)}" placeholder="dd/mm/aaaa"></label>`}
+      ${cfg.agrupar ? `<label class="cl-f"><span>${cfg.rotAgrupar || 'Agrupar por'}</span><select data-rl="por">${cfg.agrupar.map(([v, t]) => `<option value="${v}"${st.por === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
+      <button class="go" type="button" data-rl-f>Filtrar</button><button class="btn2" type="button" data-rl-l>Limpar filtros</button><span style="flex:1"></span>${res ? '<button class="mini" type="button" data-rl-imp>Imprimir</button>' : ''}</div>
+      <div class="pd-corpo">${!res ? `<div class="vazio cl-inicio"><b>Escolha o período e clique em Filtrar</b><span>${cfg.dica || ''}</span></div>`
+        : `${res.kpis ? `<div class="fu-rel-kpis ps-kp">${res.kpis.map(([a, b]) => `<div>${esc(a)}<b>${b}</b></div>`).join('')}</div>` : ''}<section class="cl-bloco"><table class="pd-tab"><thead><tr>${res.cols.map(c => `<th${/R\$|Qtde|t$|%|Pedidos|Entregas|Preço/.test(c) ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${res.linhas.map(l => `<tr>${l.map((c, i) => `<td${typeof c === 'number' || /^R\$|%$|^\d/.test(String(c)) && i ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${res.cols.length}" class="cl-txt">Nada no período.</td></tr>`}</tbody></table></section>`}</div>`; };
+  box._redesenha = desenha;
+  const ler = () => box.querySelectorAll('[data-rl]').forEach(el => { st[el.dataset.rl] = el.value; });
+  box.addEventListener('change', (e) => { if (e.target.dataset.rl === 'por' && st.mostrar) { ler(); desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-rl-f]')) { ler(); st.mostrar = true; return desenha(); }
+    if (q('[data-rl-l]')) { Object.assign(st, { de: cfg.de || '', ate: cfg.ate || '', por: cfg.agrupar ? cfg.agrupar[0][0] : '', mostrar:false }); return desenha(); }
+    if (q('[data-rl-imp]')) { const r = cfg.calc(st), lim = (x) => String(x).replace(/<[^>]+>/g, ''); return imprimirDoc(`<div class="a4"><h2>${cfg.titulo}</h2><p class="pa-nota">${esc([st.de && 'de ' + st.de, st.ate && 'até ' + st.ate].filter(Boolean).join(' · ') || 'todo o período')}</p>${r.kpis ? '<p>' + r.kpis.map(([a, b]) => esc(a) + ': <b>' + lim(b) + '</b>').join(' · ') + '</p>' : ''}<table class="pd-tab"><thead><tr>${r.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${r.linhas.map(l => `<tr>${l.map(c => `<td>${esc(lim(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, cfg.titulo); } });
+  desenha();
+}
+/* Histórico fictício de vendas faturadas (jul–dez/2026) só para os relatórios do protótipo. */
+const HIST_VENDAS = (() => { const out = []; let x = 7; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  const prods = todosProdutos().filter(pr => pr.sit === 'Ativo' && pr.preco > 0 && cliDe(pr.cli));
+  for (let m = 7; m <= 12; m++) prods.forEach((pr, k) => { if (rnd() < 0.45) return; const c = cliDe(pr.cli), dia = 3 + Math.floor(rnd() * 24), q = Math.round((1 + rnd() * 9) * 1000 / 100) * 100;
+    const d = String(dia).padStart(2, '0') + '/' + String(m).padStart(2, '0') + '/2026', prazo = rnd() > 0.15;
+    out.push({ n: 'H' + m + k, data: d, cli: c.id, rep: repDe(c) || '—', cod: pr.cod, qtd: q, preco: +(pr.preco * (1 + (m - 7) * 0.008 + (rnd() - 0.5) * 0.02)).toFixed(4), noPrazo: prazo }); });
+  return out; })();
+const CARTEIRA_FUT = (() => { const out = []; let x = 3; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280;
+  todosProdutos().filter(pr => pr.sit === 'Ativo' && pr.preco > 0 && cliDe(pr.cli)).forEach((pr, k) => { if (rnd() < 0.5) return; const dt = new Date(2026, 11, 23 + Math.floor(rnd() * 38)); const c = cliDe(pr.cli);
+    out.push({ n: String(4600 + k), cli: c.id, cod: pr.cod, qtd: Math.round((1 + rnd() * 6) * 10) * 100, preco: pr.preco, data: dt.toLocaleDateString('pt-BR'), etapa: rnd() > 0.5 ? 'Produção' : 'PCP' }); }); return out; })();
+const linhasVendidas = (st) => PEDIDOS.filter(p => !p.cancelado && ehFaturado(p)).flatMap(p => p.itens.filter(i => !i.cancelado).map(i => ({ n: p.n, data: dataPed(p.data), cli: p.cli, rep: p.rep || repDe(cliDe(p.cli)) || '—', cod: i.cod, qtd: i.qtd, preco: i.preco, noPrazo: true })))
+  .concat(HIST_VENDAS).filter(v => noPeriodo(v.data, st));
+const noPeriodo = (d, st) => (!st.de || dataNumA(d) >= dataNumA(st.de)) && (!st.ate || dataNumA(d) <= dataNumA(st.ate));
+TELAS.relAnaliseVendas = (box) => relatorioTela(box, { titulo:'Análise de vendas', de:'01/07/2026', ate:'31/12/2026', dica:'Faturado por cliente, representante, supervisor, produto ou mês.',
+  agrupar:[['cli', 'Cliente'], ['rep', 'Representante'], ['sup', 'Supervisor'], ['prod', 'Produto'], ['mes', 'Mês']],
+  calc: (st) => { const g = {}; linhasVendidas(st).forEach(i => { const c = cliDe(i.cli), rep = i.rep, sup = (REPS.find(r => r.nome === rep) || {}).sup || '—', pr = todosProdutos().find(x => x.cod === i.cod);
+      const k = { cli: c ? nomeExib(c) : '—', rep, sup, prod: i.cod + ' · ' + (pr ? pr.desc : ''), mes: i.data.slice(3) }[st.por];
+      const o = g[k] || (g[k] = { ped: new Set(), qtd: 0, val: 0, t: 0, ord: dataNumA(i.data) }); o.ped.add(i.n); o.qtd += i.qtd; o.val += i.qtd * i.preco; o.t += i.qtd * pesoProd(i.cod) / 1000; o.ord = Math.min(o.ord, dataNumA(i.data)); });
+    const l = Object.entries(g).sort((a, b) => st.por === 'mes' ? a[1].ord - b[1].ord : b[1].val - a[1].val), tot = l.reduce((t, [, o]) => t + o.val, 0), mx = Math.max(0, ...l.map(([, o]) => o.val));
+    return { kpis: [['Faturado', brl(tot)], ['Toneladas', n2(l.reduce((t, [, o]) => t + o.t, 0), 1) + ' t'], ['Pedidos', String(new Set(l.flatMap(([, o]) => [...o.ped])).size)]],
+      cols: [{ cli:'Cliente', rep:'Representante', sup:'Supervisor', prod:'Produto', mes:'Mês' }[st.por], 'Pedidos', 'Qtde', 'Toneladas (t)', 'Faturado (R$)', '% do total', ''],
+      linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, o.ped.size, un(o.qtd), n2(o.t, 1), brl(o.val), n2(tot ? o.val / tot * 100 : 0, 1) + '%', barra(o.val, mx)]) }; } });
+TELAS.relPrevisaoFaturamento = (box) => relatorioTela(box, { titulo:'Previsão de faturamento', de:'22/12/2026', ate:'31/01/2027', dica:'Pedidos ainda não faturados, pela data de entrega.',
+  agrupar:[['semana', 'Semana'], ['mes', 'Mês'], ['cli', 'Cliente'], ['etapa', 'Etapa do pedido']],
+  calc: (st) => { const g = {}; let atras = 0;
+    PEDIDOS.filter(p => !p.cancelado && !ehFaturado(p)).forEach(p => p.itens.filter(i => !i.cancelado).forEach(i => (i.ents || []).filter(e => !e.cancelada).forEach(e => { const d = dataPed(e.data), v = e.qtd * i.preco;
+      if (dataNumA(d) < dataNumA(HOJE_ATV)) { atras += v; return; } if (!noPeriodo(d, st)) return; const dd = dataDe(d), seg = new Date(dd); seg.setDate(dd.getDate() - ((dd.getDay() + 6) % 7));
+      const k = { semana: 'semana de ' + seg.toLocaleDateString('pt-BR').slice(0, 5), mes: d.slice(3), cli: nomeExib(cliDe(p.cli)), etapa: ETAPAS[p.etapa] }[st.por]; const o = g[k] || (g[k] = { val: 0, t: 0, ped: new Set(), ord: dataNumA(d) }); o.val += v; o.t += e.qtd * pesoProd(i.cod) / 1000; o.ped.add(p.n); o.ord = Math.min(o.ord, dataNumA(d)); })));
+    CARTEIRA_FUT.filter(f => noPeriodo(f.data, st)).forEach(f => { const dd = dataDe(f.data), seg = new Date(dd); seg.setDate(dd.getDate() - ((dd.getDay() + 6) % 7));
+      const k = { semana: 'semana de ' + seg.toLocaleDateString('pt-BR').slice(0, 5), mes: f.data.slice(3), cli: nomeExib(cliDe(f.cli)), etapa: f.etapa }[st.por]; const o = g[k] || (g[k] = { val: 0, t: 0, ped: new Set(), ord: dataNumA(f.data) }); o.val += f.qtd * f.preco; o.t += f.qtd * pesoProd(f.cod) / 1000; o.ped.add(f.n); o.ord = Math.min(o.ord, dataNumA(f.data)); });
+    const l = Object.entries(g).sort((a, b) => st.por === 'semana' || st.por === 'mes' ? a[1].ord - b[1].ord : b[1].val - a[1].val), tot = l.reduce((t, [, o]) => t + o.val, 0), mx = Math.max(0, ...l.map(([, o]) => o.val));
+    return { kpis: [['Previsto no período', brl(tot)], ['Entregas atrasadas (não faturadas)', brl(atras)], ['Toneladas', n2(l.reduce((t, [, o]) => t + o.t, 0), 1) + ' t']],
+      cols: [{ semana:'Semana', mes:'Mês', cli:'Cliente', etapa:'Etapa' }[st.por], 'Pedidos', 'Toneladas (t)', 'Previsto (R$)', ''], linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, o.ped.size, n2(o.t, 1), brl(o.val), barra(o.val, mx)]) }; } });
+TELAS.relEvolucaoPrecos = (box) => relatorioTela(box, { titulo:'Evolução de preços', de:'01/01/2026', ate:'31/12/2026', dica:'Primeiro e último preço de cada produto no período, nos pedidos.',
+  agrupar:[['prod', 'Produto'], ['cli', 'Cliente']],
+  calc: (st) => { const g = {};
+    linhasVendidas(st).sort((a, b) => dataNumA(a.data) - dataNumA(b.data)).forEach(i => { const c = cliDe(i.cli), pr = todosProdutos().find(x => x.cod === i.cod), k = st.por === 'cli' ? (c ? nomeExib(c) : '—') + ' · ' + i.cod : i.cod + ' · ' + (pr ? pr.desc : '');
+      const o = g[k] || (g[k] = { ini: i.preco, dIni: i.data, fim: i.preco, dFim: i.data, n: 0 }); o.fim = i.preco; o.dFim = i.data; o.n++; });
+    const l = Object.entries(g).map(([k, o]) => [k, o, o.ini ? (o.fim / o.ini - 1) * 100 : 0]).sort((a, b) => b[2] - a[2]);
+    return { kpis: [['Produtos', String(l.length)], ['Subiram', String(l.filter(x => x[2] > 0.05).length)], ['Caíram', String(l.filter(x => x[2] < -0.05).length)]],
+      cols: [st.por === 'cli' ? 'Cliente · produto' : 'Produto', 'Pedidos', 'Primeiro preço', 'Último preço', 'Variação %'],
+      linhas: l.map(([k, o, v]) => [`<b>${esc(k)}</b>`, o.n, brl4(o.ini) + ` <small class="cl-txt">${o.dIni.slice(0, 5)}</small>`, brl4(o.fim) + ` <small class="cl-txt">${o.dFim.slice(0, 5)}</small>`, o.n < 2 ? '—' : `<span class="pill ${v > 0.05 ? 'p-ok' : v < -0.05 ? 'p-bad' : 'p-info'}">${v > 0 ? '+' : ''}${n2(v, 1)}%</span>`]) }; } });
+TELAS.relProdutosNaoVendidos = (box) => relatorioTela(box, { titulo:'Produtos não vendidos', semPeriodo:true, dica:'Produtos orçados ou cadastrados que ainda não viraram pedido.',
+  agrupar:[['todos', 'Todos'], ['dev', 'Em desenvolvimento'], ['rec', 'Orçamento recusado']], rotAgrupar:'Mostrar',
+  calc: (st) => { const vendidos = new Set(PEDIDOS.filter(p => !p.cancelado).flatMap(p => p.itens.map(i => i.cod)).concat(HIST_VENDAS.map(v => v.cod))), out = [];
+    todosProdutos().filter(pr => !vendidos.has(pr.cod) && pr.sit !== 'Inativo').forEach(pr => { const c = cliDe(pr.cli), so = SOLICITACOES.find(x => (x.itensOrc || []).some(i => i.cod === pr.cod));
+      const sit = so && so.recusa ? 'rec' : pr.sit === 'Em desenvolvimento' ? 'dev' : 'outro'; if (st.por !== 'todos' && st.por !== sit) return;
+      out.push([`<b class="mono">${esc(codVer(pr))}</b> ${esc(pr.desc)}`, esc(c ? nomeExib(c) : '—'), esc(pr.rep || (c && repDe(c)) || '—'), so ? orcN(so.orc) : '—', sit === 'rec' ? `<span class="pill p-bad">recusado</span> <small class="cl-txt">${esc(so.recusa.motivo || '')}</small>` : `<span class="pill p-warn">${esc(pr.sit || 'Ativo')}</span>`]); });
+    return { kpis: [['Produtos sem venda', String(out.length)]], cols: ['Produto', 'Cliente', 'Representante', 'Orçamento', 'Situação'], linhas: out }; } });
+TELAS.relOTIF = (box) => relatorioTela(box, { titulo:'Indicador OTIF', de:'01/07/2026', ate:'31/12/2026', dica:'Entregas no prazo e completas. Até a Expedição existir, conta pelas datas dos pedidos.',
+  agrupar:[['cli', 'Cliente'], ['rep', 'Representante'], ['mes', 'Mês']],
+  calc: (st) => { const g = {};
+    entregasDosPedidos().filter(x => dataNumA(x.data) <= dataNumA(HOJE_ATV) && noPeriodo(x.data, st)).map(x => ({ cli: x.cli, rep: x.rep, mes: x.data.slice(3), ok: x.sit === 'Entregue' || x.sit === 'Faturado' }))
+      .concat(HIST_VENDAS.filter(v => noPeriodo(v.data, st)).map(v => ({ cli: nomeExib(cliDe(v.cli)), rep: v.rep, mes: v.data.slice(3), ok: v.noPrazo })))
+      .forEach(x => { const k = x[st.por], o = g[k] || (g[k] = { n: 0, ok: 0 }); o.n++; if (x.ok) o.ok++; });
+    const l = Object.entries(g).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n), n = l.reduce((t, [, o]) => t + o.n, 0), ok = l.reduce((t, [, o]) => t + o.ok, 0);
+    return { kpis: [['OTIF geral', n ? n2(ok / n * 100, 0) + '%' : '—'], ['Entregas devidas', String(n)], ['No prazo e completas', String(ok)]],
+      cols: [{ cli:'Cliente', rep:'Representante', mes:'Mês' }[st.por], 'Entregas devidas', 'No prazo', 'OTIF %', ''], linhas: l.map(([k, o]) => { const pc = o.ok / o.n * 100; return [`<b>${esc(k)}</b>`, o.n, o.ok, `<span class="pill ${pc >= 95 ? 'p-ok' : pc >= 80 ? 'p-warn' : 'p-bad'}">${n2(pc, 0)}%</span>`, barra(pc, 100)]; }) }; } });
 
 /* ── Vendas › Consultas › Entregas (usuário, 22/12): pelas datas dos pedidos; quando a Expedição existir, ganha
    embarque e nota. Começa vazia; Filtrar, Limpar, Imprimir lista. ── */

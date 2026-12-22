@@ -1266,6 +1266,17 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Vendas › Relatórios (22/12; fotos 352–356)
+Mesmo esqueleto nos 5: período (De/Até), "Agrupar por", Filtrar (começa vazio), Limpar, Imprimir; números no topo e
+tabela com barra (cobre). No protótipo usam um histórico fictício de vendas jul–dez/2026; no sistema saem das notas.
+- **Análise de vendas**: faturado, toneladas e pedidos por cliente, representante, supervisor, produto ou mês, % do total.
+- **Previsão de faturamento**: pedidos ainda não faturados pela data de entrega, por semana, mês, cliente ou etapa; mostra
+  à parte o que está atrasado e não faturado.
+- **Evolução de preços**: primeiro e último preço de cada produto (ou cliente · produto) no período e a variação %.
+- **Produtos não vendidos**: produtos sem nenhuma venda (em desenvolvimento ou com orçamento recusado e o motivo).
+- **Indicador OTIF**: entregas no prazo e completas por cliente, representante ou mês (até a Expedição existir, pelas datas
+  dos pedidos).
+
 ### SAC · Atendimento ao cliente e Ocorrências (decisões do usuário, 22/12; fotos 347–351)
 - **Portal › Solicitações › Atendimento ao cliente** (representante; também "Registrar atendimento" na ficha do cliente):
   cliente (só da carteira), pedido ou orçamento do cliente, **Reclamação** (qualidade, erro na caixa/especificação,
