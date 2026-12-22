@@ -1,0 +1,168 @@
+<title>Fluxo do desconto e BID</title>
+<meta name="claude:search" content="Mapa do processo de pedido de desconto e de BID no MV Sirion: o representante pede desconto pelo Revisar, a Central de orçamentos negocia mexendo em despesa, indiretos, comissão e lucro, e o orçamento ganha uma revisão nova. Seis caminhos: aceitar o preço do cliente, contraproposta, contraproposta com comissão menor, abaixo da margem mínima, recusado e BID com contrato de preço fixo. Diagrama de linhas de metrô e tabela comparativa.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ede2,#17120d);--card:light-dark(#fffaf2,#221a13);--ink:light-dark(#2a1f16,#f1e7d9);--mut:light-dark(#6f5f50,#b8a794);--line:light-dark(#e2d4bf,#3a2e23);--kraft:#a9743f;--a:#2f7d4f;--b:#1f6fb8;--c:#c9701c;--x:#b3362b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:#2a1f16;color:#f6ecdf;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero h1{font-size:clamp(30px,4.6vw,50px);max-width:20ch}
+.hero p{color:#d9c8b3;max-width:68ch;margin:.8em 0 0}
+.mapa{margin-top:28px;overflow-x:auto}
+.mapa svg{display:block;width:100%;min-width:760px;height:auto}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#e8dccd}
+.leg span{display:inline-flex;align-items:center;gap:8px}.leg i{width:26px;height:6px;border-radius:3px;display:inline-block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--cor)}
+.tabs button:focus-visible{outline:3px solid var(--kraft);outline-offset:2px}
+.intro{font-size:17px;max-width:75ch;margin:0 0 18px}
+ol.passos{list-style:none;margin:0;padding:0;position:relative}
+ol.passos::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--cor)}
+.passo{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:8px 0}
+.passo b.n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:5px solid var(--cor);font:800 17px "Inter Tight",sans-serif;z-index:1}
+.passo.fim b.n{background:var(--cor);color:#fff}
+.passo .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.passo.dif .c{border:2px solid var(--cor)}
+.quem{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.quem strong{color:var(--ink);font-size:14px}
+.passo h3{font-size:19px;margin:2px 0 4px}
+.passo p{margin:0;max-width:78ch}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--cor) 16%,transparent);color:var(--cor)}
+.ramo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:8px}
+.ramo div{border-radius:12px;padding:10px 14px;border:1px solid var(--line);background:var(--bg)}
+.ramo div.ok{border-left:6px solid var(--a)}.ramo div.no{border-left:6px solid var(--x)}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600}
+.cA{color:var(--a)}.cB{color:var(--b)}.cC{color:var(--c)}.cD{color:#7a5ea8}.cE{color:#2b7a8c}
+.nota{font-size:14px;color:var(--mut);margin-top:14px;max-width:80ch}
+a{color:var(--kraft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.tabs button{transition:background .15s}}
+
+/* mãozinha (22/12) */
+button,select,summary,a[href],[role=button],input[type=checkbox],input[type=radio],label:has(> input){cursor:pointer}button:disabled,input:disabled,select:disabled{cursor:not-allowed}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band hero"><div class="wrap">
+  <h1>Pedido de desconto e BID: da conversa com o cliente à revisão do orçamento</h1>
+  <p>O cliente pede desconto, o representante leva o pedido para a fábrica pelo <b>Revisar › Pedir desconto</b> e a <b>Central de orçamentos</b> negocia numa aba própria, mexendo em <b>despesa, indiretos, comissão e lucro</b>. Quando fecha, a revisão do orçamento sai sozinha com o preço novo. O <b>BID</b> (cliente grande cotando tudo para contrato) segue o mesmo caminho, destacado e com margem própria.</p>
+  <div class="mapa" aria-label="Mapa das linhas do processo de desconto">
+    <svg viewBox="0 0 1300 350" role="img">
+      <g font-family="Inter, sans-serif" font-size="13" fill="#f6ecdf">
+        <path d="M30 90 H330" stroke="#a9743f" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M330 90 H1270" stroke="#2f7d4f" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M330 90 L380 140 H640 L690 90" stroke="#1f6fb8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M330 90 L380 140 L430 190 H720 L820 90" stroke="#c9701c" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M330 90 L380 140 L430 190 L500 260 H790 L960 90" stroke="#7a5ea8" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M500 260 L560 320 H640" stroke="#b3362b" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="2 12"/>
+        <path d="M40 40 H280 L330 90" stroke="#2b7a8c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1160 90 L1210 40 H1260" stroke="#2b7a8c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#2a1f16" stroke="#f6ecdf" stroke-width="4">
+          <circle cx="40" cy="90" r="11"/><circle cx="190" cy="90" r="11"/><circle cx="330" cy="90" r="13"/><circle cx="40" cy="40" r="9"/>
+          <circle cx="520" cy="140" r="10"/><circle cx="600" cy="190" r="10"/><circle cx="720" cy="190" r="10"/>
+          <circle cx="640" cy="260" r="10"/><circle cx="640" cy="320" r="10"/>
+          <circle cx="960" cy="90" r="12"/><circle cx="1060" cy="90" r="11"/><circle cx="1160" cy="90" r="11"/><circle cx="1260" cy="90" r="13"/><circle cx="1260" cy="40" r="10"/>
+        </g>
+        <g text-anchor="middle">
+          <text x="40" y="122">Cliente pede</text><text x="190" y="122">Pedir desconto</text><text x="345" y="72" text-anchor="start" font-weight="700">Central negocia</text>
+          <text x="60" y="27" text-anchor="start" fill="#bfe4ec">BID: planilha do cliente · aba BID · margem D</text>
+          <text x="520" y="164" fill="#cfe2f5">Contraproposta</text>
+          <text x="600" y="215" fill="#f3d2ad">Comissão menor</text><text x="708" y="176" text-anchor="end" fill="#f3d2ad">Representante aceita?</text>
+          <text x="640" y="241" fill="#d6c6ee">Abaixo da mínima → aprovação</text>
+          <text x="656" y="325" text-anchor="start" fill="#f0b5ad">Recusado (com motivo)</text>
+          <text x="960" y="70" font-weight="700">Rev. n sozinha</text><text x="1060" y="70">Cliente recebe</text><text x="1160" y="122">Aceite</text><text x="1260" y="122" font-weight="700">Pedido</text>
+          <text x="1280" y="27" text-anchor="end" fill="#bfe4ec">Contrato de preço fixo</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="leg"><span><i style="background:#a9743f"></i>Igual para todos</span><span><i style="background:#2f7d4f"></i>A · Aceita o preço do cliente</span><span><i style="background:#1f6fb8"></i>B · Contraproposta</span><span><i style="background:#c9701c"></i>C · Contraproposta com comissão menor</span><span><i style="background:#7a5ea8"></i>D · Abaixo da margem mínima</span><span><i style="background:#b3362b"></i>E · Recusado</span><span><i style="background:#2b7a8c"></i>F · BID</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="tabs" role="group" aria-label="Escolha o caminho" id="tabs"></div>
+  <p class="intro" id="intro"></p>
+  <ol class="passos" id="passos"></ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>O que muda entre os caminhos</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Ponto</th><th class="cA">A · Aceita</th><th class="cB">B · Contraproposta</th><th class="cC">C · Comissão menor</th><th class="cD">D · Abaixo da mínima</th><th style="color:#b3362b">E · Recusado</th><th class="cE">F · BID</th></tr></thead>
+    <tbody>
+      <tr><td>Como entra</td><td colspan="5">Portal › Meus orçamentos › Revisar… › Pedir desconto (produto travado; preço-alvo, concorrente e motivo por item)</td><td>Solicitação marcada "BID" + planilha do cliente</td></tr>
+      <tr><td>Onde a Central vê</td><td colspan="5">Central de orçamentos › aba Negociações</td><td>Central de orçamentos › aba BID (destacada)</td></tr>
+      <tr><td>Onde mexe</td><td>Nada: aceita o preço pedido</td><td>Despesa, indiretos e lucro</td><td>Também na comissão</td><td>Abaixo da margem C</td><td>—</td><td>Margem BID (D) já aplicada; ajusta item a item</td></tr>
+      <tr><td>Quem decide</td><td>Central</td><td>Central</td><td>Central + representante aceita a comissão</td><td>Quem tem "aprovar desconto" (Diretoria/Administrador)</td><td>Central</td><td>Central (abaixo da C: aprovação)</td></tr>
+      <tr><td>O representante vê</td><td>Rev. n com o preço do cliente</td><td>Rev. n com o preço possível</td><td>"Sua comissão cai de 5% para 4%" · Aceitar ou Recusar</td><td>"na aprovação" até decidirem</td><td>"recusado" + motivo</td><td>Orçamento do BID</td></tr>
+      <tr><td>Resultado</td><td colspan="4">Revisão nova (Rev. n) sozinha, preço novo só nos itens pedidos, aviso e histórico</td><td>Orçamento continua com o preço antigo</td><td>Ganhou: contrato de preço fixo (semestral/anual); pedidos contra o contrato</td></tr>
+    </tbody>
+  </table></div>
+  <p class="nota">Exemplos fictícios. Margens de exemplo: A 31% (normal), C 17% (mínima), D 13% (BID); cada fábrica define as suas na Política de preço. Veja as telas no <a href="https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi">protótipo</a> (Portal › Meus orçamentos e Vendas › Central de orçamentos).</p>
+</div></section>
+
+<script>
+{
+const comuns = [
+  ['Cliente', 'conversa com o representante', 'Pede desconto', 'Ex.: "o concorrente faz a CX CONG 8KG por R$ 3,51; consegue R$ 3,59?"'],
+  ['Representante', 'Portal › Meus orçamentos › Revisar… › Pedir desconto', 'Registra o pedido', 'O produto fica travado. Por item: preço que o cliente quer, preço do concorrente (opcional) e motivo (concorrente, volume, fidelidade, outro).'],
+  ['Comercial interno', 'Vendas › Central de orçamentos › aba Negociações', 'Analisa', 'Por item: preço atual, o que o cliente quer, concorrente, preço possível e quanto falta. Mexe em despesa administrativa, indiretos, comissão e lucro; o preço possível se recalcula na hora.']
+];
+const fim = [
+  ['Sistema', 'automático', 'Gera a revisão sozinho', 'Rev. n do mesmo orçamento com o preço novo, só nos itens que pediram desconto. Histórico guardado e aviso ao representante.', false],
+  ['Representante', 'Portal › Meus orçamentos · Follow-up', 'Manda ao cliente', 'Segue o caminho de sempre: Follow-up, aceite e Aprovação de pedidos.', false, true]
+];
+const C = {
+  A: { cor:'#2f7d4f', nome:'A · Aceita o preço do cliente', intro:'O preço pedido cabe na margem: a Central aceita do jeito que o cliente pediu.',
+    meio:[ ['Comercial interno','Central › Negociações','Aceitar o preço do cliente','Um clique. Se o preço pedido ficar abaixo da margem mínima, vira o caminho D.',true] ] },
+  B: { cor:'#1f6fb8', nome:'B · Contraproposta', intro:'Não dá para chegar no preço pedido, mas dá para chegar perto tirando de despesa, indiretos ou lucro.',
+    meio:[ ['Comercial interno','Central › Negociações','Mexe nas partes e manda a contraproposta','Ex.: lucro de 10% para 8% → R$ 3,69 (o cliente queria R$ 3,59). A comissão não mudou, então vai direto.',true] ] },
+  C: { cor:'#c9701c', nome:'C · Contraproposta com comissão menor', intro:'Para chegar no preço, a Central também tira da comissão do representante. Ele precisa concordar antes.',
+    meio:[ ['Comercial interno','Central › Negociações','Mexe também na comissão','Aviso na tela: "Comissão de 5% para 4%: o representante precisa aceitar."',true],
+      ['Representante','Portal › Meus orçamentos','Aceita ou recusa a comissão menor','Vê o preço possível por item e "Sua comissão cai de 5% para 4% neste orçamento".',true,false,true] ] },
+  D: { cor:'#7a5ea8', nome:'D · Abaixo da margem mínima', intro:'O preço só fecha abaixo da margem mínima (C). A Central não decide sozinha.',
+    meio:[ ['Comercial interno','Central › Negociações','Enviar para aprovação','O botão muda sozinho para "Enviar para aprovação" quando o markup fica abaixo da margem C.',true],
+      ['Diretoria / Administrador','Central › Negociações (com "aprovar desconto")','Aprova, contrapropõe ou recusa','Mesma tela, mesmas três saídas.',true] ] },
+  E: { cor:'#b3362b', nome:'E · Recusado', intro:'Não dá para dar desconto.',
+    todos:[ ...[0,1,2].map(i => comuns[i]),
+      ['Comercial interno','Central › Negociações','Recusa com motivo','O motivo é obrigatório (ex.: "abaixo do custo").',true],
+      ['Representante','Portal › Meus orçamentos · aviso','Recebe a recusa','O orçamento continua valendo com o preço antigo; o motivo aparece no orçamento.',true,true] ] },
+  F: { cor:'#2b7a8c', nome:'F · BID', intro:'Cliente grande cota todos os produtos para ver se fecha uma programação semestral ou anual. Muitos itens, margem mais agressiva.',
+    todos:[ ['Representante','Portal › Solicitar orçamento','Marca "BID"','Escolhe contrato semestral ou anual e o prazo de resposta.',true],
+      ['Representante','Solicitação › Planilha do cliente','Anexa a planilha','O sistema monta os itens sozinho (código, medidas, qualidade, volume mensal). Dá para ajustar na tela.',true],
+      ['Comercial interno','Vendas › Central de orçamentos › aba BID','Confere com a margem BID','Aba própria, destacada. A margem D (ex.: 13%) já vem escolhida em todos os itens.',true],
+      ['Representante','Meus orçamentos · Follow-up','Manda e negocia','Se o cliente pedir mais desconto, usa o mesmo Pedir desconto.'],
+      ['Comercial interno','Vendas › Pedidos › Aprovação de pedidos','BID ganho','Ao gerar o pedido, nasce o contrato.'],
+      ['Sistema','Vendas › Operações › Contratos (BID)','Contrato de preço fixo','Preço fixo no período. Os próximos pedidos saem contra o contrato, sem cotar de novo, e a tela mostra o consumido × previsto.',true,true] ] }
+};
+const tabs = document.getElementById('tabs'), passos = document.getElementById('passos'), intro = document.getElementById('intro');
+const card = (n, [quem, onde, tit, txt, dif, fim, ramo]) => `<li class="passo${dif ? ' dif' : ''}${fim ? ' fim' : ''}"><b class="n">${n}</b><div class="c">
+  <div class="quem"><strong>${quem}</strong><span>${onde}</span>${dif ? '<span class="tag">neste caminho</span>' : ''}</div><h3>${tit}</h3>
+  ${txt ? `<p>${txt}</p>` : ''}
+  ${ramo ? `<div class="ramo"><div class="ok"><b>Aceitar e gerar a revisão</b><br>A Rev. n sai com o preço possível e a comissão menor fica registrada.</div><div class="no"><b>Recusar</b><br>Volta para a Central, que pode negociar de outro jeito.</div></div>` : ''}</div></li>`;
+function mostra(k){
+  const c = C[k]; document.documentElement.style.setProperty('--cor', c.cor);
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  intro.textContent = c.intro;
+  const todos = c.todos || [...comuns, ...c.meio, ...fim];
+  passos.innerHTML = todos.map((p, i) => card(i + 1, p)).join('');
+  if (history.replaceState) history.replaceState(null, '', '#caminho-' + k.toLowerCase());
+}
+tabs.innerHTML = Object.entries(C).map(([k, c]) => `<button type="button" data-k="${k}" style="--cor:${c.cor}">${c.nome}</button>`).join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(b.dataset.k); });
+const ini = (location.hash.match(/caminho-([a-f])/) || [])[1];
+mostra(ini ? ini.toUpperCase() : 'A');
+}
+</script>
