@@ -9303,7 +9303,7 @@ mostrarTela();
     peco:['pedir','solicitar'], pedir:['solicitar','solicitacao'], solicito:['solicitar'], aprovo:['aprovar','aprovacao'], aprovar:['aprovacao'], cadastro:['cadastrar','cadastros'], cadastrar:['cadastros','prospects','clientes'],
     reajusto:['reajuste','reajustar','precos'], reajustar:['reajuste','precos'], bloqueio:['bloquear','bloqueios'], bloquear:['bloqueio','bloqueios'], cobrar:['follow','followup'], cobro:['follow','followup'],
     parado:['inativos','sem','comprar'], parados:['inativos','sem','comprar'], faturamento:['faturado','faturamento','vendas'], atrasado:['atrasados','otif','atraso'], atrasados:['otif','atraso'], comissao:['comissoes'] };
-  const PARAR = new Set('o a os as de do da dos das e em no na nos nas por para pra um uma com que qual quais tem ter onde aonde fica eu como posso consigo quero queria preciso ver mostrar sistema me meu minha la isso se'.split(' '));
+  const PARAR = new Set('o a os as de do da dos das e em no na nos nas por para pra um uma com que qual quais tem ter onde aonde fica eu como posso consigo quero queria preciso ver mostrar sistema me meu minha la isso se esta estao sao tenho ha algum alguma tudo todos todas'.split(' '));
   const lev = (a, b) => { if (a === b) return 0; let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
   const toks = (s) => norm(String(s)).split(/\s+/).filter(w => w && !PARAR.has(w));
   const casa = (w, n, k) => { const alts = [w, raiz(w)].concat((SIN[w] || []).map(raiz)); let m = 0; const ks = [...k];
@@ -9319,7 +9319,9 @@ mostrarTela();
   /* nomes do dia a dia que apontam para uma tela certa */
   const APELIDOS = { clientes:'Prospects e clientes', cliente:'Prospects e clientes', prospects:'Prospects e clientes', prospect:'Prospects e clientes', cadastro_de_clientes:'Prospects e clientes',
     representantes:'Representantes', representante:'Representantes', vendedores:'Representantes', pedidos:'Pedidos', pedido:'Pedidos', orcamento:'Solicitar orçamento', orcamentos:'Meus orçamentos',
-    entregas:'Entregas', prazos:'Prazos de pagamento', metas:'Metas de vendas', meta:'Metas de vendas', curva_abc:'Curva ABC de clientes', comissoes:'Minhas comissões', comissao:'Minhas comissões' };
+    entregas:'Entregas', prazos:'Prazos de pagamento', metas:'Metas de vendas', meta:'Metas de vendas', curva_abc:'Curva ABC de clientes', comissoes:'Minhas comissões', comissao:'Minhas comissões',
+    pedidos_atrasados:'Entregas', pedido_atrasado:'Entregas', entregas_atrasadas:'Entregas', entrega_atrasada:'Entregas', atrasados:'Entregas', atrasadas:'Entregas', atrasado:'Entregas', atrasada:'Entregas', atraso_entrega:'Entregas', atraso_entregas:'Entregas', pedidos_atraso:'Entregas',
+    titulos_atrasados:'Títulos em atraso', titulos_atraso:'Títulos em atraso', follow_atrasado:'Follow-up atrasado', followup_atrasado:'Follow-up atrasado' };
   const ehRelat = (w) => w.startsWith('relat') || (w.length >= 7 && lev(w, 'relatorio') <= 2) || (w.length >= 7 && lev(w, 'relatorios') <= 2);
   const registros = () => {
     const l = [];
@@ -9343,6 +9345,7 @@ mostrarTela();
       if (o.tipo === 'Registro' && !/\d/.test(q) && sc < 1.2) sc *= .6;
       if (relHint) sc = o.tipo === 'Relatório' ? (sc ? sc + .35 : 0) : sc * .7;
       if (apel && !relHint && norm(c.nome).trim() === norm(apel).trim()) sc += 1.5;
+      if (apel === 'Entregas' && !relHint && norm(c.nome).trim() === 'indicador otif') sc += .6;
       return { ...o, s: sc }; }).filter(o => o.s >= .45).sort((a, b) => b.s - a.s); };
   const camDe = (c) => String(c.modulo || '').split(' › ');
   const resposta = (q) => { const r = procurar(q);
@@ -9358,7 +9361,8 @@ mostrarTela();
     const cam = reg ? `<span class="ps-cam">${E(c.modulo)}</span>` : `<span class="ps-cam">${camDe(c).map(E).join('<i>›</i>')}</span>`;
     const bt = rel ? `<div class="ps-btr"><button class="ps-ib" type="button" data-ps-ir="0" data-ps-msg="Use Imprimir na tela do relatório" title="Imprimir" aria-label="Imprimir">${ic('imp')}</button><button class="ps-ib" type="button" data-ps-ir="0" data-ps-msg="Use Baixar na tela do relatório" title="Baixar" aria-label="Baixar">${ic('baixar')}</button><button class="ps-go" type="button" data-ps-ir="0">Abrir ${ic('seta')}</button></div>`
       : `<button class="ps-go" type="button" data-ps-ir="0">Ir até a área ${ic('seta')}</button>`;
-    const desc = !reg && c.chaves ? `<p class="ps-desc">${E(String(c.chaves).split(/ (?=[A-ZÁÉÍÓÚ])/)[0].slice(0, 180))}</p>` : '';
+    const dDe = (c) => { if (!c.ir) return ''; const tp = (TOPICOS[c.ir.ctx] || []).find(x => x.nome === c.ir.tp), it = tp && (tp.itens || []).find(x => x.t === c.ir.t); if (!it) return ''; return c.ir.sub != null && it.subs && it.subs[c.ir.sub] ? it.subs[c.ir.sub].d || '' : it.d || ''; };
+    const desc = !reg && dDe(c) ? `<p class="ps-desc">${E(dDe(c).slice(0, 200))}</p>` : '';
     S._ult = r; const idx = S.chat.length; S._res = S._res || {}; S._res[idx] = r;
     return `<p class="ps-txt">${lead}</p><div class="ps-card"><div class="ps-ch"><span class="ps-ic">${ic(rel ? 'rel' : reg ? 'reg' : 'tela')}</span><div class="ps-tit"><b>${E(c.nome)}</b>${cam}</div>${bt.replace(/data-ps-ir="0"/g, `data-ps-ir="${idx}:0"`)}</div>${desc}</div>
       ${outros.length ? `<div class="ps-tamb"><span>Também pode ser</span>${outros.map((t, k) => `<button type="button" data-ps-ir="${idx}:${k + 1}">${E(t.c.nome)}${ic('seta')}</button>`).join('')}</div>` : ''}`; };
