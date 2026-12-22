@@ -1314,6 +1314,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - Os números de aviso em cima dos módulos e das áreas saíram: os avisos importantes vão para o painel de avisos
   (ideia guardada). Ficam as etiquetas "só você" e "novo" e as contagens dentro das telas.
 
+### Cor única, sem "coloridinho", e tema escuro cinza (decisão do usuário, 22/12; fotos 326–329)
+- Todos os ícones e quadradinhos, em qualquer tela, usam o cobre da tela inicial (o Follow-up tinha uma cor por
+  quadradinho). Vermelho, amarelo e verde só nas etiquetas de situação.
+- Tema escuro: fundo cinza escuro, quadros, menus e linhas em preto.
+
 ### Letra firme (decisão do usuário, 22/12; fotos 316–318)
 - A letra parecia "rasurada": fundo com grão de papel atrás do texto, afinamento automático e fonte fina.
 - Agora: fundo liso atrás do texto, sem afinamento, fonte Inter na versão para letra pequena (tamanho óptico), texto

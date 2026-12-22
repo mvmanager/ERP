@@ -25,16 +25,16 @@
   --flute:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Cpath d='M0 6 Q5.5 -1 11 6 T22 6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#151413; --paper-2:#1b1a18; --surface:#222120; --surface-2:#2a2826;
-  --ink:#f5f5f4; --muted:#c4bfb9; --line:#383533; --line-2:#4a4643;
+  --paper:#3a3937; --paper-2:#32312f; --surface:#1f1e1d; --surface-2:#262524;
+  --ink:#f5f5f4; --muted:#cfcac4; --line:#141312; --line-2:#0d0c0c;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
   --info:#93b6d3; --info-soft:#1f2d3a; --ok:#7cc38f; --ok-soft:#1d3324; --warn:#e6ad4e; --warn-soft:#3a2c14; --bad:#ea8670; --bad-soft:#3d1f18;
   color-scheme:dark }}
 :root[data-theme="dark"]{
-  --paper:#151413; --paper-2:#1b1a18; --surface:#222120; --surface-2:#2a2826;
-  --ink:#f5f5f4; --muted:#c4bfb9; --line:#383533; --line-2:#4a4643;
+  --paper:#3a3937; --paper-2:#32312f; --surface:#1f1e1d; --surface-2:#262524;
+  --ink:#f5f5f4; --muted:#cfcac4; --line:#141312; --line-2:#0d0c0c;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
@@ -1213,7 +1213,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-info{background:var(--info-soft);color:var(--info)}
 
 /* faixa da fábrica */
-.factory{margin:34px 0 48px;padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:13px}
+.factory{margin:34px 0 48px;padding:14px 18px;border-radius:14px;background:#1c1917;color:#f5f5f4;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:13px}
 .factory b{font-family:var(--f-mono);font-weight:600}
 .factory .fl{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
 .live{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
@@ -1414,7 +1414,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-res{display:flex;gap:6px;margin-left:auto}.fu-res div{border:1px solid var(--line-2);border-radius:9px;padding:4px 10px;background:var(--surface);font-size:11.5px;color:var(--muted)}.fu-res b{display:block;font-family:var(--f-mono);font-size:14px;color:var(--ink)}
 .fu-tab td{vertical-align:top}.fu-tab tr.fu-l{cursor:pointer}.fu-tab tr.fu-l:hover td{background:var(--surface-2)}
 .fu-tab tr.fu-l td:first-child{border-left:5px solid transparent}
-.fu-tab tr.fx-recem td:first-child{border-left-color:#6b8f71}.fu-tab tr.fx-24 td:first-child{border-left-color:#c9a227}.fu-tab tr.fx-48 td:first-child{border-left-color:#d9822b}.fu-tab tr.fx-72 td:first-child{border-left-color:#c75c2a}.fu-tab tr.fx-prazo td:first-child{border-left-color:#b3261e}.fu-tab tr.fx-venc td:first-child{border-left-color:#5a1410}.fu-tab tr.fx-agend td:first-child{border-left-color:#5b7aa6}
+.fu-tab tr.fx-recem td:first-child{border-left-color:var(--kraft)}.fu-tab tr.fx-24 td:first-child{border-left-color:var(--kraft)}.fu-tab tr.fx-48 td:first-child{border-left-color:var(--kraft)}.fu-tab tr.fx-72 td:first-child{border-left-color:var(--kraft)}.fu-tab tr.fx-prazo td:first-child{border-left-color:var(--kraft)}.fu-tab tr.fx-venc td:first-child{border-left-color:var(--kraft)}.fu-tab tr.fx-agend td:first-child{border-left-color:var(--kraft)}
 .fu-tab td small{display:block;color:var(--muted);font-size:11.5px}
 .fu-grp td{background:var(--surface-2);font-weight:700;font-size:12.5px}
 .fu-det td{background:var(--surface-2);padding:8px 12px}
@@ -1427,7 +1427,8 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-cab{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
 .fu-cab-t b{font-family:var(--f-display);font-size:18px;display:flex;align-items:center;gap:8px}.fu-cab-t small{display:block;color:var(--muted);font-size:12.5px}
 .fu-cab .cl-busca{flex:0 1 260px}
-.fu-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;flex:none}
+.tile .badge.fu-n{background:var(--kraft-deep);box-shadow:none}
+.fu-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kraft);margin-right:6px;vertical-align:-1px;flex:none}
 .fu-hoje-bar{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)}
 .fu-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
 .fu-tile{min-height:150px}.tile.fu-tile .st{max-width:100%;display:block;-webkit-line-clamp:unset;overflow:visible;white-space:normal}.fu-tile .st b{display:block;margin-top:4px;color:var(--ink);font-weight:600}
@@ -1460,7 +1461,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-o-cab small{display:block;font-size:11.5px;color:var(--muted);font-family:var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fu-o-cli,.fu-o-u{min-width:0}.fu-o-cli b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:100%;vertical-align:bottom}
 .fu-o-v{text-align:right;font-family:var(--f-mono)}.fu-o-p{text-align:right}.fu-o-p b{font-family:var(--f-mono)}
-.fu-s-cab.fx-venc,.fu-o-cab.fx-venc{border-left-color:#5a1410}.fu-s-cab.fx-prazo,.fu-o-cab.fx-prazo{border-left-color:#b3261e}.fu-s-cab.fx-72,.fu-o-cab.fx-72{border-left-color:#c75c2a}.fu-s-cab.fx-48,.fu-o-cab.fx-48{border-left-color:#d9822b}.fu-s-cab.fx-24,.fu-o-cab.fx-24{border-left-color:#c9a227}.fu-s-cab.fx-recem,.fu-o-cab.fx-recem{border-left-color:#6b8f71}.fu-s-cab.fx-agend,.fu-o-cab.fx-agend{border-left-color:#5b7aa6}.fu-s-cab.fx-rep{border-left-color:var(--kraft)}
+.fu-s-cab.fx-venc,.fu-o-cab.fx-venc{border-left-color:var(--kraft)}.fu-s-cab.fx-prazo,.fu-o-cab.fx-prazo{border-left-color:var(--kraft)}.fu-s-cab.fx-72,.fu-o-cab.fx-72{border-left-color:var(--kraft)}.fu-s-cab.fx-48,.fu-o-cab.fx-48{border-left-color:var(--kraft)}.fu-s-cab.fx-24,.fu-o-cab.fx-24{border-left-color:var(--kraft)}.fu-s-cab.fx-recem,.fu-o-cab.fx-recem{border-left-color:var(--kraft)}.fu-s-cab.fx-agend,.fu-o-cab.fx-agend{border-left-color:var(--kraft)}.fu-s-cab.fx-rep{border-left-color:var(--kraft)}
 .fu-od{border-top:1px dashed var(--line);padding:8px 12px 10px;display:grid;gap:8px}
 .fu-od-acoes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 @media (max-width:900px){.fu-s-cab{grid-template-columns:16px minmax(0,1fr) 70px 100px}.fu-s-d{display:none}.fu-o-cab{grid-template-columns:14px minmax(0,1fr) 100px}.fu-o-n,.fu-o-u,.fu-o-p{display:none}}
@@ -6664,7 +6665,7 @@ TELAS.vendasFollow = (box) => {
       if (m.k === 'concluidos') { n = rc.conc.length; sub = `${brl(rc.ganho).replace(',00', '')} convertido · ${rc.taxa}% de conversão`; }
       else if (m.k === 'relatorios') { n = 0; sub = 'Imprimir e acompanhar'; }
       else { const l = base.filter(o => fuFaixa(o) === m.k); n = l.length; sub = l.length ? `${brl(l.reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')} pendente<br>mais antigo: ${Math.max(...l.map(o => o.du))} ${Math.max(...l.map(o => o.du)) === 1 ? 'dia útil' : 'dias úteis'}` : 'Nenhum orçamento'; }
-      return `<button class="tile fu-tile" type="button" data-fu-ir="${m.k}"><span class="ic" style="background:${m.cor}">${ico(m.ic)}</span><span class="nm">${m.t}</span><span class="st">${m.d}<br><b>${sub}</b></span>${n ? `<span class="badge${['recem','agend','concluidos'].includes(m.k) ? ' calm' : ''}">${n}</span>` : ''}</button>`; };
+      return `<button class="tile fu-tile" type="button" data-fu-ir="${m.k}"><span class="ic">${ico(m.ic)}</span><span class="nm">${m.t}</span><span class="st">${m.d}<br><b>${sub}</b></span>${n ? `<span class="badge fu-n">${n}</span>` : ''}</button>`; };
     return `${cabec('Follow-up de orçamentos', 'Todo orçamento enviado precisa terminar aprovado ou reprovado, item por item.')}
       <div class="pd-corpo"><div class="fu-hoje-bar"><span><b>${hoje.length}</b> para cobrar hoje · <b>${brl(hoje.reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')}</b> pendente</span><span><b>${base.length}</b> orçamentos com itens sem resposta</span><span>Convertido no mês <b>${brl(rc.ganho).replace(',00', '')}</b> · ${kg(rc.kg)}</span><span>Reprovado <b>${brl(rc.perd).replace(',00', '')}</b></span><span>Conversão <b>${rc.taxa}%</b></span></div>
       <div class="fu-tiles">${MODS.map(tile).join('')}</div></div>`; };
@@ -6673,7 +6674,7 @@ TELAS.vendasFollow = (box) => {
       <td>${o.env} ${fuHora(o)}<small>enviado</small></td><td><b>${fuAberto(o)}</b><small>em aberto</small></td><td class="num"><b>${brl(fuValor(o))}</b><small>${kg(pesoFu(o))}</small></td>
       <td>${u ? `${esc(u[3])}<small>${u[0]}${u[4] ? ' · ' + esc(u[4]) : ''}</small>` : '<small class="so-erro">sem observação</small>'}</td><td>${o.prox ? `<b>${o.prox}</b><small>retorno</small>` : ''}</td><td class="fu-ir">›</td></tr>`; };
   const faixa = (m) => { const l = pend().filter(o => fuFaixa(o) === m.k).sort((a, b) => b.du - a.du || fuValor(b) - fuValor(a)), g = {}; l.forEach(o => (g[o.rep] = g[o.rep] || []).push(o));
-    return `${cabec(`<span class="fu-dot" style="background:${m.cor}"></span>${m.t}`, `${l.length} ${l.length === 1 ? 'orçamento' : 'orçamentos'} · ${brl(l.reduce((a, o) => a + fuValor(o), 0))} pendente · ${m.d}`, 'home')}
+    return `${cabec(`<span class="fu-dot"></span>${m.t}`, `${l.length} ${l.length === 1 ? 'orçamento' : 'orçamentos'} · ${brl(l.reduce((a, o) => a + fuValor(o), 0))} pendente · ${m.d}`, 'home')}
       <div class="pd-corpo">${Object.keys(g).sort().map(r => { const fe = st.fechados[m.k + r];
         return `<section class="fu-s${fe ? '' : ' on'}"><button type="button" class="fu-s-cab fx-rep" data-fu-rsec="${esc(m.k + r)}" aria-expanded="${!fe}"><span class="fu-chev">›</span><span class="fu-s-t"><b>${esc(r)}</b></span><span class="fu-s-n">${g[r].length}<small>${g[r].length === 1 ? 'orçamento' : 'orçamentos'}</small></span><span class="fu-s-v">${brl(g[r].reduce((a, o) => a + fuValor(o), 0)).replace(',00', '')}<small>pendente</small></span><span class="fu-s-d">${Math.max(...g[r].map(o => o.du))}<small>dias úteis (mais antigo)</small></span></button>
           ${fe ? '' : `<div class="fu-s-corpo"><table class="pd-tab fu-tab"><thead><tr><th>Cliente · orçamento</th><th>Enviado</th><th>Tempo em aberto</th><th class="num">Pendente</th><th>Última observação</th><th>Retorno</th><th></th></tr></thead><tbody>${g[r].map(linhaOrc).join('')}</tbody></table></div>`}</section>`; }).join('') || '<div class="vazio"><b>Nenhum orçamento aqui</b><span>Ótimo: nada pendente nesta faixa.</span></div>'}</div>`; };
@@ -6698,7 +6699,7 @@ ${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</but
         <section class="cl-bloco"><h4>Observações e contatos <small>não fecham o orçamento</small></h4>${o.contatos.length ? `<ul class="fu-hist">${o.contatos.slice().reverse().map(c => `<li><b>${c[0]}</b> · ${esc(c[3])} <small>· ${esc(c[1])} com ${esc(c[2])} · assinado por <b>${esc(c[5] || o.rep)}</b></small>${c[4] ? `<br><small>${esc(c[4])}</small>` : ''}</li>`).join('')}</ul>` : '<p class="cl-txt" style="margin:0">Nenhuma observação ainda.</p>'}</section>
         ${fuRecolherDados(verSolicitacaoHTML(d, o.orc, { aposItem: itemSit }), d, st.dados)}</div>`; };
   const concluidos = () => { const rc = resumoConc();
-    return `${cabec('<span class="fu-dot" style="background:#2e7d4f"></span>Concluídos', `${rc.conc.length} orçamentos · convertido ${brl(rc.ganho)} · reprovado ${brl(rc.perd)} · conversão ${rc.taxa}%`, 'home')}
+    return `${cabec('<span class="fu-dot"></span>Concluídos', `${rc.conc.length} orçamentos · convertido ${brl(rc.ganho)} · reprovado ${brl(rc.perd)} · conversão ${rc.taxa}%`, 'home')}
       <div class="pd-corpo"><table class="pd-tab fu-tab"><thead><tr><th>Cliente</th><th>Orçamento</th><th>Representante</th><th>Concluído</th><th>Desfecho</th><th class="num">Valor</th><th class="num">Peso</th><th>Motivo da perda</th></tr></thead><tbody>${rc.conc.map(o => `<tr><td><b>${esc(o.cli)}</b></td><td class="mono">${orcN(o.orc)}</td><td>${esc(o.rep)}</td><td>${o.fim}</td><td><span class="pill ${o.res === 'ganho' ? 'p-ok' : o.res === 'parcial' ? 'p-warn' : 'p-bad'}">${o.res === 'ganho' ? 'ganho' : o.res === 'parcial' ? 'ganho parcial' : 'perdido'}</span></td><td class="num">${brl(o.valor)}</td><td class="num">${kg(o.kg)}</td><td>${esc(o.motivo || '—')}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada concluído.</td></tr>'}</tbody></table></div>`; };
   const relDados = () => { const base = pend(), rc = resumoConc(), reps = [...new Set(FU.map(o => o.rep).concat(FU_CONCL.map(o => o.rep)))].filter(r => !st.rep || r === st.rep).sort();
     const porFx = MODS.filter(m => ROT[m.k]).map(m => { const l = base.filter(o => fuFaixa(o) === m.k); return { m, n: l.length, v: l.reduce((a, o) => a + fuValor(o), 0), kg: l.reduce((a, o) => a + pesoFu(o), 0) }; });
@@ -6711,7 +6712,7 @@ ${r ? '' : '<button class="btn2" type="button" data-fu-reg>＋ Observação</but
       <section class="cl-bloco"><h4>Por situação (quadradinhos)</h4><table class="pd-tab"><thead><tr><th>Situação</th><th class="num">Orçamentos</th><th class="num">Valor pendente</th><th class="num">Peso</th><th>% do valor</th></tr></thead><tbody>${R.porFx.map(x => `<tr><td><span class="fu-dot" style="background:${x.m.cor}"></span>${x.m.t}</td><td class="num">${x.n}</td><td class="num">${brl(x.v)}</td><td class="num">${kg(x.kg)}</td><td><span class="fu-bar"><i style="width:${Math.round(x.v / R.totV * 100)}%;background:${x.m.cor}"></i></span> ${Math.round(x.v / R.totV * 100)}%</td></tr>`).join('')}</tbody></table></section>
       <section class="cl-bloco"><h4>Por representante</h4><table class="pd-tab"><thead><tr><th>Representante</th><th class="num">Pendentes</th><th class="num">Valor pendente</th><th class="num">Prazo final / vencidos</th><th class="num">Convertido</th><th class="num">Reprovado</th><th class="num">Conversão</th></tr></thead><tbody>${R.porRep.map(x => `<tr><td><b>${esc(x.r)}</b></td><td class="num">${x.n}</td><td class="num">${brl(x.v)}</td><td class="num">${x.urg ? `<span class="so-erro">${x.urg}</span>` : '0'}</td><td class="num">${brl(x.ganho)}</td><td class="num">${brl(x.perd)}</td><td class="num">${x.conv === null ? '—' : x.conv + '%'}</td></tr>`).join('')}</tbody></table></section>
       <section class="cl-bloco"><h4>Motivos de perda</h4>${Object.keys(R.motivos).length ? `<table class="pd-tab"><tbody>${Object.entries(R.motivos).sort((a, b) => b[1] - a[1]).map(([mm, n]) => `<tr><td>${esc(mm)}</td><td class="num">${n}</td></tr>`).join('')}</tbody></table>` : '<p class="cl-txt">Sem perdas no período.</p>'}</section>`;
-  const relatorios = () => `${cabec('<span class="fu-dot" style="background:#6b4120"></span>Relatórios do follow-up', 'Novembro/2026 · filtre por representante no alto', 'home')}<div class="pd-corpo"><div style="display:flex;justify-content:flex-end"><button class="btn2" type="button" data-fu-rel-imp>Imprimir relatório</button></div>${relHTML(relDados())}</div>`;
+  const relatorios = () => `${cabec('<span class="fu-dot"></span>Relatórios do follow-up', 'Novembro/2026 · filtre por representante no alto', 'home')}<div class="pd-corpo"><div style="display:flex;justify-content:flex-end"><button class="btn2" type="button" data-fu-rel-imp>Imprimir relatório</button></div>${relHTML(relDados())}</div>`;
   const desenha = () => {
     if (st.orc !== null && FU[st.orc] && !fuPend(FU[st.orc]).length) st.orc = null;
     if (st.orc !== null && !st.dec) st.dec = { it:{}, mot:{}, anexo:'', oc:'' };

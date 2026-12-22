@@ -14,16 +14,16 @@
   --flute:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='12'%3E%3Cpath d='M0 6 Q5.5 -1 11 6 T22 6' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#151413; --paper-2:#1b1a18; --surface:#222120; --surface-2:#2a2826;
-  --ink:#f5f5f4; --muted:#c4bfb9; --line:#383533; --line-2:#4a4643;
+  --paper:#3a3937; --paper-2:#32312f; --surface:#1f1e1d; --surface-2:#262524;
+  --ink:#f5f5f4; --muted:#cfcac4; --line:#141312; --line-2:#0d0c0c;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
   --info:#93b6d3; --info-soft:#1f2d3a; --ok:#7cc38f; --ok-soft:#1d3324; --warn:#e6ad4e; --warn-soft:#3a2c14; --bad:#ea8670; --bad-soft:#3d1f18;
   color-scheme:dark }}
 :root[data-theme="dark"]{
-  --paper:#151413; --paper-2:#1b1a18; --surface:#222120; --surface-2:#2a2826;
-  --ink:#f5f5f4; --muted:#c4bfb9; --line:#383533; --line-2:#4a4643;
+  --paper:#3a3937; --paper-2:#32312f; --surface:#1f1e1d; --surface-2:#262524;
+  --ink:#f5f5f4; --muted:#cfcac4; --line:#141312; --line-2:#0d0c0c;
   --kraft:#d69a56; --kraft-deep:#8a5528; --kraft-soft:#3a2918; --kraft-hi:#f0c48e;
   --glow:rgba(240,196,142,.07); --shadow:rgba(0,0,0,.45);
   --k1:#e9bf88; --k2:#d29554; --k3:#b0733a; --k4:#875427; --k5:#5e3818; --tape:#cbb48b; --hole:#1c1108;
@@ -1191,7 +1191,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-info{background:var(--info-soft);color:var(--info)}
 
 /* faixa da fábrica */
-.factory{margin:34px 0 48px;padding:14px 18px;border-radius:14px;background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:13px}
+.factory{margin:34px 0 48px;padding:14px 18px;border-radius:14px;background:#1c1917;color:#f5f5f4;display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-size:13px}
 .factory b{font-family:var(--f-mono);font-weight:600}
 .factory .fl{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
 .live{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
