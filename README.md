@@ -1666,6 +1666,25 @@ Administrador); o representante não vê essa precificação e continua pela Sol
 - **Parâmetros de vendas › Painel do supervisor:** dias "sem comprar", % de queda, resumo semanal por e-mail (segunda de
   manhã, só a equipe de cada supervisor) e aviso no sininho.
 
+### Negociação de preço e BID (usuário, 22/12; fotos 368–376)
+
+- **Pedir desconto** é o 4º modo do **Revisar…** (Portal › Meus orçamentos). O produto fica travado e o representante informa, por item, o **preço-alvo** do cliente, o preço do **concorrente** (opcional) e o motivo.
+- O pedido cai na **Central de orçamentos › aba Negociações**, com os mesmos conferentes da Central.
+- Por item, a Central vê o preço atual, o que o cliente quer, o concorrente, o preço **possível** e quanto falta. Ela mexe em **despesa administrativa, indiretos, comissão e lucro**:
+  - **Mandar contraproposta** com o preço possível;
+  - **Aceitar o preço do cliente**;
+  - **Recusar** com motivo.
+- **Comissão menor:** o representante precisa aceitar antes. Ele vê "Sua comissão cai de 5% para 4%" e escolhe entre "Aceitar e gerar a revisão" e "Recusar", que devolve à Central.
+- **Abaixo da margem mínima (C)**, só quem tem *aprovar desconto* decide. Os outros mandam para aprovação.
+- **Fim da negociação:** a **revisão** do orçamento (Rev. n) é gerada sozinha com o preço novo. O preço muda só nos itens que tiveram pedido de desconto. Tudo fica no histórico do orçamento e o representante recebe aviso.
+- **BID** é a concorrência de um cliente grande que cota todos os produtos para um contrato semestral ou anual.
+  - Na solicitação: caixa "BID" com contrato semestral/anual, prazo de resposta e **planilha do cliente** (monta os itens sozinha; a quantidade é o volume mensal previsto).
+  - Na Central: **aba BID destacada**, com a **margem BID (D)** já aplicada. A margem D é mais agressiva e editável na Política de preço › Margens.
+  - **BID ganho:** ao gerar o pedido, vira **contrato com preço fixo** no período (Vendas › Operações › **Contratos (BID)**). Os pedidos são lançados contra o contrato, sem nova cotação, e a tela mostra o consumido × previsto.
+- **Tabela de preços:** o preço não sai de uma tabela fixa. O sistema calcula pelo **produto/processo**, depois pela **quantidade** e por fim pelo **cliente** (frequência de compra). A forma de mostrar isso ainda está em conversa.
+- **Preço por m²:** saiu do menu. O preço é por unidade e por kg; o m² fica só como informação.
+- **EDI** (o cliente manda o arquivo da programação e vira pedido sozinho): **para depois**.
+
 ### Escopo das entregas (decisão do usuário, 15/12)
 - **Entrega 1 · primeiro cliente** (a empresa onde o usuário trabalha, que usa contabilidade e RH por fora): todos os
   módulos, menos Contabilidade e Folha/Treinamento. **RH › Cargos e salários entra**, feito por último.
@@ -1802,6 +1821,10 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Pedidos (etapas) | Portal › Acompanhar pedidos | etapa de cada pedido do representante |
 | Portal › Registrar visita | Vendas › Follow-up › Atividades dos representantes | o que foi conversado e próximo passo |
 | Metas de vendas (Vendas › Cadastros) + Faturamento | Portal › Vendas × meta | meta e realizado |
+| Portal › Revisar › Pedir desconto | Central › Negociações (preço-alvo, concorrente, motivo) | Orçamento do representante |
+| Central › Negociações | Revisão do orçamento (Rev. n com preço novo), aviso ao representante, histórico | Política de preço (margens A/C, comissão) |
+| Solicitação marcada BID | Central › aba BID com margem D | Planilha do cliente (itens) |
+| Aprovação de pedidos (BID ganho) | Contratos (BID): preço fixo no período, consumo × previsto, pedidos contra o contrato → PCP | Aceite do cliente |
 
 ## Ligação com equipamentos da fábrica (plano)
 - O sistema poderá receber dados de **máquinas** (velocidade, metros, caixas, paradas),

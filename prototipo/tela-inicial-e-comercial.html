@@ -1433,7 +1433,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-cab-t b{font-family:var(--f-display);font-size:18px;display:flex;align-items:center;gap:8px}.fu-cab-t small{display:block;color:var(--muted);font-size:12.5px}
 .fu-cab .cl-busca{flex:0 1 260px}
 .tile .badge.fu-n{background:var(--kraft-deep);box-shadow:none}
-.rv-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rv-card{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}.rv-card:hover{border-color:var(--kraft)}.rv-card b{color:var(--kraft-deep)}.rv-card span{font-size:13px;color:var(--muted)}
+.rv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sa-bid{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:6px 10px;border:1px dashed var(--line-2);border-radius:10px;margin:6px 0}.sa-bid.on{border-color:var(--kraft);background:var(--kraft-soft)}.fo-bidtab{border-color:var(--kraft)!important;font-weight:700}.rv-card{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}.rv-card:hover{border-color:var(--kraft)}.rv-card b{color:var(--kraft-deep)}.rv-card span{font-size:13px;color:var(--muted)}
 .rv-bloco{opacity:.6}.rv-trav{cursor:not-allowed}
 .fu-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kraft);margin-right:6px;vertical-align:-1px;flex:none}
 .fu-hoje-bar{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)}
@@ -3405,12 +3405,12 @@ const TOPICOS = {
        Agenda dos representantes vai para a área Representantes. */
     { nome:'Operações', itens:[
       { grupo:'Preços' },
-      { ic:'etiqueta', t:'Negociação de preço', d:'Negociar preço com o cliente' },
-      { ic:'tabela', t:'Tabela de preços', d:'Preços vigentes por produto e cliente' },
-      { ic:'regua', t:'Preço por intervalo de m²', d:'Faixas de preço conforme a metragem' },
-      { grupo:'Programas do cliente' },
-      { ic:'importar', t:'Importação de pedidos por EDI', d:'Receber programas e pedidos do cliente' },
-      { ic:'grafico', t:'Analisador de programas do cliente', d:'Comparar e conferir os programas recebidos' },
+      { ic:'etiqueta', t:'Negociação de preço', d:'Pedidos de desconto dos representantes: mexer em despesa, comissão e lucro, aceitar, contrapropor ou recusar', tela:'custosFila', chaves:'negociacao desconto preco alvo contraproposta comissao lucro despesa', subs:[{ t:'Negociações', d:'Central de orçamentos · aba Negociações', chaves:'negociacoes desconto', prep:(b) => { b._aba = 'neg'; } }] },
+      { ic:'tabela', t:'Tabela de preços', d:'Preços dos produtos: R$/un, R$/kg e R$/m² por faixa, como o preço é formado (processo, quantidade, perfil do cliente)', tela:'vendasPrecos', chaves:'tabela de precos preco por kg preco por m2 metro quadrado perfil do cliente faixas' },
+      { ic:'doc', t:'Contratos (BID)', d:'BID ganho vira contrato com preço fixo no período; pedidos contra o contrato e consumo × previsto', tela:'vendasContratos', chaves:'contrato bid concorrencia preco fixo programacao anual semestral' },
+            { grupo:'Programas do cliente' },
+      { ic:'importar', t:'Importação de pedidos por EDI', d:'Para depois: o cliente manda o arquivo da programação e vira pedido sozinho', novo:'depois' },
+      { ic:'grafico', t:'Analisador de programas do cliente', d:'Para depois: compara a programação nova com a anterior (EDI)', novo:'depois' },
       { grupo:'Bloqueios' },
       { ic:'cadeado', t:'Bloqueio de entrega de produto', d:'Bloquear ou desbloquear a entrega de um produto' },
       { ic:'cadeado', t:'Bloqueio em item de pedido', d:'Bloquear ou desbloquear um item do pedido' },
@@ -5325,6 +5325,9 @@ function preencherCli(st, id){
 }
 function lerCampoSO(box, el, redesenha){
   if (el.dataset.soRevmot !== undefined) { box._so._rev.motivo = el.value; return desenharSO(box); }
+  if (el.dataset.soAlvo !== undefined) { const r = box._so._rev; (r.alvo = r.alvo || {})[el.dataset.soAlvo] = parseBR(el.value) || 0; return; }
+  if (el.dataset.soConc !== undefined) { const r = box._so._rev; (r.conc = r.conc || {})[el.dataset.soConc] = parseBR(el.value) || 0; return; }
+  if (el.dataset.soBidplan !== undefined) { const st = box._so; st.bidPlan = (el.files[0] || {}).name || ''; if (st.bidPlan) { st.itens = st.itens.filter(it => it.c); BID_EXEMPLO.forEach((x, i) => st.itens.push({ ...novoItemSO(st.itens.length + 1), ...x })); toast(BID_EXEMPLO.length + ' itens lidos da planilha · confira'); } return desenharSO(box); }
   if (el.dataset.soEmp !== undefined) { const it = box._so.itens; preencherCli(box._so, +el.value); box._so.itens = it; return desenharSO(box); }
   const k = el.dataset.so; if (!k) return;
   const st = box._so, v = el.type === 'checkbox' ? el.checked : el.value;
@@ -5338,6 +5341,7 @@ function lerCampoSO(box, el, redesenha){
   if (k === 'cep') { const d = String(v).replace(/\D/g, ''); if (d.length === 8 && d !== st._cepBuscado) { st._cepBuscado = d; buscarCepSO(box, d); } }
   if (k === 'cnpj') { const d = String(v).replace(/\D/g, ''); if (d.length === 14) { st.cnpj = el.value = fmtCnpj(d); } if (d.length === 14 && d !== st._cnpjBuscado) { st._cnpjBuscado = d; buscarCnpjSO(box, d); } }
   if (k === 'tipo' && v === 'Cliente' && !st.cli) toast('Use "Buscar informações de cliente" para puxar os dados');
+  if (k === 'bid' || k === 'bidPer') return desenharSO(box);
   if (redesenha && (k === 'usarEnd' || /\.(qual|tipo)$/.test(k))) { if (k === 'usarEnd' && v) st.entrega = st.end ? `${st.end}, ${st.num} · ${st.cidade}/${st.uf}` : ''; return desenharSO(box); }
   atualizarCalcSO(box);
 }
@@ -5467,7 +5471,7 @@ const segSO = (k, val, ops) => `<span class="sa-seg">${ops.map(o => { const [v, 
 const cpo = (rot, html, extra = '') => `<label class="sa-c ${extra}"><span>${rot}</span>${html}</label>`;
 const NOVO = '<b class="sa-novo" title="Campo novo: o motor precisa dele para o preço sair sozinho">novo</b>';
 function desenharSO(box){ desenharSO0(box); travarRev(box); }
-function travarRev(box){ const m = box._so && box._so._rev && box._so._rev.modo; if (!m) return;
+function travarRev(box){ const m0 = box._so && box._so._rev && box._so._rev.modo, m = m0 === 'desconto' ? 'preco' : m0; if (!m) return;
   const tr = (sel) => box.querySelectorAll(sel).forEach(el => { el.disabled = true; el.classList.add('rv-trav'); });
   if (m === 'preco' || m === 'produto') tr('.sa-top input, .sa-top select, .sa-top textarea, .sa-top button');
   if (m === 'preco' || m === 'condicao') { tr('.sa-item input, .sa-item select, .sa-item textarea, .sa-item button:not([data-so-cheio])'); tr('.so-acoes-it button'); }
@@ -5480,7 +5484,8 @@ function desenharSO0(box){
   ${st._rascunho ? `<div class="so-rasc">Rascunho de <b>${esc(st._rascunho.replace(',', ' às'))}</b> recuperado: continue de onde parou. <button type="button" class="mini" data-so-descartar>Descartar e começar do zero</button></div>` : ''}
   ${st._rev ? `<div class="sa-rev"><b>Revisão ${st._rev.n} do ${esc(st._rev.orc || st._rev.de)}${st._rev.modo ? ' · ' + MODOS_REV[st._rev.modo][0] : ''}</b><span>${st._rev.modo ? MODOS_REV[st._rev.modo][1] : 'Altere só o que o cliente pediu'}</span>
     <label class="fo-mini${st._rev.motivo ? '' : ' fo-falta'}"><span>Motivo da alteração *</span><select data-so-revmot><option value="">Escolha…</option>${(st._rev.modo ? MODOS_REV[st._rev.modo][2] : MOTIVOS_REV).map(m => `<option${st._rev.motivo === m ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
-    ${st._rev.modo === 'preco' ? '' : `<span class="sa-rev-n">${diffsRev(st._rev.base, st).length} alteração(ões)</span>`}</div>` : ''}
+    ${['preco', 'desconto'].includes(st._rev.modo) ? '' : `<span class="sa-rev-n">${diffsRev(st._rev.base, st).length} alteração(ões)</span>`}</div>${st._rev.modo === 'desconto' ? negocPedidoHTML(st) : ''}` : ''}
+  ${!st._rev && !st.protocolo ? `<div class="sa-bid${st.bid ? ' on' : ''}"><label><input type="checkbox" data-so="bid"${st.bid ? ' checked' : ''}> <b>BID</b> · concorrência para contrato</label>${st.bid ? `<label class="cl-f"><span>Contrato</span><select data-so="bidPer">${['Semestral', 'Anual'].map(x => `<option${st.bidPer === x ? ' selected' : ''}>${x}</option>`).join('')}</select></label><label class="cl-f"><span>Responder até</span><input data-so="bidPrazo" value="${esc(st.bidPrazo || '')}" placeholder="dd/mm/aaaa"></label><label class="btn2 ps-file">📎 Planilha do cliente<input type="file" data-so-bidplan hidden accept=".xlsx,.xls,.csv"></label><span class="cl-txt">${esc(st.bidPlan || 'quantidade = volume mensal previsto')}</span>` : ''}</div>` : ''}
   <div class="sa-tit"><b>${st.protocolo && /^O-/.test(st.protocolo) ? 'Orçamento' : 'Solicitação de orçamento'}${st.protocolo ? ' · <span class="mono">' + orcN(st.protocolo) + '</span>' : ''}</b><span>Rep.: <b>${esc(st.repNome || REP_LOGADO)}</b> · ${st.protocolo ? 'enviada ' + esc(st.recebida || '') : 'nº e data saem ao enviar'}</span><span class="sa-sp"></span><span class="sa-peso">Peso total <b data-so-peso>${n2(tot)}</b> kg</span></div>
   <div class="sa-top">
     <section class="sa-cx"><h4><i>1</i>Cliente <button type="button" class="so-busca" data-so-buscar>${LUPA} Buscar da carteira</button></h4>
@@ -5595,10 +5600,79 @@ const ESPEC_ITEM = ['c','l','a','qual','fech','tipo','faces','impTipo','conj'];
    Enquanto não vira pedido, qualquer alteração (produto, quantidade, prazo, frete, desconto…) é uma
    REVISÃO do mesmo orçamento: mesmo layout já preenchido, motivo obrigatório, mudanças destacadas
    (antes → depois) na Central; a nova revisão substitui a anterior (uma versão válida por vez). */
+/* ════ Negociação de preço (usuário, 22/12): o representante pede pelo Revisar › Pedir desconto; cai na aba
+   "Negociações" da Central, que mexe nas partes do markup (despesa, indiretos, comissão, lucro) e aceita, contrapropõe
+   ou recusa. Abaixo da margem C precisa de quem tem "aprovar desconto". Se a comissão cair, o representante aceita antes. */
+const precoAtualItem = (so, i) => { const fx = (i.faixas || []).find(f => f[0] === i.qtd) || (i.faixas || [])[0]; return fx ? fx[1] : 0; };
+const negocPedidoHTML = (st) => { const so = SOLICITACOES.find(x => x.p === st._rev.de); const its = so ? itensOrcDe(so) : [], a = st._rev.alvo || {}, c = st._rev.conc || {};
+  return `<section class="cl-bloco ng-ped"><h4>Preço que o cliente quer</h4><table class="pd-tab"><thead><tr><th>Item</th><th class="num">Qtde</th><th class="num">Preço atual</th><th class="num">Preço-alvo *</th><th class="num">Concorrente</th></tr></thead><tbody>${its.map(i => `<tr><td><b>${esc(i.ref || i.desc)}</b></td><td class="num">${un(i.qtd)}</td><td class="num">${brl4(precoAtualItem(so, i))}</td><td class="num"><input data-so-alvo="${i.n}" value="${a[i.n] ? String(a[i.n]).replace('.', ',') : ''}" placeholder="R$/un" style="width:100px;text-align:right"></td><td class="num"><input data-so-conc="${i.n}" value="${c[i.n] ? String(c[i.n]).replace('.', ',') : ''}" placeholder="opcional" style="width:100px;text-align:right"></td></tr>`).join('')}</tbody></table></section>`; };
+function aplicarNegociacao(so){ const ng = so.negoc, r = ng.resp; if (!r || r.tipo === 'recusado') return;
+  so.itensOrc = itensOrcDe(so).map(i => { const novo = r.precos[i.n]; if (!novo) return i; const at = precoAtualItem(so, i), f = at ? novo / at : 1; return { ...i, faixas: (i.faixas || []).map(([q, p]) => [q, Math.round(p * f * 10000) / 10000]) }; });
+  const n = (so.rev || 0) + 1; so.rev = n; so.revs = (so.revs || []).concat({ n, data: HOJE_ATV.slice(0, 5), motivo: 'Negociação: ' + ng.motivo + (r.tipo === 'contra' ? ' (contraproposta)' : '') }); ng.sit = 'concluída'; ng.rev = n;
+  registrar('Orçamento', so.orc, 'Alterou', [['Negociação', '', (r.tipo === 'contra' ? 'contraproposta' : 'preço do cliente aceito') + ' → Rev. ' + n], ...Object.entries(r.precos).map(([k, v]) => ['Item ' + k + ' · preço', '', brl4(v)])], 'Comercial › Vendas › Central › Negociações');
+  NOTIF_FIXAS.unshift({ t:'Negociação respondida · ' + so.orc.replace(/<[^>]+>/g, ''), d: so.cli + ' · Rev. ' + n, tela:'portalOrcamentos' }); marcarNotif(); }
+const negocCardHTML = (s) => { const ng = s.negoc; if (!ng) return ''; const r = ng.resp, its = itensOrcDe(s);
+  if (ng.sit === 'aberta' || ng.sit === 'aprovação') return `<section class="cl-bloco"><h4>Pedido de desconto <span class="pill p-info">${ng.sit === 'aprovação' ? 'na aprovação' : 'na Central'}</span></h4><p class="cl-txt" style="margin:0">${esc(ng.motivo)} · ${Object.entries(ng.alvo).map(([k, v]) => 'item ' + k + ': ' + brl4(v)).join(' · ')}</p></section>`;
+  if (ng.sit === 'aguardando representante') return `<section class="cl-bloco ng-contra"><h4>Contraproposta da Central</h4><table class="pd-tab"><thead><tr><th>Item</th><th class="num">Pedido</th><th class="num">Possível</th></tr></thead><tbody>${its.map(i => `<tr><td>${esc(i.ref || i.desc)}</td><td class="num">${ng.alvo[i.n] ? brl4(ng.alvo[i.n]) : '—'}</td><td class="num"><b>${brl4(r.precos[i.n] || precoAtualItem(s, i))}</b>${r.precos[i.n] ? '' : ' <small class="cl-txt">sem mudança</small>'}</td></tr>`).join('')}</tbody></table>
+    <div class="cl-aviso">${IAVISO}<span><b>Sua comissão cai de ${n2(r.comAntes, 1)}% para ${n2(r.comDepois, 1)}%</b> neste orçamento.</span></div><div style="display:flex;gap:8px;margin-top:6px"><button class="go" type="button" data-ng-ok>Aceitar e gerar a revisão</button><button class="btn2" type="button" data-ng-no>Recusar</button></div></section>`;
+  if (ng.sit === 'recusada') return `<section class="cl-bloco"><h4>Pedido de desconto <span class="pill p-bad">recusado</span></h4><p class="cl-txt" style="margin:0">${esc(r ? r.motivo || '' : '')}</p></section>`;
+  if (ng.sit === 'concluída') return `<section class="cl-bloco"><h4>Pedido de desconto <span class="pill p-ok">${r.tipo === 'contra' ? 'contraproposta' : 'aceito'} · Rev. ${ng.rev}</span></h4></section>`;
+  return ''; };
+function negocCentralHTML(box){ const lista = SOLICITACOES.filter(x => x.negoc && ['aberta', 'aprovação'].includes(x.negoc.sit));
+  if (!box._ng) return `<div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Orçamento</th><th>Cliente</th><th>Representante</th><th>Motivo</th><th class="num">Desconto pedido</th><th>Situação</th></tr></thead><tbody>${lista.map(so => { const its = itensOrcDe(so), at = its.reduce((t, i) => t + precoAtualItem(so, i) * i.qtd, 0), al = its.reduce((t, i) => t + (so.negoc.alvo[i.n] || precoAtualItem(so, i)) * i.qtd, 0);
+    return `<tr data-ng="${so.p}"><td class="mono">${orcN(so.orc)}</td><td><b>${esc(so.cli)}</b></td><td>${esc(so.negoc.de)}</td><td class="cl-txt">${esc(so.negoc.motivo)}</td><td class="num">${fmtPct(at ? (1 - al / at) * 100 : 0)}</td><td><span class="pill ${so.negoc.sit === 'aprovação' ? 'p-warn' : 'p-info'}">${so.negoc.sit === 'aprovação' ? 'na aprovação' : 'nova'}</span></td></tr>`; }).join('') || '<tr><td colspan="6" class="cl-txt">Nenhum pedido de desconto.</td></tr>'}</tbody></table></div>`;
+  const so = SOLICITACOES.find(x => x.p === box._ng), ng = so.negoc, its = itensOrcDe(so), base = MOTOR.margens.A, aj = ng.aj || (ng.aj = { ...base }), mkB = MOTOR.markups.A, mkN = aj.adm + aj.ind + aj.com + aj.lucro, f = (1 + mkN / 100) / (1 + mkB / 100), abaixo = mkN < MOTOR.markups.C;
+  const poss = (i) => Math.round(precoAtualItem(so, i) * f * 10000) / 10000;
+  return `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-ng-volta>‹ Negociações</button><div class="cl-nome"><b>Negociação · <span class="mono">${orcN(so.orc)}</span></b><small>${esc(so.cli)} · ${esc(ng.de)} · ${esc(ng.motivo)}</small></div>${ng.sit === 'aprovação' ? '<span class="pill p-warn">na aprovação</span>' : ''}</div>
+    <div class="pd-corpo"><section class="cl-bloco"><h4>Itens</h4><table class="pd-tab"><thead><tr><th>Item</th><th class="num">Qtde</th><th class="num">Atual</th><th class="num">Cliente quer</th><th class="num">Concorrente</th><th class="num">Possível</th><th class="num">Falta</th></tr></thead><tbody>${its.map(i => { const al = ng.alvo[i.n], p = poss(i);
+      return `<tr><td><b>${esc(i.ref || i.desc)}</b></td><td class="num">${un(i.qtd)}</td><td class="num">${brl4(precoAtualItem(so, i))}</td><td class="num">${al ? brl4(al) : '—'}</td><td class="num">${ng.conc[i.n] ? brl4(ng.conc[i.n]) : '—'}</td><td class="num">${al ? `<b>${brl4(p)}</b>` : '—'}</td><td class="num">${al ? (p <= al ? '<span class="pill p-ok">chegou</span>' : fmtPct((p / al - 1) * 100)) : '—'}</td></tr>`; }).join('')}</tbody></table></section>
+      <section class="cl-bloco"><h4>Onde mexer <small>markup ${n2(mkB, 1)}% → ${n2(mkN, 1)}%</small></h4><div class="apv-grade" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['adm', 'Despesa administrativa'], ['ind', 'Indiretos'], ['com', 'Comissão'], ['lucro', 'Lucro']].map(([k, t]) => `<label class="cl-f"><span>${t} % <small class="cl-txt">era ${n2(base[k], 1)}</small></span><input data-ng-aj="${k}" value="${String(aj[k]).replace('.', ',')}"></label>`).join('')}</div>
+        ${aj.com < base.com ? `<div class="cl-aviso">${IAVISO}<span>Comissão de ${n2(base.com, 1)}% para ${n2(aj.com, 1)}%: o representante precisa aceitar.</span></div>` : ''}${abaixo ? `<div class="cl-aviso apv-warn">${IAVISO}<span>Abaixo da margem mínima (C ${n2(MOTOR.markups.C, 1)}%)${pode('aprovarDesconto') ? '' : ': vai para aprovação'}.</span></div>` : ''}</section>
+      <section class="cl-bloco"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="go" type="button" data-ng-contra>${abaixo && !pode('aprovarDesconto') ? 'Enviar para aprovação' : 'Mandar contraproposta'}</button><button class="btn2" type="button" data-ng-aceita>Aceitar o preço do cliente</button><span style="flex:1"></span><input data-ng-mot placeholder="Motivo da recusa"><button class="btn2" type="button" data-ng-recusa>Recusar</button></div></section></div></div>`; }
+function negocClique(box, ev){ const q = (x) => ev.target.closest(x);
+  const r = q('tr[data-ng]'); if (r) { box._ng = r.dataset.ng; return true; }
+  if (q('[data-ng-volta]')) { box._ng = null; return true; }
+  if (!box._ng) return false; const so = SOLICITACOES.find(x => x.p === box._ng), ng = so.negoc, its = itensOrcDe(so), base = MOTOR.margens.A, aj = ng.aj, mkN = aj.adm + aj.ind + aj.com + aj.lucro, f = (1 + mkN / 100) / (1 + MOTOR.markups.A / 100), abaixo = mkN < MOTOR.markups.C;
+  const responder = (tipo, precos) => { ng.resp = { tipo, precos, comAntes: base.com, comDepois: tipo === 'aceito' ? base.com : aj.com, por: USUARIO.nome, data: HOJE_ATV };
+    if (tipo === 'contra' && aj.com < base.com) { ng.sit = 'aguardando representante'; NOTIF_FIXAS.unshift({ t:'Contraproposta · ' + String(so.orc).replace(/<[^>]+>/g, ''), d: 'sua comissão cai para ' + n2(aj.com, 1) + '%', tela:'portalOrcamentos' }); marcarNotif(); toast('Contraproposta enviada · o representante aceita a comissão menor'); }
+    else { aplicarNegociacao(so); toast('Revisão ' + ng.rev + ' gerada · representante avisado'); } box._ng = null; };
+  if (q('[data-ng-contra]')) { if (abaixo && !pode('aprovarDesconto')) { ng.sit = 'aprovação'; registrar('Orçamento', so.orc, 'Alterou', [['Negociação', '', 'enviada para aprovação (abaixo da margem C)']], 'Comercial › Vendas › Central › Negociações'); toast('Enviado para aprovação'); box._ng = null; return true; }
+    responder('contra', Object.fromEntries(its.filter(i => ng.alvo[i.n]).map(i => [i.n, Math.round(precoAtualItem(so, i) * f * 10000) / 10000]))); return true; }
+  if (q('[data-ng-aceita]')) { const pre = Object.fromEntries(its.filter(i => ng.alvo[i.n]).map(i => [i.n, ng.alvo[i.n]])); const mkPreciso = Math.min(...its.filter(i => ng.alvo[i.n]).map(i => ((ng.alvo[i.n] / precoAtualItem(so, i)) * (1 + MOTOR.markups.A / 100) - 1) * 100));
+    if (mkPreciso < MOTOR.markups.C && !pode('aprovarDesconto')) { ng.sit = 'aprovação'; toast('Preço do cliente abaixo da margem C: enviado para aprovação'); box._ng = null; return true; }
+    responder('aceito', pre); return true; }
+  if (q('[data-ng-recusa]')) { const m = (box.querySelector('[data-ng-mot]') || {}).value || ''; if (!m.trim()) { toast('Escreva o motivo da recusa'); return false; } ng.resp = { tipo:'recusado', motivo: m.trim(), por: USUARIO.nome }; ng.sit = 'recusada';
+    registrar('Orçamento', so.orc, 'Alterou', [['Negociação', '', 'recusada: ' + m.trim()]], 'Comercial › Vendas › Central › Negociações'); NOTIF_FIXAS.unshift({ t:'Desconto recusado · ' + String(so.orc).replace(/<[^>]+>/g, ''), d: m.trim(), tela:'portalOrcamentos' }); marcarNotif(); box._ng = null; toast('Recusado · representante avisado'); return true; }
+  return false; }
+const fmtPct = (v) => n2(v, 1) + '%';
+/* ════ BID (usuário, 22/12): cliente grande cota todos os produtos para um contrato semestral/anual. Marcado na
+   solicitação, aba própria na Central, faixa de markup D (BID) mais agressiva, itens pela planilha do cliente.
+   Ganhou → contrato com preço fixo no período; os pedidos saem contra o contrato. ════ */
+const BID_EXEMPLO = [['Caixa 12 un. linha A', 'MN', 300, 200, 180, 'C-04', 8000], ['Caixa 24 un. linha A', 'MN', 400, 300, 220, 'BC-02', 5000], ['Caixa 6 un. linha B', 'MN', 260, 180, 160, 'C-04', 12000], ['Chapa divisória', 'CH', 390, 290, 0, 'B-03', 20000], ['Caixa display', 'CV', 600, 420, 0, 'B-03', 3000]]
+  .map(([ref, tipo, c, l, a, qual, qtd]) => ({ ref, tipo, c, l, a, qual, qtd, fech: tipo === 'CH' ? 'S/ F.' : 'COLA', faca: tipo === 'CV' ? 'Novo' : '', cores: [] }));
+const CONTRATOS = [];
+function criarContratoDoBid(so, d, c, pedN){ const meses = d.bidPer === 'Semestral' ? 6 : 12, ini = HOJE_ATV, f = dataDe(ini); f.setMonth(f.getMonth() + meses);
+  const ct = { n: 'CT-' + String(CONTRATOS.length + 1).padStart(3, '0'), cli: c.id, orc: so.orc, periodo: d.bidPer || 'Anual', inicio: ini, fim: f.toLocaleDateString('pt-BR'), itens: so.aceite.itens.map(i => ({ cod: i.cod, desc: i.desc || i.ref, preco: i.preco, volMes: i.qtd, consumido: i.qtd })), pedidos: [pedN] };
+  CONTRATOS.unshift(ct); registrar('Contrato', ct.n, 'Criou', [['Cliente', '', nomeExib(c)], ['Período', '', ct.periodo + ' · até ' + ct.fim], ['Itens', '', String(ct.itens.length)]], 'Comercial › Vendas › Pedidos'); return ct; }
+TELAS.vendasContratos = (box) => {
+  box.classList.add('cl-box'); const st = box._ct || (box._ct = { sel:null });
+  const desenha = () => { if (st.sel) { const ct = CONTRATOS.find(x => x.n === st.sel), c = cliDe(ct.cli), meses = ct.periodo === 'Semestral' ? 6 : 12;
+      box.innerHTML = `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-ct-volta>‹ Contratos</button><div class="cl-nome"><b><span class="mono">${ct.n}</span> · ${esc(nomeExib(c))}</b><small>${ct.periodo} · ${ct.inicio} a ${ct.fim} · do ${orcN(ct.orc)}</small></div><span class="cl-acoes"><button class="go" type="button" data-ct-ped>＋ Pedido contra o contrato</button></span></div>
+        <div class="pd-corpo"><section class="cl-bloco"><table class="pd-tab"><thead><tr><th>Produto</th><th class="num">Preço fixo</th><th class="num">Previsto no período</th><th class="num">Consumido</th><th>%</th></tr></thead><tbody>${ct.itens.map(i => { const prev = i.volMes * meses; return `<tr><td><b class="mono">${esc(i.cod)}</b> ${esc(i.desc || '')}</td><td class="num">${brl4(i.preco)}</td><td class="num">${un(prev)}</td><td class="num">${un(i.consumido)}</td><td>${barra(i.consumido, prev)} ${fmtPct(i.consumido / prev * 100)}</td></tr>`; }).join('')}</tbody></table></section>
+        <section class="cl-bloco"><h4>Pedidos do contrato</h4><p class="mono" style="margin:0">${ct.pedidos.join(' · ')}</p></section></div></div>`; return; }
+    box.innerHTML = `<div class="pd-corpo">${CONTRATOS.length ? `<section class="cl-bloco"><table class="pd-tab"><thead><tr><th>Contrato</th><th>Cliente</th><th>Período</th><th>Vigência</th><th class="num">Itens</th><th class="num">Pedidos</th></tr></thead><tbody>${CONTRATOS.map(ct => `<tr data-ct="${ct.n}"><td class="mono"><b>${ct.n}</b></td><td>${esc(nomeExib(cliDe(ct.cli)))}</td><td>${ct.periodo}</td><td class="mono">${ct.inicio} → ${ct.fim}</td><td class="num">${ct.itens.length}</td><td class="num">${ct.pedidos.length}</td></tr>`).join('')}</tbody></table></section>` : '<div class="vazio"><b>Nenhum contrato</b><span>BID ganho vira contrato com preço fixo no período.</span></div>'}</div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x); const r = q('tr[data-ct]'); if (r) { st.sel = r.dataset.ct; return desenha(); } if (q('[data-ct-volta]')) { st.sel = null; return desenha(); }
+    if (q('[data-ct-ped]')) { const ct = CONTRATOS.find(x => x.n === st.sel), n = String(Math.max(...PEDIDOS.map(p => +p.n)) + 1);
+      PEDIDOS.unshift({ n, cli: ct.cli, data: HOJE_ATV, oc:'—', etapa: 2, rep: repDe(cliDe(ct.cli)) || '—', contrato: ct.n, itens: ct.itens.map(i => ({ cod: i.cod, qtd: i.volMes, preco: i.preco, ents: [{ data: HOJE_ATV, qtd: i.volMes }] })), hist: [['agora', 'Pedido contra o contrato ' + ct.n + ' (preço fixo)', USUARIO.nome]] });
+      ct.itens.forEach(i => { i.consumido += i.volMes; }); ct.pedidos.push(n); registrar('Pedido', 'Pedido ' + n, 'Criou', [['Contrato', '', ct.n]], 'Comercial › Vendas › Contratos (BID)'); toast('Pedido ' + n + ' lançado com o preço do contrato · vai ao PCP'); return desenha(); } });
+  desenha();
+};
 /* Revisar (usuário, 22/12): 3 modos no mesmo layout da solicitação, travado no que não é do modo. */
 const MODOS_REV = {
   preco: ['Atualizar preço', 'Nada muda no orçamento: a empresa revê o preço com os custos de hoje.', ['Orçamento vencido', 'Atualização do preço (mais de 30 dias)', 'Cliente pediu preço atual', 'Outro']],
   produto: ['Alterar produto', 'Só os itens abrem: medida, qualidade, estilo, impressão, quantidade, incluir ou tirar item.', ['Mudou medida / especificação', 'Mudou quantidade', 'Mudou impressão', 'Incluir ou retirar item', 'Outro']],
+  desconto: ['Pedir desconto', 'Nada muda no produto: informe o preço que o cliente quer, item por item.', ['Concorrente mais barato', 'Volume maior', 'Cliente antigo / fidelidade', 'Outro']],
   condicao: ['Alterar condição', 'Só a parte de cima abre: empresa do grupo, prazo de pagamento, entrega, frete, contato.', ['Mudou prazo de pagamento', 'Mudou prazo / local de entrega', 'Mudou a empresa do grupo', 'Mudou frete', 'Cliente pediu desconto', 'Outro']] };
 const revisarEscolhaHTML = (s) => `<section class="cl-bloco rv-esc"><h4>Revisar ${orcN(s.orc)} <button class="mini" type="button" data-rv-x style="margin-left:auto">Fechar</button></h4><div class="rv-cards">${Object.entries(MODOS_REV).map(([k, [t, d]]) => `<button type="button" class="rv-card" data-rv-modo="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div></section>`;
 const MOTIVOS_REV = ['Cliente pediu desconto','Mudou medida / especificação','Mudou quantidade','Mudou prazo de pagamento','Mudou frete / entrega','Concorrente ofereceu menos','Incluir ou retirar item','Outro'];
@@ -5693,6 +5767,10 @@ function cliqueSO(box, e){
 /* Envio com conferência: o que falta barra; o que parece estranho só avisa (o servidor confere tudo de novo). */
 function enviarSO(box, forcar){
   const st = box._so, falta = [], avisos = [];
+  if (st._rev && st._rev.modo === 'desconto') { if (!st._rev.motivo) return toast('Escolha o motivo'); const so = SOLICITACOES.find(x => x.p === st._rev.de), al = Object.fromEntries(Object.entries(st._rev.alvo || {}).filter(([, v]) => v > 0)); if (!Object.keys(al).length) return toast('Informe o preço-alvo de pelo menos um item');
+      so.negoc = { motivo: st._rev.motivo, alvo: al, conc: st._rev.conc || {}, de: REP_LOGADO, data: HOJE_ATV, sit: 'aberta' }; registrar('Orçamento', so.orc, 'Alterou', [['Pedido de desconto', '', st._rev.motivo + ' · ' + Object.entries(al).map(([k, v]) => 'item ' + k + ' ' + brl4(v)).join(' · ')]], 'Comercial › Portal › Revisar');
+      NOTIF_FIXAS.unshift({ t:'Central · pedido de desconto', d: so.cli + ' · ' + String(so.orc).replace(/<[^>]+>/g, ''), tela:'custosFila' }); marcarNotif();
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Pedido de desconto do <b class="proto">${esc(String(so.orc).replace(/<[^>]+>/g, ''))}</b> enviado para a Central de orçamentos.</span></div></div>`; return; }
   if (!st.tipo) falta.push('Tipo'); if (!st.nome && !st.outraCarteira) falta.push('Cliente'); if (!st.email) falta.push('E-mail do comprador'); if (!st.segmento) falta.push('Segmento');
   if (!st.entrega && !st.usarEnd) falta.push('Local de entrega'); if (!st.prazo) falta.push('Prazo de pagamento');
   st.itens.forEach(it => { const f = []; if (!it.ref) f.push('Referência'); if (!it.qtd) f.push('Qtde'); if (!it.c) f.push('C'); if (!it.l) f.push('L');
@@ -5804,6 +5882,7 @@ TELAS.portalSolicitacoes = (box) => {
         <div class="pd-corpo">
           ${s.aceite && s.aceite.devolvido ? `<div class="cl-aviso apv-warn">${IAVISO}<span><b>↩ Aceite devolvido pela Aprovação de pedidos</b> (${esc(s.aceite.devolvido.por)}, ${s.aceite.devolvido.data}): ${esc(s.aceite.devolvido.motivo)}. Corrija e registre o aceite de novo (botão <b>Corrigir e reenviar aceite</b>, no fim).</span></div>` : ''}
           ${avisoCreditoHTML(s, box)}
+          ${negocCardHTML(s)}
           ${(() => { const o = typeof FU !== 'undefined' && FU.find(x => x.so === s.p); return o && (o.contatos || []).length ? `<section class="cl-bloco"><h4>Negociação registrada <small>${o.contatos.length} registro(s)</small></h4><ul class="cl-tempo">${o.contatos.map(c => `<li><span class="mono">${esc(c[0])}</span><div>${esc(c[1])} · ${esc(c[3] || '')}${c[4] ? ' — ' + esc(c[4]) : ''}<small>${esc(c[5] || '')}</small></div></li>`).join('')}</ul></section>` : ''; })()}
           ${box._revEsc ? revisarEscolhaHTML(s) : ''}
           <section class="cl-bloco"><h4>Com quem está</h4><p class="cl-txt">${s.aceite && s.aceite.devolvido ? 'Com você: aceite devolvido para correção' : s.aceite && !s.pedido ? 'Comercial interno · Aprovação de pedidos' : esc(s.resp)}${s.etapa === 0 ? ' · ainda não foi aberta' : ''}</p></section>
@@ -5831,6 +5910,8 @@ TELAS.portalSolicitacoes = (box) => {
     if (e.target.closest('[data-ps-volta]')) { box._sel = null; return desenha(); }
     if (e.target.closest('[data-ps-alt]')) { box._revEsc = true; return desenha(); }
     if (e.target.closest('[data-rv-x]')) { box._revEsc = false; return desenha(); }
+    if (e.target.closest('[data-ng-ok]')) { const so = SOLICITACOES.find(x => x.p === box._sel); aplicarNegociacao(so); registrar('Orçamento', so.orc, 'Alterou', [['Comissão', n2(so.negoc.resp.comAntes, 1) + '%', n2(so.negoc.resp.comDepois, 1) + '% (aceita pelo representante)']], 'Comercial › Portal › Meus orçamentos'); toast('Revisão ' + so.negoc.rev + ' gerada'); return desenha(); }
+    if (e.target.closest('[data-ng-no]')) { const so = SOLICITACOES.find(x => x.p === box._sel); so.negoc.sit = 'aberta'; so.negoc.aj = null; registrar('Orçamento', so.orc, 'Alterou', [['Contraproposta', '', 'recusada pelo representante']], 'Comercial › Portal › Meus orçamentos'); toast('Recusada · volta para a Central'); return desenha(); }
     const rvm = e.target.closest('[data-rv-modo]'); if (rvm) { const p = box._sel; box._revEsc = false; desenha(); return abrirTelaPortal('portalOrcamento', (n) => { n._revDe = p; n._revModo = rvm.dataset.rvModo; }); }
     if (e.target.closest('[data-ps-ver]')) { const so = SOLICITACOES.find(x => x.p === box._sel); return imprimirDoc(orcamentoDocHTML(so), 'Orçamento ' + so.orc); }
     if (e.target.closest('[data-ps-pdf]')) { const s = SOLICITACOES.find(x => x.p === box._sel), em = box.querySelector('[data-ps-email]').value.trim();
@@ -5870,7 +5951,7 @@ const MOTOR = {
   montagem: { cph:6000, acerto:15, rsH: 0 + 4 * 40.3 }, // montagem manual da colmeia: 6.000 casas montadas por hora, 4 auxiliares
   manualAPartirC: 800, tintaRsKg: 30, tintaGm2: 17, faces: 2,
   cob: { padrao:30, grande:40, limiteC:1000, chapado:95 }, // tinta padrão: até o limite de C = padrão; acima = grande; chapado
-  markups: { A:31, B:25, C:17 }, margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 } }, icms: 18, pisCofins: 9.25, freteInclusoKm: 100, finPor30: 1,
+  markups: { A:31, B:25, C:17, D:13 }, margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 }, D:{ adm:3, ind:5, com:2, lucro:3 } }, icms: 18, pisCofins: 9.25, freteInclusoKm: 100, finPor30: 1,
 };
 /* Cobertura padrão da tinta (regra da empresa): o comercial só confere; pode alterar. */
 function cobPadrao(it){ const c = MOTOR.cob; return it.impTipo === 'Chapado' ? c.chapado : (+it.c || 0) <= c.limiteC ? c.padrao : c.grande; }
@@ -6012,7 +6093,7 @@ const DADOS_SOL = {
 };
 const PASSOS_FILA = ['Cliente', 'Produto', 'Preço', 'Enviar'];
 const FILA_ESTADO = {};
-const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: -1, cliOk: false, prodOk: {}, precoOk: {}, markup: {}, imp: {}, ajuste: {}, cob: {}, ajMk: {}, aberto: {}, qtd: {}, pre: null });
+const estadoFila = (p) => FILA_ESTADO[p] || (FILA_ESTADO[p] = { passo: -1, cliOk: false, prodOk: {}, precoOk: {}, markup: DADOS_SOL[p] && DADOS_SOL[p].bid ? Object.fromEntries((DADOS_SOL[p].itens || []).map(it => [it.n, 'D'])) : {}, imp: {}, ajuste: {}, cob: {}, ajMk: {}, aberto: {}, qtd: {}, pre: null });
 function filaOrc(){ return SOLICITACOES.filter(s => s.tipo === 'Orçamento' && DADOS_SOL[s.p] && s.etapa <= 1); }
 function avisosSol(d){ let n = 0; d.itens.forEach(it => { const r = calcMotor(it, { prazo: d.prazo, dist: +d.dist || 0, paletizado: d.paletizado }); n += (r.erros || []).length + (r.avisos || []).length; if (parseBR(it.alvo) && r.preco > parseBR(it.alvo)) n++; }); return n; }
 
@@ -6032,10 +6113,13 @@ TELAS.custosFila = (box) => {
     return { ie: `${dig.slice(0, 3)}.${dig.slice(3, 6)}.${dig.slice(6, 9)}.${dig.slice(9, 12)}`, contrib:'Sim', fonte:'SEFAZ' }; };
   const desenha = () => {
     if (!box._sel) {
-      const l = filaOrc();
-      box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> solicitações para conferir · o sistema já montou cliente, produto e preço; você confere e envia</span></div>
+      const ab = box._aba || 'sol', nNeg = SOLICITACOES.filter(x => x.negoc && ['aberta', 'aprovação'].includes(x.negoc.sit)).length, nBid = filaOrc().filter(x => DADOS_SOL[x.p].bid).length;
+      const abas = `<div class="calc-mk fo-abas" style="padding:8px 12px 0">${[['sol', 'Solicitações (' + filaOrc().filter(x => !DADOS_SOL[x.p].bid).length + ')'], ['neg', 'Negociações (' + nNeg + ')'], ['bid', 'BID (' + nBid + ')']].map(([k, t]) => `<button class="mini${k === 'bid' && nBid ? ' fo-bidtab' : ''}" type="button" data-fo-aba="${k}" aria-pressed="${ab === k}">${t}</button>`).join('')}</div>`;
+      if (ab === 'neg') { box.innerHTML = abas + negocCentralHTML(box); return; }
+      const l = filaOrc().filter(x => ab === 'bid' ? DADOS_SOL[x.p].bid : !DADOS_SOL[x.p].bid);
+      box.innerHTML = abas + `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> ${ab === 'bid' ? 'BID para cotar · margem BID já aplicada' : 'solicitações para conferir'}</span></div>
       <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Protocolo</th><th>Representante</th><th>Cliente</th><th class="num">Itens</th><th>Recebida</th><th>Conferidos</th><th>Avisos</th></tr></thead><tbody>
-      ${l.map(s => { const d = DADOS_SOL[s.p], e = estadoFila(s.p), av = avisosSol(d), nc = d.itens.filter(it => e.prodOk[it.n]).length; return `<tr data-fo="${s.p}"><td class="mono">${s.p}</td><td>${esc(d.rep)}</td><td><b>${esc(d.nome || s.cli)}</b>${!d.cliId ? ' <span class="pill p-info">pré-cadastro</span>' : ''}${s.resp === 'Supervisão' ? ' <span class="pill p-bad">outra carteira</span>' : ''}${s.revPend ? ` <span class="pill p-warn" title="${esc(s.revPend.motivo)}">Rev. ${s.revPend.n} · ${esc(s.revPend.motivo)}</span>` : ''}</td><td class="num">${d.itens.length}</td><td>${d.recebida}</td><td>${nc ? `${nc} de ${d.itens.length}` : 'Nova'}</td><td>${av ? `<span class="pill p-warn">${av}</span>` : '<span class="pill p-ok">0</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nada na fila.</td></tr>'}</tbody></table></div>`;
+      ${l.map(s => { const d = DADOS_SOL[s.p], e = estadoFila(s.p), av = avisosSol(d), nc = d.itens.filter(it => e.prodOk[it.n]).length; return `<tr data-fo="${s.p}"><td class="mono">${s.p}${d.bid ? ' <span class="pill p-warn">BID · ' + esc(d.bidPer || 'Anual') + '</span>' : ''}</td><td>${esc(d.rep)}</td><td><b>${esc(d.nome || s.cli)}</b>${!d.cliId ? ' <span class="pill p-info">pré-cadastro</span>' : ''}${s.resp === 'Supervisão' ? ' <span class="pill p-bad">outra carteira</span>' : ''}${s.revPend ? ` <span class="pill p-warn" title="${esc(s.revPend.motivo)}">Rev. ${s.revPend.n} · ${esc(s.revPend.motivo)}</span>` : ''}</td><td class="num">${d.itens.length}</td><td>${d.recebida}</td><td>${nc ? `${nc} de ${d.itens.length}` : 'Nova'}</td><td>${av ? `<span class="pill p-warn">${av}</span>` : '<span class="pill p-ok">0</span>'}</td></tr>`; }).join('') || '<tr><td colspan="7" class="cl-txt">Nada na fila.</td></tr>'}</tbody></table></div>`;
       return;
     }
     const s = SOLICITACOES.find(x => x.p === box._sel), d = DADOS_SOL[s.p], e = estadoFila(s.p);
@@ -6070,7 +6154,7 @@ TELAS.custosFila = (box) => {
           <span class="cl-txt">${r.col ? '› ' + esc(r.col.nome) : it.tipo === 'MN' && it.fech !== 'S/ F.' ? '› cola na impressora' : ''}${r.cvm ? ' › ' + esc(r.cvm.nome) : ''}</span>` : `<span class="cl-txt">onduladeira${r.cvm ? ' › ' + esc(r.cvm.nome) : ''}</span>`}
           ${it.cores.length ? `<label class="fo-mini"><span>Tinta ${e.cob[it.n] ? '(alterada)' : '(padrão)'}</span><select data-fo-cob="${it.n}">${COB_FILA.map(v => `<option value="${v}"${op.cob === v ? ' selected' : ''}>${v}%</option>`).join('')}</select></label>` : ''}</div>
           <div class="fo-info"><span><b class="mono">${cod}</b> · chapa ${r.chapa.comp}×${r.chapa.larg}${it.tipo === 'CV' ? ` <small>(aberta ${it.c}×${it.l} + ${MOTOR.cv.refile} mm de refile${r.chapa.girada ? ', girada para enquadrar' : ''})</small>` : ''} · bobina ${r.bob.fmt} (${r.bob.n} ch., quebra ${n2(r.bob.quebra)}%)</span></div></div>
-        <div class="fo-gr"><div class="sa-gt">6 · Formação do preço</div><div class="fo-lin"><label class="fo-mini"><span>Markup base</span><select data-fo-mk="${it.n}">${['A','B','C'].map(m => `<option value="${m}"${mb === m ? ' selected' : ''}>${m} · ${n2(MOTOR.markups[m], 2)}%</option>`).join('')}</select></label>
+        <div class="fo-gr"><div class="sa-gt">6 · Formação do preço</div><div class="fo-lin"><label class="fo-mini"><span>Markup base</span><select data-fo-mk="${it.n}">${['A','B','C','D'].map(m => `<option value="${m}"${mb === m ? ' selected' : ''}>${m === 'D' ? 'BID' : m} · ${n2(MOTOR.markups[m], 2)}%</option>`).join('')}</select></label>
           ${[['adm','Administrativa'],['ind','Indireta'],['com','Comissão'],['lucro','Lucro']].map(([k, t]) => `<label class="fo-mini${op.aj && op.aj[k] !== MOTOR.margens[mb][k] ? ' fo-mud' : ''}"><span>${t} %</span><input class="fo-pct" data-fo-aj="${it.n}.${k}" value="${n2(mg[k], 2)}" inputmode="decimal"></label>`).join('')}
           ${ajustado ? `<span class="pill p-warn">ajustado · fica no histórico</span><button type="button" class="mini" data-fo-ajreset="${it.n}">Voltar ao ${mb}</button>` : ''}</div>
           <div class="fo-info"><span class="fo-soma">= <b>${n2(mg.adm + mg.ind + mg.com + mg.lucro, 2)}%</b> + financeiro ${n2(MOTOR.finPor30 * prazoMedioDias(d.prazo) / 30, 2)}% · impostos fixos (ICMS ${n2(MOTOR.icms, 0)}% + PIS/COFINS ${n2(MOTOR.pisCofins, 2)}%)</span></div></div>
@@ -6114,8 +6198,11 @@ TELAS.custosFila = (box) => {
     tmAj = setTimeout(() => { if (!t.isConnected) return; const [n, k] = t.dataset.foAj.split('.'), cru = t.value, v = parseBR(cru); if (!(v >= 0) || cru.trim() === '') return;
       t.blur(); /* o blur dispara o 'change' normal, que recalcula e redesenha */
       const novo = box.querySelector(`[data-fo-aj="${n}.${k}"]`); if (novo) { if (parseBR(novo.value) === v) novo.value = cru; novo.focus(); const L = novo.value.length; try { novo.setSelectionRange(L, L); } catch {} } }, 450); });
+  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.ngAj && box._ng) { const so = SOLICITACOES.find(x => x.p === box._ng); so.negoc.aj[t.dataset.ngAj] = Math.max(0, parseBR(t.value) || 0); desenha(); } });
   box.addEventListener('click', (ev) => {
     const q = (x) => ev.target.closest(x), r = q('[data-fo]');
+    const fab = q('[data-fo-aba]'); if (fab) { box._aba = fab.dataset.foAba; box._ng = null; return desenha(); }
+    if (box._aba === 'neg' && !box._sel) { if (negocClique(box, ev)) return desenha(); return; }
     if (r) { box._sel = r.dataset.fo; const so = SOLICITACOES.find(x => x.p === box._sel); if (so.etapa === 0) { so.etapa = 1; so.resp = 'Central de orçamentos'; } return desenha(); }
     if (q('[data-fo-volta]')) { box._sel = null; return desenha(); }
     const s = box._sel && estadoFila(box._sel); if (!s) return;
@@ -6185,7 +6272,7 @@ const PM_BASE = {
   colas: { ondS:13, ondD:26, ondRs:0.55, abaG:6.25, abaRs:9.50, manualC:800, tinta100:17, aDefinir:30, cobPadrao:30, cobGrande:40, cobLimiteC:1000, cobChapado:95 },
   montagem: { nome:'Montagem de colmeia (manual)', uo:0, cph:6000, acerto:15, equipe:[['AUXILIAR DE PRODUÇÃO',4]] },
   emb: { pctS:25, pctD:15, voltas:2, fitaRs:0.035, espB:4.86, espC:7.2, espBC:12.06, cxPalete:1000, filmeKg:1, filmeRs:10.00, arqM:12, arqRs:0.09, palMin:5, palUo:30, palEquipe:[['OPERADOR DE PALETIZADORA',1],['AUXILIAR DE PRODUÇÃO',1]] },
-  margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 } },
+  margens: { A:{ adm:4, ind:12, com:5, lucro:10 }, B:{ adm:4, ind:9, com:4, lucro:8 }, C:{ adm:4, ind:6, com:2, lucro:5 }, D:{ adm:3, ind:5, com:2, lucro:3 } },
   frete: { inclusoKm:100, reducao:3, ferramental:20, finMes:1 },
   impostos: { pisCofins:9.25, ipi:15, ipiNaBase:true },
   gerais: { avulso:true, validade:3, entrega:7, faixas:'1000, 2000, 5000, 10000', credito:45, casas:3 },
@@ -6226,7 +6313,7 @@ function aplicarMotor(cfg){
   if (cfg.montagem) MOTOR.montagem = { cph: cfg.montagem.cph, acerto: cfg.montagem.acerto, rsH: cfg.montagem.uo + moHora(cfg, cfg.montagem.equipe) };
   MOTOR.ond = { rsMin: (cfg.ond.uo + moHora(cfg, cfg.ond.equipe)) / 60, metrosMin: cfg.ond.mmin };
   const p = (s) => (cfg.papeis.find(x => x[0] === s) || [0, 0, 0, 3.5])[3]; MOTOR.papelRsKg = (p('CR') + p('MSZ') + p('MC')) / 3 * 1.1;
-  MOTOR.markups = { A: somaMg(cfg.margens.A), B: somaMg(cfg.margens.B), C: somaMg(cfg.margens.C) }; MOTOR.margens = JSON.parse(JSON.stringify(cfg.margens));
+  MOTOR.markups = { A: somaMg(cfg.margens.A), B: somaMg(cfg.margens.B), C: somaMg(cfg.margens.C), D: somaMg(cfg.margens.D || cfg.margens.C) }; MOTOR.margens = JSON.parse(JSON.stringify(cfg.margens));
   MOTOR.icms = cfg.ufs.SP[0]; MOTOR.pisCofins = cfg.impostos.pisCofins; MOTOR.freteInclusoKm = cfg.frete.inclusoKm; MOTOR.finPor30 = cfg.frete.finMes;
   MOTOR.manualAPartirC = cfg.colas.manualC; MOTOR.tintaGm2 = cfg.colas.tinta100; MOTOR.tintaRsKg = cfg.colas.aDefinir;
   MOTOR.cob = { padrao: cfg.colas.cobPadrao, grande: cfg.colas.cobGrande, limiteC: cfg.colas.cobLimiteC, chapado: cfg.colas.cobChapado };
@@ -6325,7 +6412,7 @@ function pmSecao(sec, box){
       <div class="pm-eqrot">Equipe da paletizadora · R$ ${pmN(moHora(PM, PM.emb.palEquipe))}/h</div>${equipe('emb.palEquipe', PM.emb.palEquipe)}`;
     case 'margens': return `<p class="pm-desc">Percentuais que formam o preço em cada margem. A <b>A</b> é a normal; B e C aparecem como opção na Fila e na análise do preço-alvo.</p>
       <table class="pd-tab pm-tab"><thead><tr><th>Margem</th><th class="num">Administrativa %</th><th class="num">Indireta %</th><th class="num">Comissão %</th><th class="num">Lucro %</th><th class="num">Total %</th><th>Uso</th></tr></thead><tbody>
-      ${['A','B','C'].map(m => `<tr><td><b>${m}</b></td>${['adm','ind','com','lucro'].map(k => `<td class="num">${pmIn(`margens.${m}.${k}`, PM.margens[m][k], 2)}</td>`).join('')}<td class="num"><b>${pmN(somaMg(PM.margens[m]))}</b></td><td class="cl-txt">${m === 'A' ? 'normal' : m === 'B' ? 'negociação' : 'mínima'}</td></tr>`).join('')}</tbody></table>
+      ${['A','B','C','D'].map(m => `<tr><td><b>${m}</b></td>${['adm','ind','com','lucro'].map(k => `<td class="num">${pmIn(`margens.${m}.${k}`, PM.margens[m][k], 2)}</td>`).join('')}<td class="num"><b>${pmN(somaMg(PM.margens[m]))}</b></td><td class="cl-txt">${m === 'D' ? 'BID (concorrência, contrato)' : m === 'A' ? 'normal' : m === 'B' ? 'negociação' : 'mínima'}</td></tr>`).join('')}</tbody></table>
       <p class="cl-txt">Mais o custo financeiro do prazo (Frete e financeiro).</p>`;
     case 'impostos': return `<p class="pm-desc">PIS/COFINS, IPI e ICMS por estado. ${fonte('a validar com o contador · Controladoria › Fiscal')}</p>
       <div class="pm-grade">${pmCampo('PIS/COFINS', 'impostos.pisCofins', PM.impostos.pisCofins, '%')}${pmCampo('IPI', 'impostos.ipi', PM.impostos.ipi, '%')}<label class="pm-c"><span>Não contribuinte</span><div><label class="pm-sn"><input type="checkbox" data-pm-chk="impostos.ipiNaBase"${PM.impostos.ipiNaBase ? ' checked' : ''}> IPI entra na base do ICMS</label></div></label></div>
@@ -8072,6 +8159,7 @@ TELAS.vendasAprovados = (box) => {
         itens: so.aceite.itens.map(i => { const ed = box._ed[i.n] || i; return { cod: i.cod, qtd: ed.qtd, preco: ed.preco, ents:[{ data: box._ent[i.n] || '15/12/2026', qtd: ed.qtd }] }; }),
         hist:[[ 'agora', `Pedido gerado do orçamento ${so.orc} Rev. ${so.aceite.rev}${mud.length ? ' · corrigido: ' + mud.map(m => m[0]).join(', ') : ''}`, USUARIO.nome ], ['agora', `Gerado e aprovado pelo Comercial interno (${USUARIO.nome})`, 'Vendas'], barraCr ? ['agora', 'Aguardando análise do Crédito', 'Sistema'] : ['agora', 'Liberado para o PCP planejar', 'Sistema']] });
       so.pedido = n; so.etapa = 4; so.resp = 'Vendas'; ativarProdutosDoPedido(c.id, so.aceite.itens.map(i => i.cod), n);
+      if (d.bid) { const ct = criarContratoDoBid(so, d, c, n); PEDIDOS.find(x => x.n === n).contrato = ct.n; toast('BID ganho · contrato ' + ct.n + ' criado'); }
       document.querySelectorAll('[data-po-lista]').forEach(b => b !== box && b._redesenha && b._redesenha());
       const pedNovo = PEDIDOS.find(x => x.n === n);
       if (barraCr && !ehCli(c) && !c.bloqCredito && so.credito) { pedNovo.etapa = 2; pedNovo.bloqueio = null; pedNovo.cred = false; pedNovo.prazo = so.credito.liberada || pedNovo.prazo;

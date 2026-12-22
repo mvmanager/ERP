@@ -16,7 +16,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
 | | Orçamento rápido (ex-Calculadora; só interno: calcula, junta itens, emite PDF sem a Central, crédito automático/paralelo, venda direta pelo supervisor; 21/12) | ✅ |
-| Operações | Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido | ⬜ |
+| Operações | ✅ Negociação de preço (Central › Negociações) · ✅ Contratos (BID) · ⬜ Tabela de preços (em conversa) · ~~Preço por intervalo de m²~~ (saiu: m² só informativo) · ⏸ EDI e Analisador (para depois) · ⬜ Bloqueio de entrega de produto · ⬜ Bloqueio em item de pedido | 🟡 |
 | Pedidos | **Aprovação de pedidos — fila única (21/12)**: aceites do cliente + pedidos lançados à mão; pedido montado e editável, Gerar e aprovar → PCP/Crédito, Devolver ao representante (substituiu Orçamentos aprovados + a aprovação separada) | ✅ |
 | | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
 | | Alterar pedido · Cancelar pedido, item ou entrega (22/12) | ✅ |
