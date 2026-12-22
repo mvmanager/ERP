@@ -48,16 +48,16 @@ só sugerido; acima do limite Crédito até 20%, Diretoria acima).
 Regra **já decidida** (28/11): o Crédito só barra **prospect no 1º pedido** e **cliente bloqueado manualmente**;
 cliente ativo segue direto para o PCP (atraso/limite só como informação).
 
-## 4. Faturamento — 0 de 10
+## 4. Faturamento — 0 de 10 (decidido 22/12: desenhar junto com o Industrial)
 Transações de nota fiscal · Grupos de faturamento · Mensagens padronizadas · Parâmetros de faturamento ·
 Composição de faturas · Notas fiscais · Desconto no item da nota · Aviso de embarque · Informe de material retornado ·
 Declaração de exportação.
 
-## 5. NFe — 0 de 7
+## 5. NFe — 0 de 7 (junto com o Industrial)
 Gerenciar notas · Lotes de envio · Inutilizar número de nota · Distribuição das notas · Exportar XML ·
 Forma de emissão · Parâmetros de NFe. *(Exige homologação na SEFAZ e certificado digital no sistema de verdade.)*
 
-## 6. Expedição — 0 de 23
+## 6. Expedição — 0 de 23 (junto com o Industrial)
 Cadastros (armazéns, embalagens, etiquetas e volumes, transporte, parâmetros) · Operações (estoque não embalado,
 embalar, volumes, transformação, transferir localização, reparo, planejar entregas, previsão de embarque, embarques,
 conferência de fretes, embalagens de terceiros) · Inventário (inventário, coletor) · Consultas (movimentação e
