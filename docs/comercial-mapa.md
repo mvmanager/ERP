@@ -20,7 +20,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Pedidos | **Aprovação de pedidos — fila única (21/12)**: aceites do cliente + pedidos lançados à mão; pedido montado e editável, Gerar e aprovar → PCP/Crédito, Devolver ao representante (substituiu Orçamentos aprovados + a aprovação separada) | ✅ |
 | | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
 | | Alterar pedido · Cancelar pedido, item ou entrega (22/12) | ✅ |
-| Follow-up | Follow-up (quadradinhos por prazo, faixa por representante, orçamento no layout original, aprovar/reprovar por item, observação, relatórios) | ✅ (falta aprovar 2 regras) |
+| Follow-up | Follow-up (quadradinhos por prazo, faixa por representante, orçamento no layout original, aprovar/reprovar por item, observação, relatórios) | ✅ (lembrete diário: representante 24 h, supervisor 48 h, para só com aceite/recusa — 22/12) |
 | | Atividades dos representantes (agenda da equipe, negociações, atrasados, sem visita; 22/12) | ✅ |
 | Comissões | Regras de comissão · Notas de crédito · Acerto de comissões · Relatório de comissões | ✅ |
 | Consultas | Entregas (pelas datas do pedido; 22/12) | ✅ |

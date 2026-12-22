@@ -9373,14 +9373,21 @@ mostrarTela();
       ${outros.length ? `<div class="ps-tamb"><span>Também pode ser</span>${outros.map((t, k) => `<button type="button" data-ps-ir="${idx}:${k + 1}">${E(t.c.nome)}${ic('seta')}</button>`).join('')}</div>` : ''}`; };
 
   /* ── avisos: os mesmos do sino + lembrete diário do Follow-up ── */
-  const lembretes = () => FU.filter(o => o.rep === REP_LOGADO && fuPend(o).length && o.du >= FU_REGRAS.h24 && fuFaixa(o) !== 'agend').forEach(o => {
-    if (NOTIF_FIXAS.some(n => n.fu === o.orc && n.diaL === FU_HOJE)) return;
-    NOTIF_FIXAS.push({ t: o.orc + ' sem resposta há ' + o.du + (o.du === 1 ? ' dia útil' : ' dias úteis'), d: o.cli + ' · Follow-up · lembrete diário', tela:'vendasFollow', fu:o.orc, diaL: FU_HOJE, h:'08:00', lemb:true }); });
+  /* Regras do lembrete diário (usuário, 22/12): representante a partir de 24 h úteis sem resposta; supervisor da equipe
+     junto a partir de 48 h úteis (e no vencido); chega todo dia e só para quando o cliente aceita ou recusa (todos os itens decididos). */
+  const supDoRep = (nome) => { const r = REPS.find(x => x.nome === nome || nome.startsWith(x.nome + ' ')); return r ? r.sup : null; };
+  const lembretes = () => FU.filter(o => fuPend(o).length && o.du >= FU_REGRAS.h24).forEach(o => {
+    const venc = fuFaixa(o) === 'venc', tempo = o.du + (o.du === 1 ? ' dia útil' : ' dias úteis');
+    const novo = (para, t, d, sup) => { if (!para || NOTIF_FIXAS.some(n => n.fu === o.orc && n.para === para && n.diaL === FU_HOJE)) return;
+      NOTIF_FIXAS.push({ t, d, tela:'vendasFollow', fu:o.orc, para, diaL: FU_HOJE, h:'08:00', lemb:true, sup }); };
+    novo(o.rep, venc ? o.orc + ' vencido sem resposta' : o.orc + ' sem resposta há ' + tempo, o.cli + ' · Follow-up · lembrete diário');
+    if (o.du >= FU_REGRAS.h48) novo(supDoRep(o.rep), (venc ? 'Equipe · ' + o.orc + ' vencido' : 'Equipe · ' + o.orc + ' sem resposta há ' + tempo), o.rep + ' · ' + o.cli + ' · Follow-up · lembrete diário', true); });
   const chave = (n) => n.t + '|' + n.d;
   const catDe = (n) => n.lemb || /follow|sem resposta/i.test(n.t) ? 'Follow-up' : /amostra|clich|clicheria/i.test(n.t + n.d) ? 'Engenharia' : /pre[cç]o|desconto|negocia|contraproposta|comiss/i.test(n.t) ? 'Preços' : /pcp|pedido|entrega/i.test(n.t) ? 'Pedidos' : /sac/i.test(n.t) ? 'Atendimento' : 'Geral';
   const icDe = (c) => ({ 'Follow-up':'relogio', Engenharia:'caixa', 'Preços':'tag', Pedidos:'reg', Atendimento:'msg' }[c] || 'sino');
-  const pendentes = () => listaNotif();
-  const todos = () => { const p = pendentes().map(n => ({ n, lido:false })), ks = new Set(p.map(x => chave(x.n))); return p.concat(S.lidos.filter(x => !ks.has(chave(x.n)))); };
+  const paraMim = (n) => !n.para || n.para === USUARIO.nome || (n.para === REP_LOGADO && USUARIO.nome === REP_LOGADO);
+  const pendentes = () => listaNotif().filter(paraMim);
+  const todos = () => { const p = pendentes().map(n => ({ n, lido:false })), ks = new Set(p.map(x => chave(x.n))); return p.concat(S.lidos.filter(x => !ks.has(chave(x.n)) && paraMim(x.n))); };
   const nPend = () => pendentes().length;
   const marcarLido = (n) => { if (n.sol) { const s = SOLICITACOES.find(x => x.p === n.sol); if (s) s.visto = true; } else n.visto = true; if (!S.lidos.some(x => chave(x.n) === chave(n))) S.lidos.unshift({ n, lido:true }); marcarNotif(); };
   const abrirAviso = (n) => { if (n.sol) return abrirTelaPortal('portalSolicitacoes', (x) => { x._abrir = n.sol; });
@@ -9391,7 +9398,7 @@ mostrarTela();
     if (!vis.some(x => chave(x.n) === S.sel)) S.sel = vis[0] ? chave(vis[0].n) : null;
     const sel = vis.find(x => chave(x.n) === S.sel);
     const lista = vis.map(x => { const c = catDe(x.n); return `<button type="button" class="ps-av${x.lido ? ' lido' : ''}${chave(x.n) === S.sel ? ' on' : ''}" data-ps-av="${E(chave(x.n))}"><span class="ps-ic">${ic(icDe(c))}</span><span><b>${E(x.n.t)}</b><small>${E(c)} · ${E(String(x.n.d).split(' · ').filter(t => t !== c && t !== 'lembrete diário' && t !== 'Follow-up').join(' · '))}</small></span><span class="ps-hora">${E(x.n.h || 'hoje')}${x.lido ? '' : '<i class="ps-dot"></i>'}</span></button>`; }).join('') || '<p class="ps-nada">Nenhum aviso aqui.</p>';
-    const det = sel ? (() => { const c = catDe(sel.n); return `<span class="ps-tipo">${ic(icDe(c))} ${E(c)} · ${E(sel.n.h || 'hoje')}</span><h3>${E(sel.n.t)}</h3><p>${sel.n.lemb ? 'Lembrete diário: chega todo dia até o cliente responder, aceitar ou recusar.' : E(sel.n.d)}</p>${sel.n.lemb ? `<div class="ps-chips">${String(sel.n.d).split(' · ').slice(0, 1).map(t => `<span>${E(t)}</span>`).join('')}<span>Orçamento ${E(sel.n.fu)}</span></div>` : ''}<div class="ps-acts"><button class="ps-go" type="button" data-ps-abrav="${E(chave(sel.n))}">Abrir ${ic('seta')}</button>${sel.lido ? '' : `<button class="ps-b2" type="button" data-ps-lido="${E(chave(sel.n))}">${ic('ok')} Marcar como lido</button>`}</div>`; })() : '<p class="ps-nada">Selecione um aviso.</p>';
+    const det = sel ? (() => { const c = catDe(sel.n); return `<span class="ps-tipo">${ic(icDe(c))} ${E(c)} · ${E(sel.n.h || 'hoje')}</span><h3>${E(sel.n.t)}</h3><p>${sel.n.lemb ? (sel.n.sup ? 'Orçamento da sua equipe parado há 48 h úteis ou mais. Lembrete diário até o cliente aceitar ou recusar.' : 'Lembrete diário: chega todo dia até o cliente aceitar ou recusar.') : E(sel.n.d)}</p>${sel.n.lemb ? `<div class="ps-chips">${String(sel.n.d).split(' · ').slice(0, 1).map(t => `<span>${E(t)}</span>`).join('')}<span>Orçamento ${E(sel.n.fu)}</span></div>` : ''}<div class="ps-acts"><button class="ps-go" type="button" data-ps-abrav="${E(chave(sel.n))}">Abrir ${ic('seta')}</button>${sel.lido ? '' : `<button class="ps-b2" type="button" data-ps-lido="${E(chave(sel.n))}">${ic('ok')} Marcar como lido</button>`}</div>`; })() : '<p class="ps-nada">Selecione um aviso.</p>';
     return `<div class="ps-avtop"><div class="ps-filt">${[['todos', 'Todos'], ['pend', 'Pendentes · ' + nPend()]].concat(cats.map(c => [c, c])).map(([k, t]) => `<button type="button" data-ps-fil="${E(k)}" aria-pressed="${S.filtro === k}">${E(t)}</button>`).join('')}</div>${nPend() ? `<button class="ps-b2" type="button" data-ps-todos>${ic('ok')} Marcar todos como lidos</button>` : ''}</div>
       <div class="ps-split"><div class="ps-lista">${lista}</div><div class="ps-prev">${det}</div></div>`; };
 
