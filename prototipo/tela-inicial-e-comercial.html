@@ -2915,10 +2915,10 @@ const TOPICOS = {
       { ic:'doc', t:'Situação da documentação', d:'Documentos do crédito (só o necessário, LGPD): finalidade, validade, quem abriu e quando apagar', tela:'creditoDocs', chaves:'documentos documentacao balanco dre contrato social garantia lgpd validade vencido apagar' },
     ]},
     { nome:'Consultas', itens:[
-      { ic:'xcirc', t:'Itens reprovados pelo crédito', d:'Itens de pedido que o crédito não liberou' },
+      { ic:'xcirc', t:'Itens reprovados pelo crédito', d:'Tudo o que o Crédito segurou: liberou menos, só antecipado, bloqueado ou acima do limite, com motivo e desfecho', tela:'creditoReprovados', chaves:'reprovados credito negado segurou liberou menos antecipado bloqueado acima do limite motivo' },
     ]},
     { nome:'Configurações', itens:[
-      { ic:'regua', t:'Política de crédito', d:'Regras de crédito, com o histórico de alterações' },
+      { ic:'regua', t:'Política de crédito', d:'Regras: atraso avisa, revisão do limite a cada 12 meses, aumento sugerido, acima do limite Crédito até 20% e Diretoria acima', tela:'creditoPolitica', chaves:'politica credito regras atraso bloqueio revisao limite aumento acima do limite diretoria' },
       { ic:'engrenagem', t:'Parâmetros de crédito', d:'Validade da liberação, regras da sugestão automática e fontes da pesquisa do CNPJ (Receita, protestos, certidões, histórico, bureau)', tela:'creditoParametros',
         chaves:'parametros de credito regras sugestao pesquisa cnpj serasa boa vista quod bureau score protesto certidao validade 90 dias' },
     ]},
@@ -4547,7 +4547,7 @@ const creditoDecidido = (cliId) => ANALISES_CREDITO.find(x => x.cliId === cliId 
    "à vista antecipado". Liberação vale 90 dias, dentro do limite (Parâmetros de crédito). */
 const CREDITO_VALIDADE_DIAS = 90;
 /* Parâmetros de crédito (por fábrica). Fontes pagas ficam "a contratar" até o fim (decisão do usuário). */
-const CRED_PARAM = { guardaAnos: 5, autoTeto: 20000, abertMinMeses: 12, prazoEmpresaNova: '28 DD', limiteNovaX: 1.2, limitePadraoX: 2, protestoVai: 'antecipado',
+const CRED_PARAM = { atrasoBloqueia: false, atrasoDias: 15, revisaoMeses: 12, sugereAumento: true, aumentoPct: 20, mesesEmDia: 6, acimaCreditoPct: 20, guardaAnos: 5, autoTeto: 20000, abertMinMeses: 12, prazoEmpresaNova: '28 DD', limiteNovaX: 1.2, limitePadraoX: 2, protestoVai: 'antecipado',
   fontes: { receita:true, protestos:true, certidoes:true, historico:true, bureau:false } };
 const FONTES_CRED = [ ['receita','Receita (CNPJ)','situação, data de abertura, capital, sócios','grátis'], ['protestos','Protestos em cartório','se existe protesto e em quais cartórios','grátis (detalhe é pago)'],
   ['certidoes','Certidões federal, FGTS e trabalhista','dívida com o governo, FGTS, dívida trabalhista','grátis'], ['historico','Histórico na fábrica','já foi cliente? como pagava? já foi bloqueado?','grátis'],
@@ -7361,6 +7361,76 @@ TELAS.vendasOrcBusca = (box) => {
   desenha();
 };
 
+/* ════ Comercial › Crédito › Itens reprovados pelo crédito (22/12): consulta do que o Crédito segurou ════
+   Liberou menos que o pedido, só antecipado, cliente bloqueado, pedido acima do limite; motivo, quem, quando e o desfecho.
+   Começa vazia (regra das consultas): Filtrar / Limpar filtros / Imprimir lista. */
+const REPROV_CRED = [
+  { data:'02/12/2026', cli:'Mercado Bom Preço', origem:'O-1180', tipo:'Liberou menos', pedida:'30-60-90 DD', liberada:'28 DD', valor:42000, motivo:'Empresa com menos de 12 meses', por:'Rafael', depois:'Aceitou 28 DD' },
+  { data:'05/12/2026', cli:'Granja Feliz', origem:'pedido 4521', tipo:'Acima do limite', pedida:'R$ 95.000', liberada:'R$ 80.000', valor:95000, motivo:'Limite R$ 80.000 · passou 19%', por:'Rafael', depois:'Liberado pelo Crédito' },
+  { data:'09/12/2026', cli:'Lar Limpo', origem:'O-1201', tipo:'Só antecipado', pedida:'28-42 DD', liberada:'À vista antecipado', valor:12800, motivo:'Protesto no CNPJ', por:'Rafael', depois:'Cancelou' },
+  { data:'15/12/2026', cli:'Frutas do Vale', origem:'pedido 4529', tipo:'Cliente bloqueado', pedida:'30 DD', liberada:'—', valor:23600, motivo:'Bloqueado manualmente · título de 45 dias', por:'Rafael', depois:'Aguardando' },
+  { data:'18/12/2026', cli:'Serra Gaúcha Móveis', origem:'pedido 4532', tipo:'Acima do limite', pedida:'R$ 160.000', liberada:'R$ 120.000', valor:160000, motivo:'Passou 33% · foi à Diretoria', por:'Rafael', depois:'Liberado pela Diretoria' } ];
+const reprovadosCredito = () => { const v = ANALISES_CREDITO.filter(a => a.sit === 'antecipado' || (a.sit === 'liberado' && a.pedida && a.prazo && a.prazo !== a.pedida)).map(a => ({ data: String(a.data || '').slice(0, 10), cli: nomeExib(cliDe(a.cliId)), origem: a.origem || '', tipo: a.sit === 'antecipado' ? 'Só antecipado' : 'Liberou menos', pedida: a.pedida || '', liberada: a.prazo, valor: a.valor, motivo: a.motivo || '', por: a.por || '', depois: (() => { const so = a.so && SOLICITACOES.find(x => x.p === a.so); return so && so.pedido ? 'Virou pedido' : so && (so.recusa || so.canceladoRep) ? 'Cancelou' : 'Aguardando'; })() }));
+  return v.concat(REPROV_CRED); };
+TELAS.creditoReprovados = (box) => {
+  box.classList.add('cl-box'); const st = box._rp || (box._rp = { tipo:'', depois:'', busca:'', mostrar:false });
+  const filtra = () => reprovadosCredito().filter(r => (!st.tipo || r.tipo === st.tipo) && (!st.depois || r.depois === st.depois) && (!st.busca || norm(r.cli + ' ' + r.origem).includes(norm(st.busca)))).sort((a, b) => dataNumA(b.data) - dataNumA(a.data));
+  const desenha = () => { const l = st.mostrar ? filtra() : [];
+    const sel = (k, ops) => `<select data-rp="${k}"><option value="">Todos</option>${ops.map(o => `<option${o === st[k] ? ' selected' : ''}>${o}</option>`).join('')}</select>`;
+    box.innerHTML = `<div class="cl-topo"><label class="cl-f"><span>Cliente ou nº</span><input data-rp="busca" value="${esc(st.busca)}" placeholder="Ex.: O-1180"></label><label class="cl-f"><span>Situação</span>${sel('tipo', ['Liberou menos', 'Só antecipado', 'Cliente bloqueado', 'Acima do limite'])}</label><label class="cl-f"><span>Depois</span>${sel('depois', ['Aguardando', 'Aceitou 28 DD', 'Virou pedido', 'Cancelou', 'Liberado pelo Crédito', 'Liberado pela Diretoria'])}</label>
+      <button class="go" type="button" data-rp-f>Filtrar</button><button class="btn2" type="button" data-rp-l>Limpar filtros</button><span style="flex:1"></span>${st.mostrar ? `<button class="mini" type="button" data-rp-imp>Imprimir lista</button>` : ''}</div>
+      <div class="pd-corpo">${!st.mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Tudo o que o Crédito segurou: liberou menos, só antecipado, bloqueado ou acima do limite.</span></div>'
+        : `<section class="cl-bloco"><h4>${l.length} registro(s) <small>${brl(l.reduce((t, r) => t + (r.valor || 0), 0))}</small></h4><table class="pd-tab"><thead><tr><th>Data</th><th>Cliente</th><th>Origem</th><th>Situação</th><th>Pedido → liberado</th><th>Motivo</th><th>Por</th><th>Depois</th></tr></thead><tbody>${l.map(r => `<tr><td class="mono">${r.data.slice(0, 5)}</td><td><b>${esc(r.cli)}</b></td><td class="mono">${esc(r.origem)}</td><td><span class="pill p-warn">${r.tipo}</span></td><td>${esc(r.pedida)} → <b>${esc(r.liberada)}</b></td><td class="cl-txt">${esc(r.motivo)}</td><td>${esc(r.por)}</td><td><span class="pill ${r.depois === 'Cancelou' ? 'p-bad' : r.depois === 'Aguardando' ? 'p-info' : 'p-ok'}">${esc(r.depois)}</span></td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada com esses filtros.</td></tr>'}</tbody></table></section>`}</div>`; };
+  box._redesenha = desenha;
+  const ler = () => box.querySelectorAll('[data-rp]').forEach(el => { st[el.dataset.rp] = el.value; });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.rp) { ler(); st.mostrar = true; desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-rp-f]')) { ler(); st.mostrar = true; return desenha(); }
+    if (q('[data-rp-l]')) { Object.assign(st, { tipo:'', depois:'', busca:'', mostrar:false }); return desenha(); }
+    if (q('[data-rp-imp]')) { const l = filtra(); return imprimirDoc(`<div class="a4"><h2>Itens reprovados pelo crédito</h2><p class="pa-nota">Filtros: ${esc([st.tipo, st.depois, st.busca].filter(Boolean).join(' · ') || 'todos')}</p><table class="pd-tab"><thead><tr><th>Data</th><th>Cliente</th><th>Origem</th><th>Situação</th><th>Pedido → liberado</th><th>Motivo</th><th>Depois</th></tr></thead><tbody>${l.map(r => `<tr><td>${r.data}</td><td>${esc(r.cli)}</td><td>${esc(r.origem)}</td><td>${r.tipo}</td><td>${esc(r.pedida)} → ${esc(r.liberada)}</td><td>${esc(r.motivo)}</td><td>${esc(r.depois)}</td></tr>`).join('')}</tbody></table></div>`, 'Itens reprovados pelo crédito'); } });
+  desenha();
+};
+
+/* ════ Comercial › Crédito › Política de crédito (decisões do usuário, 22/12) ════
+   Atraso só avisa (o Crédito bloqueia); limite revisto a cada 12 meses; aumento só sugerido (+20% para quem paga em dia
+   há 6 meses), o Crédito aprova; acima do limite: Crédito libera até 20%, acima disso a Diretoria. Texto da política
+   editável. Só o Administrador muda (ação editarPolitica). Tudo no histórico. */
+let POLITICA_TXT = 'O Crédito analisa todo prospect antes do primeiro pedido e o cliente bloqueado. Cliente ativo segue direto para o PCP; atraso e limite aparecem como aviso. O limite é revisto uma vez por ano com a pesquisa do CNPJ.';
+const ACIMA_LIMITE = [ { cli:'Granja Feliz', limite:80000, aberto:62000, pedido:'4531', valor:24000 }, { cli:'Serra Gaúcha Móveis', limite:120000, aberto:110000, pedido:'4533', valor:41000 } ];
+const REVISAO_LIM = [ { cli:'Frigorífico Serra Azul', limite:120000, desde:'15/12/2025', emDia:true }, { cli:'Embalagens Horizonte', limite:60000, desde:'10/01/2026', emDia:true }, { cli:'Doces Bela Vista', limite:35000, desde:'02/11/2025', emDia:false } ];
+TELAS.creditoPolitica = (box) => {
+  box.classList.add('cl-box'); const st = box._pc || (box._pc = { ed:false });
+  const desenha = () => { const P = CRED_PARAM, pode2 = pode('editarPolitica'), dis = pode2 && st.ed ? '' : ' disabled';
+    const passou = (a) => Math.round(((a.aberto + a.valor) / a.limite - 1) * 100);
+    const venceRev = REVISAO_LIM.filter(r => diasEntre(r.desde, HOJE_ATV) >= P.revisaoMeses * 30.4 - 31);
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt" style="flex:1">${pode2 ? '' : '🔒 só o Administrador muda a política'}</span>${pode2 ? (st.ed ? '<button class="btn2" type="button" data-pc-x>Cancelar</button><button class="go" type="button" data-pc-ok>Salvar</button>' : '<button class="go" type="button" data-pc-ed>Editar política</button>') : ''}</div>
+      <div class="pd-corpo">
+      <section class="cl-bloco"><h4>Política da fábrica</h4><textarea data-pc="txt" rows="3" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--ink)"${dis}>${esc(POLITICA_TXT)}</textarea></section>
+      <section class="cl-bloco"><h4>Regras</h4><div class="apv-grade">
+        <label class="cl-f"><span>Título em atraso</span><select data-pc="atrasoBloqueia"${dis}><option value="0"${!P.atrasoBloqueia ? ' selected' : ''}>só avisa (o Crédito bloqueia)</option><option value="1"${P.atrasoBloqueia ? ' selected' : ''}>bloqueia sozinho</option></select></label>
+        ${P.atrasoBloqueia ? `<label class="cl-f"><span>Bloqueia após (dias)</span><input data-pc="atrasoDias" value="${P.atrasoDias}"${dis}></label>` : ''}
+        <label class="cl-f"><span>Rever o limite a cada (meses)</span><input data-pc="revisaoMeses" value="${P.revisaoMeses}"${dis}></label>
+        <label class="cl-f"><span>Aumento do limite</span><select data-pc="sugereAumento"${dis}><option value="1"${P.sugereAumento ? ' selected' : ''}>sugere, o Crédito aprova</option><option value="0"${!P.sugereAumento ? ' selected' : ''}>nunca sugere</option></select></label>
+        ${P.sugereAumento ? `<label class="cl-f"><span>Sugerir + (%)</span><input data-pc="aumentoPct" value="${P.aumentoPct}"${dis}></label><label class="cl-f"><span>Pagando em dia há (meses)</span><input data-pc="mesesEmDia" value="${P.mesesEmDia}"${dis}></label>` : ''}
+        <label class="cl-f"><span>Acima do limite: Crédito libera até (%)</span><input data-pc="acimaCreditoPct" value="${P.acimaCreditoPct}"${dis}></label><span class="cl-txt">Acima disso, só a Diretoria.</span></div></section>
+      <section class="cl-bloco"><h4>Pedidos acima do limite <small>${ACIMA_LIMITE.length}</small></h4><table class="pd-tab"><tbody>${ACIMA_LIMITE.map((a, i) => { const pc = passou(a), dir = pc > P.acimaCreditoPct, ok = dir ? pode('liberarAcimaDiretoria') : PERMS.liberarCredito !== false;
+        return `<tr><td><b>${esc(a.cli)}</b> <span class="mono cl-txt">pedido ${a.pedido}</span></td><td class="cl-txt">limite ${brl(a.limite)} · em aberto ${brl(a.aberto)} · pedido ${brl(a.valor)}</td><td><span class="pill p-warn">passa ${pc}%</span></td><td>${a.ok ? `<span class="pill p-ok">liberado · ${esc(a.ok)}</span>` : ok ? `<button class="mini" type="button" data-pc-lib="${i}">Liberar${dir ? ' (Diretoria)' : ''}</button>` : `<span class="cl-txt">🔒 ${dir ? 'só a Diretoria' : 'só o Crédito'}</span>`}</td></tr>`; }).join('')}</tbody></table></section>
+      <section class="cl-bloco"><h4>Revisão do limite <small>${venceRev.length} para rever</small></h4><table class="pd-tab"><tbody>${REVISAO_LIM.map((r, i) => { const vence = venceRev.includes(r), sug = P.sugereAumento && r.emDia ? Math.round(r.limite * (1 + P.aumentoPct / 100) / 1000) * 1000 : 0;
+        return `<tr><td><b>${esc(r.cli)}</b></td><td class="cl-txt">limite ${brl(r.limite)} desde ${r.desde}</td><td>${vence ? '<span class="pill p-warn">rever</span>' : '<span class="pill p-ok">em dia</span>'}</td><td>${r.feito ? `<span class="pill p-ok">${esc(r.feito)}</span>` : sug && vence ? `<span class="cl-txt">Sugestão: ${brl(sug)} (paga em dia)</span> <button class="mini" type="button" data-pc-aum="${i}" data-v="${sug}">Aprovar</button> <button class="mini" type="button" data-pc-man="${i}">Manter</button>` : vence ? `<button class="mini" type="button" data-pc-man="${i}">Revisado, manter</button>` : ''}</td></tr>`; }).join('')}</tbody></table></section></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { if (e.target.dataset.pc && /^(atrasoBloqueia|sugereAumento)$/.test(e.target.dataset.pc)) { st.tmp = st.tmp || {}; st.tmp[e.target.dataset.pc] = e.target.value === '1'; Object.assign(CRED_PARAM, st.tmp); desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-pc-ed]')) { st.ed = true; st.antes = { ...CRED_PARAM, txt: POLITICA_TXT }; return desenha(); }
+    if (q('[data-pc-x]')) { Object.assign(CRED_PARAM, st.antes); POLITICA_TXT = st.antes.txt; st.ed = false; return desenha(); }
+    if (q('[data-pc-ok]')) { const mud = []; box.querySelectorAll('[data-pc]').forEach(el => { const k = el.dataset.pc; if (k === 'txt') { if (el.value !== POLITICA_TXT) mud.push(['Texto da política', '…', '…']); POLITICA_TXT = el.value; return; }
+        const v = /^(atrasoBloqueia|sugereAumento)$/.test(k) ? el.value === '1' : numBR(el.value); if (String(st.antes[k]) !== String(v)) mud.push([k, String(st.antes[k]), String(v)]); CRED_PARAM[k] = v; });
+      registrar('Política de crédito', 'Crédito', 'Alterou', mud.length ? mud : [['Política', '', 'salva sem mudança']], 'Comercial › Crédito › Política de crédito'); st.ed = false; toast('Política salva'); return desenha(); }
+    const lb = q('[data-pc-lib]'); if (lb) { const a = ACIMA_LIMITE[+lb.dataset.pcLib]; a.ok = USUARIO.nome; registrar('Pedido', a.pedido, 'Alterou', [['Crédito', 'acima do limite', 'liberado por ' + USUARIO.nome]], 'Comercial › Crédito › Política de crédito'); toast('Pedido ' + a.pedido + ' liberado'); return desenha(); }
+    const au = q('[data-pc-aum]'); if (au) { const r = REVISAO_LIM[+au.dataset.pcAum], v = +au.dataset.v; registrar('Cliente', r.cli, 'Alterou', [['Limite de crédito', brl(r.limite), brl(v)]], 'Comercial › Crédito › Política de crédito'); r.limite = v; r.desde = HOJE_ATV; r.feito = 'aumentado'; toast('Limite aumentado'); return desenha(); }
+    const mn = q('[data-pc-man]'); if (mn) { const r = REVISAO_LIM[+mn.dataset.pcMan]; r.desde = HOJE_ATV; r.feito = 'revisado'; registrar('Cliente', r.cli, 'Alterou', [['Revisão do limite', '', 'mantido ' + brl(r.limite)]], 'Comercial › Crédito › Política de crédito'); return desenha(); } });
+  desenha();
+};
+
 /* ════ Comercial › Crédito › Situação da documentação (usuário, 22/12): só o necessário, de acordo com a LGPD ════
    - O que a consulta online já traz (cartão CNPJ, certidões, protestos) NÃO é guardado: fica a pesquisa com data.
    - Guarda-se só o que o Crédito precisa para decidir (ex.: balanço para limite alto), com a finalidade escrita.
@@ -7819,6 +7889,8 @@ const ACOES = [
   ['comercial/representantes','registrarAceite','Registrar aceite do cliente','Itens fechados + comprovante'],
   ['comercial/credito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
   ['comercial/credito','alterarLimite','Alterar limite de crédito',''],
+  ['comercial/credito','editarPolitica','Mudar a política de crédito','Só o Administrador'],
+  ['comercial/credito','liberarAcimaDiretoria','Liberar pedido muito acima do limite','Acima do % do Crédito (Diretoria)'],
   ['comercial/credito','docsCredito','Ver e anexar documentos do crédito','Acesso restrito (LGPD); cada abertura registrada'],
   ['comercial/credito','bloquearCliente','Bloquear / desbloquear cliente',''],
   ['industrial/engprod','criarProduto','Criar e alterar produto','Engenharia de produto'],
@@ -7851,7 +7923,7 @@ const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026
   perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista alterarPedidoPCP', 2),
   perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
-  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
+  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
   perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
   perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente docsCredito', 2),
 ];

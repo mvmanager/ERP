@@ -26,7 +26,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Consultas | Entregas · Atendimentos (SAC) · Ocorrências e alterações | ⬜ |
 | Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF | ⬜ |
 
-## 2. Portal do representante — 12 de 12 (3 ainda simples)
+## 2. Portal do representante — 12 de 12 (Pedir amostra/clichê/desenvolvimento ainda simples)
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
@@ -35,17 +35,18 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Minhas solicitações (etapas, preço pronto, PDF, aceite) | ✅ |
 | Meus clientes | Carteira de clientes (só os dele, gerar orçamento de produtos já cadastrados) | ✅ |
 | Meus pedidos | Acompanhar pedidos (etapa de cada pedido) | ✅ |
-| Agenda | Agenda | 🟡 lista simples |
-| | Registrar visita ou contato | 🟡 formulário simples (não aparece ainda em Vendas) |
+| Agenda | Agenda e atividades (compromissos, próximos passos, negociação dos orçamentos em aberto; 22/12) | ✅ |
+| | Registrar visita ou contato (vai ao Follow-up › Atividades dos representantes) | ✅ |
 | Meus números | Minhas comissões · Minhas vendas × meta | ✅ |
 
-## 3. Crédito — 3 de 6 (Aguardando análise com pesquisa do CNPJ, Liberação de pedidos, Parâmetros de crédito); faltam Situação da documentação, Itens reprovados, Política de crédito
-**21/12 (regra nova):** o prospect passa pelo Crédito antes de o orçamento ir ao cliente (condição pedida × liberada; aviso ao representante; Follow-up › Condição do Crédito). Análise de crédito e Liberação de pedidos abrem a mesma tela (liberar prazo/limite ou só antecipado; liberado → prospect vira cliente sozinho). **Pesquisa automática do CNPJ** (Receita, protestos, certidões, histórico; bureau a contratar) com semáforo e sugestão, e **Parâmetros de crédito** desenhados (21/12). Faltam: Situação da documentação, Itens reprovados, Política de crédito.
+## 3. Crédito — 6 de 6 (22/12)
+Aguardando análise com pesquisa do CNPJ · Liberação de pedidos · Parâmetros de crédito · **Situação da documentação**
+(LGPD: só o necessário, finalidade, acesso do Crédito, apagar N anos após o último pedido) · **Itens reprovados pelo
+crédito** (consulta com desfecho) · **Política de crédito** (atraso só avisa; revisão do limite a cada 12 meses; aumento
+só sugerido; acima do limite Crédito até 20%, Diretoria acima).
 
 Regra **já decidida** (28/11): o Crédito só barra **prospect no 1º pedido** e **cliente bloqueado manualmente**;
-cliente ativo segue direto para o PCP (atraso/limite só como informação). Falta desenhar as telas:
-Análise de crédito · Liberação de pedidos pelo crédito · Situação da documentação · Itens reprovados pelo crédito ·
-Política de crédito · Parâmetros de crédito.
+cliente ativo segue direto para o PCP (atraso/limite só como informação).
 
 ## 4. Faturamento — 0 de 10
 Transações de nota fiscal · Grupos de faturamento · Mensagens padronizadas · Parâmetros de faturamento ·

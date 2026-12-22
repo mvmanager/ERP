@@ -1266,6 +1266,17 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Crédito: Itens reprovados e Política de crédito (decisões do usuário, 22/12; fotos 332–334)
+- **Itens reprovados pelo crédito** (Crédito › Consultas): tudo o que o Crédito segurou (liberou menos, só antecipado,
+  cliente bloqueado, acima do limite) com pedido → liberado, motivo, quem e **o que aconteceu depois** (aceitou, virou
+  pedido, cancelou, liberado pelo Crédito/Diretoria, aguardando). Começa vazia; Filtrar, Limpar, Imprimir lista.
+- **Política de crédito** (Crédito › Configurações): texto da política + regras. **Só o Administrador muda**
+  (`editarPolitica`); todos os outros só consultam; cada mudança no Registro de ações.
+  - **Título em atraso só avisa** (o Crédito bloqueia); opção de bloquear sozinho após N dias fica desligada.
+  - **Limite revisto a cada 12 meses**: lista "para rever" com Aprovar / Manter.
+  - **Aumento só sugerido**: +20% para quem paga em dia há 6 meses; o Crédito aprova com um clique.
+  - **Acima do limite: o Crédito libera até 20%**; acima disso **só a Diretoria** (`liberarAcimaDiretoria`).
+
 ### Agenda do representante ligada ao Follow-up e documentos do crédito na LGPD (decisões do usuário, 22/12; fotos 311–315)
 - **Portal › Agenda** (agenda e atividades): 3 abas.
   - **Agenda:** compromissos (atrasado/hoje) e próximos passos combinados; "Registrar o que foi feito" pede o que foi
@@ -1665,6 +1676,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Orçamento rápido (interno, 21/12) | Follow-up + Meus orçamentos de quem atende + Crédito (prospect: automático ou em paralelo) + Aprovação de pedidos | orçamento O-nº sem a Central, itens, condição, quem atende |
 | Vendas › Prazos de pagamento | Solicitação, Orçamento rápido, Central/motor de preço (custo financeiro), Crédito | condições ativas, prazo médio, custo financeiro |
 | Vendas › Metas de vendas | Portal › Vendas × meta, Painel do supervisor, Relatórios | meta mês a mês (R$ ou t) por representante/equipe |
+| Crédito › Política de crédito | Liberação de pedidos, Aprovação de pedidos, ficha do cliente (limite) | regras de atraso, revisão/aumento do limite, quem libera acima do limite |
+| Crédito › Itens reprovados | Follow-up, Painel do supervisor, Relatórios | o que foi segurado, motivo e desfecho |
 | Vendas › Pedidos › Alterar / Cancelar | PCP (aviso), Portal › Acompanhar pedidos, Registro de ações | o que mudou (antes → depois), motivo, item/entrega cancelados |
 | Receita, protestos, certidões, histórico da fábrica, bureau (a contratar) | Crédito › Pesquisa automática do CNPJ (21/12) | sinais por fonte, semáforo, sugestão de condição e limite |
 | Crédito (decisão) | Portal › Meus orçamentos (orçamento liberado; aviso se a condição mudou) · Follow-up › Condição do Crédito (se o representante negociar) | condição liberada, limite, motivo |
