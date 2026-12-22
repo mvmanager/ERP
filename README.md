@@ -1925,3 +1925,7 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
   SEFAZ) no cofre de segredos. Tarefas longas (NF-e, relatórios pesados) podem pedir um "trabalhador" à parte.
 - Construído sem prender ao fornecedor (PostgreSQL comum, configurações fora do código), para poder mudar
   no futuro se o sistema crescer.
+
+
+### Painel Sirion (busca + avisos) — 22/12
+Botão no canto inferior direito de todas as telas, com o número de avisos pendentes; abre no centro (~80%) com o fundo embaçado. **Buscar** em forma de conversa: mensagem inicial explicando o que dá para encontrar; a pessoa pergunta do jeito dela (entende sinônimos e erros de digitação) e a resposta mostra o caminho com **Ir até a área** (o painel minimiza e a conversa continua de onde parou); relatório com Abrir/Imprimir/Baixar; não achou → Pedir ao suporte. **Avisos** estilo caixa de entrada (substitui o sino): pendente/visualizado, filtros por assunto, Abrir, Marcar como lido. **Follow-up:** a partir de 24 h úteis sem resposta, lembrete todo dia até o cliente responder. Integrações: recebe avisos de todos os módulos (Central, PCP, Engenharia, SAC, Preços, Follow-up); entrega pedidos ao Suporte (Master).

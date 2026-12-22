@@ -8,6 +8,68 @@ button,select,summary,a[href],[role=button],label:has(> input[type=checkbox]),la
 tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],tr[data-cr],tr[data-fb],tr[data-fo],tr[data-pc],tr[data-ped],tr[data-pr-abre],tr[data-ps],tr[data-rp-abre],tr[data-us-abre],tr[data-en-ped],tr[data-sac],[data-pr-abre],[data-at-fazer],[data-pc-orcab]{cursor:pointer}
 tr[data-ap]:hover,tr[data-apa]:hover,tr[data-apv]:hover,tr[data-au-abre]:hover,tr[data-ca]:hover,tr[data-cli]:hover,tr[data-cr]:hover,tr[data-fb]:hover,tr[data-fo]:hover,tr[data-pc]:hover,tr[data-ped]:hover,tr[data-pr-abre]:hover,tr[data-ps]:hover,tr[data-rp-abre]:hover,tr[data-us-abre]:hover{background:var(--surface-2)}
 button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=true],.rv-trav{cursor:not-allowed}
+
+/* ════ Painel Sirion (substitui o sino; usuário, 22/12) ════ */
+#notif{display:none!important}
+.ps-fab{position:fixed;right:18px;bottom:18px;z-index:8000;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 26px -10px rgba(28,25,23,.5);display:grid;place-items:center;padding:0}
+.ps-fab img{width:32px;height:32px}.ps-fab .ps-n{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--bad,#b0432f);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 6px;border:2px solid var(--paper)}
+.ps-fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(169,116,63,.55);opacity:0;pointer-events:none}
+.ps-fab:focus-visible{outline:3px solid #a9743f;outline-offset:3px}
+.ps-veu{position:fixed;inset:0;z-index:8500;background:rgba(28,25,23,.26);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center}
+.ps-veu[hidden]{display:none}
+.ps-jan{--hov:var(--paper);width:min(80vw,1180px);height:min(80vh,820px);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 80px -24px rgba(28,25,23,.5);display:flex;flex-direction:column;overflow:hidden;font-size:14px}
+.ps-jan svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ps-top{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:10px 14px 10px 18px;border-bottom:1px solid var(--line)}
+.ps-marca{display:flex;align-items:center;gap:10px;min-width:0}.ps-marca img{width:30px;height:30px}.ps-marca b{font-weight:800;font-size:15.5px;display:block;line-height:1.1}.ps-marca small{color:var(--muted);font-size:12px;white-space:nowrap}
+.ps-x{justify-self:end;width:34px;height:34px;border:0;background:none;border-radius:9px;display:grid;place-items:center;color:var(--muted)}.ps-x:hover{background:var(--paper);color:var(--ink)}
+.ps-nav{display:flex;gap:2px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:11px}
+.ps-nav button{display:flex;align-items:center;gap:7px;border:0;background:none;border-radius:8px;min-height:32px;padding:0 14px;color:var(--muted);font-weight:550;font-size:13.5px}.ps-nav button svg{width:16px;height:16px}
+.ps-nav button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(28,25,23,.12)}.ps-nav button[aria-pressed=true] svg{color:#a9743f}
+.ps-nav em{font-style:normal;background:var(--bad,#b0432f);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:0 6px;line-height:17px}
+.ps-main{flex:1;min-height:0;background:var(--paper);display:flex;flex-direction:column;overflow:auto}
+.ps-col{flex:1;min-height:0;display:flex;flex-direction:column}
+.ps-msgs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:18px;padding:22px max(22px,calc((100% - 780px)/2)) 12px}
+.ps-eu{align-self:flex-end;max-width:70%}.ps-eu span{display:inline-block;background:var(--warn-soft,#f4e6d3);color:var(--ink);padding:9px 14px;border-radius:14px 14px 4px 14px;font-weight:500}
+.ps-sir{display:flex;gap:12px;align-items:flex-start}.ps-av0{width:30px;height:30px;border-radius:9px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex:none}.ps-av0 img{width:20px;height:20px}
+.ps-cont{flex:1;min-width:0}.ps-nome{font-size:12px;font-weight:650;color:var(--muted);margin:5px 0 6px}
+.ps-txt{margin:0 0 8px}.ps-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(28,25,23,.05)}
+.ps-intro{max-width:640px}.ps-intro p{margin:0;line-height:1.55}.ps-intro p+p{margin-top:6px;color:var(--muted)}
+.ps-ch{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center}.ps-tit b{display:block;font-size:14.5px;font-weight:650}
+.ps-ic{width:34px;height:34px;border-radius:9px;background:var(--warn-soft,#f4e6d3);color:var(--warn,#7a4a1f);display:grid;place-items:center;flex:none}
+.ps-cam{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12.5px;color:var(--muted);margin-top:2px}.ps-cam i{font-style:normal;color:#a9743f}
+.ps-desc{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.ps-go{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#b98045,#8f5a28);color:#fff;border:0;border-radius:8px;padding:0 14px;min-height:34px;font-weight:650;white-space:nowrap}.ps-go svg{width:15px;height:15px}
+.ps-b2{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 11px;min-height:34px;color:var(--ink)}.ps-b2 svg{width:15px;height:15px;color:var(--muted)}.ps-b2:hover{border-color:#a9743f}
+.ps-btr{display:flex;gap:6px;align-items:center}.ps-ib{width:34px;height:34px;border:1px solid var(--line);background:var(--surface);border-radius:8px;display:grid;place-items:center;color:var(--muted);padding:0}.ps-ib svg{width:16px;height:16px}.ps-ib:hover{border-color:#a9743f;color:var(--ink)}
+.ps-tamb{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ps-tamb>span{font-size:12px;color:var(--muted);margin-right:2px}
+.ps-tamb button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 6px 3px 10px;font-size:12.5px;color:var(--ink)}.ps-tamb button svg{width:13px;height:13px;color:var(--muted)}.ps-tamb button:hover{border-color:#a9743f}
+.ps-comp{padding:10px max(22px,calc((100% - 780px)/2)) 14px}
+.ps-barra{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 6px 6px 14px;box-shadow:0 4px 14px -8px rgba(28,25,23,.25)}.ps-barra:focus-within{border-color:#a9743f;box-shadow:0 0 0 4px rgba(169,116,63,.12)}
+.ps-barra>svg{color:var(--muted)}.ps-barra input{flex:1;border:0;outline:0;background:none;min-height:36px;font-size:16px;color:var(--ink)}
+.ps-env{width:38px;height:38px;border-radius:10px;border:0;background:linear-gradient(#b98045,#8f5a28);color:#fff;display:grid;place-items:center;padding:0}.ps-env svg{stroke-width:2.2}
+.ps-dica{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:7px 4px 0}.ps-dica kbd{font:600 10.5px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--surface)}.ps-dica button{border:0;background:none;padding:0;color:var(--warn,#7a4a1f);font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.ps-avtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 22px 0}
+.ps-filt{display:flex;gap:6px;flex-wrap:wrap}.ps-filt button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 12px;font-size:13px;min-height:32px;color:var(--muted)}.ps-filt button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);font-weight:650}
+.ps-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;margin:14px 22px 16px;flex:1;min-height:0}
+.ps-lista{display:grid;gap:6px;align-content:start;overflow:auto;padding:2px}
+.ps-av{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);background:var(--surface);border-radius:11px;text-align:left;color:var(--ink)}
+.ps-av b{display:block;font-size:13.5px}.ps-av small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ps-av:hover{border-color:#c9a46a}
+.ps-av.on{border-color:#a9743f;background:var(--warn-soft,#f4e6d3);box-shadow:inset 3px 0 0 #a9743f}.ps-av.lido{background:transparent}.ps-av.lido b{font-weight:500;color:var(--muted)}.ps-av.lido .ps-ic{background:var(--surface);color:var(--muted)}
+.ps-hora{font-size:11.5px;color:var(--muted);display:grid;justify-items:end;gap:5px}.ps-dot{width:8px;height:8px;border-radius:50%;background:#a9743f}
+.ps-prev{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface);align-self:start}
+.ps-prev h3,.ps-supw h3{font-weight:800;font-size:19px;line-height:1.2;margin:8px 0 4px}.ps-prev p{margin:0;color:var(--muted)}
+.ps-tipo{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--warn,#7a4a1f);background:var(--warn-soft,#f4e6d3);border-radius:99px;padding:3px 10px}.ps-tipo svg{width:14px;height:14px}
+.ps-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.ps-chips span{font-size:12.5px;border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:3px 9px}
+.ps-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.ps-nada{color:var(--muted);padding:10px}
+.ps-supw{max-width:560px;margin:24px auto;padding:0 22px;width:100%}.ps-supw>p{color:var(--muted);margin:0 0 12px}
+.ps-form{display:grid;gap:10px}.ps-form label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}.ps-form textarea,.ps-form input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;min-height:40px}.ps-form textarea{min-height:90px}.ps-form .ps-go{justify-self:start}
+@media(prefers-reduced-motion:no-preference){.ps-jan{animation:psAbre .32s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 100%}@keyframes psAbre{from{opacity:0;transform:translate(6%,8%) scale(.86)}}
+  .ps-jan.min{animation:psMin .27s ease-in forwards}@keyframes psMin{to{opacity:0;transform:translate(42%,46%) scale(.1)}}.ps-veu.sai{transition:opacity .27s;opacity:0}
+  .ps-eu,.ps-sir{animation:psSobe .3s both}@keyframes psSobe{from{opacity:0;transform:translateY(10px)}}
+  .ps-fab.tem::after{animation:psOnda 2.2s ease-out infinite}@keyframes psOnda{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+  .ps-av:not(.lido) .ps-dot{animation:psPulsa 1.8s ease-out infinite}@keyframes psPulsa{0%{box-shadow:0 0 0 0 rgba(169,116,63,.6)}100%{box-shadow:0 0 0 8px rgba(169,116,63,0)}}}
+@media(max-width:760px){.ps-jan{width:94vw;height:88vh}.ps-top{grid-template-columns:1fr auto}.ps-nav{grid-column:1/-1;grid-row:2}.ps-nav button{flex:1;justify-content:center;padding:0 8px}.ps-split{grid-template-columns:1fr}.ps-ch{grid-template-columns:34px minmax(0,1fr)}.ps-ch>.ps-go,.ps-ch>.ps-btr{grid-column:1/-1;justify-self:start}.ps-eu{max-width:88%}}
+@media print{.ps-fab,.ps-veu{display:none!important}}
 </style>
 <title>MV Sirion · Tela inicial</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3445,7 +3507,7 @@ const TOPICOS = {
     /* Follow-up: funcionalidade própria (será criada do zero), junto com as atividades
        dos representantes, que têm a ver com acompanhamento. */
     { nome:'Follow-up', itens:[
-      { ic:'agenda', t:'Follow-up', d:'Orçamentos enviados esperando resposta do cliente: fila por prioridade, registrar contato, próximo contato e desfecho por item', tela:'vendasFollow', chaves:'follow up followup cobrar cobranca retorno resposta cliente orcamento enviado prospeccao contato prazo final 24h 48h 72h' , subs: [ ['recem','Orçamentos recém enviados','menos de 1 dia útil','novos enviados hoje'], ['24','Orçamentos 24h úteis em aberto','primeira cobrança','24 horas'], ['48','Orçamentos 48h úteis em aberto','segunda cobrança','48 horas'], ['72','Orçamentos 72h úteis em aberto','terceira cobrança','72 horas'], ['prazo','Orçamentos no prazo final','até o 7º dia útil','prazo final urgente'], ['venc','Orçamentos vencidos','passou do prazo: aprove ou reprove','vencido atrasado sem resposta'], ['agend','Orçamentos agendados','retorno combinado com o cliente','retorno agendado proximo contato'], ['concluidos','Orçamentos concluídos','ganhos, parciais e perdidos','ganho perdido fechado'], ['relatorios','Relatórios do follow-up','por situação, por representante e total','relatorio conversao taxa motivos de perda'] ].map(([k, t, d, ch]) => ({ t, d: 'Follow-up · ' + d, chaves: ch + ' orcamento follow up', prep: (b) => { Object.assign(b._fu || (b._fu = {}), { view:k, orc:null, reg:null, dec:null }); } })) },
+      { ic:'agenda', t:'Follow-up', d:'Orçamentos enviados esperando resposta do cliente: fila por prioridade, registrar contato, próximo contato e desfecho por item', tela:'vendasFollow', chaves:'follow up followup cobrar cobranca retorno resposta cliente orcamento enviado prospeccao contato prazo final 24h 48h 72h' , subs: [ ['recem','Orçamentos recém enviados','menos de 1 dia útil','novos enviados hoje'], ['24','Orçamentos 24h úteis em aberto','primeira cobrança','24 horas'], ['48','Orçamentos 48h úteis em aberto','segunda cobrança','48 horas'], ['72','Orçamentos 72h úteis em aberto','terceira cobrança','72 horas'], ['prazo','Orçamentos no prazo final','até o 7º dia útil','prazo final urgente'], ['venc','Orçamentos vencidos','passou do prazo: aprove ou reprove','vencido atrasado sem resposta'], ['agend','Orçamentos agendados','retorno combinado com o cliente','retorno agendado proximo contato'], ['concluidos','Orçamentos concluídos','ganhos, parciais e perdidos','ganho perdido fechado'], ['relatorios','Relatórios do follow-up','por situação, por representante e total','relatorio conversao taxa motivos de perda'] ].map(([k, t, d, ch]) => ({ t, d: 'Follow-up · ' + d, chaves: ch + ' orcamento follow up', prep: (b) => { Object.assign(b._fu || (b._fu = { rep:'', q:'', fechados:{} }), { view:k, orc:null, reg:null, dec:null }); } })) },
       { ic:'maleta', t:'Atividades dos representantes', d:'Agenda da equipe: visitas, contatos, tarefas e negociações de orçamentos, próximos passos atrasados e clientes sem visita', tela:'vendasAtividades', chaves:'atividades representantes visitas agenda contatos tarefas negociacao proximos passos atrasados clientes sem visita' },
       { ic:'grafico', t:'Painel do supervisor', d:'Tudo da equipe num lugar: orçamentos pendentes, fechados e perdidos, clientes sem comprar ou comprando menos, prospects parados, pedidos, entregas, meta × real e follow-up atrasado, com ações rápidas', tela:'vendasPainelSup',
         chaves:'painel supervisor equipe gerente acompanhamento relatorio dashboard resumo cliente sem comprar orcamentos pendentes fechados perdidos meta ranking cobrar representante',
@@ -9217,6 +9279,127 @@ TELAS.vendasPainelSup = (box) => {
 };
 
 mostrarTela();
+
+/* ════ Painel Sirion (usuário, 22/12): botão no canto inferior direito → janela no centro com fundo embaçado.
+   Buscar em forma de conversa (caminho + "Ir até a área"; minimiza e continua de onde parou) e Avisos estilo
+   caixa de entrada (substitui o sino; usa os mesmos avisos). Follow-up: a partir de 24 h úteis sem resposta,
+   lembrete todo dia. No sistema de verdade os avisos vêm do servidor, só os do usuário. ════ */
+{
+  const E = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const LOGO_SRC = document.querySelector('img.logo') ? document.querySelector('img.logo').src : '';
+  const MOVE = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const IC = { lupa:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', sino:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>', rel:'<path d="M5 20V10M10 20V4M15 20v-7M20 20v-11"/>', reg:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', tela:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>', relogio:'<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', ajuda:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>', seta:'<path d="M9 6l6 6-6 6"/>', imp:'<path d="M7 9V3h10v6M7 17H4v-6h16v6h-3M7 14h10v7H7z"/>', baixar:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', ok:'<path d="M5 12l4 4 10-10"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>', cad:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', caixa:'<path d="M3 8l9-4 9 4-9 4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/>', msg:'<path d="M4 5h16v11H9l-5 4z"/>' };
+  const ic = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k] || IC.tela}</svg>`;
+  const S = { aberto:false, aba:'buscar', chat:[], filtro:'todos', sel:null, lidos:[], sup:'' };
+
+  /* ── abrir qualquer tela pelo nome interno (procura no menu de todos os módulos) ── */
+  const ctxDaTela = (tela) => Object.keys(TOPICOS).find(ctx => (TOPICOS[ctx] || []).some(tp => (tp.itens || []).some(i => i.tela === tela)));
+  const abrirTela = (tela, prep) => { const ctx = ctxDaTela(tela); if (ctx) abrirTelaEm(ctx, tela, prep); else toast('Tela em desenho'); };
+
+  /* ── busca: menu inteiro (catalogo) + registros, com sinônimos e erros de digitação ── */
+  const SIN = { crio:['criar','solicitar','novo','nova'], criar:['solicitar','novo','nova'], faco:['fazer','solicitar','criar'], fazer:['solicitar','criar'], cotar:['orcamento','solicitar'], cotacao:['orcamento'],
+    peco:['pedir','solicitar'], pedir:['solicitar','solicitacao'], solicito:['solicitar'], aprovo:['aprovar','aprovacao'], aprovar:['aprovacao'], cadastro:['cadastrar','cadastros'], cadastrar:['cadastros','prospects','clientes'],
+    reajusto:['reajuste','reajustar','precos'], reajustar:['reajuste','precos'], bloqueio:['bloquear','bloqueios'], bloquear:['bloqueio','bloqueios'], cobrar:['follow','followup'], cobro:['follow','followup'],
+    parado:['inativos','sem','comprar'], parados:['inativos','sem','comprar'], faturamento:['faturado','faturamento','vendas'], atrasado:['atrasados','otif','atraso'], atrasados:['otif','atraso'], comissao:['comissoes'] };
+  const PARAR = new Set('o a os as de do da dos das e em no na nos nas por para pra um uma com que qual quais tem ter onde aonde fica eu como posso consigo quero queria preciso ver mostrar sistema me meu minha la isso se'.split(' '));
+  const lev = (a, b) => { if (a === b) return 0; let p = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
+  const toks = (s) => norm(String(s)).split(/\s+/).filter(w => w && !PARAR.has(w));
+  const casa = (w, n, k) => { const alts = [w].concat(SIN[w] || []).map(raiz); let m = 0;
+    alts.forEach((a, ai) => { const peso = ai ? .9 : 1;
+      if (n.includes(a)) m = Math.max(m, 1 * peso); else if (k.has(a)) m = Math.max(m, .8 * peso);
+      else if ([...k].some(x => x.length > 3 && a.length > 3 && Math.min(x.length, a.length) / Math.max(x.length, a.length) >= .6 && (x.startsWith(a) || a.startsWith(x)))) m = Math.max(m, .55 * peso);
+      else { const pa = (x) => Math.abs(x.length - a.length) <= 2 && lev(a, x) <= (a.length >= 8 ? 2 : 1); if (a.length >= 5 && n.some(pa)) m = Math.max(m, .75 * peso); else if (a.length >= 5 && [...k].some(pa)) m = Math.max(m, .5 * peso); } });
+    return m; };
+  const registros = () => {
+    const l = [];
+    FU.filter(o => !o.rep || o.rep === REP_LOGADO || true).forEach(o => l.push({ tipo:'Registro', nome: o.orc, modulo: 'Orçamento · ' + o.cli + ' · ' + o.rep, abrir: () => abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: fuFaixa(o), orc:null, reg:null, dec:null, fechados:{} }; }) }));
+    PEDIDOS.forEach(p => { const c = cliDe(p.cli); l.push({ tipo:'Registro', nome: 'Pedido ' + p.n, modulo: 'Pedido · ' + (c ? nomeExib(c) : '') + ' · ' + (p.rep || ''), abrir: () => abrirTela('pedidos') }); });
+    CLIENTES.forEach(c => l.push({ tipo:'Registro', nome: nomeExib(c), modulo: 'Cliente · ' + c.razao, abrir: () => abrirTela('clientes') }));
+    Object.values(ENG_SOL).forEach(e => l.push({ tipo:'Registro', nome: e.n, modulo: e.tipo + ' · ' + e.cli, abrir: () => abrirTela(e.tipo === 'Amostra' ? 'engAmostras' : 'engClicheria') }));
+    l.forEach(r => { r._n = toks(r.nome).map(raiz); r._k = new Set(toks(r.nome + ' ' + r.modulo).map(raiz)); r._id = norm(r.nome).replace(/[^a-z0-9]/g, ''); });
+    return l; };
+  const procurar = (q) => { const qt = toks(q); if (!qt.length) return []; const qid = norm(q).replace(/[^a-z0-9]/g, '');
+    const itens = catalogo().map(c => ({ c, tipo: c.tipo })).concat(registros().map(c => ({ c, tipo:'Registro' })));
+    return itens.map(o => { const c = o.c; let s = 0, ok = 0; qt.forEach(w => { const m = casa(w, c._n, c._k); if (m) ok++; s += m; });
+      let sc = ok / qt.length >= .5 ? s / qt.length : 0; if (o.tipo === 'Registro' && c._id && qid.includes(c._id) && c._id.length >= 3) sc = Math.max(sc, 1.2);
+      if (o.tipo === 'Relatório' && /relat/.test(norm(q)) && sc) sc += .15; if (o.tipo === 'Registro' && !/\d/.test(q) && sc < .9) sc *= .6;
+      return { ...o, s: sc }; }).filter(o => o.s >= .45).sort((a, b) => b.s - a.s); };
+  const camDe = (c) => String(c.modulo || '').split(' › ');
+  const resposta = (q) => { const r = procurar(q);
+    if (!r.length) return `<p class="ps-txt">Não encontrei nada parecido com <b>"${E(q)}"</b>.</p><div class="ps-card"><div class="ps-ch"><span class="ps-ic">${ic('ajuda')}</span><div class="ps-tit"><b>Pedir ao suporte</b><span class="ps-cam">Se for um relatório ou uma tela que ainda não existe, o suporte analisa se dá para fazer.</span></div><button class="ps-go" type="button" data-ps-sup="${E(q)}">Pedir ao suporte</button></div></div>`;
+    const o = r[0], c = o.c, rel = o.tipo === 'Relatório', reg = o.tipo === 'Registro', outros = r.slice(1, 4);
+    const lead = rel ? 'Encontrei este relatório:' : reg ? 'Encontrei este registro:' : 'Encontrei esta tela:';
+    const cam = reg ? `<span class="ps-cam">${E(c.modulo)}</span>` : `<span class="ps-cam">${camDe(c).map(E).join('<i>›</i>')}</span>`;
+    const bt = rel ? `<div class="ps-btr"><button class="ps-ib" type="button" data-ps-ir="0" data-ps-msg="Use Imprimir na tela do relatório" title="Imprimir" aria-label="Imprimir">${ic('imp')}</button><button class="ps-ib" type="button" data-ps-ir="0" data-ps-msg="Use Baixar na tela do relatório" title="Baixar" aria-label="Baixar">${ic('baixar')}</button><button class="ps-go" type="button" data-ps-ir="0">Abrir ${ic('seta')}</button></div>`
+      : `<button class="ps-go" type="button" data-ps-ir="0">Ir até a área ${ic('seta')}</button>`;
+    const desc = !reg && c.chaves ? `<p class="ps-desc">${E(String(c.chaves).split(/ (?=[A-ZÁÉÍÓÚ])/)[0].slice(0, 180))}</p>` : '';
+    S._ult = r; const idx = S.chat.length; S._res = S._res || {}; S._res[idx] = r;
+    return `<p class="ps-txt">${lead}</p><div class="ps-card"><div class="ps-ch"><span class="ps-ic">${ic(rel ? 'rel' : reg ? 'reg' : 'tela')}</span><div class="ps-tit"><b>${E(c.nome)}</b>${cam}</div>${bt.replace(/data-ps-ir="0"/g, `data-ps-ir="${idx}:0"`)}</div>${desc}</div>
+      ${outros.length ? `<div class="ps-tamb"><span>Também pode ser</span>${outros.map((t, k) => `<button type="button" data-ps-ir="${idx}:${k + 1}">${E(t.c.nome)}${ic('seta')}</button>`).join('')}</div>` : ''}`; };
+
+  /* ── avisos: os mesmos do sino + lembrete diário do Follow-up ── */
+  const lembretes = () => FU.filter(o => o.rep === REP_LOGADO && fuPend(o).length && o.du >= FU_REGRAS.h24 && fuFaixa(o) !== 'agend').forEach(o => {
+    if (NOTIF_FIXAS.some(n => n.fu === o.orc && n.diaL === FU_HOJE)) return;
+    NOTIF_FIXAS.push({ t: o.orc + ' sem resposta há ' + o.du + (o.du === 1 ? ' dia útil' : ' dias úteis'), d: o.cli + ' · Follow-up · lembrete diário', tela:'vendasFollow', fu:o.orc, diaL: FU_HOJE, h:'08:00', lemb:true }); });
+  const chave = (n) => n.t + '|' + n.d;
+  const catDe = (n) => n.lemb || /follow|sem resposta/i.test(n.t) ? 'Follow-up' : /amostra|clich|clicheria/i.test(n.t + n.d) ? 'Engenharia' : /pre[cç]o|desconto|negocia|contraproposta|comiss/i.test(n.t) ? 'Preços' : /pcp|pedido|entrega/i.test(n.t) ? 'Pedidos' : /sac/i.test(n.t) ? 'Atendimento' : 'Geral';
+  const icDe = (c) => ({ 'Follow-up':'relogio', Engenharia:'caixa', 'Preços':'tag', Pedidos:'reg', Atendimento:'msg' }[c] || 'sino');
+  const pendentes = () => listaNotif();
+  const todos = () => { const p = pendentes().map(n => ({ n, lido:false })), ks = new Set(p.map(x => chave(x.n))); return p.concat(S.lidos.filter(x => !ks.has(chave(x.n)))); };
+  const nPend = () => pendentes().length;
+  const marcarLido = (n) => { if (n.sol) { const s = SOLICITACOES.find(x => x.p === n.sol); if (s) s.visto = true; } else n.visto = true; if (!S.lidos.some(x => chave(x.n) === chave(n))) S.lidos.unshift({ n, lido:true }); marcarNotif(); };
+  const abrirAviso = (n) => { if (n.sol) return abrirTelaPortal('portalSolicitacoes', (x) => { x._abrir = n.sol; });
+    if (n.fu) { const o = FU.find(x => x.orc === n.fu); return abrirTela('vendasFollow', (b) => { b._fu = { rep:'', q:'', view: o ? fuFaixa(o) : 'home', orc:null, reg:null, dec:null, fechados:{} }; }); }
+    if (n.tela) return abrirTela(n.tela); };
+  const avisosHTML = () => { const l = todos(), cats = [...new Set(l.map(x => catDe(x.n)))];
+    const vis = l.filter(x => S.filtro === 'todos' || (S.filtro === 'pend' ? !x.lido : catDe(x.n) === S.filtro));
+    if (!vis.some(x => chave(x.n) === S.sel)) S.sel = vis[0] ? chave(vis[0].n) : null;
+    const sel = vis.find(x => chave(x.n) === S.sel);
+    const lista = vis.map(x => { const c = catDe(x.n); return `<button type="button" class="ps-av${x.lido ? ' lido' : ''}${chave(x.n) === S.sel ? ' on' : ''}" data-ps-av="${E(chave(x.n))}"><span class="ps-ic">${ic(icDe(c))}</span><span><b>${E(x.n.t)}</b><small>${E(c)} · ${E(String(x.n.d).split(' · ').filter(t => t !== c && t !== 'lembrete diário' && t !== 'Follow-up').join(' · '))}</small></span><span class="ps-hora">${E(x.n.h || 'hoje')}${x.lido ? '' : '<i class="ps-dot"></i>'}</span></button>`; }).join('') || '<p class="ps-nada">Nenhum aviso aqui.</p>';
+    const det = sel ? (() => { const c = catDe(sel.n); return `<span class="ps-tipo">${ic(icDe(c))} ${E(c)} · ${E(sel.n.h || 'hoje')}</span><h3>${E(sel.n.t)}</h3><p>${sel.n.lemb ? 'Lembrete diário: chega todo dia até o cliente responder, aceitar ou recusar.' : E(sel.n.d)}</p>${sel.n.lemb ? `<div class="ps-chips">${String(sel.n.d).split(' · ').slice(0, 1).map(t => `<span>${E(t)}</span>`).join('')}<span>Orçamento ${E(sel.n.fu)}</span></div>` : ''}<div class="ps-acts"><button class="ps-go" type="button" data-ps-abrav="${E(chave(sel.n))}">Abrir ${ic('seta')}</button>${sel.lido ? '' : `<button class="ps-b2" type="button" data-ps-lido="${E(chave(sel.n))}">${ic('ok')} Marcar como lido</button>`}</div>`; })() : '<p class="ps-nada">Selecione um aviso.</p>';
+    return `<div class="ps-avtop"><div class="ps-filt">${[['todos', 'Todos'], ['pend', 'Pendentes · ' + nPend()]].concat(cats.map(c => [c, c])).map(([k, t]) => `<button type="button" data-ps-fil="${E(k)}" aria-pressed="${S.filtro === k}">${E(t)}</button>`).join('')}</div>${nPend() ? `<button class="ps-b2" type="button" data-ps-todos>${ic('ok')} Marcar todos como lidos</button>` : ''}</div>
+      <div class="ps-split"><div class="ps-lista">${lista}</div><div class="ps-prev">${det}</div></div>`; };
+
+  /* ── montagem ── */
+  const introHTML = `<div class="ps-sir"><span class="ps-av0"><img alt="" src="${LOGO_SRC}"></span><div class="ps-cont"><div class="ps-nome">Sirion</div><div class="ps-card ps-intro"><p>Aqui você encontra relatórios, telas, módulos e funcionalidades do sistema, e também clientes, pedidos, orçamentos, amostras e clichês pelo número ou pelo nome.</p><p>Pergunte do seu jeito. Eu mostro o caminho e levo você até lá. Se não existir, você pode pedir ao suporte.</p></div></div></div>`;
+  const buscarHTML = () => `<div class="ps-col"><div class="ps-msgs" id="psMsgs">${introHTML}${S.chat.map(m => m.eu ? `<div class="ps-eu"><span>${E(m.t)}</span></div>` : `<div class="ps-sir"><span class="ps-av0"><img alt="" src="${LOGO_SRC}"></span><div class="ps-cont"><div class="ps-nome">Sirion</div>${m.html}</div></div>`).join('')}</div>
+    <form class="ps-comp" data-ps-form><div class="ps-barra">${ic('lupa')}<input id="psQ" placeholder="Pergunte ao Sirion…" autocomplete="off" aria-label="Pergunte ao Sirion"><button class="ps-env" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div><div class="ps-dica"><span><kbd>Enter</kbd> envia</span><span>Não achou? <button type="button" data-ps-aba="suporte">Pedir ao suporte</button></span></div></form></div>`;
+  const suporteHTML = () => `<div class="ps-supw"><h3>Pedir ao suporte</h3><p>Um relatório novo, uma tela que falta ou uma dúvida. A resposta chega nos seus avisos.</p><div class="ps-form"><label>O que você precisa<textarea id="psSupT">${E(S.sup)}</textarea></label><label>Para que vai usar<input id="psSupP" placeholder="Ex.: reunião mensal com a diretoria"></label><button class="ps-go" type="button" data-ps-enviasup>Enviar ao suporte</button></div></div>`;
+  const navHTML = () => `<button type="button" data-ps-aba="buscar" aria-pressed="${S.aba === 'buscar'}">${ic('lupa')}<span>Buscar</span></button><button type="button" data-ps-aba="avisos" aria-pressed="${S.aba === 'avisos'}">${ic('sino')}<span>Avisos</span>${nPend() ? `<em>${nPend()}</em>` : ''}</button><button type="button" data-ps-aba="suporte" aria-pressed="${S.aba === 'suporte'}">${ic('ajuda')}<span>Suporte</span></button>`;
+  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'ps-fab'; fab.setAttribute('aria-label', 'Abrir o painel Sirion: buscar e avisos'); fab.title = 'Sirion · buscar e avisos';
+  document.body.appendChild(fab);
+  const veu = document.createElement('div'); veu.className = 'ps-veu'; veu.hidden = true; document.body.appendChild(veu);
+  const saud = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
+  const atualizaFab = () => { const n = nPend(); fab.innerHTML = `<img alt="" src="${LOGO_SRC}">${n ? `<span class="ps-n">${n}</span>` : ''}`; fab.classList.toggle('tem', !!n); fab.setAttribute('aria-label', n ? `Abrir o painel Sirion: ${n} avisos pendentes` : 'Abrir o painel Sirion'); const nv = veu.querySelector('.ps-nav'); if (nv) nv.innerHTML = navHTML(); };
+  const corpo = () => S.aba === 'avisos' ? avisosHTML() : S.aba === 'suporte' ? suporteHTML() : buscarHTML();
+  const rola = () => { const m = veu.querySelector('#psMsgs'); if (m) m.scrollTop = m.scrollHeight; };
+  const redesenha = (foco) => { const m = veu.querySelector('.ps-main'); if (!m) return; m.innerHTML = corpo(); veu.querySelector('.ps-nav').innerHTML = navHTML(); rola(); if (foco) { const q2 = veu.querySelector('#psQ'); if (q2) q2.focus(); } };
+  const abrir = () => { lembretes(); S.aberto = true; veu.hidden = false; veu.classList.remove('sai');
+    veu.innerHTML = `<div class="ps-jan" role="dialog" aria-modal="true" aria-label="Painel Sirion"><header class="ps-top"><div class="ps-marca"><img alt="" src="${LOGO_SRC}"><div><b>Sirion</b><small>${saud()}, ${E(USUARIO.nome)}</small></div></div><nav class="ps-nav" aria-label="Painel">${navHTML()}</nav><button class="ps-x" type="button" data-ps-fechar aria-label="Fechar">${ic('x')}</button></header><section class="ps-main">${corpo()}</section></div>`;
+    rola(); const q2 = veu.querySelector('#psQ'); if (q2) setTimeout(() => q2.focus(), 30); };
+  const fechar = (depois) => { if (!S.aberto) return; S.aberto = false; const j = veu.querySelector('.ps-jan'); if (MOVE && j) { j.classList.add('min'); veu.classList.add('sai'); setTimeout(() => { veu.hidden = true; veu.innerHTML = ''; if (depois) depois(); }, 270); } else { veu.hidden = true; veu.innerHTML = ''; if (depois) depois(); } };
+  const pergunta = (t) => { t = String(t || '').trim(); if (!t) return; S.chat.push({ eu:true, t }); S.chat.push({ t, html: resposta(t) }); if (S.chat.length > 40) S.chat.splice(0, 2); redesenha(true); };
+  fab.addEventListener('click', () => S.aberto ? fechar() : abrir());
+  veu.addEventListener('click', (e) => { const g = (s) => e.target.closest(s); let x;
+    if (e.target === veu || g('[data-ps-fechar]')) return fechar();
+    if ((x = g('[data-ps-aba]'))) { S.aba = x.dataset.psAba; return redesenha(S.aba === 'buscar'); }
+    if ((x = g('[data-ps-ir]'))) { const [i, k] = x.dataset.psIr.split(':').map(Number), r = (S._res || {})[i], o = r && r[k]; if (!o) return; const msg = x.dataset.psMsg;
+      return fechar(() => { if (o.c.ir) irPara(o.c.ir); else if (o.c.abrir) o.c.abrir(); else toast('Tela em desenho: ' + o.c.nome); if (msg) setTimeout(() => toast(msg), 400); }); }
+    if ((x = g('[data-ps-sup]'))) { S.sup = 'Relatório: ' + x.dataset.psSup; S.aba = 'suporte'; return redesenha(); }
+    if (g('[data-ps-enviasup]')) { const t = (veu.querySelector('#psSupT') || {}).value || ''; if (!t.trim()) return toast('Diga o que você precisa');
+      NOTIF_FIXAS.unshift({ t:'Suporte recebeu seu pedido', d: t.trim().slice(0, 80) + ' · resposta chega aqui', tela:'', h:'agora' }); marcarNotif(); S.sup = ''; S.aba = 'avisos'; S.filtro = 'todos'; toast('Pedido enviado ao suporte'); return redesenha(); }
+    if ((x = g('[data-ps-fil]'))) { S.filtro = x.dataset.psFil; return redesenha(); }
+    if ((x = g('[data-ps-av]'))) { S.sel = x.dataset.psAv; const it = todos().find(y => chave(y.n) === S.sel); if (it && !it.lido) marcarLido(it.n); return redesenha(); }
+    if ((x = g('[data-ps-lido]'))) { const it = todos().find(y => chave(y.n) === x.dataset.psLido); if (it) marcarLido(it.n); return redesenha(); }
+    if (g('[data-ps-todos]')) { pendentes().forEach(marcarLido); toast('Tudo marcado como lido'); return redesenha(); }
+    if ((x = g('[data-ps-abrav]'))) { const it = todos().find(y => chave(y.n) === x.dataset.psAbrav); if (!it) return; if (!it.lido) marcarLido(it.n); return fechar(() => abrirAviso(it.n)); } });
+  veu.addEventListener('submit', (e) => { if (e.target.matches('[data-ps-form]')) { e.preventDefault(); pergunta(veu.querySelector('#psQ').value); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.aberto) { e.stopPropagation(); fechar(); } }, true);
+  const mn0 = marcarNotif; marcarNotif = function () { mn0(); atualizaFab(); };
+  lembretes(); setTimeout(() => { marcarNotif(); }, 0);
+  window.painelSirion = { abrir, fechar, S };
+}
+
 </script>
 
 </body>
