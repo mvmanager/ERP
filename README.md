@@ -1308,6 +1308,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
   inteligente em linguagem natural ("onde está o orçamento O-912", "quero alterar tal coisa") que mostra onde está e leva
   até a tela; o mesmo painel é a **caixa de avisos** do módulo (ex.: PCP recebe "pedido cancelado"). Não fazer ainda.
 
+### Letra firme (decisão do usuário, 22/12; fotos 316–318)
+- A letra parecia "rasurada": fundo com grão de papel atrás do texto, afinamento automático e fonte fina.
+- Agora: fundo liso atrás do texto, sem afinamento, fonte Inter na versão para letra pequena (tamanho óptico), texto
+  comum um pouco mais encorpado (450), negrito 650 e tinta quase preta (#1a120b). Mesmas cores do papelão.
+
 ### Legibilidade no notebook e Ajuste de tela (decisão do usuário, 22/12; fotos 294–303)
 Muitos representantes usam notebook (1366×768) e são mais velhos. Aprovado e aplicado no protótipo e no sistema:
 - **Letra automática pela tela:** sem ninguém mexer, notebook (até 1440 px) abre na **Grande** e monitor maior na

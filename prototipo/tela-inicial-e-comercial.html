@@ -8,12 +8,12 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: tela inicial de ERP em "papel kraft" — barra superior, saudação + assistente de busca, grade de módulos (estilo 1), retomada e faixa da fábrica */
 :root{
   --paper:#f3ece1; --paper-2:#e9dece; --surface:#fffaf2; --surface-2:#f8f0e4;
-  --ink:#2a1f16; --muted:#5e4b39; --line:#dccbb2; --line-2:#cdb898;
+  --ink:#1a120b; --muted:#5e4b39; --line:#dccbb2; --line-2:#cdb898;
   --kraft:#a8692e; --kraft-deep:#6b4120; --kraft-soft:#f0dbbd; --kraft-hi:#d39a5c;
   --glow:rgba(226,170,105,.16); --shadow:rgba(80,50,20,.16);
   --k1:#e2b47a; --k2:#c88a48; --k3:#a8692e; --k4:#7d4c22; --k5:#5a3517; --tape:#d9c39b; --hole:#4a2c12;
@@ -47,7 +47,8 @@ html,body{min-height:100%}
 @media (prefers-color-scheme: light){ html:not([data-theme="dark"]) body.modo-modulo{ --paper:#fbf8f3; --paper-2:#f4eee5; --surface-2:#faf5ee } }
 html[data-theme="light"] body.modo-modulo{ --paper:#fbf8f3; --paper-2:#f4eee5; --surface-2:#faf5ee }
 @media print{ body{zoom:1!important;--z:1!important} } /* o tamanho da letra da tela não muda a impressão */
-body{background:var(--paper) var(--noise);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;font-weight:450;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+b,strong,th{font-weight:650} /* letra firme (usuário, 22/12): sem grão atrás do texto, sem afinamento, fonte para letra pequena */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
 .gut{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
 .max{max-width:1240px;margin:0 auto}
@@ -1292,7 +1293,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .jan-corpo{flex:1;overflow:auto;padding:18px;display:grid;gap:12px;align-content:start}
 /* Fundo das telas igual ao da tela inicial (pedido do usuário, 30/11): o "papel" acinzentado; quadros, cartões e campos
    continuam no tom claro por cima, como os quadradinhos dos módulos. */
-.jan{background:var(--paper) var(--noise)}
+.jan{background:var(--paper)}
 .jan .jan-corpo,.jan .cl-topo,.jan .cl-cab,.jan .fu-cab{background:var(--paper)}
 .jan .cl-topo,.jan .cl-cab,.jan .fu-cab{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(3px)}
 .jan-corpo .vazio{padding:28px 16px}

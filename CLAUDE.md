@@ -127,7 +127,7 @@ esta seção para a conversa seguinte saber de onde continuar.
   painel **Ajuste de tela** no botão AA (Automático/Pequena/Média/Grande/Extra grande), contraste maior (`--muted` #5e4b39 /
   #cbb79f) e altura mínima de campos 34 px / botões 32 px. Telas novas precisam funcionar na Grande e na Extra grande a
   1366 px (quadros quebram de linha, nada por cima). O usuário pode voltar ao assunto (pendentes: representante sempre na
-  Grande, janela inteira, passo a passo, aviso no 1º acesso). Sistema: `sistema/tela/src/visual/letra.ts` + `AjusteDeTela` no Cabecalho.
+  Grande, janela inteira, passo a passo, aviso no 1º acesso). Sistema: `sistema/tela/src/visual/letra.ts` + `AjusteDeTela` no Cabecalho. **Letra firme (usuário, 22/12, fotos 316–318):** sem grão de papel atrás do texto (fundo liso em `body` e `.jan`), sem `-webkit-font-smoothing:antialiased`, Inter com tamanho óptico (no sistema `@fontsource-variable/inter/opsz.css`, família "Inter Variable"), texto comum peso 450, negrito 650, tinta `--ink` #1a120b. Não voltar o grão nem o afinamento.
 - **Regra: listas de consulta começam vazias** (usuário, 30/11): telas de consulta (clientes, produtos e as próximas)
   abrem sem nada; a pessoa escolhe os filtros e clica em **Filtrar** (ou digita na busca); "Limpar filtros" volta ao vazio.
   Toda lista de consulta tem **Imprimir lista** (o que está filtrado, filtros no topo, A4 horizontal branca, com permissão).
