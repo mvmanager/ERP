@@ -1266,6 +1266,19 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Vendas › Relatórios completos (decisões do usuário, 22/12; fotos 357–367)
+Menu de Relatórios agrupado em **Vendas · Clientes · Faturamento, pedidos e comissões**. Novos (mesmo esqueleto):
+- **Relatório completo do cliente** (ficha 360°: cadastro, crédito, relacionamento, faturado mês a mês, produtos que mais compra).
+- **Clientes por representante** e **por supervisor** (clientes, prospects, sem compra 60 dias, último pedido, faturado).
+- **Faturamento bruto e líquido**: líquido = bruto (com IPI) − IPI − ICMS − PIS/COFINS − devoluções e descontos (decisão do
+  usuário); alíquotas de exemplo no protótipo.
+- **Comissões (% e valor)**: base, %, valor por representante, supervisor (com a regra dele) e geral; sem a ação
+  `verComissoesTodas` cada um vê só a sua. Comissões › Relatório de comissões abre este mesmo relatório.
+- **Pedidos e orçamentos** (lista com valor e situação) e **Conversão de orçamentos em pedidos** (taxa em qtde e R$, dias
+  até o pedido, perdidos e principal motivo).
+- **Curva ABC de clientes**, **Clientes inativos e perdidos** (60/90/180 dias, com "Agendar visita" na agenda do
+  representante), **Margem por pedido e cliente** (só com `verCusto`; abaixo de 15% em destaque) e **Mix de produtos**.
+
 ### Vendas › Relatórios (22/12; fotos 352–356)
 Mesmo esqueleto nos 5: período (De/Até), "Agrupar por", Filtrar (começa vazio), Limpar, Imprimir; números no topo e
 tabela com barra (cobre). No protótipo usam um histórico fictício de vendas jul–dez/2026; no sistema saem das notas.

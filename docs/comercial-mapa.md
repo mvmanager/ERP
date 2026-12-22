@@ -25,7 +25,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Comissões | Regras de comissão · Notas de crédito · Acerto de comissões · Relatório de comissões | ✅ |
 | Consultas | Entregas (pelas datas do pedido; 22/12) | ✅ |
 | | Atendimentos (SAC) · Ocorrências e alterações (22/12) | ✅ |
-| Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF (22/12) | ✅ |
+| Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF · Completo do cliente · Clientes por representante/supervisor · Faturamento bruto e líquido · Comissões % e valor · Pedidos e orçamentos · Conversão · Curva ABC · Inativos · Margem · Mix (22/12) | ✅ |
 
 ## 2. Portal do representante — 12 de 12 (Pedir amostra/clichê/desenvolvimento ainda simples)
 

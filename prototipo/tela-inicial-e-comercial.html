@@ -3454,7 +3454,7 @@ const TOPICOS = {
       { ic:'percent', t:'Regras de comissão', d:'Quanto ganha cada representante, inclusive por cliente e produto', tela:'comRegras' },
       { ic:'doc', t:'Notas de crédito de comissão', d:'Emitir e desfazer notas de crédito', tela:'comNotas' },
       { ic:'cifrao', t:'Acerto de comissões', d:'Fechamento das comissões do período', tela:'comAcerto' },
-      { ic:'grafico', t:'Relatório de comissões', d:'Comissões por representante e vendedor', tela:'comRelatorio' },
+      { ic:'grafico', t:'Relatório de comissões', d:'Comissões em % e valor por representante, supervisor e geral', tela:'relComissoes', chaves:'relatorio comissoes percentual valor' },
     ]},
     /* Consultas e Relatórios: o antigo "Demonstrativos" (27 itens) dividido em dois.
        Consulta/relação de pedidos, pedidos por cliente e pedidos faturados ficam em
@@ -3466,10 +3466,24 @@ const TOPICOS = {
       { ic:'alerta', t:'Ocorrências e alterações', d:'Tudo o que aconteceu com o cliente ou pedido: atendimentos, bloqueios, mudanças de data, preço e quantidade', tela:'vendasOcorrencias', chaves:'ocorrencias alteracoes historico cliente pedido mudancas bloqueios cancelamentos' },
     ]},
     { nome:'Relatórios', itens:[
+      { grupo:'Vendas' },
       { ic:'grafico', t:'Análise de vendas', d:'Por representante, supervisor, grupo ou cliente; meta × real e ranking', tela:'relAnaliseVendas', chaves:'analise vendas faturado ranking por cliente representante supervisor produto mes toneladas' },
       { ic:'calendario', t:'Previsão de faturamento', d:'Quanto deve ser faturado nos próximos dias', tela:'relPrevisaoFaturamento', chaves:'previsao faturamento carteira a faturar entregas futuras semana mes' },
       { ic:'tendencia', t:'Evolução de preços', d:'Como o preço mudou, por produto ou por cliente', tela:'relEvolucaoPrecos', chaves:'evolucao precos variacao reajuste historico preco produto cliente' },
       { ic:'caixa', t:'Produtos não vendidos', d:'Produtos sem venda no período', tela:'relProdutosNaoVendidos', chaves:'produtos nao vendidos sem venda orcados recusados em desenvolvimento' },
+      { grupo:'Clientes' },
+      { ic:'pessoa', t:'Relatório completo do cliente', d:'Tudo de um cliente: compras mês a mês, pedidos, orçamentos, conversão, crédito, SAC e visitas', tela:'relClienteCompleto', chaves:'relatorio completo cliente ficha 360 historico compras' },
+      { ic:'pessoa', t:'Clientes por representante', d:'Carteira de cada representante: clientes, prospects, faturado, sem compra', tela:'relClientesRep', chaves:'clientes por representante carteira' },
+      { ic:'pessoa', t:'Clientes por supervisor', d:'Carteira somada por equipe do supervisor', tela:'relClientesSup', chaves:'clientes por supervisor equipe carteira' },
+      { ic:'grafico', t:'Curva ABC de clientes', d:'Quais clientes fazem 80% (A), 15% (B) e 5% (C) do faturado', tela:'relCurvaABC', chaves:'curva abc clientes pareto classificacao' },
+      { ic:'alerta', t:'Clientes inativos e perdidos', d:'Sem comprar há 60, 90 ou 180 dias, com o que compravam; agendar visita', tela:'relInativos', chaves:'clientes inativos perdidos parados sem comprar reativar' },
+      { grupo:'Faturamento, pedidos e comissões' },
+      { ic:'grafico', t:'Faturamento bruto e líquido', d:'Bruto com IPI, deduções (IPI, ICMS, PIS/COFINS, devoluções) e líquido', tela:'relFaturamento', chaves:'faturamento bruto liquido impostos deducoes receita' },
+      { ic:'percent', t:'Comissões (% e valor)', d:'Base faturada, % e valor por representante, supervisor e geral', tela:'relComissoes', chaves:'comissoes percentual valor representante supervisor geral' },
+      { ic:'doc', t:'Pedidos e orçamentos', d:'Lista do período com valor e situação', tela:'relPedidosOrcamentos', chaves:'relatorio pedidos orcamentos lista periodo' },
+      { ic:'tendencia', t:'Conversão de orçamentos em pedidos', d:'Enviados × viraram pedido, taxa, dias até o pedido e motivos de perda', tela:'relConversao', chaves:'conversao orcamentos pedidos taxa ganhos perdidos motivos' },
+      { ic:'caixa', t:'Mix de produtos', d:'O que mais vende por tipo e qualidade, em R$ e toneladas', tela:'relMix', chaves:'mix produtos tipo qualidade onda participacao' },
+      { ic:'cifrao', t:'Margem por pedido e cliente', d:'Faturado, custo e margem (só com permissão de ver custo)', tela:'relMargem', chaves:'margem lucro custo pedido cliente rentabilidade' },
       { ic:'alvo', t:'Indicador OTIF', d:'Entregas no prazo e completas (On Time In Full)', tela:'relOTIF', chaves:'otif entrega no prazo completa indicador pontualidade' },
     ]},
   ],
@@ -3657,7 +3671,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -7141,21 +7155,24 @@ const pesoProd = (cod) => { const pr = todosProdutos().find(x => x.cod === cod);
 const ehFaturado = (p) => p.etapa >= ETAPA_FATURADO;
 const dataPed = (d) => String(d).length <= 5 ? d + '/2026' : d;
 const barra = (v, max) => `<span class="ps-bar"><i style="width:${max ? Math.min(100, v / max * 100) : 0}%;background:var(--kraft)"></i></span>`;
+const ehNumRel = (c) => { if (typeof c === 'number') return true; const t = String(c ?? '').replace(/<[^>]+>/g, '').trim(); return /^(R\$|[-−+]?\d)/.test(t) && !/^\d{2}\/\d{2}/.test(t) || /%$/.test(t); };
 function relatorioTela(box, cfg){
   box.classList.add('cl-box'); const st = box._rel || (box._rel = { de: cfg.de || '', ate: cfg.ate || '', por: cfg.agrupar ? cfg.agrupar[0][0] : '', mostrar:false });
-  const desenha = () => { const res = st.mostrar ? cfg.calc(st) : null;
+  const desenha = () => { if (cfg.perm && !pode(cfg.perm)) { box.innerHTML = `<div class="vazio"><b>🔒 ${cfg.permTxt || 'Sem permissão'}</b></div>`; return; }
+    const res = st.mostrar ? cfg.calc(st) : null;
     box.innerHTML = `<div class="cl-topo">${cfg.semPeriodo ? '' : `<label class="cl-f"><span>De</span><input data-rl="de" value="${esc(st.de)}" placeholder="dd/mm/aaaa"></label><label class="cl-f"><span>Até</span><input data-rl="ate" value="${esc(st.ate)}" placeholder="dd/mm/aaaa"></label>`}
       ${cfg.agrupar ? `<label class="cl-f"><span>${cfg.rotAgrupar || 'Agrupar por'}</span><select data-rl="por">${cfg.agrupar.map(([v, t]) => `<option value="${v}"${st.por === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` : ''}
       <button class="go" type="button" data-rl-f>Filtrar</button><button class="btn2" type="button" data-rl-l>Limpar filtros</button><span style="flex:1"></span>${res ? '<button class="mini" type="button" data-rl-imp>Imprimir</button>' : ''}</div>
       <div class="pd-corpo">${!res ? `<div class="vazio cl-inicio"><b>Escolha o período e clique em Filtrar</b><span>${cfg.dica || ''}</span></div>`
-        : `${res.kpis ? `<div class="fu-rel-kpis ps-kp">${res.kpis.map(([a, b]) => `<div>${esc(a)}<b>${b}</b></div>`).join('')}</div>` : ''}<section class="cl-bloco"><table class="pd-tab"><thead><tr>${res.cols.map(c => `<th${/R\$|Qtde|t$|%|Pedidos|Entregas|Preço/.test(c) ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${res.linhas.map(l => `<tr>${l.map((c, i) => `<td${typeof c === 'number' || /^R\$|%$|^\d/.test(String(c)) && i ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${res.cols.length}" class="cl-txt">Nada no período.</td></tr>`}</tbody></table></section>`}</div>`; };
+        : `${res.kpis ? `<div class="fu-rel-kpis ps-kp">${res.kpis.map(([a, b]) => `<div>${esc(a)}<b>${b}</b></div>`).join('')}</div>` : ''}${res.html || ''}${res.cols ? `<section class="cl-bloco">${res.titulo ? `<h4>${res.titulo}</h4>` : ''}<table class="pd-tab"><thead><tr>${res.cols.map((c, i) => `<th${i && ehNumRel(res.linhas[0] && res.linhas[0][i]) ? ' class="num"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${res.linhas.map(l => `<tr>${l.map((c, i) => `<td${i && ehNumRel(c) ? ' class="num"' : ''}>${c}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${res.cols.length}" class="cl-txt">Nada no período.</td></tr>`}</tbody></table></section>` : ''}`}</div>`; };
   box._redesenha = desenha;
   const ler = () => box.querySelectorAll('[data-rl]').forEach(el => { st[el.dataset.rl] = el.value; });
   box.addEventListener('change', (e) => { if (e.target.dataset.rl === 'por' && st.mostrar) { ler(); desenha(); } });
   box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (cfg.onClick && cfg.onClick(e, st)) return desenha();
     if (q('[data-rl-f]')) { ler(); st.mostrar = true; return desenha(); }
     if (q('[data-rl-l]')) { Object.assign(st, { de: cfg.de || '', ate: cfg.ate || '', por: cfg.agrupar ? cfg.agrupar[0][0] : '', mostrar:false }); return desenha(); }
-    if (q('[data-rl-imp]')) { const r = cfg.calc(st), lim = (x) => String(x).replace(/<[^>]+>/g, ''); return imprimirDoc(`<div class="a4"><h2>${cfg.titulo}</h2><p class="pa-nota">${esc([st.de && 'de ' + st.de, st.ate && 'até ' + st.ate].filter(Boolean).join(' · ') || 'todo o período')}</p>${r.kpis ? '<p>' + r.kpis.map(([a, b]) => esc(a) + ': <b>' + lim(b) + '</b>').join(' · ') + '</p>' : ''}<table class="pd-tab"><thead><tr>${r.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${r.linhas.map(l => `<tr>${l.map(c => `<td>${esc(lim(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, cfg.titulo); } });
+    if (q('[data-rl-imp]')) { const r = cfg.calc(st), lim = (x) => String(x).replace(/<[^>]+>/g, ''); r.cols = r.cols || ['—']; r.linhas = r.linhas || []; return imprimirDoc(`<div class="a4"><h2>${cfg.titulo}</h2><p class="pa-nota">${esc([st.de && 'de ' + st.de, st.ate && 'até ' + st.ate].filter(Boolean).join(' · ') || 'todo o período')}</p>${r.kpis ? '<p>' + r.kpis.map(([a, b]) => esc(a) + ': <b>' + lim(b) + '</b>').join(' · ') + '</p>' : ''}<table class="pd-tab"><thead><tr>${r.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${r.linhas.map(l => `<tr>${l.map(c => `<td>${esc(lim(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, cfg.titulo); } });
   desenha();
 }
 /* Histórico fictício de vendas faturadas (jul–dez/2026) só para os relatórios do protótipo. */
@@ -7216,6 +7233,104 @@ TELAS.relOTIF = (box) => relatorioTela(box, { titulo:'Indicador OTIF', de:'01/07
     const l = Object.entries(g).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n), n = l.reduce((t, [, o]) => t + o.n, 0), ok = l.reduce((t, [, o]) => t + o.ok, 0);
     return { kpis: [['OTIF geral', n ? n2(ok / n * 100, 0) + '%' : '—'], ['Entregas devidas', String(n)], ['No prazo e completas', String(ok)]],
       cols: [{ cli:'Cliente', rep:'Representante', mes:'Mês' }[st.por], 'Entregas devidas', 'No prazo', 'OTIF %', ''], linhas: l.map(([k, o]) => { const pc = o.ok / o.n * 100; return [`<b>${esc(k)}</b>`, o.n, o.ok, `<span class="pill ${pc >= 95 ? 'p-ok' : pc >= 80 ? 'p-warn' : 'p-bad'}">${n2(pc, 0)}%</span>`, barra(pc, 100)]; }) }; } });
+
+/* ════ Mais relatórios de Vendas (usuário, 22/12) ════ */
+const IMP = { ipi: 0.15, icmsSP: 0.18, icmsFora: 0.12, pis: 0.0925 };
+const fmtP = (v) => n2(v, 1) + '%';
+let semente = 11; const rndR = () => (semente = (semente * 9301 + 49297) % 233280) / 233280;
+const MARGEM_FICT = {}; todosProdutos().forEach(pr => { MARGEM_FICT[pr.cod] = 0.08 + rndR() * 0.3; });
+const MARGEM_MIN = 15;
+const supDe = (rep) => (REPS.find(r => r.nome === rep) || {}).sup || '—';
+const ultimaVendaCli = (id) => { const l = linhasVendidas({}).filter(v => v.cli === id).map(v => v.data).sort((a, b) => dataNumA(b) - dataNumA(a)); return l[0] || null; };
+const ORC_HIST = (() => { const out = []; let x = 5; const r = () => (x = (x * 9301 + 49297) % 233280) / 233280; const mot = ['Preço', 'Prazo de entrega', 'Concorrente', 'Cliente desistiu / sem demanda', 'Prazo de pagamento'];
+  CLIENTES.filter(c => ehCli(c) || c.tipo === 'prospect').forEach((c, k) => { for (let m = 7; m <= 12; m++) { if (r() < 0.4) continue; const v = Math.round((5 + r() * 60) * 1000), res = r() < 0.55 ? 'ganho' : r() < 0.6 ? 'perdido' : 'aberto';
+    out.push({ orc: 'O-' + (800 + k * 7 + m), cli: c.id, rep: repDe(c) || '—', data: String(2 + Math.floor(r() * 25)).padStart(2, '0') + '/' + String(m).padStart(2, '0') + '/2026', valor: v, res, dias: 3 + Math.floor(r() * 25), motivo: res === 'perdido' ? mot[Math.floor(r() * mot.length)] : '' }); } });
+  return out; })();
+TELAS.relClienteCompleto = (box) => relatorioTela(box, { titulo:'Relatório completo do cliente', de:'01/01/2026', ate:'31/12/2026', rotAgrupar:'Cliente', dica:'Escolha o cliente: compras, pedidos, orçamentos, crédito, atendimentos e visitas.',
+  agrupar: CLIENTES.filter(ehCli).map(c => [String(c.id), nomeExib(c)]),
+  calc: (st) => { const c = cliDe(+st.por), vs = linhasVendidas(st).filter(v => v.cli === c.id), fat = vs.reduce((t, v) => t + v.qtd * v.preco, 0), t = vs.reduce((a, v) => a + v.qtd * pesoProd(v.cod) / 1000, 0), peds = new Set(vs.map(v => v.n));
+    const orcs = ORC_HIST.filter(o => o.cli === c.id && noPeriodo(o.data, st)), ganhos = orcs.filter(o => o.res === 'ganho'), prodT = {}; vs.forEach(v => { prodT[v.cod] = (prodT[v.cod] || 0) + v.qtd * v.preco; });
+    const meses = {}; vs.forEach(v => { meses[v.data.slice(3)] = (meses[v.data.slice(3)] || 0) + v.qtd * v.preco; }), mx = Math.max(0, ...Object.values(meses)), cr = c.credito || {}, ats = ATENDIMENTOS.filter(a => a.cli === nomeExib(c)), visitas = ATIVIDADES.filter(a => a.cli.startsWith(nomeExib(c)) && a.feita);
+    const kv = (l) => `<div class="pa-kv">${l.map(([a, b]) => `<span>${a}</span><b>${b}</b>`).join('')}</div>`;
+    return { kpis: [['Faturado', brl(fat)], ['Toneladas', n2(t, 1) + ' t'], ['Pedidos', String(peds.size)], ['Ticket médio', brl(peds.size ? fat / peds.size : 0)], ['Conversão', orcs.length ? fmtP(ganhos.length / orcs.length * 100) : '—']],
+      html: `<div class="pr-grid" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        <section class="cl-bloco"><h4>Cadastro</h4>${kv([['Razão', esc(c.razao)], ['CNPJ', c.cnpj], ['Grupo', esc(c.grupo || '—')], ['Cidade', esc(c.end.cidade + '/' + c.end.uf)], ['Representante', esc(repDe(c) || '—')], ['Supervisor', esc(supDe(repDe(c)))], ['Segmento', esc(c.segmento || '—')]])}</section>
+        <section class="cl-bloco"><h4>Crédito</h4>${kv([['Limite', brl(cr.limite || 0)], ['Usado', brl(cr.usado || 0)], ['Em aberto', brl(cr.aberto || 0)], ['Em atraso', cr.atraso ? '<span class="pill p-bad">' + brl(cr.atraso) + '</span>' : brl(0)], ['Situação', c.bloqCredito ? '<span class="pill p-bad">bloqueado</span>' : '<span class="pill p-ok">liberado</span>']])}</section>
+        <section class="cl-bloco"><h4>Relacionamento</h4>${kv([['Orçamentos', orcs.length + ' (' + ganhos.length + ' viraram pedido)'], ['Último pedido', ultimaVendaCli(c.id) || '—'], ['Atendimentos SAC', ats.length + (ats.filter(a => SAC_ABERTO.includes(a.sit)).length ? ' · ' + ats.filter(a => SAC_ABERTO.includes(a.sit)).length + ' em aberto' : '')], ['Última visita', visitas[0] ? visitas[0].data : '—']])}</section></div>
+        <section class="cl-bloco"><h4>Faturado mês a mês</h4><table class="pd-tab"><tbody>${Object.entries(meses).sort((a, b) => a[0].localeCompare(b[0])).map(([m, v]) => `<tr><td class="mono">${m}</td><td class="num">${brl(v)}</td><td>${barra(v, mx)}</td></tr>`).join('') || '<tr><td class="cl-txt">Sem vendas.</td></tr>'}</tbody></table></section>`,
+      titulo: 'Produtos que mais compra', cols: ['Produto', 'Faturado (R$)', '% do cliente'], linhas: Object.entries(prodT).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([cod, v]) => { const pr = todosProdutos().find(x => x.cod === cod); return [`<b class="mono">${cod}</b> ${esc(pr ? pr.desc : '')}`, brl(v), fmtP(fat ? v / fat * 100 : 0)]; }) }; } });
+const carteiraResumo = (st, chave) => { const g = {};
+  CLIENTES.filter(c => ehCli(c) || c.tipo === 'prospect').forEach(c => { const rep = repDe(c) || '—', k = chave === 'sup' ? supDe(rep) : rep, o = g[k] || (g[k] = { ativos: 0, prosp: 0, fat: 0, sem: 0, ult: null, reps: new Set() }); o.reps.add(rep);
+    if (ehCli(c)) { o.ativos++; const u = ultimaVendaCli(c.id); if (!u || diasEntre(u, HOJE_ATV) > 60) o.sem++; if (u && (!o.ult || dataNumA(u) > dataNumA(o.ult))) o.ult = u; } else o.prosp++;
+    o.fat += linhasVendidas(st).filter(v => v.cli === c.id).reduce((t, v) => t + v.qtd * v.preco, 0); });
+  return Object.entries(g).sort((a, b) => b[1].fat - a[1].fat); };
+TELAS.relClientesRep = (box) => relatorioTela(box, { titulo:'Clientes por representante', de:'01/07/2026', ate:'31/12/2026', dica:'Carteira de cada representante: clientes, prospects, faturado e quem está sem comprar.',
+  calc: (st) => { const l = carteiraResumo(st, 'rep'), mx = Math.max(0, ...l.map(([, o]) => o.fat));
+    return { kpis: [['Clientes', String(l.reduce((t, [, o]) => t + o.ativos, 0))], ['Prospects', String(l.reduce((t, [, o]) => t + o.prosp, 0))], ['Sem compra há 60 dias', String(l.reduce((t, [, o]) => t + o.sem, 0))]],
+      cols: ['Representante', 'Supervisor', 'Clientes', 'Prospects', 'Sem compra 60d', 'Último pedido', 'Faturado (R$)', ''], linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, esc(supDe(k)), o.ativos, o.prosp, o.sem ? `<span class="pill p-warn">${o.sem}</span>` : '0', o.ult || '—', brl(o.fat), barra(o.fat, mx)]) }; } });
+TELAS.relClientesSup = (box) => relatorioTela(box, { titulo:'Clientes por supervisor', de:'01/07/2026', ate:'31/12/2026', dica:'Carteira somada por equipe de cada supervisor.',
+  calc: (st) => { const l = carteiraResumo(st, 'sup'), mx = Math.max(0, ...l.map(([, o]) => o.fat));
+    return { cols: ['Supervisor', 'Representantes', 'Clientes', 'Prospects', 'Sem compra 60d', 'Faturado (R$)', ''], linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, o.reps.size, o.ativos, o.prosp, o.sem, brl(o.fat), barra(o.fat, mx)]) }; } });
+TELAS.relFaturamento = (box) => relatorioTela(box, { titulo:'Faturamento bruto e líquido', de:'01/07/2026', ate:'31/12/2026', dica:'Líquido = bruto − IPI − ICMS − PIS/COFINS − devoluções e descontos.',
+  agrupar:[['mes', 'Mês'], ['cli', 'Cliente'], ['rep', 'Representante'], ['sup', 'Supervisor']],
+  calc: (st) => { const g = {}; linhasVendidas(st).forEach((v, i) => { const c = cliDe(v.cli), prod = v.qtd * v.preco, ipi = prod * IMP.ipi, icms = prod * (c && c.end.uf === 'SP' ? IMP.icmsSP : IMP.icmsFora), pis = prod * IMP.pis, dev = i % 9 === 0 ? prod * 0.04 : 0;
+      const k = { mes: v.data.slice(3), cli: c ? nomeExib(c) : '—', rep: v.rep, sup: supDe(v.rep) }[st.por], o = g[k] || (g[k] = { b: 0, ipi: 0, icms: 0, pis: 0, dev: 0, ord: dataNumA(v.data) }); o.b += prod + ipi; o.ipi += ipi; o.icms += icms; o.pis += pis; o.dev += dev; o.ord = Math.min(o.ord, dataNumA(v.data)); });
+    const l = Object.entries(g).sort((a, b) => st.por === 'mes' ? a[1].ord - b[1].ord : b[1].b - a[1].b), liq = (o) => o.b - o.ipi - o.icms - o.pis - o.dev, T = l.reduce((t, [, o]) => { ['b', 'ipi', 'icms', 'pis', 'dev'].forEach(k => t[k] += o[k]); return t; }, { b: 0, ipi: 0, icms: 0, pis: 0, dev: 0 });
+    return { kpis: [['Bruto', brl(T.b)], ['Deduções', brl(T.ipi + T.icms + T.pis + T.dev)], ['Líquido', brl(liq(T))], ['Líquido / bruto', fmtP(T.b ? liq(T) / T.b * 100 : 0)]],
+      cols: [{ mes:'Mês', cli:'Cliente', rep:'Representante', sup:'Supervisor' }[st.por], 'Bruto (R$)', '− IPI', '− ICMS', '− PIS/COFINS', '− Devoluções', '= Líquido (R$)'],
+      linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, brl(o.b), brl(o.ipi), brl(o.icms), brl(o.pis), brl(o.dev), `<b>${brl(liq(o))}</b>`]).concat([[`<b>Total</b>`, `<b>${brl(T.b)}</b>`, brl(T.ipi), brl(T.icms), brl(T.pis), brl(T.dev), `<b>${brl(liq(T))}</b>`]]) }; } });
+TELAS.relComissoes = (box) => relatorioTela(box, { titulo:'Comissões (% e valor)', de:'01/07/2026', ate:'31/12/2026', dica:'Base faturada, % e valor por representante, supervisor e geral.',
+  agrupar:[['rep', 'Representante'], ['sup', 'Supervisor'], ['mes', 'Mês']],
+  calc: (st) => { const todas = pode('verComissoesTodas'), g = {}, gs = {};
+    linhasVendidas(st).forEach(v => { const r = REPS.find(x => x.nome === v.rep); if (!r) return; if (!todas && r.nome !== REP_LOGADO) return; const base = v.qtd * v.preco, com = base * (r.com || 0) / 100;
+      const k = st.por === 'mes' ? v.data.slice(3) : st.por === 'sup' ? r.sup : r.nome, o = g[k] || (g[k] = { base: 0, com: 0, ord: dataNumA(v.data) }); o.base += base; o.com += com; o.ord = Math.min(o.ord, dataNumA(v.data));
+      const sp = SUPS.find(x => x.nome === r.sup); if (sp && sp.comModo !== 'nao' && (todas || sp.nome === USUARIO.nome)) { const pct = sp.comModo === 'equipe' ? sp.comEq : (sp.comPor[r.id] || 0); const os = gs[sp.nome] || (gs[sp.nome] = { base: 0, com: 0, pct: sp.comModo === 'equipe' ? sp.comEq + '% sobre a equipe' : '% por representante' }); os.base += base; os.com += base * pct / 100; } });
+    const l = Object.entries(g).sort((a, b) => st.por === 'mes' ? a[1].ord - b[1].ord : b[1].com - a[1].com), tb = l.reduce((t, [, o]) => t + o.base, 0), tc = l.reduce((t, [, o]) => t + o.com, 0), ts = Object.values(gs).reduce((t, o) => t + o.com, 0);
+    return { kpis: [['Base faturada', brl(tb)], ['Comissão dos representantes', brl(tc)], ['% médio', fmtP(tb ? tc / tb * 100 : 0)], ['Comissão dos supervisores', brl(ts)], ['Total geral', brl(tc + ts)]],
+      html: Object.keys(gs).length && st.por !== 'mes' ? `<section class="cl-bloco"><h4>Supervisores</h4><table class="pd-tab"><thead><tr><th>Supervisor</th><th>Regra</th><th class="num">Base da equipe</th><th class="num">% médio</th><th class="num">Comissão</th></tr></thead><tbody>${Object.entries(gs).map(([k, o]) => `<tr><td><b>${esc(k)}</b></td><td class="cl-txt">${esc(o.pct)}</td><td class="num">${brl(o.base)}</td><td class="num">${fmtP(o.base ? o.com / o.base * 100 : 0)}</td><td class="num"><b>${brl(o.com)}</b></td></tr>`).join('')}</tbody></table></section>` : '',
+      titulo: todas ? 'Representantes' : 'Sua comissão', cols: [{ rep:'Representante', sup:'Equipe do supervisor', mes:'Mês' }[st.por], 'Base faturada (R$)', '%', 'Comissão (R$)'], linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, brl(o.base), fmtP(o.base ? o.com / o.base * 100 : 0), `<b>${brl(o.com)}</b>`]) }; } });
+TELAS.relPedidosOrcamentos = (box) => relatorioTela(box, { titulo:'Pedidos e orçamentos', de:'01/07/2026', ate:'31/12/2026', rotAgrupar:'Mostrar', dica:'Lista do período com valor e situação.',
+  agrupar:[['todos', 'Pedidos e orçamentos'], ['ped', 'Só pedidos'], ['orc', 'Só orçamentos']],
+  calc: (st) => { const out = [];
+    if (st.por !== 'orc') PEDIDOS.filter(p => noPeriodo(dataPed(p.data), st)).forEach(p => out.push({ d: dataPed(p.data), t: 'Pedido', n: p.n, cli: nomeExib(cliDe(p.cli)), rep: p.rep || '—', v: totalPed(p), sit: p.cancelado ? 'Cancelado' : ETAPAS[p.etapa] }));
+    if (st.por !== 'ped') ORC_HIST.filter(o => noPeriodo(o.data, st)).forEach(o => out.push({ d: o.data, t: 'Orçamento', n: o.orc, cli: nomeExib(cliDe(o.cli)), rep: o.rep, v: o.valor, sit: o.res === 'ganho' ? 'Virou pedido' : o.res === 'perdido' ? 'Perdido' : 'Em aberto' }));
+    out.sort((a, b) => dataNumA(b.d) - dataNumA(a.d));
+    const peds = out.filter(x => x.t === 'Pedido'), orcs = out.filter(x => x.t === 'Orçamento');
+    return { kpis: [['Pedidos', peds.length + ' · ' + brl(peds.reduce((t, x) => t + x.v, 0))], ['Orçamentos', orcs.length + ' · ' + brl(orcs.reduce((t, x) => t + x.v, 0))]],
+      cols: ['Data', 'Tipo', 'Nº', 'Cliente', 'Representante', 'Valor (R$)', 'Situação'], linhas: out.map(x => [x.d.slice(0, 5), x.t, `<b class="mono">${esc(x.n)}</b>`, esc(x.cli), esc(x.rep), brl(x.v), `<span class="pill ${/Cancelado|Perdido/.test(x.sit) ? 'p-bad' : /Virou|Faturado|Entregue/.test(x.sit) ? 'p-ok' : 'p-info'}">${esc(x.sit)}</span>`]) }; } });
+TELAS.relConversao = (box) => relatorioTela(box, { titulo:'Conversão de orçamentos em pedidos', de:'01/07/2026', ate:'31/12/2026', dica:'Orçamentos enviados × viraram pedido, por representante, supervisor, cliente ou mês.',
+  agrupar:[['rep', 'Representante'], ['sup', 'Supervisor'], ['cli', 'Cliente'], ['mes', 'Mês']],
+  calc: (st) => { const g = {}, mot = {}; ORC_HIST.filter(o => noPeriodo(o.data, st)).forEach(o => { const k = { rep: o.rep, sup: supDe(o.rep), cli: nomeExib(cliDe(o.cli)), mes: o.data.slice(3) }[st.por], x = g[k] || (g[k] = { n: 0, v: 0, gn: 0, gv: 0, pd: 0, dias: 0, ord: dataNumA(o.data) });
+      x.n++; x.v += o.valor; if (o.res === 'ganho') { x.gn++; x.gv += o.valor; x.dias += o.dias; } if (o.res === 'perdido') { x.pd++; mot[o.motivo] = (mot[o.motivo] || 0) + 1; } x.ord = Math.min(x.ord, dataNumA(o.data)); });
+    const l = Object.entries(g).sort((a, b) => st.por === 'mes' ? a[1].ord - b[1].ord : b[1].gv - a[1].gv), T = l.reduce((t, [, x]) => ({ n: t.n + x.n, v: t.v + x.v, gn: t.gn + x.gn, gv: t.gv + x.gv }), { n: 0, v: 0, gn: 0, gv: 0 });
+    return { kpis: [['Enviados', T.n + ' · ' + brl(T.v)], ['Viraram pedido', T.gn + ' · ' + brl(T.gv)], ['Conversão (qtde)', fmtP(T.n ? T.gn / T.n * 100 : 0)], ['Conversão (R$)', fmtP(T.v ? T.gv / T.v * 100 : 0)], ['Principal motivo de perda', Object.entries(mot).sort((a, b) => b[1] - a[1]).map(([m, n]) => m + ' (' + n + ')')[0] || '—']],
+      cols: [{ rep:'Representante', sup:'Supervisor', cli:'Cliente', mes:'Mês' }[st.por], 'Enviados', 'Enviados (R$)', 'Viraram pedido', 'Convertido (R$)', 'Conversão %', 'Dias até o pedido', 'Perdidos'],
+      linhas: l.map(([k, x]) => { const pc = x.n ? x.gn / x.n * 100 : 0; return [`<b>${esc(k)}</b>`, x.n, brl(x.v), x.gn, brl(x.gv), `<span class="pill ${pc >= 50 ? 'p-ok' : pc >= 30 ? 'p-warn' : 'p-bad'}">${fmtP(pc)}</span>`, x.gn ? Math.round(x.dias / x.gn) : '—', x.pd]; }) }; } });
+TELAS.relCurvaABC = (box) => relatorioTela(box, { titulo:'Curva ABC de clientes', de:'01/07/2026', ate:'31/12/2026', dica:'A = até 80% do faturado · B = até 95% · C = o resto.',
+  calc: (st) => { const g = {}; linhasVendidas(st).forEach(v => { g[v.cli] = (g[v.cli] || 0) + v.qtd * v.preco; }); const l = Object.entries(g).sort((a, b) => b[1] - a[1]), tot = l.reduce((t, [, v]) => t + v, 0); let ac = 0;
+    const rows = l.map(([id, v]) => { ac += v; const pa = ac / tot * 100, cl = pa - v / tot * 100 < 80 ? 'A' : pa - v / tot * 100 < 95 ? 'B' : 'C'; return [id, v, pa, cl]; });
+    return { kpis: ['A', 'B', 'C'].map(k => ['Classe ' + k, rows.filter(r => r[3] === k).length + ' clientes · ' + fmtP(rows.filter(r => r[3] === k).reduce((t, r) => t + r[1], 0) / (tot || 1) * 100)]),
+      cols: ['Classe', 'Cliente', 'Representante', 'Faturado (R$)', '% do total', '% acumulado'], linhas: rows.map(([id, v, pa, cl]) => [`<span class="pill ${cl === 'A' ? 'p-ok' : cl === 'B' ? 'p-info' : 'p-warn'}">${cl}</span>`, `<b>${esc(nomeExib(cliDe(+id)))}</b>`, esc(repDe(cliDe(+id)) || '—'), brl(v), fmtP(v / tot * 100), fmtP(pa)]) }; } });
+TELAS.relInativos = (box) => relatorioTela(box, { titulo:'Clientes inativos e perdidos', semPeriodo:true, rotAgrupar:'Sem comprar há', dica:'Quem parou de comprar, com o valor que comprava.',
+  agrupar:[['60', '60 dias ou mais'], ['90', '90 dias ou mais'], ['180', '180 dias ou mais']],
+  onClick: (e) => { const b = e.target.closest('[data-rl-agenda]'); if (!b) return false; const c = cliDe(+b.dataset.rlAgenda); ATIVIDADES.push({ id: ATIVIDADES.length + 1, rep: repDe(c) || REP_LOGADO, cli: nomeExib(c), data: HOJE_ATV, hora:'', tipo:'Visita', txt:'Reativar cliente (sem comprar)', feita:false });
+    registrar('Atividade', nomeExib(c), 'Criou', [['Tipo', '', 'Visita'], ['Assunto', '', 'Reativar cliente']], 'Comercial › Vendas › Relatórios › Clientes inativos'); toast('Visita agendada para ' + (repDe(c) || REP_LOGADO)); b.disabled = true; b.textContent = 'Agendada'; return false; },
+  calc: (st) => { const lim = +st.por, todas = linhasVendidas({});
+    const l = CLIENTES.filter(ehCli).map(c => { const vs = todas.filter(v => v.cli === c.id), u = vs.map(v => v.data).sort((a, b) => dataNumA(b) - dataNumA(a))[0] || null; return { c, u, dias: u ? diasEntre(u, HOJE_ATV) : 999, media: vs.reduce((t, v) => t + v.qtd * v.preco, 0) / 6 }; }).filter(x => x.dias >= lim).sort((a, b) => b.media - a.media);
+    return { kpis: [['Clientes', String(l.length)], ['Deixando de entrar por mês', brl(l.reduce((t, x) => t + x.media, 0))]],
+      cols: ['Cliente', 'Representante', 'Último pedido', 'Dias sem comprar', 'Comprava por mês (R$)', ''], linhas: l.map(x => [`<b>${esc(nomeExib(x.c))}</b>`, esc(repDe(x.c) || '—'), x.u || 'nunca', x.dias === 999 ? '—' : `<span class="pill ${x.dias >= 180 ? 'p-bad' : 'p-warn'}">${x.dias}</span>`, brl(x.media), `<button class="mini" type="button" data-rl-agenda="${x.c.id}">Agendar visita</button>`]) }; } });
+TELAS.relMargem = (box) => relatorioTela(box, { titulo:'Margem por pedido e cliente', perm:'verCusto', permTxt:'Só quem pode ver custo e margem', de:'01/07/2026', ate:'31/12/2026', dica:`Abaixo de ${MARGEM_MIN}% aparece em destaque.`,
+  agrupar:[['cli', 'Cliente'], ['ped', 'Pedido'], ['rep', 'Representante']],
+  calc: (st) => { const g = {}; linhasVendidas(st).forEach(v => { const fat = v.qtd * v.preco, custo = fat * (1 - (MARGEM_FICT[v.cod] || 0.2)), k = { cli: nomeExib(cliDe(v.cli)), ped: v.n + ' · ' + nomeExib(cliDe(v.cli)), rep: v.rep }[st.por], o = g[k] || (g[k] = { fat: 0, custo: 0 }); o.fat += fat; o.custo += custo; });
+    const l = Object.entries(g).map(([k, o]) => [k, o, o.fat ? (o.fat - o.custo) / o.fat * 100 : 0]).sort((a, b) => a[2] - b[2]), F = l.reduce((t, [, o]) => t + o.fat, 0), C = l.reduce((t, [, o]) => t + o.custo, 0);
+    return { kpis: [['Faturado', brl(F)], ['Custo', brl(C)], ['Margem', brl(F - C) + ' · ' + fmtP(F ? (F - C) / F * 100 : 0)], ['Abaixo do mínimo', String(l.filter(x => x[2] < MARGEM_MIN).length)]],
+      cols: [{ cli:'Cliente', ped:'Pedido', rep:'Representante' }[st.por], 'Faturado (R$)', 'Custo (R$)', 'Margem (R$)', 'Margem %'], linhas: l.map(([k, o, m]) => [`<b>${esc(k)}</b>`, brl(o.fat), brl(o.custo), brl(o.fat - o.custo), `<span class="pill ${m < MARGEM_MIN ? 'p-bad' : m < MARGEM_MIN + 10 ? 'p-warn' : 'p-ok'}">${fmtP(m)}</span>`]) }; } });
+TELAS.relMix = (box) => relatorioTela(box, { titulo:'Mix de produtos', de:'01/07/2026', ate:'31/12/2026', dica:'O que mais vende por tipo de produto ou por qualidade.',
+  agrupar:[['tipo', 'Tipo de produto'], ['qual', 'Qualidade / onda']],
+  calc: (st) => { const g = {}; linhasVendidas(st).forEach(v => { const pr = todosProdutos().find(x => x.cod === v.cod), k = st.por === 'tipo' ? (PREF_PROD[prefDe(v.cod)] || 'Outro') : (pr ? (pr.qual || pr.onda) : '—'), o = g[k] || (g[k] = { v: 0, t: 0, q: 0 }); o.v += v.qtd * v.preco; o.t += v.qtd * pesoProd(v.cod) / 1000; o.q += v.qtd; });
+    const l = Object.entries(g).sort((a, b) => b[1].v - a[1].v), tot = l.reduce((t, [, o]) => t + o.v, 0), tt = l.reduce((t, [, o]) => t + o.t, 0), mx = Math.max(0, ...l.map(([, o]) => o.v));
+    return { kpis: [['Faturado', brl(tot)], ['Toneladas', n2(tt, 1) + ' t']], cols: [st.por === 'tipo' ? 'Tipo' : 'Qualidade', 'Qtde', 'Toneladas (t)', 'Faturado (R$)', '% em R$', '% em t', ''],
+      linhas: l.map(([k, o]) => [`<b>${esc(k)}</b>`, un(o.q), n2(o.t, 1), brl(o.v), fmtP(tot ? o.v / tot * 100 : 0), fmtP(tt ? o.t / tt * 100 : 0), barra(o.v, mx)]) }; } });
 
 /* ── Vendas › Consultas › Entregas (usuário, 22/12): pelas datas dos pedidos; quando a Expedição existir, ganha
    embarque e nota. Começa vazia; Filtrar, Limpar, Imprimir lista. ── */
@@ -8193,6 +8308,7 @@ const ACOES = [
   ['comercial/representantes','registrarAceite','Registrar aceite do cliente','Itens fechados + comprovante'],
   ['comercial/credito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
   ['comercial/credito','alterarLimite','Alterar limite de crédito',''],
+  ['comercial/vendas','verComissoesTodas','Ver as comissões de todos','Sem ela, cada um vê só a sua'],
   ['comercial/vendas','atenderSAC','Atender SAC (responder, encaminhar, resolver)',''],
   ['comercial/credito','editarPolitica','Mudar a política de crédito','Só o Administrador'],
   ['comercial/credito','liberarAcimaDiretoria','Liberar pedido muito acima do limite','Acima do % do Crédito (Diretoria)'],
@@ -8223,12 +8339,12 @@ function perfilDe(id, nome, d, areas, acoes, cart, fa2){
 }
 const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026 */
   perfilDe('adm', 'Administrador', 'Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)', '*:2', '*', 2, true),
-  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'atenderSAC gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
+  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'verComissoesTodas atenderSAC gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
   perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'atenderSAC aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista alterarPedidoPCP', 2),
   perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
-  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'atenderSAC liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
+  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'verComissoesTodas atenderSAC liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
   perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
   perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente docsCredito', 2),
 ];
