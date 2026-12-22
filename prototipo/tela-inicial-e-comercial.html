@@ -7547,7 +7547,7 @@ TELAS.vendasBloqueioItem = (box) => telaBloqueio(box, 'item');
 const ENG_SOL = {};
 const ENG_PARAM = { acresc: 20, prazoDias: 5 };
 const ETAPAS_ENG = ['Enviada', 'Em custo', 'Aguardando cliente', 'Em desenho/produção', 'Concluída'];
-const SERV_ENG = { 'Amostra': ['Custo', 'Desenho (A4)', 'Produzir amostra'], 'Clichê': ['Custo', 'Produzir', 'Desenho (A4)', 'Clichê', 'Faca'] };
+const SERV_ENG = { 'Amostra': ['Custo', 'Desenho (A4)', 'Produzir'], 'Clichê': ['Custo', 'Produzir', 'Desenho (A4)', 'Clichê', 'Faca'] };
 const SETOR_ENG = { 'Amostra': 'Amostras', 'Clichê': 'Clicheria' };
 const ESTILOS_ENG = ['Maleta normal', 'Caixa com tampa', 'Corte e vinco', 'Bandeja', 'Chapa', 'Acessório (separador, divisória)'];
 const novoItemEng = () => ({ ref: '', c: '', l: '', a: '', onda: '', qual: '', estilo: 'Maleta normal', fech: 'Cola', cores: '', tipoSol: 'Item novo', alterado: '', conj: false, comps: [] });
@@ -7558,9 +7558,9 @@ function sincSolEng(e){ const s = SOLICITACOES.find(x => x.p === e.n); if (!s) r
 /* Visual B · passo a passo (escolhido pelo usuário, 22/12): Cliente → Itens → Serviços → Arquivos → Revisar,
    resumo sempre ao lado, "Falta" no rodapé que leva ao passo certo. */
 const ENG_PASSOS = ['Cliente', 'Itens', 'Serviços', 'Arquivos', 'Revisar e enviar'];
-const ENG_ICON = { 'Custo':'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>', 'Desenho (A4)':'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', 'Produzir amostra':'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>',
+const ENG_ICON = { 'Custo':'<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>', 'Desenho (A4)':'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>', 'Produzir':'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>',
   'Produzir':'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>', 'Clichê':'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>', 'Faca':'<path d="M4 20L20 4M9 4h11v11"/>' };
-const ENG_SERV_D = { 'Custo':'a fábrica calcula e devolve o valor', 'Desenho (A4)':'layout em A4 para o cliente', 'Produzir amostra':'faz a peça para teste', 'Produzir':'encomenda depois do aceite', 'Clichê':'gravação da arte', 'Faca':'faca de corte e vinco' };
+const ENG_SERV_D = { 'Custo':'a fábrica calcula e devolve o valor', 'Desenho (A4)':'layout em A4 para o cliente', 'Produzir':'cliente já aprovou o preço: fazer o produto', 'Clichê':'gravação da arte', 'Faca':'faca de corte e vinco' };
 const ESTILO_TIPO = { 'Maleta normal':'MN', 'Caixa com tampa':'MN', 'Corte e vinco':'CV', 'Bandeja':'CV', 'Chapa':'CH', 'Acessório (separador, divisória)':'CH' };
 const engPlano = (it) => it.estilo === 'Chapa' || String(it.estilo).indexOf('Acessório') === 0;
 const engDes = (it, grande) => { const t = ESTILO_TIPO[it.estilo] || 'MN'; return caixaSVG({ c: it.c, l: it.l, a: engPlano(it) ? 0 : it.a, tipo: t }, 38, 28, grande); };
@@ -7732,7 +7732,7 @@ TELAS.engAmostras = (box) => telaSetorEng(box, 'Amostra');
 TELAS.engClicheria = (box) => telaSetorEng(box, 'Clichê');
 /* Exemplos fictícios para o painel (depois que o resto carregou) */
 setTimeout(() => { const base = (n, tipo, cli, dias, etapa, extra) => { const d = dataDe(HOJE_ATV); d.setDate(d.getDate() - dias); const dt = d.toLocaleDateString('pt-BR');
-  ENG_SOL[n] = { n, tipo, rep: 'Rafael', dataEnvio: dt, cli, cliId: 1, cnpj: '12.345.678/0001-90', comprador: 'Fernanda Alves', email: 'fernanda@horizonte.exemplo', pag: '28 DD', itens: [{ ...novoItemEng(), ref: 'Caixa teste ' + n.slice(-2), c: '300', l: '200', a: '150', onda: 'C', qual: 'C-04', cores: '1 · preto' }], serv: tipo === 'Amostra' ? ['Custo', 'Produzir amostra'] : ['Custo', 'Clichê'], obs: '', anexos: tipo === 'Clichê' ? ['arte-exemplo.pdf'] : [], etapa, rev: 0, hist: [{ data: dt, por: 'Rafael', txt: 'Enviada' }], interno: {}, ...(extra || {}) };
+  ENG_SOL[n] = { n, tipo, rep: 'Rafael', dataEnvio: dt, cli, cliId: 1, cnpj: '12.345.678/0001-90', comprador: 'Fernanda Alves', email: 'fernanda@horizonte.exemplo', pag: '28 DD', itens: [{ ...novoItemEng(), ref: 'Caixa teste ' + n.slice(-2), c: '300', l: '200', a: '150', onda: 'C', qual: 'C-04', cores: '1 · preto' }], serv: tipo === 'Amostra' ? ['Custo', 'Produzir'] : ['Custo', 'Clichê'], obs: '', anexos: tipo === 'Clichê' ? ['arte-exemplo.pdf'] : [], etapa, rev: 0, hist: [{ data: dt, por: 'Rafael', txt: 'Enviada' }], interno: {}, ...(extra || {}) };
   SOLICITACOES.push({ p: n, tipo, cli, prod: ENG_SOL[n].itens[0].ref, data: dt.slice(0, 5), etapa, resp: SETOR_ENG[tipo], rep: 'Rafael', eng: true }); };
   base('AM-0001', 'Amostra', 'Horizonte', 9, 0); base('AM-0002', 'Amostra', 'Serra Azul', 2, 1); base('CC-0001', 'Clichê', 'Horizonte', 3, 0); base('CC-0002', 'Clichê', 'Serra Azul', 12, 3); }, 0);
 

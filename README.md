@@ -1711,7 +1711,7 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - Cabeçalho: representante e data automáticos; cliente ou prospect, CNPJ, comprador, e-mail do cliente e pagamento.
   - **Vários itens** por solicitação. Cada item tem referência, medidas internas, onda, qualidade, tipo de caixa, fechamento (sem, cola, grampo), cores, item novo ou alteração (com "o que está sendo alterado") e **conjunto** com os componentes.
   - **Serviço a executar**:
-    - Amostra: Custo · Desenho (A4) · Produzir amostra.
+    - Amostra: Custo · Desenho (A4) · **Produzir** (não é peça de teste: o cliente já aprovou o preço e é para fazer o produto; usuário, 22/12).
     - Clichê: Custo · Produzir · Desenho (A4) · Clichê · Faca.
   - Observações e até 5 anexos. No clichê, para produzir, a **arte do cliente é obrigatória**.
   - Numeração AM-0001 / CC-0001. Só envia com os obrigatórios preenchidos.
