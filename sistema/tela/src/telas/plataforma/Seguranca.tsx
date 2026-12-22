@@ -75,7 +75,7 @@ export function Entradas() {
   return (
     <Secao titulo="Entradas e aparelhos">
       <Quadro>
-        <p className="dica" style={{ margin: "0 0 10px" }}>Cada entrada no sistema (inclusive as suas). Aparelho parado 7 dias sai sozinho. Você pode desconectar qualquer um.</p>
+        <p className="dica" style={{ margin: "0 0 10px" }}>Aparelho parado 7 dias sai sozinho.</p>
         {lista.isLoading ? <Carregando /> : !lista.data?.length ? <p className="vazio">Nenhuma entrada.</p> : (
           <table className="tabela">
             <thead><tr><th>Entrou</th><th>Pessoa</th><th>Fábrica</th><th className="some-no-celular">Aparelho</th><th>Última atividade</th><th>Situação</th><th /></tr></thead>

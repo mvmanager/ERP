@@ -123,6 +123,10 @@ esta seção para a conversa seguinte saber de onde continuar.
 - **Regra: textos de tela curtos e objetivos** (usuário, 21/12): sugestões, avisos e explicações em poucas palavras
   (ex.: "Sugestão: 28 DD · limite R$ 23.000 · empresa com menos de 12 meses"). Informação que é só para o usuário
   (custo das fontes, "grátis", "resultados de exemplo") vai no chat/README, **nunca na tela do sistema**.
+  **Sem frases óbvias (usuário, 22/12):** não explicar o que a tela já mostra — nada de "Você vê só…", "só você vê", "aparece aqui",
+  "dá para trocar", "tudo fica no histórico", "cada gravação fica registrada", "dados fictícios". Ficam só avisos que mudam a decisão
+  (bloqueado, abaixo da margem, "o PCP será avisado"), regras que não dá para adivinhar em uma linha, cadeados 🔒 e o que fazer na tela vazia.
+  Limpeza feita no protótipo (~52 frases) e no sistema (9); fotos 335–337.
 - **Regra: legibilidade (usuário, 22/12)**: letra **Automática** pela tela (notebook ≤1440 px → Grande; maior → Média),
   painel **Ajuste de tela** no botão AA (Automático/Pequena/Média/Grande/Extra grande), contraste maior (`--muted` #5e4b39 /
   #cbb79f) e altura mínima de campos 34 px / botões 32 px. Telas novas precisam funcionar na Grande e na Extra grande a

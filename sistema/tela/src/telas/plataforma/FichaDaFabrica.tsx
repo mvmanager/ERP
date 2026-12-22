@@ -33,7 +33,7 @@ function Contrato({ fabricaId, inicial }: { fabricaId: number; inicial: Partial<
   );
   const num = (s: string) => (s.trim() === "" ? null : Number(s.replace(",", ".")));
   return (
-    <Quadro titulo="Contrato (só você vê)">
+    <Quadro titulo="Contrato">
       {salvar.error && <p className="aviso erro">{salvar.error.message}</p>}
       {salvo && <p className="aviso ok">Contrato gravado.</p>}
       <form

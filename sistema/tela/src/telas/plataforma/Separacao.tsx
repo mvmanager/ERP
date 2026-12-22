@@ -10,7 +10,7 @@ export function Separacao() {
         <>
           <p className={`aviso ${c.data.tudoCerto ? "ok" : "erro"}`}>
             {c.data.tudoCerto
-              ? "Tudo certo: cada fábrica só enxerga os próprios dados, e o que é da plataforma (contratos, mensalidades, sessões, erros) só você vê."
+              ? "Tudo certo: cada fábrica só enxerga os próprios dados."
               : "Atenção: alguma conferência falhou. Veja abaixo o que está fora do lugar."}{" "}
             Conferido no banco de verdade em {dataHora(c.data.conferidoEm)}.
           </p>

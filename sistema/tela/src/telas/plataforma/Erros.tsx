@@ -11,7 +11,7 @@ export function Erros() {
   return (
     <Secao titulo="Erros do sistema">
       <Quadro extra={<label style={{ fontSize: 13, display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={resolvidos} onChange={e => setResolvidos(e.target.checked)} /> Ver os já resolvidos</label>}>
-        <p className="dica" style={{ margin: "0 0 10px" }}>Registrados sozinhos: erros do servidor e erros que aconteceram na tela das pessoas. Iguais são somados. Nunca guardam o que a pessoa digitou. Somem depois de 90 dias.</p>
+        <p className="dica" style={{ margin: "0 0 10px" }}>Iguais são somados · somem em 90 dias.</p>
         {lista.isLoading ? <Carregando /> : !lista.data?.length ? <p className="vazio">{resolvidos ? "Nenhum erro resolvido nos últimos 90 dias." : "Nenhum erro pendente. 🎉"}</p> : (
           <table className="tabela">
             <thead><tr><th>Última vez</th><th>Onde</th><th>Origem</th><th>Vezes</th><th className="some-no-celular">Quem</th><th /></tr></thead>

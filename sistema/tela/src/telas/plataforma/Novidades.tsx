@@ -21,8 +21,7 @@ export function Avisos() {
           <p className={`aviso ${a.data.email.configurado ? "ok" : "info"}`}>
             {a.data.email.configurado
               ? `Os avisos também vão por e-mail para ${a.data.email.destino}.`
-              : "Os avisos aparecem aqui. Para recebê-los também por e-mail, falta configurar o serviço de e-mail na Vercel (passo a passo no LEIAME do sistema)."}{" "}
-            O sistema confere a cada 5 minutos: chamado urgente, tentativa de invasão, contrato perto do fim (30 e 7 dias) e mensalidade atrasada.
+              : "Avisos por e-mail: falta configurar o serviço de e-mail."}
           </p>
           <Quadro>
             {!a.data.lista.length ? <p className="vazio">Nenhum aviso ainda.</p> : (
@@ -91,8 +90,8 @@ export function Versoes() {
   return (
     <Secao titulo="Versões publicadas">
       <Quadro>
-        <p className="dica" style={{ margin: "0 0 10px" }}>Cada publicação no ar é anotada sozinha. Escreva ao lado o que mudou em linguagem de negócio (fica como histórico e, mais tarde, pode virar o "novidades" das fábricas).</p>
-        {!v.data ? <Carregando /> : !v.data.length ? <p className="vazio">Nenhuma versão publicada ainda (as versões aparecem quando o sistema estiver no ar).</p> : (
+        <p className="dica" style={{ margin: "0 0 10px" }}>Escreva o que mudou em cada versão.</p>
+        {!v.data ? <Carregando /> : !v.data.length ? <p className="vazio">Nenhuma versão publicada ainda.</p> : (
           <table className="tabela">
             <thead><tr><th>Publicada</th><th>Versão</th><th>Mudança técnica</th><th>O que mudou (você)</th></tr></thead>
             <tbody>{v.data.map(x => (

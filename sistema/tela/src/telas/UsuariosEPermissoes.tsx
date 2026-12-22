@@ -147,7 +147,7 @@ function FichaDaPessoa({ id, aoVoltar }: { id: number | "nova"; aoVoltar: () => 
           {nova && <p className="vazio" style={{ padding: 0 }}>🔑 O sistema gera uma <b>senha provisória</b> (aparece uma vez, para você passar à pessoa); no primeiro acesso ela cria a dela.</p>}
         </Quadro>
         {admin ? (
-          <Quadro titulo="O que pode acessar e fazer"><p className="vazio">O administrador da fábrica pode tudo, inclusive criar usuários e mudar permissões.</p></Quadro>
+          <Quadro titulo="O que pode acessar e fazer"><p className="vazio">Administrador: acesso total.</p></Quadro>
         ) : perfil.data ? (
           <Quadro
             titulo="O que pode acessar e fazer"
@@ -297,7 +297,6 @@ function Perfis() {
   if (sel) return <EditorDePerfil key={`${sel.id}-${sel.copiaDe ?? ""}`} id={sel.id} copiaDe={sel.copiaDe} aoVoltar={() => setSel(null)} />;
   return (
     <Quadro titulo="Perfis e permissões" extra={<button className="btn-principal btn-auto" type="button" onClick={() => setSel({ id: "novo" })}>+ Novo perfil</button>}>
-      <p className="vazio" style={{ padding: "0 0 8px" }}>Os perfis são os modelos: cada pessoa recebe um e, se precisar, ganha exceções só dela.</p>
       {lista.isLoading ? <Carregando /> : (
         <table className="tabela">
           <thead><tr><th>Perfil</th><th>O que faz</th><th>Clientes</th><th>Pessoas</th><th /></tr></thead>

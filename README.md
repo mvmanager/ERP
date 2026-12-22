@@ -1266,6 +1266,11 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Telas sem frases óbvias (decisão do usuário, 22/12; fotos 335–337)
+- Saíram as frases que explicam o óbvio ("Você vê só a sua comissão", "só você vê", "aparece aqui", "dá para trocar",
+  "cada gravação fica registrada", "dados fictícios"…): cerca de 52 no protótipo e 9 no sistema. Ficam avisos que mudam
+  a decisão, regras em uma linha, cadeados de permissão e a orientação da tela vazia.
+
 ### Crédito: Itens reprovados e Política de crédito (decisões do usuário, 22/12; fotos 332–334)
 - **Itens reprovados pelo crédito** (Crédito › Consultas): tudo o que o Crédito segurou (liberou menos, só antecipado,
   cliente bloqueado, acima do limite) com pedido → liberado, motivo, quem e **o que aconteceu depois** (aceitou, virou
