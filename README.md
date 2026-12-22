@@ -1266,6 +1266,26 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Revisar orçamento em 3 modos, produto cadastrado sozinho e versões (decisões do usuário, 22/12; fotos 338–345)
+- **Ficha do cliente** (Portal › Carteira e Vendas › Prospects e clientes): produtos do **grupo** (matriz e filiais),
+  últimos orçamentos, últimos pedidos e **＋ Nova solicitação** já preenchida (cliente, empresa do grupo, contato, prazo).
+- **Revisar…** (Meus orçamentos): escolhe o modo; abre **o mesmo layout da solicitação, travado no que não é do modo**,
+  com o cartão do modo no topo e motivo obrigatório:
+  - **Atualizar preço**: tudo travado; só pede à empresa para rever o preço (vencido ou não). Vai à Central como "só
+    atualizar preço": o motor recalcula com os custos de hoje e a Central confere.
+  - **Alterar produto**: só os itens abrem (medida, qualidade, estilo, impressão, quantidade, incluir/tirar item).
+  - **Alterar condição**: só a parte de cima abre (empresa do grupo, prazo de pagamento, entrega, frete, contato).
+  - Gera Rev. n com o mesmo número; a Central vê o antes → depois.
+- **Produto cadastrado sozinho**: ao enviar a solicitação cada item vira produto na Engenharia, com o mesmo código que a
+  Central usa, em **Em desenvolvimento** e **para avaliação**; vira **Ativo** quando o orçamento vira pedido. Item igual a
+  um produto do grupo (tipo, medidas, qualidade) **não duplica**: usa o existente. Prospect: cadastra quando a Central cria
+  o prospect.
+- **Versões**: caixa de produto existente alterada (medida, qualidade, estilo, impressão) = **mesmo código, nova versão**
+  (CX-01042 **v2**, v3…); a ficha lista as versões (o que mudou, quem, quando, origem); a v2 fica Em desenvolvimento até o
+  pedido. Mudança só comercial (quantidade, preço, prazo, empresa) não cria versão.
+- **Engenharia › Produtos**: filtros por tipo/estilo, cliente, **representante**, situação (Em desenvolvimento, **Para
+  avaliação**, **Nova versão em desenvolvimento**), onda; botão **Avaliado**.
+
 ### Telas sem frases óbvias (decisão do usuário, 22/12; fotos 335–337)
 - Saíram as frases que explicam o óbvio ("Você vê só a sua comissão", "só você vê", "aparece aqui", "dá para trocar",
   "cada gravação fica registrada", "dados fictícios"…): cerca de 52 no protótipo e 9 no sistema. Ficam avisos que mudam
@@ -1681,6 +1701,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Orçamento rápido (interno, 21/12) | Follow-up + Meus orçamentos de quem atende + Crédito (prospect: automático ou em paralelo) + Aprovação de pedidos | orçamento O-nº sem a Central, itens, condição, quem atende |
 | Vendas › Prazos de pagamento | Solicitação, Orçamento rápido, Central/motor de preço (custo financeiro), Crédito | condições ativas, prazo médio, custo financeiro |
 | Vendas › Metas de vendas | Portal › Vendas × meta, Painel do supervisor, Relatórios | meta mês a mês (R$ ou t) por representante/equipe |
+| Solicitação de orçamento (envio) | Engenharia › Produtos | produto novo Em desenvolvimento / versão nova (v2) / produto existente do grupo |
+| Vendas › Aprovação de pedidos (pedido gerado) | Engenharia › Produtos | produto e versão passam a Ativo |
+| Portal › Revisar (3 modos) | Central de orçamentos, Follow-up | Rev. n com o modo (só preço / produto / condição) e o antes → depois |
 | Crédito › Política de crédito | Liberação de pedidos, Aprovação de pedidos, ficha do cliente (limite) | regras de atraso, revisão/aumento do limite, quem libera acima do limite |
 | Crédito › Itens reprovados | Follow-up, Painel do supervisor, Relatórios | o que foi segurado, motivo e desfecho |
 | Vendas › Pedidos › Alterar / Cancelar | PCP (aviso), Portal › Acompanhar pedidos, Registro de ações | o que mudou (antes → depois), motivo, item/entrega cancelados |
