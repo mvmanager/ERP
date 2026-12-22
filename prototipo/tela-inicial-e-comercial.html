@@ -1433,7 +1433,7 @@ tr.fo-esc td{background:var(--ok-soft)}
 .fu-cab-t b{font-family:var(--f-display);font-size:18px;display:flex;align-items:center;gap:8px}.fu-cab-t small{display:block;color:var(--muted);font-size:12.5px}
 .fu-cab .cl-busca{flex:0 1 260px}
 .tile .badge.fu-n{background:var(--kraft-deep);box-shadow:none}
-.rv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tr-ori{margin:0;padding-left:18px}.tr-ori li{margin:0 0 4px}.sa-bid{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:6px 10px;border:1px dashed var(--line-2);border-radius:10px;margin:6px 0}.sa-bid.on{border-color:var(--kraft);background:var(--kraft-soft)}.fo-bidtab{border-color:var(--kraft)!important;font-weight:700}.rv-card{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}.rv-card:hover{border-color:var(--kraft)}.rv-card b{color:var(--kraft-deep)}.rv-card span{font-size:13px;color:var(--muted)}
+.rv-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tr-ori{margin:0;padding-left:18px}.tr-ori li{margin:0 0 4px}.pe-item h4{display:flex;align-items:center}.pe-item .apv-grade{align-items:end}.se-rad{display:inline-flex!important;align-items:center;gap:6px;margin-right:14px;white-space:nowrap}.se-rad input{width:16px!important;height:16px;min-height:0!important;margin:0;flex:none}.sa-bid{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:6px 10px;border:1px dashed var(--line-2);border-radius:10px;margin:6px 0}.sa-bid.on{border-color:var(--kraft);background:var(--kraft-soft)}.fo-bidtab{border-color:var(--kraft)!important;font-weight:700}.rv-card{display:grid;gap:4px;text-align:left;padding:12px;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);cursor:pointer;font:inherit;color:var(--ink)}.rv-card:hover{border-color:var(--kraft)}.rv-card b{color:var(--kraft-deep)}.rv-card span{font-size:13px;color:var(--muted)}
 .rv-bloco{opacity:.6}.rv-trav{cursor:not-allowed}
 .fu-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--kraft);margin-right:6px;vertical-align:-1px;flex:none}
 .fu-hoje-bar{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;padding:8px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)}
@@ -2836,8 +2836,8 @@ const TOPICOS = {
     { nome:'Solicitações', itens:[
       { ic:'etiqueta', t:'Solicitar orçamento', d:'Com os dados do cliente e do produto; Custos calcula o preço', tela:'portalOrcamento' },
       { ic:'doc', t:'Meus orçamentos', d:'Todos os orçamentos prontos: imprimir, baixar PDF, enviar por e-mail; cliente aceitou (itens + comprovante), recusou ou pediu alteração', tela:'portalOrcamentos', chaves:'orcamentos prontos preco pdf baixar imprimir enviar email cliente aceitou fechou comprovante recusou alteracao revisao' },
-      { ic:'caixa', t:'Pedir amostra', d:'Amostra de caixa para o cliente aprovar', tela:'portalAmostra' },
-      { ic:'impr', t:'Pedir clichê', d:'Clichê novo ou alteração de arte', tela:'portalCliche' },
+      { ic:'caixa', t:'Pedir amostra', d:'Amostra de item novo: vários itens, serviços (custo, desenho, produzir), anexos; vai ao setor Amostras', tela:'portalAmostra', chaves:'amostra pedir amostra prototipo item novo' },
+      { ic:'impr', t:'Pedir clichê', d:'Clichê/faca de item novo ou alteração, com a arte do cliente; vai à Clicheria', tela:'portalCliche', chaves:'cliche pedir cliche arte faca clicheria' },
       { ic:'regua', t:'Pedir desenvolvimento de produto', d:'Faca, caixa nova ou mudança de projeto', tela:'portalDesenv' },
       { ic:'fone', t:'Atendimento ao cliente', d:'Reclamação ou pedido de alteração do cliente (SAC): abrir, acompanhar e encerrar', tela:'portalSAC', chaves:'sac atendimento reclamacao defeito alteracao pedido cliente' },
       { ic:'lupa', t:'Minhas solicitações', d:'O que ainda está em análise: orçamento na Central, amostra, clichê, desenvolvimento', tela:'portalSolicitacoes' },
@@ -2862,7 +2862,8 @@ const TOPICOS = {
   'industrial/engprod': [
     { nome:'Desenvolvimento', itens:[
       { ic:'importar', t:'Requisições de desenvolvimento (RD)', d:'Inclui as solicitações de amostra, clichê e desenvolvimento do Portal' },
-      { ic:'caixa', t:'Amostras', d:'Fazer e acompanhar amostras até a aprovação do cliente' },
+      { ic:'caixa', t:'Amostras', d:'Setor de amostras: painel das solicitações dos representantes, custo, execução, consulta e histórico', tela:'engAmostras', chaves:'amostra amostras setor painel solicitacao custo prototipo', subs:[{ t:'Amostras · consulta', d:'Engenharia de produto › Amostras › Consulta', chaves:'consulta amostras historico', prep:(b) => { (b._se = b._se || { aba:'consulta', f:'', sel:null, c:{ num:'', cli:'', rep:'', sit:'', de:'', ate:'', mostrar:false } }).aba = 'consulta'; } }] },
+      { ic:'impr', t:'Clicheria', d:'Setor de clicheria: solicitações de clichê e faca, cálculos (clichê, faca, valores), consulta e histórico', tela:'engClicheria', chaves:'cliche clicheria faca arte setor painel cyrel borracha', subs:[{ t:'Clicheria · consulta', d:'Engenharia de produto › Clicheria › Consulta', chaves:'consulta cliche historico', prep:(b) => { (b._se = b._se || { aba:'consulta', f:'', sel:null, c:{ num:'', cli:'', rep:'', sit:'', de:'', ate:'', mostrar:false } }).aba = 'consulta'; } }] },
     ]},
     { nome:'Produtos', itens:[
       { ic:'doc', t:'Produtos', d:'Todos os produtos do sistema com código próprio (CX, CV, CH, AC + número): ficha técnica, cliente, situação, preço, onde é usado e quem criou/alterou', tela:'produtos',
@@ -3672,7 +3673,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.bloquearEntrega = true; PERMS.reajustarPrecos = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.bloquearEntrega = true; PERMS.atenderAmostra = true; PERMS.atenderClicheria = true; PERMS.reajustarPrecos = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -5238,7 +5239,8 @@ const SOLICITACOES = [
   { p:'SO-2026-0097', tipo:'Orçamento', cli:'Serra Azul', prod:'Caixa embutidos 6 kg', data:'04/11', etapa:4, resp:'Vendas', pedido:'4509', orc:'O-897', rev:2, revs:[ { n:0, data:'05/11', motivo:'Orçamento original' }, { n:1, data:'08/11', motivo:'Cliente pediu desconto' }, { n:2, data:'12/11', motivo:'Mudou quantidade' } ] },
   { p:'SO-2026-0090', tipo:'Clichê', cli:'Serra Azul', prod:'Nova arte: logo 2027', data:'29/10', etapa:3, resp:'Engenharia de produto' },
 ];
-const ETAPAS_SOL = { 'Orçamento':['Enviada','Em análise','Preço pronto','Aprovada','Virou pedido'], 'Amostra':['Enviada','Em análise','Em produção','Enviada ao cliente'], 'Clichê':['Enviada','Arte em análise','Aprovação do cliente','Pronto'], 'Desenvolvimento':['Enviada','Em análise','Projeto pronto','Concluído'] };
+const ETAPAS_SOL = { 'Orçamento':['Enviada','Em análise','Preço pronto','Aprovada','Virou pedido'], 'Amostra':['Enviada','Em custo','Aguardando cliente','Em desenho/produção','Concluída'], 'Clichê':['Enviada','Em custo','Aguardando cliente','Em desenho/produção','Concluída'], 'Desenvolvimento':['Enviada','Em análise','Projeto pronto','Concluído'] };
+
 const TIPOS_CAIXA = [
   ['normal','Caixa normal','<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>'],
   ['tampa','Caixa com tampa','<path d="M3 7h18v3H3z"/><path d="M5 10v9h14v-9"/>'],
@@ -5854,8 +5856,6 @@ const telaPedidoSimples = (tipo, oQue, para) => (box) => {
   });
   desenha();
 };
-TELAS.portalAmostra = telaPedidoSimples('Amostra', 'O que o cliente quer testar', 'a Engenharia de produto');
-TELAS.portalCliche = telaPedidoSimples('Clichê', 'O que é (arte nova, alteração) e cores', 'a Engenharia de produto');
 TELAS.portalDesenv = telaPedidoSimples('Desenvolvimento', 'O que precisa ser desenvolvido', 'a Engenharia de produto');
 
 /* ── Aviso da condição do Crédito no orçamento do representante (decisão do usuário, 21/12) ──
@@ -5920,6 +5920,7 @@ TELAS.portalSolicitacoes = (box) => {
           ${DADOS_SOL[s.p] && (s.faixas || s.itensOrc) ? orcamentoMesmoLayoutHTML(s, box)
             : `${DADOS_SOL[s.p] ? `<details class="cl-bloco ps-sol"${s.etapa < 2 ? ' open' : ''}><summary><h4>Solicitação enviada</h4></summary>${verSolicitacaoHTML(DADOS_SOL[s.p], s.p)}</details>` : ''}${precoProntoHTML(s, box)}`}
           ${s.pedido && !(DADOS_SOL[s.p] && (s.faixas || s.itensOrc)) ? `<section class="cl-bloco"><h4>Virou o pedido ${s.pedido}</h4><p class="cl-txt">Acompanhe em Meus pedidos.</p></section>` : ''}
+          ${s.eng ? engCardRepHTML(s) : ''}
           <section class="cl-bloco"><h4>Conversa</h4><div class="so-edicao-sempre cl-novo-reg"><input placeholder="Escreva uma dúvida ou complemento para ${esc(s.resp)}…"><button class="mini" type="button" data-ps-msg>Enviar</button></div></section>
         </div></div>`; return;
     }
@@ -5934,6 +5935,7 @@ TELAS.portalSolicitacoes = (box) => {
   box.addEventListener('click', (e) => {
     const r = e.target.closest('[data-ps]'); if (r) { box._sel = r.dataset.ps; const so0 = SOLICITACOES.find(x => x.p === box._sel); if (so0 && so0.credito && !so0.credito.igual) { so0.credito.vezes = (so0.credito.vezes || 0) + 1; (box._crMin = box._crMin || {})[so0.p] = false; } return desenha(); }
     if (cliqueAvisoCredito(box, e, desenha)) return;
+    if (engCliqueRep(box, e, desenha)) return;
     const fo = e.target.closest('[data-fo-orc]'); if (fo) { box._fOrc = fo.dataset.foOrc; return desenha(); }
     if (e.target.closest('[data-ir-orcs]')) return abrirTelaPortal('portalOrcamentos');
     if (e.target.closest('[data-ps-impr]')) { const so = SOLICITACOES.find(x => x.p === box._sel); return imprimirDoc(orcamentoDocHTML(so), 'Orçamento ' + so.orc); }
@@ -7522,6 +7524,166 @@ function telaBloqueio(box, tipo){
 }
 TELAS.vendasBloqueioProduto = (box) => telaBloqueio(box, 'produto');
 TELAS.vendasBloqueioItem = (box) => telaBloqueio(box, 'item');
+/* ════ Pedir amostra / Pedir clichê (usuário, 22/12): só item novo, vários itens por solicitação, serviços a executar,
+   anexos; vão para os setores Amostras e Clicheria (Industrial › Engenharia de produto), que assumem, calculam o custo,
+   devolvem com motivo ou concluem. Histórico de tudo. ════ */
+const ENG_SOL = {};
+const ENG_PARAM = { acresc: 20, prazoDias: 5 };
+const ETAPAS_ENG = ['Enviada', 'Em custo', 'Aguardando cliente', 'Em desenho/produção', 'Concluída'];
+const SERV_ENG = { 'Amostra': ['Custo', 'Desenho (A4)', 'Produzir amostra'], 'Clichê': ['Custo', 'Produzir', 'Desenho (A4)', 'Clichê', 'Faca'] };
+const SETOR_ENG = { 'Amostra': 'Amostras', 'Clichê': 'Clicheria' };
+const ESTILOS_ENG = ['Maleta normal', 'Caixa com tampa', 'Corte e vinco', 'Bandeja', 'Chapa', 'Acessório (separador, divisória)'];
+const novoItemEng = () => ({ ref: '', c: '', l: '', a: '', onda: '', qual: '', estilo: 'Maleta normal', fech: 'Cola', cores: '', tipoSol: 'Item novo', alterado: '', conj: false, comps: [] });
+const engSeq = (tipo) => { const pre = tipo === 'Amostra' ? 'AM-' : 'CC-'; const ns = Object.keys(ENG_SOL).filter(k => k.startsWith(pre)).map(k => +k.slice(3)); return pre + String((ns.length ? Math.max(...ns) : 0) + 1).padStart(4, '0'); };
+const engAtrasada = (e) => e.etapa < 4 && !e.devolvido && !e.reprovado && duEntre(e.dataEnvio, HOJE_ATV) > ENG_PARAM.prazoDias;
+function engHist(e, txt, por){ e.hist.push({ data: HOJE_ATV, por: por || USUARIO.nome, txt }); registrar(e.tipo === 'Amostra' ? 'Amostra' : 'Clichê', e.n, 'Alterou', [['Andamento', '', txt]], 'Industrial › Engenharia de produto › ' + SETOR_ENG[e.tipo]); }
+function sincSolEng(e){ const s = SOLICITACOES.find(x => x.p === e.n); if (!s) return; s.etapa = e.etapa; s.devolvido = e.devolvido || null; s.recusa = e.reprovado || null; s.resp = e.resp || SETOR_ENG[e.tipo]; s.visto = false; }
+const telaPedidoEng = (tipo) => (box) => {
+  box.classList.add('cl-box'); const pre = box._revEng && ENG_SOL[box._revEng];
+  const st = box._pe || (box._pe = pre ? JSON.parse(JSON.stringify({ cli: pre.cli, cliId: pre.cliId, cnpj: pre.cnpj, comprador: pre.comprador, email: pre.email, pag: pre.pag, itens: pre.itens, serv: pre.serv, obs: pre.obs, anexos: pre.anexos })) : { cli: '', cliId: '', cnpj: '', comprador: '', email: '', pag: '', itens: [novoItemEng()], serv: [], obs: '', anexos: [] });
+  const fi = (k, v, ph, w) => `<input data-pe="${k}" value="${esc(v == null ? '' : v)}" placeholder="${ph || ''}"${w ? ` style="width:${w}"` : ''}>`;
+  const sel = (k, v, ops) => `<select data-pe="${k}">${ops.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+  const desenha = () => { const cart = minhaCarteira();
+    box.innerHTML = `<div class="cl-ficha editando"><div class="cl-cab"><div class="cl-nome"><b>${pre ? 'Corrigir · ' + pre.n + ' · Rev. ' + ((pre.rev || 0) + 1) : 'Pedir ' + tipo.toLowerCase()}</b><small>Para ${SETOR_ENG[tipo]} · ${esc(REP_LOGADO)} · ${HOJE_ATV}</small></div><span class="cl-acoes"><button class="go" type="button" data-pe-enviar>${pre ? 'Reenviar' : 'Enviar'}</button></span></div>
+    ${pre && pre.devolvido ? `<div class="cl-aviso apv-warn">${IAVISO}<span><b>Devolvida:</b> ${esc(pre.devolvido)}</span></div>` : ''}
+    <div class="pd-corpo"><section class="cl-bloco"><h4>Cliente</h4><div class="apv-grade" style="grid-template-columns:2fr 1.3fr 1.3fr 1.6fr 1.3fr">
+      <label class="cl-f"><span>Cliente *</span><select data-pe="cliId"><option value="">— escolha ou digite prospect —</option>${cart.map(c => `<option value="${c.id}"${String(st.cliId) === String(c.id) ? ' selected' : ''}>${esc(nomeExib(c))}</option>`).join('')}<option value="novo"${st.cliId === 'novo' ? ' selected' : ''}>Prospect (novo)</option></select>${st.cliId === 'novo' ? fi('cli', st.cli, 'Nome do prospect') : ''}</label>
+      <label class="cl-f"><span>CNPJ *</span>${fi('cnpj', st.cnpj, '00.000.000/0000-00')}</label><label class="cl-f"><span>Comprador</span>${fi('comprador', st.comprador)}</label>
+      <label class="cl-f"><span>E-mail do cliente</span>${fi('email', st.email, 'email@cliente')}</label><label class="cl-f"><span>Pagamento *</span>${fi('pag', st.pag, 'à vista, 28 DD…')}</label></div></section>
+    ${st.itens.map((it, i) => `<section class="cl-bloco pe-item"><h4>Item ${i + 1}${st.itens.length > 1 ? ` <button class="mini" type="button" data-pe-rm="${i}" style="margin-left:auto">Remover</button>` : ''}</h4>
+      <div class="apv-grade" style="grid-template-columns:2fr 2.2fr 1fr 1fr 1.6fr 1.2fr 1.4fr">
+        <label class="cl-f"><span>Referência *</span>${fi('it' + i + '.ref', it.ref, 'Ex.: Caixa 12 un.')}</label>
+        <label class="cl-f"><span>Medidas internas (mm) *</span><span style="display:flex;gap:4px">${fi('it' + i + '.c', it.c, 'C', '33%')}${fi('it' + i + '.l', it.l, 'L', '33%')}${fi('it' + i + '.a', it.a, 'A', '33%')}</span></label>
+        <label class="cl-f"><span>Onda *</span>${sel('it' + i + '.onda', it.onda, ['', 'B', 'C', 'BC', 'E', 'F'])}</label><label class="cl-f"><span>Qualidade</span>${fi('it' + i + '.qual', it.qual, 'C-04')}</label>
+        <label class="cl-f"><span>Tipo de caixa</span>${sel('it' + i + '.estilo', it.estilo, ESTILOS_ENG)}</label><label class="cl-f"><span>Fechamento</span>${sel('it' + i + '.fech', it.fech, ['Sem fechamento', 'Cola', 'Grampo'])}</label>
+        <label class="cl-f"><span>Cores (quais) *</span>${fi('it' + i + '.cores', it.cores, '2 · preto + vermelho')}</label></div>
+      <div class="apv-grade" style="grid-template-columns:1.2fr 3fr 1fr;margin-top:6px"><label class="cl-f"><span>Solicitação *</span>${sel('it' + i + '.tipoSol', it.tipoSol, ['Item novo', 'Alteração'])}</label>
+        ${it.tipoSol === 'Alteração' ? `<label class="cl-f"><span>O que está sendo alterado *</span>${fi('it' + i + '.alterado', it.alterado)}</label>` : '<span></span>'}
+        <label class="se-rad" style="align-self:end;padding-bottom:8px"><input type="checkbox" data-pe="it${i}.conj"${it.conj ? ' checked' : ''}> É conjunto</label></div>
+      ${it.conj ? `<div style="margin-top:6px">${it.comps.map((cp, k) => `<div style="display:flex;gap:6px;margin-bottom:4px"><input data-pe="it${i}.comp${k}.desc" value="${esc(cp.desc)}" placeholder="Componente (separador, tampa…)" style="flex:1"><input data-pe="it${i}.comp${k}.med" value="${esc(cp.med)}" placeholder="Medidas" style="width:150px"><input data-pe="it${i}.comp${k}.qtd" value="${esc(cp.qtd)}" placeholder="Qtd/conj." style="width:90px"></div>`).join('')}<button class="mini" type="button" data-pe-comp="${i}">＋ Componente</button></div>` : ''}</section>`).join('')}
+    <div><button class="pd-mais" type="button" data-pe-add>＋ Item</button></div>
+    <section class="cl-bloco"><h4>Serviço a executar *</h4><div style="display:flex;gap:16px;flex-wrap:wrap">${SERV_ENG[tipo].map(sv => `<label class="se-rad"><input type="checkbox" data-pe-serv="${esc(sv)}"${st.serv.includes(sv) ? ' checked' : ''}> ${esc(sv)}</label>`).join('')}</div></section>
+    <section class="cl-bloco"><h4>Observações</h4><textarea data-pe="obs" rows="4" style="width:100%;font:inherit">${esc(st.obs)}</textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap"><label class="btn2 ps-file">📎 Anexar (${st.anexos.length}/5)<input type="file" data-pe-anexo multiple hidden></label>${st.anexos.map((a, k) => `<span class="pill p-info">${esc(a)} <button class="mini" type="button" data-pe-anrm="${k}">×</button></span>`).join('')}
+      ${tipo === 'Clichê' ? '<span class="cl-txt">Arte em curva (PDF, AI, CDR, EPS).</span>' : ''}</div></section>
+    <div class="so-rodape"><span data-pe-erro></span></div></div></div>`; };
+  box._redesenha = desenha;
+  const ler = (el) => { const k = el.dataset.pe; if (!k) return; const v = el.type === 'checkbox' ? el.checked : el.value;
+    const mc = k.match(/^it(\d+)\.comp(\d+)\.(\w+)$/), m = k.match(/^it(\d+)\.(\w+)$/);
+    if (mc) st.itens[+mc[1]].comps[+mc[2]][mc[3]] = v; else if (m) st.itens[+m[1]][m[2]] = v; else st[k] = v;
+    if (k === 'cliId' && v && v !== 'novo') { const c = cliDe(+v); st.cli = nomeExib(c); st.cnpj = c.cnpj || ''; st.email = (c.contatos && c.contatos[0] && c.contatos[0].email) || ''; st.comprador = (c.contatos && c.contatos[0] && c.contatos[0].nome) || ''; }
+    if (k === 'cliId' && v === 'novo') { st.cli = ''; st.cnpj = ''; st.email = ''; st.comprador = ''; }
+    if (k === 'cliId' || /\.(tipoSol|conj)$/.test(k)) desenha(); };
+  box.addEventListener('change', (e) => { if (e.target.dataset.peServ) { const sv = e.target.dataset.peServ; st.serv = e.target.checked ? st.serv.concat(sv) : st.serv.filter(x => x !== sv); return; }
+    if (e.target.dataset.peAnexo !== undefined) { const fs = [...e.target.files].map(f => f.name); st.anexos = st.anexos.concat(fs).slice(0, 5); return desenha(); } ler(e.target); });
+  box.addEventListener('input', (e) => { if (e.target.dataset.pe && e.target.tagName !== 'SELECT' && e.target.type !== 'checkbox') { const k = e.target.dataset.pe, mc = k.match(/^it(\d+)\.comp(\d+)\.(\w+)$/), m = k.match(/^it(\d+)\.(\w+)$/); if (mc) st.itens[+mc[1]].comps[+mc[2]][mc[3]] = e.target.value; else if (m) st.itens[+m[1]][m[2]] = e.target.value; else st[k] = e.target.value; } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-pe-add]')) { st.itens.push(novoItemEng()); return desenha(); }
+    const rm = q('[data-pe-rm]'); if (rm) { st.itens.splice(+rm.dataset.peRm, 1); return desenha(); }
+    const cp = q('[data-pe-comp]'); if (cp) { st.itens[+cp.dataset.peComp].comps.push({ desc: '', med: '', qtd: '' }); return desenha(); }
+    const ar = q('[data-pe-anrm]'); if (ar) { st.anexos.splice(+ar.dataset.peAnrm, 1); return desenha(); }
+    if (!q('[data-pe-enviar]')) return;
+    const falta = []; if (!st.cli) falta.push('Cliente'); if (!st.cnpj) falta.push('CNPJ'); if (!st.pag) falta.push('Pagamento'); if (!st.serv.length) falta.push('Serviço a executar');
+    st.itens.forEach((it, i) => { const f = []; if (!it.ref) f.push('referência'); if (!it.c || !it.l || (it.estilo !== 'Chapa' && it.estilo.indexOf('Acessório') < 0 && !it.a)) f.push('medidas'); if (!it.onda) f.push('onda'); if (!it.cores) f.push('cores'); if (it.tipoSol === 'Alteração' && !it.alterado) f.push('o que está sendo alterado'); if (it.conj && !it.comps.some(c => c.desc)) f.push('componentes'); if (f.length) falta.push(`item ${i + 1}: ${f.join(', ')}`); });
+    if (tipo === 'Clichê' && st.serv.some(x => x === 'Produzir' || x === 'Clichê') && !st.anexos.length) falta.push('arte do cliente (anexo)');
+    if (falta.length) { const el = box.querySelector('[data-pe-erro]'); el.innerHTML = `<b class="so-erro">Falta:</b> ${esc(falta.join(' · '))}`; return toast('Preencha os campos obrigatórios (*)'); }
+    const prod = st.itens.map(x => x.ref).join(', ');
+    if (pre) { Object.assign(pre, JSON.parse(JSON.stringify(st)), { rev: (pre.rev || 0) + 1, devolvido: null, etapa: 0, resp: SETOR_ENG[tipo] }); pre.hist.push({ data: HOJE_ATV, por: REP_LOGADO, txt: 'Corrigida e reenviada · Rev. ' + pre.rev });
+      registrar(tipo === 'Amostra' ? 'Amostra' : 'Clichê', pre.n, 'Alterou', [['Revisão', String(pre.rev - 1), String(pre.rev)]], 'Comercial › Portal › Pedir ' + tipo.toLowerCase()); const s = SOLICITACOES.find(x => x.p === pre.n); if (s) s.prod = prod; sincSolEng(pre);
+      NOTIF_FIXAS.unshift({ t: SETOR_ENG[tipo] + ' · reenviada', d: pre.n + ' · Rev. ' + pre.rev + ' · ' + pre.cli, tela: tipo === 'Amostra' ? 'engAmostras' : 'engClicheria' }); marcarNotif();
+      box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span><b class="proto">${pre.n}</b> reenviada (Rev. ${pre.rev}) para ${SETOR_ENG[tipo]}.</span></div></div>`; return; }
+    const n = engSeq(tipo), e2 = { n, tipo, rep: REP_LOGADO, dataEnvio: HOJE_ATV, ...JSON.parse(JSON.stringify(st)), etapa: 0, rev: 0, hist: [{ data: HOJE_ATV, por: REP_LOGADO, txt: 'Enviada' }], interno: {} };
+    ENG_SOL[n] = e2; SOLICITACOES.unshift({ p: n, tipo, cli: st.cli, prod, data: HOJE_ATV.slice(0, 5), etapa: 0, resp: SETOR_ENG[tipo], rep: REP_LOGADO, eng: true });
+    registrar(tipo === 'Amostra' ? 'Amostra' : 'Clichê', n, 'Criou', [['Cliente', '', st.cli], ['Itens', '', String(st.itens.length)], ['Serviços', '', st.serv.join(', ')]], 'Comercial › Portal › Pedir ' + tipo.toLowerCase());
+    NOTIF_FIXAS.unshift({ t: SETOR_ENG[tipo] + ' · nova solicitação', d: n + ' · ' + st.cli, tela: tipo === 'Amostra' ? 'engAmostras' : 'engClicheria' }); marcarNotif();
+    document.querySelectorAll('[data-po-lista]').forEach(b => b._redesenha && b._redesenha());
+    box.innerHTML = `<div class="cl-novo-tela"><div class="okbox"><span>✓</span><span>Solicitação <b class="proto">${n}</b> enviada para ${SETOR_ENG[tipo]}.</span></div></div>`; });
+  desenha();
+};
+TELAS.portalAmostra = telaPedidoEng('Amostra');
+TELAS.portalCliche = telaPedidoEng('Clichê');
+/* Card do representante em Minhas solicitações */
+function engCardRepHTML(s){ const e = ENG_SOL[s.p]; if (!e) return '';
+  const itens = `<table class="pd-tab"><thead><tr><th>Item</th><th>Medidas</th><th>Onda</th><th>Tipo</th><th>Cores</th></tr></thead><tbody>${e.itens.map(it => `<tr><td><b>${esc(it.ref)}</b>${it.conj ? ' <span class="pill p-info">conjunto</span>' : ''}</td><td class="mono">${esc(it.c)}×${esc(it.l)}${it.a ? '×' + esc(it.a) : ''}</td><td>${esc(it.onda)}</td><td>${esc(it.estilo)}</td><td>${esc(it.cores)}</td></tr>`).join('')}</tbody></table>`;
+  const custo = e.interno.custoTotal ? `<section class="cl-bloco"><h4>Custo</h4><p style="margin:0"><b>${brl(e.interno.custoTotal)}</b>${e.tipo === 'Clichê' ? ` · clichê ${brl((e.interno.vCliche || 0) * (1 + ENG_PARAM.acresc / 100))} · faca ${brl((e.interno.vFaca || 0) * (1 + ENG_PARAM.acresc / 100))}` : ''}</p>
+    ${e.etapa === 2 && !e.reprovado ? `<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="go" type="button" data-eng-aprov="${e.n}">Cliente aprovou</button><input data-eng-repmot placeholder="Motivo da reprovação" style="width:220px"><button class="btn2" type="button" data-eng-reprov="${e.n}">Cliente reprovou</button></div>` : ''}</section>` : '';
+  return `${e.devolvido ? `<div class="cl-aviso apv-warn">${IAVISO}<span><b>Devolvida por ${esc(SETOR_ENG[e.tipo])}:</b> ${esc(e.devolvido)} <button class="go mini" type="button" data-eng-corrigir="${e.n}">Corrigir e reenviar</button></span></div>` : ''}
+    <section class="cl-bloco"><h4>${esc(e.tipo)} · ${e.itens.length} item(ns) <small>${esc(e.serv.join(' · '))}${e.rev ? ' · Rev. ' + e.rev : ''}</small></h4>${itens}${e.anexos.length ? `<p class="cl-txt" style="margin:6px 0 0">📎 ${e.anexos.map(esc).join(' · ')}</p>` : ''}</section>${custo}`; }
+function engCliqueRep(box, ev, desenha){ const q = (x) => ev.target.closest(x);
+  const c = q('[data-eng-corrigir]'); if (c) { const e = ENG_SOL[c.dataset.engCorrigir]; abrirTelaPortal(e.tipo === 'Amostra' ? 'portalAmostra' : 'portalCliche', (n) => { n._revEng = e.n; }); return true; }
+  const a = q('[data-eng-aprov]'); if (a) { const e = ENG_SOL[a.dataset.engAprov]; e.etapa = 3; engHist(e, 'Cliente aprovou o custo', REP_LOGADO); sincSolEng(e); NOTIF_FIXAS.unshift({ t: SETOR_ENG[e.tipo] + ' · cliente aprovou', d: e.n + ' · seguir para desenho/produção', tela: e.tipo === 'Amostra' ? 'engAmostras' : 'engClicheria' }); marcarNotif(); toast('Aprovado · ' + SETOR_ENG[e.tipo] + ' avisada'); desenha(); return true; }
+  const r = q('[data-eng-reprov]'); if (r) { const m = (box.querySelector('[data-eng-repmot]') || {}).value || ''; if (!m.trim()) { toast('Escreva o motivo'); return true; } const e = ENG_SOL[r.dataset.engReprov]; e.reprovado = m.trim(); engHist(e, 'Cliente reprovou: ' + m.trim(), REP_LOGADO); sincSolEng(e); toast('Registrado'); desenha(); return true; }
+  return false; }
+/* Setores Amostras e Clicheria */
+function telaSetorEng(box, tipo){
+  box.classList.add('cl-box'); const st = box._se || (box._se = { aba: 'painel', f: '', sel: null, c: { num: '', cli: '', rep: '', sit: '', de: '', ate: '', mostrar: false }, mot: '' });
+  const perm = tipo === 'Amostra' ? 'atenderAmostra' : 'atenderClicheria';
+  const lista = () => Object.values(ENG_SOL).filter(e => e.tipo === tipo).sort((a, b) => dataNumA(b.dataEnvio) - dataNumA(a.dataEnvio));
+  const sitDe = (e) => e.reprovado ? 'Reprovada pelo cliente' : e.devolvido ? 'Devolvida' : ETAPAS_ENG[e.etapa];
+  const pill = (e) => `<span class="pill ${e.reprovado || e.devolvido ? 'p-bad' : e.etapa === 4 ? 'p-ok' : e.etapa === 0 ? 'p-info' : 'p-warn'}">${sitDe(e)}</span>${engAtrasada(e) ? ' <span class="pill p-bad">atrasada</span>' : ''}`;
+  const FILTROS = [['novas', 'Novas', 'chegaram e ninguém assumiu', e => e.etapa === 0 && !e.devolvido], ['custo', 'Em custo', 'calculando o custo', e => e.etapa === 1], ['cliente', 'Aguardando cliente', 'custo enviado ao representante', e => e.etapa === 2 && !e.reprovado],
+    ['prod', 'Em desenho/produção', 'aprovadas, em execução', e => e.etapa === 3], ['dev', 'Devolvidas', 'esperando correção do representante', e => !!e.devolvido], ['atr', 'Atrasadas', `mais de ${ENG_PARAM.prazoDias} dias úteis`, engAtrasada]];
+  const tabela = (l) => `<table class="pd-tab"><thead><tr><th>Nº</th><th>Cliente</th><th>Representante</th><th class="num">Itens</th><th>Serviços</th><th>Enviada</th><th>Situação</th></tr></thead><tbody>${l.map(e => `<tr data-se="${e.n}"><td class="mono"><b>${e.n}</b>${e.rev ? ' <small>Rev. ' + e.rev + '</small>' : ''}</td><td>${esc(e.cli)}</td><td>${esc(e.rep)}</td><td class="num">${e.itens.length}</td><td class="cl-txt">${esc(e.serv.join(', '))}</td><td>${e.dataEnvio}</td><td>${pill(e)}</td></tr>`).join('') || '<tr><td colspan="7" class="cl-txt">Nenhuma.</td></tr>'}</tbody></table>`;
+  const detalhe = (e) => { const pd = pode(perm), it = e.interno, rad = (k, ops) => ops.map(o => `<label class="se-rad"><input type="radio" name="${k}" data-se-i="${k}" value="${o}"${it[k] === o ? ' checked' : ''}${pd ? '' : ' disabled'}> ${o}</label>`).join(' ');
+    const v = (k) => `<input data-se-i="${k}" value="${it[k] != null ? String(it[k]).replace('.', ',') : ''}" style="width:110px;text-align:right"${pd ? '' : ' disabled'}>`, ac = 1 + ENG_PARAM.acresc / 100;
+    const interno = tipo === 'Clichê' ? `<div class="apv-grade" style="grid-template-columns:1fr 1fr"><div><h5 style="margin:0 0 4px">Clichê</h5><p style="margin:0 0 4px">${rad('clTipo', ['Novo', 'Aproveitamento'])}</p><p style="margin:0 0 4px">${rad('clMat', ['Borracha', 'Cyrel'])}</p>
+        <textarea data-se-i="clObs" rows="3" style="width:100%;font:inherit" placeholder="Anotações do clichê"${pd ? '' : ' disabled'}>${esc(it.clObs || '')}</textarea><p style="margin:4px 0 0">Valor sem acréscimo ${v('vCliche')} · com ${ENG_PARAM.acresc}%: <b data-se-ac="vCliche">${brl((it.vCliche || 0) * ac)}</b></p></div>
+      <div><h5 style="margin:0 0 4px">Faca</h5><p style="margin:0 0 4px">${rad('fcTipo', ['Plana', 'Rotativa'])}</p><p style="margin:0 0 4px">Arranjos por batida ${v('arranjos')}</p>
+        <textarea data-se-i="fcObs" rows="3" style="width:100%;font:inherit" placeholder="Anotações da faca"${pd ? '' : ' disabled'}>${esc(it.fcObs || '')}</textarea><p style="margin:4px 0 0">Valor sem acréscimo ${v('vFaca')} · com ${ENG_PARAM.acresc}%: <b data-se-ac="vFaca">${brl((it.vFaca || 0) * ac)}</b></p></div></div>`
+      : `<div class="apv-grade" style="grid-template-columns:repeat(4,minmax(0,1fr))"><label class="cl-f"><span>Quem faz</span><input data-se-i="quem" value="${esc(it.quem || '')}"${pd ? '' : ' disabled'}></label><label class="cl-f"><span>Previsto para</span><input data-se-i="prev" value="${esc(it.prev || '')}" placeholder="dd/mm"${pd ? '' : ' disabled'}></label><label class="cl-f"><span>Peças</span><input data-se-i="pecas" value="${esc(it.pecas || '')}"${pd ? '' : ' disabled'}></label><label class="cl-f"><span>Custo da amostra (R$)</span>${v('vAmostra')}</label></div>
+        <textarea data-se-i="amObs" rows="3" style="width:100%;font:inherit;margin-top:6px" placeholder="Anotações"${pd ? '' : ' disabled'}>${esc(it.amObs || '')}</textarea>`;
+    const acoes = !pd ? '' : e.reprovado || e.etapa === 4 ? '' : e.devolvido ? '<span class="cl-txt">Aguardando correção do representante.</span>'
+      : `${e.etapa === 0 ? '<button class="go" type="button" data-se-acao="assumir">Assumir</button>' : ''}${e.etapa === 1 ? '<button class="go" type="button" data-se-acao="custo">Custo pronto → representante</button>' : ''}${e.etapa === 3 ? '<button class="go" type="button" data-se-acao="concluir">Concluir</button>' : ''}
+        <span style="flex:1"></span><input data-se-mot placeholder="Motivo (ex.: medidas incorretas)" style="width:240px"><button class="btn2" type="button" data-se-acao="devolver">Devolver ao representante</button>`;
+    return `<div class="cl-ficha"><div class="cl-cab"><button class="voltar" type="button" data-se-volta>‹ ${SETOR_ENG[tipo]}</button><div class="cl-nome"><b><span class="mono">${e.n}</span>${e.rev ? ' · Rev. ' + e.rev : ''} · ${esc(e.cli)}</b><small>${esc(e.rep)} · enviada ${e.dataEnvio} · CNPJ ${esc(e.cnpj)} · ${esc(e.comprador || '—')} · ${esc(e.email || '—')} · pagamento ${esc(e.pag)}</small></div>${pill(e)}</div>
+      <div class="pd-corpo"><section class="cl-bloco"><h4>Itens <small>${esc(e.serv.join(' · '))}</small></h4><table class="pd-tab"><thead><tr><th>Referência</th><th>Medidas internas</th><th>Onda</th><th>Qualidade</th><th>Tipo</th><th>Fechamento</th><th>Cores</th><th>Solicitação</th></tr></thead><tbody>${e.itens.map(x => `<tr><td><b>${esc(x.ref)}</b>${x.conj ? `<br><small class="cl-txt">conjunto: ${x.comps.map(c => esc(c.desc + (c.qtd ? ' ×' + c.qtd : ''))).join(', ')}</small>` : ''}</td><td class="mono">${esc(x.c)}×${esc(x.l)}${x.a ? '×' + esc(x.a) : ''}</td><td>${esc(x.onda)}</td><td>${esc(x.qual || '—')}</td><td>${esc(x.estilo)}</td><td>${esc(x.fech)}</td><td>${esc(x.cores)}</td><td>${esc(x.tipoSol)}${x.alterado ? ': ' + esc(x.alterado) : ''}</td></tr>`).join('')}</tbody></table>
+        ${e.obs ? `<p style="margin:6px 0 0;white-space:pre-wrap">${esc(e.obs)}</p>` : ''}${e.anexos.length ? `<p class="cl-txt" style="margin:6px 0 0">📎 ${e.anexos.map(esc).join(' · ')}</p>` : ''}</section>
+        <section class="cl-bloco"><h4>${tipo === 'Clichê' ? 'Cálculos da Clicheria' : 'Execução da amostra'}${it.dataCusto ? ' <small>custo em ' + it.dataCusto + '</small>' : ''}</h4>${interno}</section>
+        ${acoes ? `<section class="cl-bloco"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${acoes}</div></section>` : ''}
+        <section class="cl-bloco"><h4>Histórico</h4><ul class="cl-tempo">${e.hist.slice().reverse().map(h => `<li><span class="mono">${esc(h.data)}</span><div>${esc(h.txt)}<small>${esc(h.por)}</small></div></li>`).join('')}</ul></section></div></div>`; };
+  const consulta = () => { const c = st.c, todas = lista(), l = c.mostrar ? todas.filter(e => (!c.num || e.n.toLowerCase().includes(c.num.toLowerCase())) && (!c.cli || e.cli === c.cli) && (!c.rep || e.rep === c.rep) && (!c.sit || sitDe(e) === c.sit) && (!c.de || dataNumA(e.dataEnvio) >= dataNumA(c.de)) && (!c.ate || dataNumA(e.dataEnvio) <= dataNumA(c.ate))) : [];
+    const sl = (k, ops) => `<select data-se-c="${k}"><option value="">Todos</option>${ops.map(o => `<option${c[k] === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    return `<div class="cl-topo"><label class="cl-f"><span>Nº</span><input data-se-c="num" value="${esc(c.num)}" style="width:100px"></label><label class="cl-f"><span>Cliente</span>${sl('cli', [...new Set(todas.map(e => e.cli))].sort())}</label><label class="cl-f"><span>Representante</span>${sl('rep', [...new Set(todas.map(e => e.rep))].sort())}</label>
+      <label class="cl-f"><span>Situação</span>${sl('sit', [...ETAPAS_ENG, 'Devolvida', 'Reprovada pelo cliente'])}</label><label class="cl-f"><span>De</span><input data-se-c="de" value="${esc(c.de)}" placeholder="dd/mm/aaaa" style="width:110px"></label><label class="cl-f"><span>Até</span><input data-se-c="ate" value="${esc(c.ate)}" placeholder="dd/mm/aaaa" style="width:110px"></label>
+      <button class="go" type="button" data-se-cf>Filtrar</button><button class="btn2" type="button" data-se-cl>Limpar filtros</button><span style="flex:1"></span>${c.mostrar ? '<button class="mini" type="button" data-se-imp>Imprimir lista</button>' : ''}</div>
+      <div class="pd-corpo">${c.mostrar ? `<section class="cl-bloco">${tabela(l)}</section>` : '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b></div>'}</div>`; };
+  const desenha = () => { const e = st.sel && ENG_SOL[st.sel];
+    const abas = `<div class="calc-mk" style="padding:8px 12px 0">${[['painel', 'Painel'], ['consulta', 'Consulta']].map(([k, t]) => `<button class="mini" type="button" data-se-aba="${k}" aria-pressed="${st.aba === k && !e}">${t}</button>`).join('')}</div>`;
+    if (e) { box.innerHTML = detalhe(e); return; }
+    if (st.aba === 'consulta') { box.innerHTML = abas + consulta(); return; }
+    const l = lista(), fl = st.f ? l.filter(FILTROS.find(x => x[0] === st.f)[3]) : l.filter(x => x.etapa < 4 && !x.reprovado);
+    box.innerHTML = abas + `<div class="pd-corpo"><div class="ps-tiles">${FILTROS.map(([k, t, d, fn]) => { const n = l.filter(fn).length; return `<button class="ps-tile${k === 'atr' && n ? ' al' : ''}" type="button" data-se-f="${k}" aria-pressed="${st.f === k}"><span class="ps-n">${n}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span></button>`; }).join('')}</div>
+      <section class="cl-bloco" style="margin-top:8px"><h4>${st.f ? FILTROS.find(x => x[0] === st.f)[1] : 'Em aberto'} <small>${fl.length}</small>${st.f ? ' <button class="mini" type="button" data-se-f="">Todas em aberto</button>' : ''}</h4>${tabela(fl)}</section></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.seC) { st.c[t.dataset.seC] = t.value; return; }
+    if (t.dataset.seI && st.sel) { const e = ENG_SOL[st.sel], k = t.dataset.seI; e.interno[k] = /^(v|arranjos)/.test(k) ? (parseBR(t.value) || 0) : t.value; const sp = box.querySelector(`[data-se-ac="${k}"]`); if (sp) sp.textContent = brl((e.interno[k] || 0) * (1 + ENG_PARAM.acresc / 100)); } });
+  box.addEventListener('click', (ev) => { const q = (x) => ev.target.closest(x);
+    const ab = q('[data-se-aba]'); if (ab) { st.aba = ab.dataset.seAba; st.sel = null; return desenha(); }
+    const f = q('[data-se-f]'); if (f) { st.f = f.dataset.seF; return desenha(); }
+    const r = q('tr[data-se]'); if (r) { st.sel = r.dataset.se; return desenha(); }
+    if (q('[data-se-volta]')) { st.sel = null; return desenha(); }
+    if (q('[data-se-cf]')) { box.querySelectorAll('[data-se-c]').forEach(el => { st.c[el.dataset.seC] = el.value; }); st.c.mostrar = true; return desenha(); }
+    if (q('[data-se-cl]')) { st.c = { num: '', cli: '', rep: '', sit: '', de: '', ate: '', mostrar: false }; return desenha(); }
+    if (q('[data-se-imp]')) { const rows = [...box.querySelectorAll('tr[data-se]')].map(tr => [...tr.children].map(td => td.textContent)); return imprimirDoc(`<div class="a4"><h2>${SETOR_ENG[tipo]} · consulta</h2><table class="pa-tab"><thead><tr>${['Nº', 'Cliente', 'Representante', 'Itens', 'Serviços', 'Enviada', 'Situação'].map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(rw => `<tr>${rw.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`, SETOR_ENG[tipo]); }
+    const a = q('[data-se-acao]'); if (!a || !st.sel || !pode(perm)) return; const e = ENG_SOL[st.sel], k = a.dataset.seAcao, setor = SETOR_ENG[tipo];
+    if (k === 'assumir') { e.resp = USUARIO.nome + ' (' + setor + ')'; e.etapa = e.serv.includes('Custo') ? 1 : 3; engHist(e, 'Assumida por ' + USUARIO.nome); sincSolEng(e); toast('Assumida'); return desenha(); }
+    if (k === 'custo') { const it = e.interno, ac = 1 + ENG_PARAM.acresc / 100, tot = tipo === 'Clichê' ? ((it.vCliche || 0) + (it.vFaca || 0)) * ac : (it.vAmostra || 0); if (!tot) return toast('Informe o valor');
+      it.custoTotal = tot; it.dataCusto = HOJE_ATV; e.etapa = 2; engHist(e, 'Custo pronto: ' + brl(tot)); sincSolEng(e);
+      NOTIF_FIXAS.unshift({ t: e.tipo + ' · custo pronto', d: e.n + ' · ' + e.cli + ' · ' + brl(tot), tela: 'portalSolicitacoes' }); marcarNotif(); toast('Custo enviado ao representante'); return desenha(); }
+    if (k === 'concluir') { e.etapa = 4; engHist(e, 'Concluída'); sincSolEng(e); if (tipo === 'Clichê') { (window.FERRAMENTAL_NOVO = window.FERRAMENTAL_NOVO || []).push({ n: e.n, cli: e.cli, itens: e.itens.map(x => x.ref), data: HOJE_ATV }); engHist(e, 'Clichê/faca registrado em Ferramental (' + e.cli + ')'); }
+      NOTIF_FIXAS.unshift({ t: e.tipo + ' · concluída', d: e.n + ' · ' + e.cli, tela: 'portalSolicitacoes' }); marcarNotif(); toast('Concluída · representante avisado'); return desenha(); }
+    if (k === 'devolver') { const m = (box.querySelector('[data-se-mot]') || {}).value || ''; if (!m.trim()) return toast('Escreva o motivo'); e.devolvido = m.trim(); engHist(e, 'Devolvida ao representante: ' + m.trim()); sincSolEng(e);
+      NOTIF_FIXAS.unshift({ t: e.tipo + ' devolvida · corrigir', d: e.n + ' · ' + m.trim(), tela: 'portalSolicitacoes' }); marcarNotif(); toast('Devolvida · representante avisado'); return desenha(); } });
+  desenha();
+}
+TELAS.engAmostras = (box) => telaSetorEng(box, 'Amostra');
+TELAS.engClicheria = (box) => telaSetorEng(box, 'Clichê');
+/* Exemplos fictícios para o painel (depois que o resto carregou) */
+setTimeout(() => { const base = (n, tipo, cli, dias, etapa, extra) => { const d = dataDe(HOJE_ATV); d.setDate(d.getDate() - dias); const dt = d.toLocaleDateString('pt-BR');
+  ENG_SOL[n] = { n, tipo, rep: 'Rafael', dataEnvio: dt, cli, cliId: 1, cnpj: '12.345.678/0001-90', comprador: 'Fernanda Alves', email: 'fernanda@horizonte.exemplo', pag: '28 DD', itens: [{ ...novoItemEng(), ref: 'Caixa teste ' + n.slice(-2), c: '300', l: '200', a: '150', onda: 'C', qual: 'C-04', cores: '1 · preto' }], serv: tipo === 'Amostra' ? ['Custo', 'Produzir amostra'] : ['Custo', 'Clichê'], obs: '', anexos: tipo === 'Clichê' ? ['arte-exemplo.pdf'] : [], etapa, rev: 0, hist: [{ data: dt, por: 'Rafael', txt: 'Enviada' }], interno: {}, ...(extra || {}) };
+  SOLICITACOES.push({ p: n, tipo, cli, prod: ENG_SOL[n].itens[0].ref, data: dt.slice(0, 5), etapa, resp: SETOR_ENG[tipo], rep: 'Rafael', eng: true }); };
+  base('AM-0001', 'Amostra', 'Horizonte', 9, 0); base('AM-0002', 'Amostra', 'Serra Azul', 2, 1); base('CC-0001', 'Clichê', 'Horizonte', 3, 0); base('CC-0002', 'Clichê', 'Serra Azul', 12, 3); }, 0);
+
 TELAS.relInativos = (box) => relatorioTela(box, { titulo:'Clientes inativos e perdidos', semPeriodo:true, rotAgrupar:'Sem comprar há', dica:'Quem parou de comprar, com o valor que comprava.',
   agrupar:[['60', '60 dias ou mais'], ['90', '90 dias ou mais'], ['180', '180 dias ou mais']],
   onClick: (e) => { const b = e.target.closest('[data-rl-agenda]'); if (!b) return false; const c = cliDe(+b.dataset.rlAgenda); ATIVIDADES.push({ id: ATIVIDADES.length + 1, rep: repDe(c) || REP_LOGADO, cli: nomeExib(c), data: HOJE_ATV, hora:'', tipo:'Visita', txt:'Reativar cliente (sem comprar)', feita:false });
@@ -8521,6 +8683,8 @@ const ACOES = [
   ['comercial/credito','liberarCredito','Liberar pedido no crédito','Prospect e cliente bloqueado'],
   ['comercial/credito','alterarLimite','Alterar limite de crédito',''],
   ['comercial/vendas','verComissoesTodas','Ver as comissões de todos','Sem ela, cada um vê só a sua'],
+  ['industrial/engprod','atenderAmostra','Atender solicitações de amostra','Assumir, custo, devolver, concluir'],
+  ['industrial/engprod','atenderClicheria','Atender solicitações de clichê','Assumir, custo, devolver, concluir'],
   ['comercial/vendas','bloquearEntrega','Bloquear entrega de produto ou item de pedido','O PCP é avisado'],
   ['comercial/vendas','reajustarPrecos','Reajustar preços vigentes em lote','Contratos de preço fixo ficam de fora'],
   ['comercial/vendas','atenderSAC','Atender SAC (responder, encaminhar, resolver)',''],
@@ -8557,9 +8721,9 @@ const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
   perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'atenderSAC aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
   perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista alterarPedidoPCP', 2),
-  perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
+  perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista atenderAmostra atenderClicheria', 2),
   perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'verComissoesTodas atenderSAC reajustarPrecos liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
-  perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
+  perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista atenderAmostra atenderClicheria', 2),
   perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente docsCredito', 2),
 ];
 const USUARIOS = [

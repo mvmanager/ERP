@@ -32,7 +32,8 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
 | Solicitações | Solicitar orçamento (prospect com CNPJ, itens com desenho e peso, revisões, Cliente aceitou/recusou) | ✅ |
-| | Pedir amostra · Pedir clichê · Pedir desenvolvimento de produto | 🟡 formulário simples (falta o layout definitivo) |
+| | Pedir amostra · Pedir clichê (vários itens, serviços, anexos; setores Amostras e Clicheria na Engenharia de produto; 22/12) | ✅ |
+| | Pedir desenvolvimento de produto | 🟡 formulário simples (falta definir) |
 | | Minhas solicitações (etapas, preço pronto, PDF, aceite) | ✅ |
 | Meus clientes | Carteira de clientes (só os dele, gerar orçamento de produtos já cadastrados) | ✅ |
 | Meus pedidos | Acompanhar pedidos (etapa de cada pedido) | ✅ |

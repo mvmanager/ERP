@@ -1705,6 +1705,26 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - A etiqueta **🔒 bloqueado** aparece nas Entregas, na ficha do pedido e no Portal › Acompanhar pedidos.
   - Liberar exige motivo. Sem a permissão, a tela mostra só a lista.
 
+### Pedir amostra / Pedir clichê e setores Amostras e Clicheria (usuário, 22/12; fotos 390–396)
+
+- **No Portal**, Pedir amostra e Pedir clichê são **dois menus**, os dois **só para item novo** (sem busca de produto cadastrado). Os campos dos prints mandados pelo usuário foram só referência; o desenho é nosso.
+  - Cabeçalho: representante e data automáticos; cliente ou prospect, CNPJ, comprador, e-mail do cliente e pagamento.
+  - **Vários itens** por solicitação. Cada item tem referência, medidas internas, onda, qualidade, tipo de caixa, fechamento (sem, cola, grampo), cores, item novo ou alteração (com "o que está sendo alterado") e **conjunto** com os componentes.
+  - **Serviço a executar**:
+    - Amostra: Custo · Desenho (A4) · Produzir amostra.
+    - Clichê: Custo · Produzir · Desenho (A4) · Clichê · Faca.
+  - Observações e até 5 anexos. No clichê, para produzir, a **arte do cliente é obrigatória**.
+  - Numeração AM-0001 / CC-0001. Só envia com os obrigatórios preenchidos.
+- **Setores** em Industrial › Engenharia de produto › **Amostras** e **Clicheria**:
+  - **Painel** em quadradinhos: Novas, Em custo, Aguardando cliente, Em desenho/produção, Devolvidas, Atrasadas (prazo de 5 dias úteis).
+  - **Consulta** que começa vazia, com filtros e Imprimir lista. **Histórico** de tudo em cada solicitação.
+  - Na solicitação: **Assumir** → **Custo pronto** (o representante é avisado com o valor) → o representante registra **Cliente aprovou/reprovou** → Em desenho/produção → **Concluir**.
+  - **Devolver ao representante** com motivo. Ele usa **Corrigir e reenviar**, e a solicitação volta como Rev. 1, 2… com o histórico guardado.
+  - **Cálculos da Clicheria** (só o setor vê o detalhe): clichê novo ou aproveitamento, borracha ou cyrel, faca plana ou rotativa, arranjos por batida, anotações, valor sem acréscimo e com acréscimo (20% de exemplo, parâmetro). O representante vê só o valor final.
+  - **Execução da amostra**: quem faz, data prevista, peças, custo e anotações.
+  - Ações `atenderAmostra` / `atenderClicheria` para Administrador, Projeto e Desenvolvimento e Industrial. Sem a ação, só a consulta.
+- **Pedir desenvolvimento** continua simples, esperando a definição do usuário.
+
 ### Escopo das entregas (decisão do usuário, 15/12)
 - **Entrega 1 · primeiro cliente** (a empresa onde o usuário trabalha, que usa contabilidade e RH por fora): todos os
   módulos, menos Contabilidade e Folha/Treinamento. **RH › Cargos e salários entra**, feito por último.
@@ -1847,6 +1867,8 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Aprovação de pedidos (BID ganho) | Contratos (BID): preço fixo no período, consumo × previsto, pedidos contra o contrato → PCP | Aceite do cliente |
 | Preços vigentes | Preço puxado no pedido lançado à mão; aviso de reajuste aos representantes | Pedidos, Contratos (BID) |
 | Bloqueios (produto / item) | Aviso ao PCP; etiqueta em Entregas, ficha do pedido e Portal › Acompanhar pedidos; histórico | Produtos, Pedidos |
+| Portal › Pedir amostra / Pedir clichê | Engenharia de produto › Amostras / Clicheria (fila, painel, consulta) | Carteira do representante |
+| Amostras / Clicheria | Custo pronto e conclusão → aviso ao representante (Minhas solicitações); clichê/faca concluído → Ferramental do cliente; valor do custo para a Central usar no orçamento | Solicitação do representante |
 
 ## Ligação com equipamentos da fábrica (plano)
 - O sistema poderá receber dados de **máquinas** (velocidade, metros, caixas, paradas),
