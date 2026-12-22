@@ -150,8 +150,8 @@ body.modo-modulo .brand .logo { width: 28px; height: 28px; }
 .logo { flex: none; object-fit: contain; }
 
 /* ── Tela de entrada (aprovada 20/12/2026): sempre escura, céu estrelado ao fundo ── */
-.login { --l-ln: #3a3029; --l-ln2: #2a231e; --l-ink: #f3ece3; --l-mu: #a8998a; --l-ouro: #c9a46a;
-  position: relative; min-height: 100vh; overflow: hidden; color: var(--l-ink); color-scheme: dark;
+.login { --l-ln: #3a3029; --l-ln2: #2a231e; --l-ink: #faf7f2; --l-mu: #cbbfb1; --l-ouro: #c9a46a;
+  position: relative; min-height: 100vh; overflow: hidden; color: var(--l-ink); color-scheme: dark; font-weight: 450; font-optical-sizing: auto; -webkit-font-smoothing: auto;
   background: radial-gradient(90% 70% at 30% 25%, #0e1220, #05060a 72%); font-family: var(--f-body); }
 .ceu-estrelado { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .login-centro { position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: 40px max(4vw, 16px); }
@@ -164,7 +164,7 @@ body.modo-modulo .brand .logo { width: 28px; height: 28px; }
 .login-lead { color: var(--l-mu); font-size: clamp(17px, 1.4vw, 20px); margin: 0 auto 26px; max-width: 500px; line-height: 1.5; }
 .login-destaques { border-top: 1px solid var(--l-ln2); padding-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .login-destaques div { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
-.login-destaques small { display: block; color: var(--l-mu); font-weight: 400; margin-top: 4px; font-size: 13px; }
+.login-destaques small { display: block; color: var(--l-mu); font-weight: 450; margin-top: 4px; font-size: 13px; }
 .login-ic, .login-cad { border: 1px solid rgba(201, 164, 106, .38); background: rgba(201, 164, 106, .08); display: grid; place-items: center; color: var(--l-ouro); }
 .login-ic { width: 38px; height: 38px; border-radius: 11px; margin: 0 auto 10px; }
 .login-ic svg { width: 19px; height: 19px; }
