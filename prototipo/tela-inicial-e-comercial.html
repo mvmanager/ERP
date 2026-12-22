@@ -63,14 +63,19 @@ button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=
 .ps-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.ps-nada{color:var(--muted);padding:10px}
 .ps-supw{max-width:560px;margin:24px auto;padding:0 22px;width:100%}.ps-supw>p{color:var(--muted);margin:0 0 12px}
 .ps-form{display:grid;gap:10px}.ps-form label{display:grid;gap:4px;font-size:12.5px;font-weight:600;color:var(--muted)}.ps-form textarea,.ps-form input{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;min-height:40px}.ps-form textarea{min-height:90px}.ps-form .ps-go{justify-self:start}
-@media(prefers-reduced-motion:no-preference){.ps-jan{animation:psAbre .32s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 100%}@keyframes psAbre{from{opacity:0;transform:translate(6%,8%) scale(.86)}}
+@media(prefers-reduced-motion:no-preference){.ps-jan{animation:psAbre .32s cubic-bezier(.2,.8,.2,1) both;transform-origin:100% 100%}@keyframes psAbre{from{opacity:0;transform:translate(6%,8%) scale(.86)}}.ps-veu.esq .ps-jan{animation-name:psAbreE}@keyframes psAbreE{from{opacity:0;transform:translate(-6%,8%) scale(.86)}}.ps-veu.esq .ps-jan.min{animation-name:psMinE}@keyframes psMinE{to{opacity:0;transform:translate(-42%,46%) scale(.1)}}
   .ps-jan.min{animation:psMin .27s ease-in forwards}@keyframes psMin{to{opacity:0;transform:translate(42%,46%) scale(.1)}}.ps-veu.sai{transition:opacity .27s;opacity:0}
   .ps-eu,.ps-sir{animation:psSobe .3s both}@keyframes psSobe{from{opacity:0;transform:translateY(10px)}}
   .ps-fab.tem::after{animation:psOnda 2.2s ease-out infinite}@keyframes psOnda{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
   .ps-av:not(.lido) .ps-dot{animation:psPulsa 1.8s ease-out infinite}@keyframes psPulsa{0%{box-shadow:0 0 0 0 rgba(169,116,63,.6)}100%{box-shadow:0 0 0 8px rgba(169,116,63,0)}}}
 @media(max-width:760px){.ps-jan{width:94vw;height:88vh}.ps-top{grid-template-columns:1fr auto}.ps-nav{grid-column:1/-1;grid-row:2}.ps-nav button{flex:1;justify-content:center;padding:0 8px}.ps-split{grid-template-columns:1fr}.ps-ch{grid-template-columns:34px minmax(0,1fr)}.ps-ch>.ps-go,.ps-ch>.ps-btr{grid-column:1/-1;justify-self:start}.ps-eu{max-width:88%}}
-body:has(.jan) .ps-fab{bottom:64px}
-@media(max-width:760px){body:has(.jan) .ps-fab{bottom:18px}}
+body:has(.jan) .ps-fab:not(.movido){bottom:64px}
+@media(max-width:760px){body:has(.jan) .ps-fab:not(.movido){bottom:18px}}
+/* busca da tela inicial saiu: a busca é pelo painel Sirion (usuário, 22/12) */
+.hero .buscar{display:none!important}
+.ps-fab{touch-action:none}.ps-fab.arrastando{transition:none;cursor:grabbing;box-shadow:0 18px 36px -12px rgba(28,25,23,.6);transform:scale(1.06)}
+.ps-fab.esq .ps-n{right:auto;left:-4px}
+.ps-veu.esq .ps-jan{transform-origin:0% 100%}
 @media print{.ps-fab,.ps-veu{display:none!important}}
 </style>
 <title>MV Sirion · Tela inicial</title>
@@ -2658,7 +2663,7 @@ sugg.addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { if (!e.target.closest('#ask')) sugg.hidden = true; });
 document.addEventListener('keydown', (e) => {
-  if ((e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); q.focus(); }
+  if ((e.key === '/' && document.activeElement !== q && !/input|textarea|select/i.test(document.activeElement.tagName)) || ((e.ctrlKey||e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); if (window.painelSirion) window.painelSirion.abrir(); else q.focus(); }
 });
 
 document.getElementById('askForm').addEventListener('submit', (e) => {
@@ -9396,7 +9401,7 @@ mostrarTela();
     <form class="ps-comp" data-ps-form><div class="ps-barra">${ic('lupa')}<input id="psQ" placeholder="Pergunte ao Sirion…" autocomplete="off" aria-label="Pergunte ao Sirion"><button class="ps-env" type="submit" aria-label="Enviar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div><div class="ps-dica"><span><kbd>Enter</kbd> envia</span><span>Não achou? <button type="button" data-ps-aba="suporte">Pedir ao suporte</button></span></div></form></div>`;
   const suporteHTML = () => `<div class="ps-supw"><h3>Pedir ao suporte</h3><p>Um relatório novo, uma tela que falta ou uma dúvida. A resposta chega nos seus avisos.</p><div class="ps-form"><label>O que você precisa<textarea id="psSupT">${E(S.sup)}</textarea></label><label>Para que vai usar<input id="psSupP" placeholder="Ex.: reunião mensal com a diretoria"></label><button class="ps-go" type="button" data-ps-enviasup>Enviar ao suporte</button></div></div>`;
   const navHTML = () => `<button type="button" data-ps-aba="buscar" aria-pressed="${S.aba === 'buscar'}">${ic('lupa')}<span>Buscar</span></button><button type="button" data-ps-aba="avisos" aria-pressed="${S.aba === 'avisos'}">${ic('sino')}<span>Avisos</span>${nPend() ? `<em>${nPend()}</em>` : ''}</button><button type="button" data-ps-aba="suporte" aria-pressed="${S.aba === 'suporte'}">${ic('ajuda')}<span>Suporte</span></button>`;
-  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'ps-fab'; fab.setAttribute('aria-label', 'Abrir o painel Sirion: buscar e avisos'); fab.title = 'Sirion · buscar e avisos';
+  const fab = document.createElement('button'); fab.type = 'button'; fab.className = 'ps-fab'; fab.setAttribute('aria-label', 'Abrir o painel Sirion: buscar e avisos'); fab.title = 'Sirion · buscar e avisos · arraste para mudar de lugar';
   document.body.appendChild(fab);
   const veu = document.createElement('div'); veu.className = 'ps-veu'; veu.hidden = true; document.body.appendChild(veu);
   const saud = () => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; };
@@ -9409,7 +9414,21 @@ mostrarTela();
     rola(); const q2 = veu.querySelector('#psQ'); if (q2) setTimeout(() => q2.focus(), 30); };
   const fechar = (depois) => { if (!S.aberto) return; S.aberto = false; const j = veu.querySelector('.ps-jan'); if (MOVE && j) { j.classList.add('min'); veu.classList.add('sai'); setTimeout(() => { veu.hidden = true; veu.innerHTML = ''; if (depois) depois(); }, 270); } else { veu.hidden = true; veu.innerHTML = ''; if (depois) depois(); } };
   const pergunta = (t) => { t = String(t || '').trim(); if (!t) return; S.chat.push({ eu:true, t }); S.chat.push({ t, html: resposta(t) }); if (S.chat.length > 40) S.chat.splice(0, 2); redesenha(true); };
-  fab.addEventListener('click', () => S.aberto ? fechar() : abrir());
+  /* arrastar o botão: gruda na lateral mais próxima, na altura solta; posição guardada para a pessoa */
+  const POS_K = 'painelSirionPos'; let pos = null; try { pos = JSON.parse(localStorage.getItem(POS_K) || 'null'); } catch {}
+  const aplicaPos = () => { fab.classList.toggle('movido', !!pos); fab.classList.toggle('esq', !!pos && pos.lado === 'e'); veu.classList.toggle('esq', !!pos && pos.lado === 'e');
+    if (!pos) { fab.style.left = fab.style.right = fab.style.top = fab.style.bottom = ''; return; }
+    const topo = 70, max = innerHeight - 56 - 12, y = Math.max(topo, Math.min(max, pos.y * innerHeight));
+    fab.style.top = y + 'px'; fab.style.bottom = 'auto'; fab.style.left = pos.lado === 'e' ? '18px' : 'auto'; fab.style.right = pos.lado === 'e' ? 'auto' : '18px'; };
+  aplicaPos(); addEventListener('resize', aplicaPos);
+  let arr = null, arrastou = false;
+  fab.addEventListener('pointerdown', (e) => { if (e.button) return; const r = fab.getBoundingClientRect(); arr = { x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top }; arrastou = false; fab.setPointerCapture(e.pointerId); });
+  fab.addEventListener('pointermove', (e) => { if (!arr) return; if (!arrastou && Math.hypot(e.clientX - arr.x, e.clientY - arr.y) < 6) return; arrastou = true; fab.classList.add('arrastando');
+    fab.style.left = Math.max(4, Math.min(innerWidth - 60, e.clientX - arr.dx)) + 'px'; fab.style.top = Math.max(4, Math.min(innerHeight - 60, e.clientY - arr.dy)) + 'px'; fab.style.right = fab.style.bottom = 'auto'; });
+  const solta = (e) => { if (!arr) return; arr = null; fab.classList.remove('arrastando'); if (!arrastou) return;
+    const r = fab.getBoundingClientRect(); pos = { lado: r.left + r.width / 2 < innerWidth / 2 ? 'e' : 'd', y: r.top / innerHeight }; try { localStorage.setItem(POS_K, JSON.stringify(pos)); } catch {} aplicaPos(); };
+  fab.addEventListener('pointerup', solta); fab.addEventListener('pointercancel', solta);
+  fab.addEventListener('click', (e) => { if (arrastou) { arrastou = false; e.preventDefault(); return; } S.aberto ? fechar() : abrir(); });
   veu.addEventListener('click', (e) => { const g = (s) => e.target.closest(s); let x;
     if (e.target === veu || g('[data-ps-fechar]')) return fechar();
     if ((x = g('[data-ps-aba]'))) { S.aba = x.dataset.psAba; return redesenha(S.aba === 'buscar'); }
