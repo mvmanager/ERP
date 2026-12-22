@@ -306,3 +306,6 @@ programado para ser criado conforme cada parte vira sistema de verdade.
 - **Finalidade obrigatória** em cada documento; **acesso restrito** por permissão; **cada abertura registrada**.
 - **Prazo de descarte automático** (parâmetro por fábrica; padrão 5 anos após o último pedido, a confirmar com o advogado).
 - Arquivos no armazenamento separado, nunca públicos; link de download curto e registrado.
+
+
+> **22/12/2026:** a Segurança de acesso (computador autorizado + rede da empresa, celular só representantes/diretores, Windows Hello para administradores, diretor no 1º acesso, região do representante, fora do Brasil bloqueia, viagem impossível derruba, modo implantação 2 h) foi **aprovada pelo usuário** — vale como regra da Etapa 2b.
