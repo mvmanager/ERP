@@ -1266,6 +1266,26 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Agenda do representante ligada ao Follow-up e documentos do crédito na LGPD (decisões do usuário, 22/12; fotos 311–315)
+- **Portal › Agenda** (agenda e atividades): 3 abas.
+  - **Agenda:** compromissos (atrasado/hoje) e próximos passos combinados; "Registrar o que foi feito" pede o que foi
+    conversado e o próximo passo com data, que vira tarefa na agenda.
+  - **Orçamentos em aberto:** só os que ainda esperam o cliente; em cada um, "Registrar negociação" (como, o que foi
+    negociado, retornar em). Vai direto para o **Follow-up** (o Comercial vê e cobra). Quando o orçamento é concluído
+    (aceite, recusa, pedido ou cancelamento) **sai desta aba** e fica em Meus orçamentos, com o quadro **"Negociação
+    registrada"** guardando tudo o que foi escrito.
+  - **Feitas:** histórico das atividades.
+  - "Registrar visita ou contato" abre o mesmo formulário.
+- **Vendas › Follow-up › Atividades dos representantes:** o interno e o supervisor veem a agenda e o que cada
+  representante registrou (filtro por representante e tipo), **próximos passos atrasados** e **clientes sem visita há 60
+  dias** (parâmetro).
+- **Crédito › Situação da documentação (LGPD):** guarda **só o necessário** para o crédito (ex.: balanço e DRE para
+  limite acima do padrão, contrato social para conferir quem assina, garantia), sempre com a **finalidade escrita**
+  (obrigatória). Cartão CNPJ e certidões **não** são guardados (a pesquisa automática consulta na hora). Base legal:
+  proteção do crédito e execução do contrato (LGPD art. 7º, V e X). **Só o Crédito** vê e anexa (ação `docsCredito`);
+  **cada abertura fica registrada**; documento vencido **só avisa**; cada um mostra **quando será apagado**, sozinho, N
+  anos depois do último pedido (Parâmetros de crédito, padrão 5; o advogado confirma o prazo).
+
 ### Vendas: Prazos de pagamento, Metas, Parâmetros, Alterar e Cancelar pedido (decisões do usuário, 22/12; fotos 304–310)
 - **Prazos de pagamento** (Vendas › Cadastros): lista padrão com os mais comuns (à vista antecipado, à vista, 7 a 60 DD,
   14-28, 28-42, 30-45, 30-60, 21-28-35, 28-35-42, 28-42-56, 30-45-60, 30-60-90, 28-35-42-49-56…), cada um com parcelas,

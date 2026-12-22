@@ -40,6 +40,7 @@ export const ACOES: Acao[] = [
   ["comercial/representantes", "registrarAceite", "Registrar aceite do cliente", "Itens fechados + comprovante"],
   ["comercial/credito", "liberarCredito", "Liberar pedido no crédito", "Prospect e cliente bloqueado"],
   ["comercial/credito", "alterarLimite", "Alterar limite de crédito", ""],
+  ["comercial/credito", "docsCredito", "Ver e anexar documentos do crédito", "Acesso restrito (LGPD); cada abertura registrada"],
   ["comercial/credito", "bloquearCliente", "Bloquear / desbloquear cliente", ""],
   ["industrial/engprod", "criarProduto", "Criar e alterar produto", "Engenharia de produto"],
   ["industrial/engprod", "produtosImprimirLista", "Imprimir lista de produtos", ""],
@@ -113,7 +114,7 @@ export const PERFIS_MODELO: Modelo[] = [
     areas: "industrial/* suprimentos/materiais qualidade/*", acoes: "programarProducao criarProduto produtosImprimirLista" },
   { modelo: "fin", nome: "Financeiro", descricao: "Crédito, faturamento, contas a pagar e a receber, fiscal e custos", carteira: 2,
     areas: "comercial/credito comercial/faturamento comercial/expedicao comercial/nfe suprimentos/* financeiro/* controladoria/* recursos-humanos/*",
-    acoes: "liberarCredito alterarLimite bloquearCliente" },
+    acoes: "liberarCredito alterarLimite bloquearCliente docsCredito" },
 ];
 
 /** Regras de um modelo: os submódulos e ações autorizados (o resto fica de fora). */

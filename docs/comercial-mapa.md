@@ -3,7 +3,7 @@
 Módulo Comercial: **6 áreas · 93 funcionalidades** · **30 já desenhadas por dentro no protótipo (32%)** — Vendas 15/35, Portal 12/12, Crédito 3/6, Faturamento 0/10, NF-e 0/7, Expedição 0/23.
 Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mais definição) · ⬜ só o nome no menu.
 
-## 1. Vendas — 19 de 35
+## 1. Vendas — 20 de 35
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
@@ -21,7 +21,7 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
 | | Alterar pedido · Cancelar pedido, item ou entrega (22/12) | ✅ |
 | Follow-up | Follow-up (quadradinhos por prazo, faixa por representante, orçamento no layout original, aprovar/reprovar por item, observação, relatórios) | ✅ (falta aprovar 2 regras) |
-| | Atividades dos representantes (visitas, contatos, tarefas) | ⬜ (pode juntar ao Follow-up) |
+| | Atividades dos representantes (agenda da equipe, negociações, atrasados, sem visita; 22/12) | ✅ |
 | Comissões | Regras de comissão · Notas de crédito · Acerto de comissões · Relatório de comissões | ✅ |
 | Consultas | Entregas · Atendimentos (SAC) · Ocorrências e alterações | ⬜ |
 | Relatórios | Análise de vendas · Previsão de faturamento · Evolução de preços · Produtos não vendidos · Indicador OTIF | ⬜ |

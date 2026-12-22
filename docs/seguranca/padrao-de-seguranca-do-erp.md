@@ -299,3 +299,10 @@ outros sistemas do usuário). Toda tela/rota nova só está **pronta** quando os
 restrito, número na URL, segredo, preço/total, campos, pagamento, desconto, papel, códigos, IA, texto/script,
 upload, .env, busca) estão cobertos e com o **teste do hacker** correspondente (`sistema/testes/hacker.db.test.ts`),
 programado para ser criado conforme cada parte vira sistema de verdade.
+
+
+## Documentos de clientes (LGPD, decisão do usuário 22/12)
+- Guardar **só o necessário** para a finalidade (crédito, contrato); o que dá para consultar online não é guardado.
+- **Finalidade obrigatória** em cada documento; **acesso restrito** por permissão; **cada abertura registrada**.
+- **Prazo de descarte automático** (parâmetro por fábrica; padrão 5 anos após o último pedido, a confirmar com o advogado).
+- Arquivos no armazenamento separado, nunca públicos; link de download curto e registrado.
