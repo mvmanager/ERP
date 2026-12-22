@@ -3,7 +3,7 @@
 Módulo Comercial: **6 áreas · 93 funcionalidades** · **30 já desenhadas por dentro no protótipo (32%)** — Vendas 15/35, Portal 12/12, Crédito 3/6, Faturamento 0/10, NF-e 0/7, Expedição 0/23.
 Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mais definição) · ⬜ só o nome no menu.
 
-## 1. Vendas — 15 de 35
+## 1. Vendas — 19 de 35
 
 | Tópico | Funcionalidade | Situação |
 |---|---|---|
@@ -11,15 +11,15 @@ Legenda: ✅ desenhada e completa · 🟡 desenhada, mas simples (precisa de mai
 | | Representantes (lista com filtros, ficha, comissão padrão, carteira, transferir, inativar) | ✅ |
 | | Áreas de vendas → resolvido: **código** dentro do cadastro do representante (nome "área" não é usado) | ✅ |
 | | Supervisores de vendas (equipe, comissão, também vende) + Painel do supervisor (Follow-up) | ✅ |
-| | Metas de vendas · Prazos de pagamento | ⬜ |
-| | Parâmetros de vendas (metas, comissão padrão, painel do supervisor, comissão nos clientes diretos) | ✅ (faltam: validade do pedido, faixas de quantidade, prazos do follow-up) |
+| | Prazos de pagamento · Metas de vendas (22/12) | ✅ |
+| | Parâmetros de vendas (metas, comissão padrão, painel do supervisor, comissão nos clientes diretos) | ✅ (validade orçamento/pedido, faixas pedida + 3 maiores, prazos do Follow-up: 22/12) |
 | Orçamentos | Central de orçamentos (conferência numa tela só, pré-cadastro de prospect, envio) | ✅ |
 | | Buscar orçamento (todas as revisões, qual está ativa, imprimir) | ✅ |
 | | Orçamento rápido (ex-Calculadora; só interno: calcula, junta itens, emite PDF sem a Central, crédito automático/paralelo, venda direta pelo supervisor; 21/12) | ✅ |
 | Operações | Negociação de preço · Tabela de preços · Preço por intervalo de m² · Importação de pedidos por EDI · Analisador de programas do cliente · Bloqueio de entrega de produto · Bloqueio em item de pedido | ⬜ |
 | Pedidos | **Aprovação de pedidos — fila única (21/12)**: aceites do cliente + pedidos lançados à mão; pedido montado e editável, Gerar e aprovar → PCP/Crédito, Devolver ao representante (substituiu Orçamentos aprovados + a aprovação separada) | ✅ |
 | | Pedidos (lista, ficha, novo pedido, documento Modelo A, impressão A4) | ✅ |
-| | Alterar pedido · Cancelar item ou entrega | ⬜ |
+| | Alterar pedido · Cancelar pedido, item ou entrega (22/12) | ✅ |
 | Follow-up | Follow-up (quadradinhos por prazo, faixa por representante, orçamento no layout original, aprovar/reprovar por item, observação, relatórios) | ✅ (falta aprovar 2 regras) |
 | | Atividades dos representantes (visitas, contatos, tarefas) | ⬜ (pode juntar ao Follow-up) |
 | Comissões | Regras de comissão · Notas de crédito · Acerto de comissões · Relatório de comissões | ✅ |

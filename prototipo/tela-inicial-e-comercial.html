@@ -1535,6 +1535,7 @@ table.cli{width:100%;border-collapse:collapse;min-width:760px;font-size:14px}
 .ps-n{font-family:var(--f-mono);font-size:26px;font-weight:700;min-width:44px;text-align:center}.ps-t{display:grid;gap:1px;min-width:0}.ps-t b{font-size:13.5px}.ps-t small{font-size:11.5px;color:var(--muted)}.ps-t em{font-style:normal;font-size:12px;color:var(--kraft-d,#7a4a1f);font-weight:600}
 .ps-cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ps-cab b{font-size:15px}.ps-kp{margin-bottom:8px}.ps-tab td .mini{margin-right:4px}.ps-sel{height:26px;border:1px solid var(--line-2);border-radius:6px;font:inherit;font-size:12px;background:var(--surface)}
 .ps-tab td{white-space:nowrap}.ps-bar{display:inline-block;width:80px;height:8px;border-radius:99px;background:var(--line);vertical-align:middle;overflow:hidden}.ps-bar i{display:block;height:100%}.ps-bar i.ok{background:#3f7d4e}.ps-bar i.med{background:#c9a227}.ps-bar i.bx{background:#b3261e}
+.mt-tab td,.mt-tab th{padding:4px 5px}.mt-in{width:66px;text-align:right;padding:4px 5px}.mt-atual{background:color-mix(in srgb,var(--kraft) 10%,transparent)}.mt-grupo td{background:var(--surface-2)}.mt-sub td{font-weight:600;border-top:1px solid var(--line-2)}
 /* ── Legibilidade (usuário, 22/12; fotos 294–298): mais contraste, campos e botões mais altos, painel Ajuste de tela ── */
 input::placeholder,textarea::placeholder{color:var(--muted)!important;opacity:1!important}
 .jan-corpo label>span,.jan-corpo .fo-mini>span,.jan-corpo .calc-c>span,.jan-corpo .cl-f>span{font-weight:600}
@@ -3372,9 +3373,9 @@ const TOPICOS = {
         chaves:'supervisor supervisores equipe gerente coordenador time representantes da equipe comissao do supervisor sobre a equipe quem cuida',
         subs: [ { t:'Novo supervisor', d:'Supervisores de vendas · tornar uma pessoa interna supervisora de uma equipe', chaves:'novo supervisor criar equipe', prep: (b) => { b._sp = { sel:null, novo:{} }; } },
           ...[['s1','Beatriz Lima'],['s2','Marcos Vieira']].map(([id, nome]) => ({ t:'Equipe de ' + nome, d:'Supervisores de vendas · representantes, comissão e se também vende', chaves:'supervisor equipe ' + nome.toLowerCase(), prep: (b) => { b._sp = { sel:id, novo:null }; } })) ] },
-      { ic:'alvo', t:'Metas de vendas', d:'Metas por representante e período' },
+      { ic:'alvo', t:'Metas de vendas', d:'Meta mês a mês por representante e equipe, em R$ faturado ou toneladas; gerar do ano anterior + %', tela:'vendasMetas', chaves:'meta metas objetivo cota toneladas faturamento por representante supervisor equipe ano anterior' },
       { sep:true },
-      { ic:'calendario', t:'Prazos de pagamento', d:'Condições de pagamento oferecidas' },
+      { ic:'calendario', t:'Prazos de pagamento', d:'Condições de pagamento (28 DD, 28-42-56 DD…), prazo médio e custo financeiro; só o Administrador cria e muda', tela:'vendasPrazos', chaves:'prazo condicao de pagamento parcelas dias dd boleto a vista antecipado custo financeiro' },
       { sep:true },
       { ic:'engrenagem', t:'Parâmetros de vendas', d:'Configurações da área de Vendas decididas pela empresa: metas (ligar/desligar, por valor faturado ou por peso), atributos extras, validade, faixas, prazos do follow-up', tela:'vendasParam',
         chaves:'comissao padrao percentual externo interno parametro parametros configuracao meta metas usar meta valor faturado peso toneladas politica empresa' },
@@ -3409,10 +3410,10 @@ const TOPICOS = {
        viraram uma janela só, "Alterar pedido" (cada usuário altera só o que tiver permissão). */
     { nome:'Pedidos', itens:[
       { ic:'doc', t:'Pedidos', d:'Lançar, consultar e imprimir pedidos', tela:'pedidos' },
-      { ic:'lapis', t:'Alterar pedido', d:'Datas, quantidades, preço, prazo, endereços, frete e mais' },
+      { ic:'lapis', t:'Alterar pedido', d:'Abra o pedido e clique em Alterar: quantidade, preço (com motivo), entregas, prazo, entrega e frete; no PCP só o PCP altera', tela:'pedidos', chaves:'alterar pedido mudar quantidade preco entrega data prazo frete editar pedido' },
       { ic:'check', t:'Aprovação de pedidos', d:'Aceites do cliente e pedidos lançados à mão: conferir, corrigir, devolver ou gerar e aprovar o pedido → PCP/Crédito (uma conferência só)', tela:'vendasAprovPed', chaves:'aprovar pedido liberar pedido liberacao pcp producao pendente corrigir revisar devolver pedido novo autorizar orcamentos aprovados orçamento aprovado aceite aceito cliente aceitou converter em pedido gerar pedido',
         subs: [ { t:'Orçamentos aprovados (aceites)', d:'Aprovação de pedidos · aceites do cliente esperando virar pedido (agora numa conferência só)', chaves:'orcamentos aprovados aceites aceito converter gerar pedido', prep: () => {} } ] },
-      { ic:'xcirc', t:'Cancelar item ou entrega', d:'Cancelar um item ou uma entrega do pedido' },
+      { ic:'xcirc', t:'Cancelar item ou entrega', d:'Abra o pedido e clique em Cancelar: pedido inteiro, um item ou uma entrega, até ser faturado; o PCP é avisado', tela:'pedidos', chaves:'cancelar pedido item entrega cancelamento desistiu' },
     ]},
     /* Follow-up: funcionalidade própria (será criada do zero), junto com as atividades
        dos representantes, que têm a ver com acompanhamento. */
@@ -3646,7 +3647,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -4699,7 +4700,7 @@ const brl4 = (v) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits:2,
 const precoFaixa = (pr, q) => { let r = pr.faixas ? pr.faixas[0] : { min:0, preco:pr.preco }; (pr.faixas || []).forEach(f => { if (q >= f.min) r = f; }); return r; };
 const rkg = (pr, i) => pr.peso ? i.preco / pr.peso : 0;
 const pesoPed = (cli, itens) => itens.reduce((a, i) => a + i.qtd * (prodDe(cli, i.cod).peso || 0), 0);
-const totalPed = (p) => p.itens.reduce((a, i) => a + i.qtd * i.preco, 0);
+const totalPed = (p) => p.itens.filter(i => !i.cancelado).reduce((a, i) => a + i.qtd * i.preco, 0);
 const cliDe = (id) => CLIENTES.find(c => c.id === id);
 const pillEtapa = (p) => p.cancelado ? '<span class="pill p-bad">Cancelado</span>' : p.antecipado === 'pergunta' ? '<span class="pill p-warn">Crédito: só antecipado · aguardando o cliente</span>' : p.etapa === 0 ? `<span class="pill p-warn">${p.devolvido ? 'Devolvido p/ correção' : 'Aguardando aprovação'}</span>` : p.bloqueio ? '<span class="pill p-bad">Bloqueado</span>'
   : `<span class="pill ${p.etapa >= 6 ? 'p-ok' : p.etapa >= 3 ? 'p-warn' : 'p-info'}">${ETAPAS[p.etapa]}</span>`;
@@ -4760,14 +4761,14 @@ function abrirPedido(box){
       <button class="voltar" type="button" data-lista-ped>‹ Lista</button>
       <div class="cl-nome"><b>Pedido ${p.n}</b><small>${esc(nomeExib(c))} · ${esc(c.razao)} · emitido em ${p.data}${p.oc ? ' · OC ' + esc(p.oc) : ''}</small></div>
       ${pillEtapa(p)}
-      <span class="cl-acoes"><button class="btn2" type="button" data-imprimir>Imprimir</button><button class="btn2" type="button" data-enviar-cli>Enviar ao cliente</button>${p.etapa < 5 ? '<button class="go" type="button" data-alterar>Alterar</button>' : ''}</span>
+      <span class="cl-acoes"><button class="btn2" type="button" data-imprimir>Imprimir</button><button class="btn2" type="button" data-enviar-cli>Enviar ao cliente</button>${!p.cancelado && p.etapa < 5 ? '<button class="btn2" type="button" data-cancelar-ped>Cancelar…</button><button class="go" type="button" data-alterar>Alterar</button>' : ''}</span>
     </div>
     ${etapasHTML(p)}
     ${p.etapa === 0 ? `<div class="cl-aviso">${IAVISO}<span><b>${p.devolvido ? 'Devolvido para correção' : 'Aguardando aprovação do Comercial interno'}</b>${p.devolvido ? ': ' + esc(p.devolvido) : ''} · revise, corrija e aprove em <b>Vendas › Pedidos › Aprovação de pedidos</b>. Só depois vai ao PCP.</span></div>` : ''}
     ${p.bloqueio ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Bloqueado:</b> ${esc(p.bloqueio)}</span></div>` : ''}
     ${c.advert.vendas ? `<div class="cl-aviso">${IAVISO}<span><b>Aviso do cliente:</b> ${esc(c.advert.vendas)}</span></div>` : ''}
     <div class="pd-corpo">
-      ${pedidoDocHTML(p)}
+      ${box._alt ? altPedidoHTML(box, p) : box._canc ? cancPedidoHTML(box, p) : pedidoDocHTML(p)}
       <section class="cl-bloco"><h4>Andamento</h4><ul class="cl-tempo">${p.hist.map(h => `<li><span class="mono">${h[0]}</span><div>${esc(h[1])}<small>${esc(h[2])}</small></div></li>`).join('')}</ul></section>
     </div></div>`;
 }
@@ -4830,11 +4831,93 @@ function recalcNovo(box, redesenhar){
     ? `<div class="cl-aviso pd-bloq">${IAVISO}<span><b>Crédito:</b> ${c.bloqCredito ? 'cliente bloqueado pela área de Crédito' : 'primeiro pedido de prospect'}: depois da aprovação do Comercial, passa pela análise do Crédito.</span></div>`
     : c.credito.atraso ? `<p class="cl-txt pd-cr-info">ⓘ Cliente com título em atraso: o Financeiro acompanha. O pedido segue normalmente.</p>` : '';
 }
+/* ── Alterar pedido (usuário, 22/12): o Comercial interno altera; depois que chega ao PCP, só o PCP; faturado não altera.
+   Preço mudou → confirmação + motivo. Tudo fica no histórico do pedido e no Registro de ações. ── */
+const ETAPA_PCP = 2, ETAPA_FATURADO = 5;
+function regraAlterar(p){
+  if (p.cancelado) return { ok:false, msg:'Pedido cancelado' };
+  if (p.etapa >= ETAPA_FATURADO) return { ok:false, msg:'Já faturado: não dá para alterar' };
+  if (p.etapa >= ETAPA_PCP) return pode('alterarPedidoPCP') ? { ok:true } : { ok:false, msg:'Já está no PCP: só o PCP altera este pedido' };
+  return pode('alterarPedido') ? { ok:true } : { ok:false, msg:'Sem a permissão "Alterar pedido"' };
+}
+function lerAlt(box){ const a = box._alt; if (!a) return;
+  box.querySelectorAll('[data-alt-q]').forEach(el => { const it = a.itens[+el.dataset.altQ], ant = it.qtd; it.qtd = numBR(el.value); if (it.ents.length === 1 && it.ents[0].qtd === ant) it.ents[0].qtd = it.qtd; });
+  box.querySelectorAll('[data-alt-p]').forEach(el => { a.itens[+el.dataset.altP].preco = numBR(el.value); });
+  box.querySelectorAll('[data-alt-ed]').forEach(el => { const [k, x] = el.dataset.altEd.split('.'); a.itens[k].ents[x].data = el.value; });
+  box.querySelectorAll('[data-alt-eq]').forEach(el => { const [k, x] = el.dataset.altEq.split('.'); a.itens[k].ents[x].qtd = numBR(el.value); });
+  ['prazo','entrega','frete','transp','obs'].forEach(k => { const el = box.querySelector(`[data-alt-f="${k}"]`); if (el) a[k] = el.value; });
+  const m = box.querySelector('[data-alt-mot]'); if (m) a.motivo = m.value; }
+function altPedidoHTML(box, p){
+  const a = box._alt, c = cliDe(p.cli), noPCP = p.etapa >= ETAPA_PCP;
+  return `<section class="cl-bloco"><h4>Alterar pedido ${p.n} <small>${noPCP ? 'no PCP · alteração do PCP' : 'antes do PCP · Comercial interno'}</small></h4>
+    <table class="pd-tab"><thead><tr><th>Produto</th><th class="num">Quantidade</th><th class="num">Preço unit.</th><th>Entregas</th></tr></thead><tbody>${a.itens.map((it, k) => { const pr = prodDe(p.cli, it.cod), orig = p.itens[k], soma = it.ents.reduce((x, e) => x + e.qtd, 0);
+      return `<tr><td><b>${esc(pr.desc)}</b><small class="mono" style="display:block">${it.cod}</small></td><td class="num"><input data-alt-q="${k}" value="${un(it.qtd)}" style="width:100px"></td>
+        <td class="num"><input data-alt-p="${k}" value="${it.preco.toFixed(2).replace('.', ',')}" style="width:90px">${orig && Math.abs(orig.preco - it.preco) > 0.0001 ? `<small class="so-erro" style="display:block">era ${brl4(orig.preco)}</small>` : ''}</td>
+        <td><div class="pd-ents">${it.ents.map((e, x) => `<span><input class="pd-data" data-alt-ed="${k}.${x}" value="${e.data}" style="width:100px"><input data-alt-eq="${k}.${x}" value="${un(e.qtd)}" style="width:80px"> un${it.ents.length > 1 ? `<button type="button" class="pd-x" data-alt-erm="${k}.${x}" title="Tirar esta entrega">×</button>` : ''}</span>`).join('')}<button type="button" class="pd-mais" data-alt-eadd="${k}">+ entrega</button>${soma !== it.qtd ? `<em class="neg">entregas somam ${un(soma)} un</em>` : ''}</div></td></tr>`; }).join('')}</tbody></table>
+    <div class="apv-grade" style="margin-top:8px"><label class="cl-f"><span>Prazo de pagamento</span><select data-alt-f="prazo">${[...new Set([a.prazo, ...PRAZOS_SO])].map(x => `<option${x === a.prazo ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      <label class="cl-f"><span>Local de entrega</span><select data-alt-f="entrega">${[...new Set([a.entrega, ...c.entregas.map(x => x.nome)])].map(x => `<option${x === a.entrega ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
+      <label class="cl-f"><span>Frete</span><select data-alt-f="frete">${['CIF','FOB'].map(x => `<option${x === a.frete ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="cl-f"><span>Transportadora</span><input data-alt-f="transp" value="${esc(a.transp || '')}"></label>
+      <label class="cl-f" style="grid-column:span 2"><span>Observação</span><input data-alt-f="obs" value="${esc(a.obs || '')}"></label></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn2" type="button" data-alt-sair>Desistir</button><button class="go" type="button" data-alt-gravar>Gravar alteração</button></div>
+    ${a.confirma ? `<div class="cr-veu"><div class="cr-aviso" role="dialog" aria-label="Alteração de preço"><h3>Você está alterando o preço</h3>${a.confirma.map(([d, x, y]) => `<p style="margin:0"><b>${esc(d)}</b>: ${brl4(x)} → <b>${brl4(y)}</b></p>`).join('')}
+      <label class="cl-f"><span>Motivo da alteração *</span><input data-alt-mot value="${esc(a.motivo || '')}" placeholder="Ex.: negociado com o comprador por volume"></label>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn2" type="button" data-alt-confnao>Voltar</button><button class="go" type="button" data-alt-confok>Confirmar alteração</button></div></div></div>` : ''}</section>`;
+}
+function gravarAlteracao(box, confirmado){
+  const p = PEDIDOS.find(x => x.n === box._sel), r = regraAlterar(p); if (!r.ok) return toast(r.msg);
+  lerAlt(box); const a = box._alt, mud = [], precos = [];
+  if (a.itens.some(it => !(it.qtd > 0))) return toast('Quantidade maior que zero');
+  if (a.itens.some(it => it.ents.reduce((x, e) => x + e.qtd, 0) !== it.qtd)) return toast('A soma das entregas precisa bater com a quantidade');
+  a.itens.forEach((it, k) => { const o = p.itens[k], d = prodDe(p.cli, it.cod).desc;
+    if (o.qtd !== it.qtd) mud.push([`Quantidade · ${d}`, un(o.qtd), un(it.qtd)]);
+    if (Math.abs(o.preco - it.preco) > 0.0001) { mud.push([`Preço · ${d}`, brl4(o.preco), brl4(it.preco)]); precos.push([d, o.preco, it.preco]); }
+    const e0 = o.ents.map(e => e.data + ' ' + un(e.qtd)).join(' · '), e1 = it.ents.map(e => e.data + ' ' + un(e.qtd)).join(' · '); if (e0 !== e1) mud.push([`Entregas · ${d}`, e0, e1]); });
+  [['prazo','Prazo de pagamento'],['entrega','Local de entrega'],['frete','Frete'],['transp','Transportadora'],['obs','Observação']].forEach(([k, n]) => { if ((p[k] || '') !== (a[k] || '')) mud.push([n, p[k] || '—', a[k] || '—']); });
+  if (!mud.length) return toast('Nada foi alterado');
+  if (precos.length && !confirmado) { a.confirma = precos; return abrirPedido(box); }
+  if (precos.length && !(a.motivo || '').trim()) return toast('Informe o motivo da alteração de preço');
+  p.itens = JSON.parse(JSON.stringify(a.itens)); ['prazo','entrega','frete','transp','obs'].forEach(k => { p[k] = a[k]; });
+  const quem = USUARIO.nome + (p.etapa >= ETAPA_PCP ? ' (PCP)' : '');
+  p.hist.push(['agora', 'Alterado: ' + mud.map(m => m[0]).join(', ') + (precos.length ? ' · motivo: ' + a.motivo : ''), quem]);
+  registrar('Pedido', 'Pedido ' + p.n, 'Alterou', precos.length ? mud.concat([['Motivo', '', a.motivo]]) : mud, 'Comercial › Vendas › Pedidos › Alterar pedido');
+  if (p.etapa >= ETAPA_PCP) avisarPCP(`Pedido ${p.n} alterado`, mud.map(m => m[0]).join(', '));
+  box._alt = null; toast('Pedido ' + p.n + ' alterado'); document.querySelectorAll('.jan .cl-box').forEach(b => b !== box && b._redesenha && b._redesenha()); return abrirPedido(box);
+}
+/* ── Cancelar pedido, item ou entrega (usuário, 22/12): Comercial interno, até ser faturado; no PCP ou em produção o PCP é avisado. ── */
+const MOTIVOS_CANC = ['Cliente desistiu','Erro de digitação','Sem crédito','Prazo de entrega','Preço','Outro'];
+function avisarPCP(t, d){ NOTIF_FIXAS.unshift({ t: 'PCP · ' + t, d, tela:'pedidos' }); if (typeof marcarNotif === 'function') marcarNotif(); }
+function lerCanc(box){ const c = box._canc; if (!c) return; const g = (k) => box.querySelector(`[data-canc-f="${k}"]`); ['item','ent','motivo','obs'].forEach(k => { if (g(k)) c[k] = g(k).value; }); }
+function cancPedidoHTML(box, p){
+  const c = box._canc, noPCP = p.etapa >= ETAPA_PCP, its = p.itens.map((it, k) => [k, it]).filter(([, it]) => !it.cancelado);
+  return `<section class="cl-bloco"><h4>Cancelar <small>${noPCP ? 'já está no ' + ETAPAS[p.etapa] + ': o PCP será avisado' : 'antes do PCP'}</small></h4>
+    <div class="calc-mk" style="margin-bottom:8px">${[['pedido','Pedido inteiro'],['item','Um item'],['entrega','Uma entrega']].map(([k, t]) => `<button class="mini" type="button" data-canc-o="${k}" aria-pressed="${c.oque === k}">${t}</button>`).join('')}</div>
+    <div class="apv-grade">${c.oque === 'item' ? `<label class="cl-f" style="grid-column:span 2"><span>Item</span><select data-canc-f="item">${its.map(([k, it]) => `<option value="${k}"${+c.item === k ? ' selected' : ''}>${esc(prodDe(p.cli, it.cod).desc)} · ${un(it.qtd)} un</option>`).join('')}</select></label>` : ''}
+      ${c.oque === 'entrega' ? `<label class="cl-f" style="grid-column:span 2"><span>Entrega</span><select data-canc-f="ent">${its.flatMap(([k, it]) => it.ents.map((e, x) => e.cancelada ? '' : `<option value="${k}.${x}"${c.ent === k + '.' + x ? ' selected' : ''}>${esc(prodDe(p.cli, it.cod).desc)} · ${e.data} · ${un(e.qtd)} un</option>`)).join('')}</select></label>` : ''}
+      <label class="cl-f"><span>Motivo *</span><select data-canc-f="motivo"><option value="">Escolha…</option>${MOTIVOS_CANC.map(m => `<option${m === c.motivo ? ' selected' : ''}>${m}</option>`).join('')}</select></label>
+      <label class="cl-f" style="grid-column:span 2"><span>Observação</span><input data-canc-f="obs" value="${esc(c.obs || '')}"></label></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"><button class="btn2" type="button" data-canc-sair>Desistir</button><button class="go" type="button" data-canc-ok>Cancelar ${c.oque === 'pedido' ? 'o pedido' : c.oque === 'item' ? 'o item' : 'a entrega'}</button></div>
+    ${c.confirma ? `<div class="cr-veu"><div class="cr-aviso" role="dialog" aria-label="Confirmar cancelamento"><h3>Confirmar cancelamento</h3><p style="margin:0">O pedido ${p.n} já está em <b>${ETAPAS[p.etapa]}</b>. O PCP será avisado na hora.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn2" type="button" data-canc-nao>Voltar</button><button class="go" type="button" data-canc-sim>Sim, cancelar</button></div></div></div>` : ''}</section>`;
+}
+function confirmarCancelamento(box, confirmado){
+  const p = PEDIDOS.find(x => x.n === box._sel); if (!pode('cancelarPedido')) return toast('Sem a permissão "Cancelar pedido, item ou entrega"'); if (p.etapa >= ETAPA_FATURADO) return toast('Já faturado: faça devolução');
+  lerCanc(box); const c = box._canc; if (!c.motivo) return toast('Escolha o motivo');
+  if (p.etapa >= ETAPA_PCP && !confirmado) { c.confirma = true; return abrirPedido(box); }
+  let oque;
+  if (c.oque === 'pedido') { p.cancelado = true; p.bloqueio = null; oque = 'pedido inteiro'; }
+  else if (c.oque === 'item') { const it = p.itens[+c.item]; it.cancelado = true; it.ents.forEach(e => { e.cancelada = true; }); oque = 'item ' + prodDe(p.cli, it.cod).desc; if (p.itens.every(x => x.cancelado)) p.cancelado = true; }
+  else { const [k, x] = String(c.ent).split('.'), it = p.itens[+k], e = it.ents[+x]; e.cancelada = true; it.qtd -= e.qtd; oque = `entrega ${e.data} (${un(e.qtd)} un) de ${prodDe(p.cli, it.cod).desc}`; if (it.ents.every(z => z.cancelada)) it.cancelado = true; if (p.itens.every(z => z.cancelado)) p.cancelado = true; }
+  p.hist.push(['agora', `Cancelado: ${oque} · ${c.motivo}${c.obs ? ' · ' + c.obs : ''}`, USUARIO.nome]);
+  registrar('Pedido', 'Pedido ' + p.n, 'Alterou', [['Cancelamento', '', oque], ['Motivo', '', c.motivo + (c.obs ? ' · ' + c.obs : '')]], 'Comercial › Vendas › Pedidos › Cancelar');
+  if (p.etapa >= ETAPA_PCP) avisarPCP(`Pedido ${p.n}: ${c.oque === 'pedido' ? 'cancelado' : oque + ' cancelado'}`, nomeExib(cliDe(p.cli)) + ' · ' + c.motivo);
+  box._canc = null; toast('Cancelado: ' + oque); document.querySelectorAll('.jan .cl-box').forEach(b => b !== box && b._redesenha && b._redesenha()); return abrirPedido(box);
+}
 function cliquePedidos(box, e){
   const t = (s) => e.target.closest(s);
   if (t('[data-fpd]')) { box._filtro = t('[data-fpd]').dataset.fpd; return listaPedidos(box); }
-  if (t('[data-ped]')) { box._sel = t('[data-ped]').dataset.ped; return abrirPedido(box); }
-  if (t('[data-lista-ped]')) { box._sel = null; box._novo = null; return listaPedidos(box); }
+  if (t('[data-ped]')) { box._sel = t('[data-ped]').dataset.ped; box._alt = null; box._canc = null; return abrirPedido(box); }
+  if (t('[data-lista-ped]')) { box._sel = null; box._novo = null; box._alt = null; box._canc = null; return listaPedidos(box); }
   if (t('[data-novo-ped]')) return novoPedido(box);
   if (t('[data-add-prod]')) {
     const pr = prodDe(box._novo.cli, t('[data-add-prod]').dataset.addProd);
@@ -4865,7 +4948,20 @@ function cliquePedidos(box, e){
     box._sel = n; box._novo = null; abrirPedido(box);
     return toast(`Pedido ${n} gravado`);
   }
-  if (t('[data-alterar]')) return toast('Abriria "Alterar pedido" com este pedido (cada um altera só o que tiver permissão)');
+  if (t('[data-alterar]')) { const p = PEDIDOS.find(x => x.n === box._sel), r = regraAlterar(p); if (!r.ok) return toast(r.msg);
+    box._canc = null; box._alt = { itens: JSON.parse(JSON.stringify(p.itens)), prazo: p.prazo, entrega: p.entrega, frete: p.frete, transp: p.transp, obs: p.obs || '', confirma: null }; return abrirPedido(box); }
+  if (t('[data-cancelar-ped]')) { const p = PEDIDOS.find(x => x.n === box._sel); if (!pode('cancelarPedido')) return toast('Sem a permissão "Cancelar pedido, item ou entrega"'); if (p.etapa >= 5) return toast('Já faturado: faça devolução');
+    box._alt = null; box._canc = { oque:'pedido', item:0, ent:'0.0', motivo:'', obs:'', confirma:false }; return abrirPedido(box); }
+  if (t('[data-alt-sair]') || t('[data-canc-sair]')) { box._alt = null; box._canc = null; return abrirPedido(box); }
+  if (t('[data-alt-eadd]')) { lerAlt(box); const it = box._alt.itens[+t('[data-alt-eadd]').dataset.altEadd]; it.ents.push({ data:'30/12/2026', qtd: Math.max(0, it.qtd - it.ents.reduce((a, e) => a + e.qtd, 0)) }); return abrirPedido(box); }
+  if (t('[data-alt-erm]')) { lerAlt(box); const [k, x] = t('[data-alt-erm]').dataset.altErm.split('.'); box._alt.itens[k].ents.splice(+x, 1); return abrirPedido(box); }
+  if (t('[data-alt-gravar]')) return gravarAlteracao(box, false);
+  if (t('[data-alt-confok]')) return gravarAlteracao(box, true);
+  if (t('[data-alt-confnao]')) { lerAlt(box); box._alt.confirma = null; return abrirPedido(box); }
+  if (t('[data-canc-o]')) { lerCanc(box); box._canc.oque = t('[data-canc-o]').dataset.cancO; box._canc.confirma = false; return abrirPedido(box); }
+  if (t('[data-canc-ok]')) return confirmarCancelamento(box, false);
+  if (t('[data-canc-sim]')) return confirmarCancelamento(box, true);
+  if (t('[data-canc-nao]')) { lerCanc(box); box._canc.confirma = false; return abrirPedido(box); }
   if (t('[data-imprimir]')) { const p = PEDIDOS.find(x => x.n === box._sel); return imprimirDoc(pedidoDocHTML(p), 'Pedido ' + p.n); }
   if (t('[data-enviar-cli]')) return toast('Enviaria o pedido por e-mail ao contato de compras do cliente');
 }
@@ -4986,7 +5082,7 @@ const REPS = [
    das notas fiscais emitidas (devolução e cancelamento descontam); a meta vem de Vendas › Cadastros › Metas de vendas. */
 REPS.forEach(r => { r.fatT = Math.round(r.fat / 6200 * 10) / 10; r.metaT = Math.round(r.meta / 6200); });
 /* Parâmetros de vendas (decisão da empresa). Metas: opcional; a empresa escolhe se mede por valor faturado ou por peso. */
-const PV = { metas: { ligado:true, base:'valor' }, comissao: { externo:5, interno:2, supDireto:true } };
+const PV = { metas: { ligado:true, base:'valor' }, comissao: { externo:5, interno:2, supDireto:true }, validadeOrc: 3, faixasMult: [1.5, 2, 3] };
 const comPadrao = (tipo) => tipo === 'Vendedor interno' ? PV.comissao.interno : PV.comissao.externo;
 const REGRAS = [
   { quem:'Eduardo Nunes', aplica:'Todos os clientes e produtos', pct:4, base:'Valor sem IPI', quando:'No faturamento', vig:'01/2026 →' },
@@ -5134,7 +5230,16 @@ const pillSol = (s) => { if (s.recusa) return '<span class="pill p-bad">Recusado
 const QUALIDADES = [['C-01','C',260],['B-01','B',360],['C-02','C',370],['B-02','B',370],['C-03','C',380],['BC-01','BC',650],['B-03','B',360],['C-04','C',370],['B-04','B',370],['C-05','C',380],['B-05','B',410],['C-06','C',420],['B-06','B',420],['C-07','C',430],['B-07','B',380],['C-08','C',390],['BC-02','BC',650],['BC-03','BC',680],['BC-04','BC',710],['B-08','B',410],['C-09','C',430],['C-10','C',450],['C-11','C',490],['C-12','C',530],['BC-05','BC',680],['BC-06','BC',700]];
 const QD = Object.fromEntries(QUALIDADES.map(([n, o, g]) => [n, { onda:o, gram:g }]));
 const SEGMENTOS_SO = ['Alimentos','Avicultura (ovos)','Bebidas (refrigerantes e alcoólicos)','Chapa (produto chapa)','Cosméticos (cremes, perfumes)','Farmacêuticos (medicamentos)','Fumos','Horticultura e Fruticultura','Higiene e Limpeza','Laticínios (leite, yogurt, queijos)','Madeira e Mobiliários','Materiais de Transporte (caixa mudança)','Material Elétrico e de Comunicação','Mecânica (automobilístico)','Metalúrgica','Plásticos e Borrachas (potes, tapetes)','Proteínas (abates e processados)','Químicos e derivados (óleo, graxa)','Têxteis, Vestuários, calçados','Vidros e Cerâmicas','Outros'];
-const PRAZOS_SO = ['À vista antecipado','10 DD','14-28 DD','21-28-35 DD','28 DD','28-35-42','28-42-56 DD','30 DD','30-45 DD','30-60 DD','35 DD','42 DD','45-60 DD','30-45-60','120 DD'];
+/* ── Prazos de pagamento (usuário, 22/12): padrão com os mais comuns do ramo; cada fábrica ajusta; só o Administrador cria/muda.
+   Todos os ativos aparecem para o representante na Solicitação. Dias contados da data da nota (DD). ── */
+const PRAZOS = [ ['À vista antecipado',[]], ['À vista',[0]], ['7 DD',[7]], ['10 DD',[10]], ['14 DD',[14]], ['21 DD',[21]], ['28 DD',[28]], ['30 DD',[30]], ['35 DD',[35]], ['42 DD',[42]], ['45 DD',[45]], ['60 DD',[60]],
+  ['14-28 DD',[14,28]], ['28-42 DD',[28,42]], ['30-45 DD',[30,45]], ['30-60 DD',[30,60]], ['45-60 DD',[45,60]], ['21-28-35 DD',[21,28,35]], ['28-35-42 DD',[28,35,42]], ['28-42-56 DD',[28,42,56]],
+  ['30-45-60 DD',[30,45,60]], ['30-60-90 DD',[30,60,90]], ['28-35-42-49-56 DD',[28,35,42,49,56]], ['120 DD',[120]] ]
+  .map(([nome, dias], i) => ({ cod: String(i + 1).padStart(3, '0'), nome, dias, ativo: !['10 DD','45-60 DD','120 DD'].includes(nome), fin: null }));
+const PRAZOS_SO = [];
+const sincronizarPrazos = () => { PRAZOS_SO.length = 0; PRAZOS.filter(x => x.ativo).forEach(x => PRAZOS_SO.push(x.nome)); };
+sincronizarPrazos();
+const prazoMedioDe = (x) => x.dias.length ? x.dias.reduce((a, b) => a + b, 0) / x.dias.length : 0;
 const CORES_SO = ['Preto','Azul','Vermelho','Verde','Amarelo','Laranja','Marrom','Branco'];
 const COMPONENTES_SO = ['Separador','Tabuleiro','Calço vincado','Colmeia'];
 const novoItemSO = (n) => ({ n, ref:'', qtd:0, c:0, l:0, a:0, qual:'', fech:'', cores:[], tipo:'MN', conj:false, comps:[], preco:'', alvo:'', obs:'', faces:'2', impTipo:'Normal', cliche:'', faca:'', cotar:[] });
@@ -5705,7 +5810,9 @@ const MOTOR = {
 function cobPadrao(it){ const c = MOTOR.cob; return it.impTipo === 'Chapado' ? c.chapado : (+it.c || 0) <= c.limiteC ? c.padrao : c.grande; }
 function cobMotivo(it){ const c = MOTOR.cob; return it.impTipo === 'Chapado' ? 'chapado' : (+it.c || 0) <= c.limiteC ? `caixa até ${c.limiteC} mm` : `caixa acima de ${c.limiteC} mm`; }
 /* Faixas do orçamento: a quantidade pedida + as que o representante marcou em "também cotar"; se não marcou, as faixas padrão (Parâmetros › Gerais). */
-const faixasDe = (it) => [...new Set((it.cotar && it.cotar.length ? it.cotar : [1000, 2000, 5000, 10000]).concat(it.qtd))].sort((a, b) => a - b);
+/* Faixas (usuário, 22/12): a quantidade pedida + 3 maiores (×1,5 ×2 ×3 em Parâmetros de vendas) + o "também cotar" do representante. Nunca menor que a pedida por padrão. */
+const faixasDe = (it) => { const q = +it.qtd || 0, mult = (typeof PV !== 'undefined' && PV.faixasMult) || [1.5, 2, 3];
+  return [...new Set([q, ...mult.map(m => Math.round(q * m / 100) * 100), ...((it.cotar || []).map(Number))].filter(x => x > 0))].sort((a, b) => a - b); };
 const COB_FILA = [10,20,30,40,50,60,70,80,90,95,100];
 /* Aprendizado do limite de tinta (decisão do usuário): todo orçamento aprovado na Central guarda
    C da caixa e a % final (padrão aceito ou alterado). Uma vez por mês o sistema lê o mês anterior:
@@ -6376,7 +6483,7 @@ const ipiPct = () => (typeof PM !== 'undefined' ? PM.impostos.ipi : 15);
 const validadeMeses = () => (typeof PM !== 'undefined' ? PM.gerais.validade : 3);
 function pedidoDocHTML(p){
   const c = cliDe(p.cli), k = c.contatos[0] || {}, ent = c.entregas.find(e => e.nome === p.entrega) || c.entregas[0] || {}, cob = c.cobrancas.find(x => x.nome === p.cobranca) || c.cobrancas[0] || {};
-  const itens = p.itens.map((i, n) => { const pr = prodDe(p.cli, i.cod) || {}; return { n: n + 1, cod: i.cod, desc: pr.desc || i.cod, med: pr.med || '—', qtd: i.qtd, preco: i.preco, tot: i.qtd * i.preco, ents: i.ents || [] }; });
+  const itens = p.itens.filter(i => !i.cancelado).map((i, n) => { const pr = prodDe(p.cli, i.cod) || {}; return { n: n + 1, cod: i.cod, desc: pr.desc || i.cod, med: pr.med || '—', qtd: i.qtd, preco: i.preco, tot: i.qtd * i.preco, ents: (i.ents || []).filter(e => !e.cancelada) }; });
   const tot = itens.reduce((a, i) => a + i.tot, 0), ipi = tot * ipiPct() / 100;
   const obs = p.obsLista || (p.obs ? [{ sigla:'VEN', txt: p.obs }] : []);
   return `<div class="pa-folha">
@@ -6416,7 +6523,7 @@ function imprimirDoc(html, titulo){
 function orcamentoDocHTML(s){
   const d = DADOS_SOL[s.p] || {}, c = d.cliId ? cliDe(d.cliId) : null, k = c ? (c.contatos[0] || {}) : {};
   const revs = s.revs || [], dt = ((revs[revs.length - 1] || {}).data || s.data) + '/2026';
-  const val = (() => { const [dd, mm, aa] = dt.split('/').map(Number), x = new Date(aa, mm - 1, dd + 30); return x.toLocaleDateString('pt-BR'); })();
+  const val = (() => { const [dd, mm, aa] = dt.split('/').map(Number), x = new Date(aa, mm - 1 + PV.validadeOrc, dd); return x.toLocaleDateString('pt-BR'); })();
   const end = c ? `${esc(c.end.log)}, ${esc(c.end.num)}${c.end.comp ? ' · ' + esc(c.end.comp) : ''}` : `${esc(d.end || '—')}${d.num ? ', ' + esc(d.num) : ''}`;
   const end2 = c ? `${esc(c.end.bairro)} · ${esc(c.end.cidade)}/${c.end.uf} · ${c.end.cep}` : `${esc(d.bairro || '')}${d.bairro ? ' · ' : ''}${esc(d.cidade || '')}/${esc(d.uf || '')}${d.cep ? ' · ' + d.cep : ''}`;
   const its = itensOrcDe(s), obs = s.obsLista || [];
@@ -6429,7 +6536,7 @@ function orcamentoDocHTML(s){
   return `<div class="pa-folha">
     <div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA<br><span class="cl-txt">CNPJ 00.000.000/0001-00</span></div>
       <div class="pa-tit">ORÇAMENTO</div>
-      <div class="pa-num"><div>Nº <b>${orcN(s.orc)}</b></div><div>Emitido <b>${dt}</b></div><div><span class="pa-val">Validade até ${val} <small>(30 dias)</small></span></div></div></div>
+      <div class="pa-num"><div>Nº <b>${orcN(s.orc)}</b></div><div>Emitido <b>${dt}</b></div><div><span class="pa-val">Validade até ${val} <small>(${PV.validadeOrc} ${PV.validadeOrc > 1 ? 'meses' : 'mês'})</small></span></div></div></div>
     <div class="pa-g3">
       <div class="pa-box"><h4>Cliente</h4><div class="pa-kv"><span>Razão</span><b>${esc(c ? c.razao : d.nome || s.cli)}</b><span>CNPJ</span><b class="mono">${esc(c ? c.cnpj : d.cnpj || '—')}</b><span>Endereço</span><b>${end}</b><span></span><b>${end2}</b></div></div>
       <div class="pa-box"><h4>Entrega</h4><div class="pa-kv"><span>Local</span><b>${esc(c ? ((c.entregas[0] || {}).nome || '—') : d.usarEnd ? 'mesmo endereço' : '—')}</b><span>Frete</span><b>${esc(d.frete || 'CIF')}</b><span>Paletizado</span><b>${d.paletizado ? 'Sim' : 'Não'}</b></div></div>
@@ -6811,16 +6918,28 @@ TELAS.vendasParam = (box) => {
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="cl-f"><span>Cliente sem comprar há (dias)</span><input data-pv-ps="semComprar" value="${PV.painel ? PV.painel.semComprar : 60}" style="width:110px"></label><label class="cl-f"><span>Queda de compras (%)</span><input data-pv-ps="caiu" value="${PV.painel ? PV.painel.caiu : 30}" style="width:110px"></label>
         <label class="pm-sn"><input type="checkbox" data-pv-psc="resumo"${PV.painel && PV.painel.resumo ? ' checked' : ''}> Resumo semanal por e-mail</label><label class="pm-sn"><input type="checkbox" data-pv-psc="sino"${PV.painel && PV.painel.sino ? ' checked' : ''}> Aviso no sininho</label><button class="go" type="button" data-pv-pssalvar>Salvar</button></div>
         <p class="cl-txt" style="margin:6px 0 0">O resumo vai toda segunda de manhã para cada supervisor, só com a equipe dele (ex.: "5 clientes sem comprar há 60 dias, 8 orçamentos sem resposta").</p></section>
-      <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Próximas partes desta tela</h4><p class="cl-txt">Atributos extras do cliente, validade do pedido, faixas de quantidade, prazos do follow-up (24/48/72h e prazo final).</p></section></div>`; };
+      <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Orçamentos e pedidos</h4>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end"><label class="cl-f"><span>Validade do orçamento (meses)</span><input data-pv-g="validadeOrc" value="${PV.validadeOrc}" style="width:110px"></label><label class="cl-f"><span>Validade do pedido (meses)</span><input data-pv-g="validadePed" value="${validadeMeses()}" style="width:110px"></label>
+          <label class="cl-f"><span>Faixas além da pedida (×)</span><input data-pv-g="faixas" value="${PV.faixasMult.map(m => String(m).replace('.', ',')).join(' / ')}" style="width:150px"></label><span class="cl-txt" style="flex:1;min-width:200px">Ex.: pediu 5.000 → ${faixasDe({ qtd:5000 }).map(un).join(' · ')}</span><button class="go" type="button" data-pv-gsalvar>Salvar</button></div></section>
+      <section class="cl-bloco" style="max-width:760px;margin-top:10px"><h4>Follow-up <small>cobrar a resposta do orçamento</small></h4>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">${[['h24','1ª cobrança'],['h48','2ª cobrança'],['h72','3ª cobrança'],['prazo','Prazo final']].map(([k, t]) => `<label class="cl-f"><span>${t} (${k === 'prazo' ? 'dias úteis' : 'horas'})</span><input data-pv-fu="${k}" value="${k === 'prazo' ? FU_REGRAS[k] : FU_REGRAS[k] * 24}" style="width:110px"></label>`).join('')}<button class="go" type="button" data-pv-fusalvar>Salvar</button></div></section></div>`; };
   box._redesenha = () => { st.ed = { ...PV.metas }; st.cm = { ...PV.comissao }; desenha(); };
   box.addEventListener('input', (ev) => { const t = ev.target; if (t.dataset.pvCom) st.cm[t.dataset.pvCom] = parseBR(t.value) || 0; });
-  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.pvCom || t.dataset.pvPs || t.dataset.pvPsc) return; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
+  box.addEventListener('change', (ev) => { const t = ev.target; if (t.dataset.pvCom || t.dataset.pvPs || t.dataset.pvPsc || t.dataset.pvG || t.dataset.pvFu) return; if (t.matches('[data-pv-lig]')) st.ed.ligado = t.checked; if (t.dataset.pvBase) st.ed.base = t.dataset.pvBase; desenha(); });
   box.addEventListener('click', (ev) => { if (ev.target.closest('[data-pv-desf]')) { st.ed = { ...PV.metas }; return desenha(); }
     if (ev.target.closest('[data-pv-pssalvar]')) { const mud = [], nm = { semComprar:'Cliente sem comprar há (dias)', caiu:'Queda de compras %', resumo:'Resumo semanal por e-mail', sino:'Aviso no sininho' };
       box.querySelectorAll('[data-pv-ps]').forEach(i => { const k = i.dataset.pvPs, v = Math.round(parseBR(i.value)); if (v > 0 && v !== PV.painel[k]) { mud.push([nm[k], String(PV.painel[k]), String(v)]); PV.painel[k] = v; } });
       box.querySelectorAll('[data-pv-psc]').forEach(i => { const k = i.dataset.pvPsc; if (i.checked !== PV.painel[k]) { mud.push([nm[k], PV.painel[k] ? 'ligado' : 'desligado', i.checked ? 'ligado' : 'desligado']); PV.painel[k] = i.checked; } });
       if (!mud.length) return toast('Nada foi alterado'); registrar('Parâmetros de vendas', 'Painel do supervisor', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas');
       document.querySelectorAll('.jan-corpo').forEach(b => b._ps && b._redesenha && b._redesenha()); desenha(); return toast('Parâmetros do painel salvos'); }
+    if (ev.target.closest('[data-pv-gsalvar]')) { const g = (k) => box.querySelector(`[data-pv-g="${k}"]`).value, vo = Math.round(parseBR(g('validadeOrc'))), vp = Math.round(parseBR(g('validadePed'))), fx = g('faixas').split(/[\/;]+/).map(x => parseBR(x)).filter(x => x > 1);
+      if (!(vo >= 1 && vp >= 1)) return toast('Validade em meses (1 ou mais)'); if (fx.length < 1) return toast('Informe as faixas, ex.: 1,5 / 2 / 3');
+      const mud = []; if (vo !== PV.validadeOrc) mud.push(['Validade do orçamento', PV.validadeOrc + ' meses', vo + ' meses']); if (vp !== validadeMeses()) mud.push(['Validade do pedido', validadeMeses() + ' meses', vp + ' meses']);
+      if (fx.join() !== PV.faixasMult.join()) mud.push(['Faixas além da pedida', PV.faixasMult.join(' / '), fx.join(' / ')]); if (!mud.length) return toast('Nada foi alterado');
+      PV.validadeOrc = vo; PM.gerais.validade = vp; PV.faixasMult = fx; registrar('Parâmetros de vendas', 'Orçamentos e pedidos', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); desenha(); return toast('Parâmetros salvos'); }
+    if (ev.target.closest('[data-pv-fusalvar]')) { const mud = [], nm = { h24:'1ª cobrança', h48:'2ª cobrança', h72:'3ª cobrança', prazo:'Prazo final' };
+      box.querySelectorAll('[data-pv-fu]').forEach(i => { const k = i.dataset.pvFu, v = parseBR(i.value), nv = k === 'prazo' ? Math.round(v) : Math.max(1, Math.round(v / 24)); if (v > 0 && nv !== FU_REGRAS[k]) { mud.push([nm[k], k === 'prazo' ? FU_REGRAS[k] + ' dias' : FU_REGRAS[k] * 24 + 'h', k === 'prazo' ? nv + ' dias' : nv * 24 + 'h']); FU_REGRAS[k] = nv; } });
+      if (!mud.length) return toast('Nada foi alterado'); registrar('Parâmetros de vendas', 'Follow-up', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); document.querySelectorAll('.jan-corpo').forEach(b => b !== box && b._redesenha && b._redesenha()); desenha(); return toast('Prazos do follow-up salvos'); }
     const sd = ev.target.closest('[data-pv-supdir]'); if (sd) { const v = sd.dataset.pvSupdir === '1'; if (v !== PV.comissao.supDireto) { registrar('Parâmetros de vendas', 'Comissão', 'Alterou', [['Supervisor nos clientes diretos', PV.comissao.supDireto ? 'recebe' : 'não recebe', v ? 'recebe' : 'não recebe']], 'Comercial › Vendas › Parâmetros de vendas'); PV.comissao.supDireto = v; toast(v ? 'Supervisor recebe comissão nos clientes diretos' : 'Supervisor não recebe comissão nos clientes diretos'); } return; }
     if (ev.target.closest('[data-pv-comsalvar]')) { const mud = [['externo','Comissão padrão externo %'],['interno','Comissão padrão interno %']].filter(([k]) => st.cm[k] !== PV.comissao[k]).map(([k, t]) => [t, n2(PV.comissao[k], 2), n2(st.cm[k], 2)]);
       if (!mud.length) return toast('Nada foi alterado'); Object.assign(PV.comissao, st.cm); registrar('Parâmetros de vendas', 'Comissão padrão', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas'); desenha(); return toast('Comissão padrão salva (vale para os próximos cadastros)'); }
@@ -6829,6 +6948,77 @@ TELAS.vendasParam = (box) => {
       if (st.ed.base !== PV.metas.base) mud.push(['Meta medida por', nm[PV.metas.base], nm[st.ed.base]]);
       Object.assign(PV.metas, st.ed); registrar('Parâmetros de vendas', 'Metas', 'Alterou', mud, 'Comercial › Vendas › Parâmetros de vendas');
       document.querySelectorAll('.jan-corpo').forEach(b => b !== box && b._rp && b._redesenha && b._redesenha()); desenha(); return toast('Parâmetros de metas salvos'); } });
+  desenha();
+};
+
+/* ── Vendas › Cadastros › Metas de vendas (usuário, 22/12): estrutura com dados fictícios; cada fábrica configura.
+   Medida pela base de Parâmetros de vendas (R$ faturado ou toneladas). Lançam: Administrador, Diretoria e Supervisor (só a equipe). ── */
+const MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'], MES_ATUAL = 11, ANO_META = 2026;
+const SAZ = [.82, .86, .97, 1, 1.02, .98, 1.01, 1.05, 1.08, 1.1, 1.06, .95];
+const METAS = {};
+const metasDe = (r) => METAS[r.id] || (METAS[r.id] = { valor: SAZ.map(f => Math.round(r.meta * f / 1000) * 1000), peso: SAZ.map(f => Math.round((r.metaT || r.meta / 6200) * f * 10) / 10) });
+TELAS.vendasMetas = (box) => {
+  box.classList.add('cl-box');
+  const base = PV.metas.base === 'peso' ? 'peso' : 'valor', fmt = (v) => base === 'peso' ? n2(v, 1) + ' t' : brl(v).replace(',00', '');
+  const supLog = supDoUsuario(USUARIO.nome), podeEd = pode('editarMetas') || !!supLog;
+  const editavel = (r) => podeEd && (!supLog || r.sup === supLog.nome);
+  const reps = REPS.filter(r => r.status === 'Ativo');
+  const st = box._mt || (box._mt = { rasc: Object.fromEntries(reps.map(r => [r.id, [...metasDe(r)[base]]])), pct: 10 });
+  const grupos = [...new Set(reps.map(r => r.sup || 'Sem supervisor'))];
+  const tot = (a) => a.reduce((x, y) => x + (+y || 0), 0);
+  const desenha = () => {
+    if (!PV.metas.ligado) { box.innerHTML = '<div class="vazio"><b>A empresa não usa metas</b><span>Ligue em Vendas › Cadastros › Parâmetros de vendas.</span></div>'; return; }
+    const mudou = reps.some(r => st.rasc[r.id].join() !== metasDe(r)[base].join());
+    const linha = (r) => { const m = st.rasc[r.id], real = base === 'peso' ? r.fatT : r.fat, ed = editavel(r);
+      return `<tr><td><b>${esc(r.nome)}</b><small class="cl-txt" style="display:block">Cód. ${String(r.nArea).padStart(2, '0')} · ${esc(r.tipo)}</small></td>${m.map((v, i) => `<td class="num${i === MES_ATUAL ? ' mt-atual' : ''}">${ed ? `<input class="mt-in" data-mt="${r.id}.${i}" value="${base === 'peso' ? n2(v, 1) : Math.round(v).toLocaleString('pt-BR')}">` : fmt(v)}</td>`).join('')}
+        <td class="num"><b>${fmt(tot(m))}</b></td><td class="num">${fmt(real)}<small class="cl-txt" style="display:block">${m[MES_ATUAL] ? Math.round(real / m[MES_ATUAL] * 100) + '% de Dez' : '—'}</small></td>${ed ? `<td><button class="mini" type="button" data-mt-rep="${r.id}" title="Repetir o valor de janeiro em todos os meses">= Jan</button></td>` : '<td></td>'}</tr>`; };
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt" style="flex:1"><b>Metas ${ANO_META}</b> · por <b>${base === 'peso' ? 'toneladas faturadas' : 'valor faturado (R$)'}</b> (Parâmetros de vendas)${podeEd ? (supLog ? ' · você edita só a sua equipe' : '') : ' · 🔒 só Administrador, Diretoria e Supervisor lançam'}</span>
+      ${podeEd ? `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap">Ano anterior + <input data-mt-pct value="${st.pct}" style="width:56px"> %</span><button class="btn2" type="button" data-mt-ant>Gerar</button><button class="btn2" type="button" data-mt-desf${mudou ? '' : ' disabled'}>Desfazer</button><button class="go" type="button" data-mt-salvar${mudou ? '' : ' disabled'}>Salvar</button>` : ''}</div>
+      <div class="pd-linhas" style="overflow-x:auto"><table class="pd-tab mt-tab"><thead><tr><th>Representante</th>${MESES.map((m, i) => `<th class="num${i === MES_ATUAL ? ' mt-atual' : ''}">${m}</th>`).join('')}<th class="num">Ano</th><th class="num">Real (Dez)</th><th></th></tr></thead><tbody>
+      ${grupos.map(g => { const rs = reps.filter(r => (r.sup || 'Sem supervisor') === g), soma = MESES.map((_, i) => tot(rs.map(r => st.rasc[r.id][i])));
+        return `<tr class="mt-grupo"><td colspan="${MESES.length + 4}"><b>Equipe ${esc(g)}</b></td></tr>${rs.map(linha).join('')}<tr class="mt-sub"><td>Total da equipe</td>${soma.map((v, i) => `<td class="num${i === MES_ATUAL ? ' mt-atual' : ''}">${fmt(v)}</td>`).join('')}<td class="num"><b>${fmt(tot(soma))}</b></td><td class="num">${fmt(tot(rs.map(r => base === 'peso' ? r.fatT : r.fat)))}</td><td></td></tr>`; }).join('')}
+      </tbody></table></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const t = e.target; if (t.dataset.mt) { const [id, i] = t.dataset.mt.split('.'); st.rasc[id][+i] = Math.max(0, parseBR(t.value)); desenha(); } if (t.matches('[data-mt-pct]')) st.pct = parseBR(t.value) || 0; });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    const rp = q('[data-mt-rep]'); if (rp) { const m = st.rasc[rp.dataset.mtRep]; m.fill(m[0]); return desenha(); }
+    if (q('[data-mt-ant]')) { const p = (+st.pct || 0) / 100; reps.filter(editavel).forEach(r => { st.rasc[r.id] = metasDe(r)[base].map(v => base === 'peso' ? Math.round(v / 1.05 * (1 + p) * 10) / 10 : Math.round(v / 1.05 * (1 + p) / 1000) * 1000); }); toast('Gerado do ano anterior + ' + st.pct + '%'); return desenha(); }
+    if (q('[data-mt-desf]')) { reps.forEach(r => { st.rasc[r.id] = [...metasDe(r)[base]]; }); return desenha(); }
+    if (q('[data-mt-salvar]')) { const mud = [];
+      reps.filter(editavel).forEach(r => { const a = metasDe(r)[base], b = st.rasc[r.id]; if (a.join() !== b.join()) { mud.push([r.nome, fmt(tot(a)), fmt(tot(b))]); metasDe(r)[base] = [...b]; if (base === 'peso') r.metaT = b[MES_ATUAL]; else r.meta = b[MES_ATUAL]; } });
+      if (!mud.length) return toast('Nada foi alterado'); registrar('Metas de vendas', String(ANO_META), 'Alterou', mud.map(([n, x, y]) => ['Meta do ano · ' + n, x, y]), 'Comercial › Vendas › Metas de vendas');
+      document.querySelectorAll('.jan-corpo').forEach(b => b !== box && b._redesenha && b._redesenha()); toast('Metas salvas'); return desenha(); } });
+  desenha();
+};
+
+/* ── Vendas › Cadastros › Prazos de pagamento (usuário, 22/12) ── */
+TELAS.vendasPrazos = (box) => {
+  box.classList.add('cl-box'); const st = box._pz || (box._pz = { ver:'ativos', ed:null, novo:false });
+  const podeEd = pode('editarPrazos');
+  const desenha = () => { const l = PRAZOS.filter(x => st.ver === 'todos' || x.ativo), pct = (x) => n2(x.fin != null ? x.fin : MOTOR.finPor30 * prazoMedioDe(x) / 30, 2) + '%';
+    const linha = (x) => st.ed === x.cod ? `<tr><td class="mono">${x.cod}</td><td><input data-pz="nome" value="${esc(x.nome)}" style="width:150px"></td><td><input data-pz="dias" value="${x.dias.join('/')}" placeholder="ex.: 28/42/56" style="width:150px"></td><td class="num">—</td><td><input data-pz="fin" value="${x.fin != null ? n2(x.fin, 2) : ''}" placeholder="automático" style="width:100px"></td><td></td><td><button class="go mini" type="button" data-pz-ok="${x.cod}">Salvar</button> <button class="btn2 mini" type="button" data-pz-x>Cancelar</button></td></tr>`
+      : `<tr${x.ativo ? '' : ' style="opacity:.55"'}><td class="mono">${x.cod}</td><td><b>${esc(x.nome)}</b></td><td>${x.dias.length ? x.dias.join(' / ') + ' dias' : 'antecipado'}</td><td class="num">${x.dias.length ? n2(prazoMedioDe(x), 0) + ' dias' : '—'}</td><td>${pct(x)}${x.fin != null ? ' <small class="cl-txt">digitado</small>' : ''}</td><td>${/antecipado/i.test(x.nome) ? '<span class="pill p-info">não passa pelo Crédito</span>' : ''} ${x.ativo ? '<span class="pill p-ok">ativo</span>' : '<span class="pill">inativo</span>'}</td><td>${podeEd ? `<button class="mini" type="button" data-pz-ed="${x.cod}">Editar</button> <button class="mini" type="button" data-pz-at="${x.cod}">${x.ativo ? 'Inativar' : 'Ativar'}</button>` : ''}</td></tr>`;
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt" style="flex:1">${PRAZOS_SO.length} prazos ativos · o representante escolhe entre eles na Solicitação${podeEd ? '' : ' · 🔒 só o Administrador cria e muda'}</span>
+      <button class="flt" type="button" data-pz-ver="ativos" aria-pressed="${st.ver === 'ativos'}">Ativos</button><button class="flt" type="button" data-pz-ver="todos" aria-pressed="${st.ver === 'todos'}">Todos</button>${podeEd ? '<button class="go cl-novo" type="button" data-pz-novo>＋ Novo prazo</button>' : ''}</div>
+      <div class="pd-linhas"><table class="pd-tab"><thead><tr><th>Cód.</th><th>Condição</th><th>Parcelas</th><th class="num">Prazo médio</th><th>Custo financeiro</th><th></th><th></th></tr></thead><tbody>
+      ${st.novo ? `<tr><td class="mono">novo</td><td><input data-pz="nome" placeholder="ex.: 28-35-42 DD" style="width:150px"></td><td><input data-pz="dias" placeholder="ex.: 28/35/42" style="width:150px"></td><td></td><td><input data-pz="fin" placeholder="automático" style="width:100px"></td><td></td><td><button class="go mini" type="button" data-pz-ok="novo">Criar</button> <button class="btn2 mini" type="button" data-pz-x>Cancelar</button></td></tr>` : ''}
+      ${l.map(linha).join('')}</tbody></table>
+      <p class="cl-txt" style="margin:8px 0 0">Custo financeiro automático = ${n2(MOTOR.finPor30, 2)}% a cada 30 dias de prazo médio (Política de preço). Entra no preço do orçamento.</p></div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    const v = q('[data-pz-ver]'); if (v) { st.ver = v.dataset.pzVer; return desenha(); }
+    if (!podeEd && q('[data-pz-novo],[data-pz-ed],[data-pz-at],[data-pz-ok]')) return toast('Só o Administrador cria e muda prazos');
+    if (q('[data-pz-novo]')) { st.novo = true; st.ed = null; return desenha(); }
+    if (q('[data-pz-x]')) { st.novo = false; st.ed = null; return desenha(); }
+    const ed = q('[data-pz-ed]'); if (ed) { st.ed = ed.dataset.pzEd; st.novo = false; return desenha(); }
+    const at = q('[data-pz-at]'); if (at) { const x = PRAZOS.find(z => z.cod === at.dataset.pzAt); x.ativo = !x.ativo; sincronizarPrazos(); registrar('Prazo de pagamento', x.nome, 'Alterou', [['Situação', x.ativo ? 'inativo' : 'ativo', x.ativo ? 'ativo' : 'inativo']], 'Comercial › Vendas › Prazos de pagamento'); return desenha(); }
+    const ok = q('[data-pz-ok]'); if (ok) { const g = (k) => (box.querySelector(`[data-pz="${k}"]`) || {}).value || '', nome = g('nome').trim(), dias = g('dias').split(/[\/\-;, ]+/).map(Number).filter(n => n >= 0 && !isNaN(n)), fin = g('fin').trim() ? parseBR(g('fin')) : null;
+      if (!nome) return toast('Informe o nome da condição'); if (!dias.length && !/antecipado/i.test(nome)) return toast('Informe os dias, ex.: 28/42/56');
+      if (PRAZOS.some(z => z.nome === nome && z.cod !== ok.dataset.pzOk)) return toast('Já existe um prazo com esse nome');
+      if (ok.dataset.pzOk === 'novo') { const x = { cod: String(PRAZOS.length + 1).padStart(3, '0'), nome, dias, ativo:true, fin }; PRAZOS.push(x); registrar('Prazo de pagamento', nome, 'Criou', [['Parcelas', '', dias.join('/') + ' dias'], ['Prazo médio', '', n2(prazoMedioDe(x), 0) + ' dias']], 'Comercial › Vendas › Prazos de pagamento'); }
+      else { const x = PRAZOS.find(z => z.cod === ok.dataset.pzOk), mud = []; if (x.nome !== nome) mud.push(['Nome', x.nome, nome]); if (x.dias.join('/') !== dias.join('/')) mud.push(['Parcelas', x.dias.join('/'), dias.join('/')]); if (x.fin !== fin) mud.push(['Custo financeiro', x.fin != null ? n2(x.fin, 2) + '%' : 'automático', fin != null ? n2(fin, 2) + '%' : 'automático']);
+        Object.assign(x, { nome, dias, fin }); if (mud.length) registrar('Prazo de pagamento', nome, 'Alterou', mud, 'Comercial › Vendas › Prazos de pagamento'); }
+      sincronizarPrazos(); st.novo = false; st.ed = null; toast('Prazo salvo'); return desenha(); } });
   desenha();
 };
 
@@ -6937,7 +7127,7 @@ TELAS.vendasReps = (box) => {
    paletizado, prazo de pagamento, contribuinte de ICMS (+ UF) e o markup desejado. Usa o MESMO motor da
    Central (Parâmetros do motor, Controladoria › Custos). Mostra preço, nunca custo. Não grava nada. */
 const mgDe = (k) => { const g = MOTOR.margens[k]; return { adm: n2(g.adm, 2), ind: n2(g.ind, 2), com: n2(g.com, 2), lucro: n2(g.lucro, 2) }; };
-const finDe = (prazo) => MOTOR.finPor30 * prazoMedioDias(prazo) / 30;
+const finDe = (prazo) => { const x = PRAZOS.find(q => q.nome === prazo); if (x && x.fin != null) return x.fin; return MOTOR.finPor30 * (x ? prazoMedioDe(x) : prazoMedioDias(prazo)) / 30; };
 /* Revisar um Orçamento rápido (usuário, 21/12): volta para a calculadora com os itens, o cliente e a condição; emite Rev. n com o mesmo número. */
 function carregarRevisao(st, p){
   const so = SOLICITACOES.find(x => x.p === p), d = DADOS_SOL[p], c = cliDe(d.cliId);
@@ -6964,7 +7154,7 @@ TELAS.vendasCalc = (box) => {
     if (!it.c || !it.l || (it.tipo === 'MN' && !it.a) || !it.qtd) return '<div class="calc-erro">Preencha as medidas e a quantidade.</div>';
     const r = calcMotor(it, opc());
     if (r.erros && r.erros.length) return `<div class="calc-erro">${r.erros.map(esc).join('<br>')}</div>`;
-    const faixas = [...new Set([1000, 2000, 5000, 10000, 20000, it.qtd])].sort((x, y) => x - y).map(q => [q, calcMotor(it, { ...opc(), qtd: q })]).filter(([, x]) => !(x.erros && x.erros.length));
+    const faixas = faixasDe(it).map(q => [q, calcMotor(it, { ...opc(), qtd: q })]).filter(([, x]) => !(x.erros && x.erros.length));
     const cobUsada = it.cores.length ? (st.cob === '' ? cobPadrao(it) : parseBR(st.cob)) : 0;
     return `<div class="calc-preco"><small>Preço unitário · ${un(it.qtd)} un.</small><b>${brl4(r.preco)}</b><span class="cl-txt">com ICMS ${n2(icmsDe(), 0)}% (${st.contrib === 'Sim' ? 'contribuinte' : 'não contribuinte'} · ${st.uf}) · IPI ${n2(ipiPct(), 0)}% à parte</span></div>
       <div class="calc-kpis"><div>Total<b>${brl(r.preco * it.qtd)}</b></div><div>R$/kg<b>${brl(r.rkg)}</b></div><div>Peso un.<b>${n2(r.pesoUn * 1000, 1)} g</b></div><div>Peso total<b>${kg(r.pesoUn * it.qtd)}</b></div><div>Markup<b>${n2(totMk(), 2)}%</b></div><div>Total c/ IPI<b>${brl(r.preco * it.qtd * (1 + ipiPct() / 100))}</b></div></div>
@@ -6985,7 +7175,7 @@ TELAS.vendasCalc = (box) => {
   const porNaProposta = () => { const it = item(); if (!it.c || !it.l || !it.qtd) return toast('Preencha as medidas e a quantidade');
     const r = calcMotor(it, opc()); if (r.erros && r.erros.length) return toast(r.erros[0]);
     if (st.prop.length && st.prop[0].prazo !== st.prazo) return toast('Todos os itens com o mesmo prazo: ' + st.prop[0].prazo);
-    const faixas = [...new Set([1000, 2000, 5000, 10000, it.qtd])].sort((x, y) => x - y).map(q => [q, Math.round(calcMotor(it, { ...opc(), qtd: q }).preco * 100) / 100]);
+    const faixas = faixasDe(it).map(q => [q, Math.round(calcMotor(it, { ...opc(), qtd: q }).preco * 100) / 100]);
     st.prop.push({ ...it, ref: (st.ref || '').trim() || descProduto(it), desc: descProduto(it), preco: Math.round(r.preco * 100) / 100, pesoUn: r.pesoUn, faixas, mk: mkSemFin(), prazo: st.prazo });
     st.ref = ''; toast('Item ' + st.prop.length + ' na proposta'); desenha(); };
   /* tela de formalizar: cliente/prospect pelo CNPJ, comprador, e-mail, quem atende */
@@ -7076,7 +7266,7 @@ TELAS.vendasCalc = (box) => {
         ${cpo(ehCH ? 'Chapa impressa?' : 'Tem impressão?', seg('impr', [['false','Não'],['true','Sim']]))}
         ${st.impr ? cpo('Nº de cores', `<select data-ck="cores">${[1,2,3,4,5,6].map(n => `<option${n === +st.cores ? ' selected' : ''}>${n}</option>`).join('')}</select>`) + cpo('% de tinta', inp('cob', `placeholder="padrão ${cobPadrao(item())}%"`)) : ''}</div></section>
       <section class="cl-bloco"><h4>Condições</h4><div class="calc-g" style="align-items:end">
-        ${cpo('Prazo de pagamento', `<select data-ck="prazo">${['À vista', ...PRAZOS_SO].map(v => `<option${v === st.prazo ? ' selected' : ''}>${v}</option>`).join('')}</select>`)}
+        ${cpo('Prazo de pagamento', `<select data-ck="prazo">${PRAZOS_SO.map(v => `<option${v === st.prazo ? ' selected' : ''}>${v}</option>`).join('')}</select>`)}
         ${cpo('Paletizado?', seg('pal', [['true','Sim'],['false','Não']]))}
         ${cpo('Contribuinte ICMS?', seg('contrib', [['Sim','Sim'],['Não','Não']]))}
         ${cpo('UF do cliente', `<select data-ck="uf">${Object.keys(PM.ufs).map(u => `<option${u === st.uf ? ' selected' : ''}>${u}</option>`).join('')}</select>`)}
@@ -7483,6 +7673,11 @@ const ACOES = [
   ['comercial/vendas','repsVerComissao','Ver comissão dos representantes',''],
   ['comercial/vendas','repsImprimirLista','Imprimir lista de representantes',''],
   ['comercial/vendas','transferirCarteira','Transferir carteira','Passar clientes de um representante para outro'],
+  ['comercial/vendas','editarPrazos','Criar e mudar prazos de pagamento','Só o Administrador'],
+  ['comercial/vendas','editarMetas','Lançar e mudar metas de vendas','Supervisor: só a equipe dele'],
+  ['comercial/vendas','alterarPedido','Alterar pedido (antes do PCP)','Comercial interno; depois do PCP só o PCP'],
+  ['industrial/pcp','alterarPedidoPCP','Alterar pedido já no PCP','PCP'],
+  ['comercial/vendas','cancelarPedido','Cancelar pedido, item ou entrega','Até ser faturado; o PCP é avisado'],
   ['comercial/vendas','virarCliente','Virar cliente à mão','Prospect vira cliente sem o caminho do crédito (só Administrador e Master)'],
   ['comercial/vendas','orcRapido','Orçamento rápido','Calcular e emitir sem passar pela Central (só interno)'],
   ['comercial/vendas','aprovarDesconto','Emitir abaixo da margem mínima','Orçamento rápido com markup menor que a margem C'],
@@ -7516,12 +7711,12 @@ function perfilDe(id, nome, d, areas, acoes, cart, fa2){
 }
 const PERFIS = [ /* os 9 tipos de usuário definidos pelo usuário em 20/12/2026 */
   perfilDe('adm', 'Administrador', 'Vê e faz tudo; é o único que cria usuários e muda permissões (Usuários do sistema)', '*:2', '*', 2, true),
-  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido', 2),
+  perfilDe('com', 'Comercial', 'Gera, corrige e aprova pedidos; cuida dos clientes, orçamentos e follow-up', 'comercial/vendas:2 comercial/representantes:2 comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 industrial/*:2 suprimentos/compras:2 suprimentos/materiais:2', 'gerarPedido aprovarPedidos corrigirPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsImprimirLista enviarOrcamento repsVerComissao solicitarOrcamento registrarAceite bloquearCliente produtosImprimirLista orcRapido alterarPedido cancelarPedido', 2),
   perfilDe('rext', 'Representante externo', 'Portal do representante: só os clientes da própria carteira', 'comercial/representantes:2', 'solicitarOrcamento registrarAceite', 0),
-  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite', 1),
-  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista', 2),
+  perfilDe('sup', 'Supervisor de vendas', 'Acompanha a equipe: carteira, follow-up e comissão', 'comercial/vendas:2 comercial/representantes:2', 'aprovarPedidos followupDecidir clientesImprimirLista repsVerComissao repsImprimirLista transferirCarteira orcRapido aprovarDesconto solicitarOrcamento registrarAceite editarMetas', 1),
+  perfilDe('pcp', 'PCP', 'Planejamento e programação da produção', 'comercial/vendas:2 comercial/expedicao:2 industrial/pcp:2 industrial/reporte:2 industrial/engprod:2 industrial/pesagem:2 suprimentos/materiais:2', 'programarProducao clientesImprimirLista clientesImprimirFicha produtosImprimirLista alterarPedidoPCP', 2),
   perfilDe('ped', 'Projeto e Desenvolvimento', 'Projeto e desenvolvimento de produtos: fichas técnicas, desenhos, facas e clichês', 'comercial/vendas:2 industrial/engind:2 industrial/engprod:2', 'criarProduto produtosImprimirLista', 2),
-  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
+  perfilDe('dir', 'Diretoria', 'Vê e aprova tudo da empresa; não cria usuários nem muda permissões', 'comercial/*:2 industrial/*:2 suprimentos/*:2 qualidade/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2 gerencial/*:2', 'gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica', 2),
   perfilDe('ind', 'Industrial', 'Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade', 'industrial/*:2 suprimentos/materiais:2 qualidade/*:2', 'programarProducao criarProduto produtosImprimirLista', 2),
   perfilDe('fin', 'Financeiro', 'Crédito, faturamento, contas a pagar e a receber, fiscal e custos', 'comercial/credito:2 comercial/faturamento:2 comercial/expedicao:2 comercial/nfe:2 suprimentos/*:2 financeiro/*:2 controladoria/*:2 recursos-humanos/*:2', 'liberarCredito alterarLimite bloquearCliente', 2),
 ];

@@ -1266,6 +1266,28 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Vendas: Prazos de pagamento, Metas, Parâmetros, Alterar e Cancelar pedido (decisões do usuário, 22/12; fotos 304–310)
+- **Prazos de pagamento** (Vendas › Cadastros): lista padrão com os mais comuns (à vista antecipado, à vista, 7 a 60 DD,
+  14-28, 28-42, 30-45, 30-60, 21-28-35, 28-35-42, 28-42-56, 30-45-60, 30-60-90, 28-35-42-49-56…), cada um com parcelas,
+  **prazo médio** e **custo financeiro** (automático pela Política de preço ou digitado). Cada fábrica ativa/inativa e cria
+  os seus; **só o Administrador** cria e muda (ação `editarPrazos`). Todos os ativos aparecem para o representante na
+  Solicitação, na Calculadora/Orçamento rápido e no Crédito. Antecipado não passa pelo Crédito.
+- **Metas de vendas** (Vendas › Cadastros): estrutura com dados fictícios; mês a mês por representante, agrupado por
+  equipe do supervisor, com total da equipe, ano e realizado do mês; medida em **R$ faturado ou toneladas** (Parâmetros de
+  vendas); "Gerar do ano anterior + %"; lançam Administrador, Diretoria e Supervisor (só a equipe dele; ação `editarMetas`).
+- **Parâmetros de vendas:** validade do **orçamento 3 meses** e do **pedido 3 meses** (editáveis); **faixas = a quantidade
+  pedida + 3 maiores** (×1,5 ×2 ×3, editáveis; ex.: 5.000 → 7.500 / 10.000 / 15.000; nunca menor que a pedida; o
+  "também cotar" do representante continua); **Follow-up 24h / 48h / 72h** e prazo final (editáveis).
+- **Alterar pedido** (ficha do pedido › Alterar): quantidade, preço, entregas, prazo, local de entrega, frete,
+  transportadora, observação. **Antes do PCP: Comercial interno** (`alterarPedido`); **no PCP ou depois: só o PCP**
+  (`alterarPedidoPCP`); faturado não altera. **Preço mudou → aviso no meio da tela + motivo obrigatório.** Tudo no
+  andamento do pedido e no Registro de ações; se já está no PCP, o PCP é avisado.
+- **Cancelar** (ficha do pedido › Cancelar…): pedido inteiro, um item ou uma entrega, com motivo; Comercial interno
+  (`cancelarPedido`) **até ser faturado**; no PCP/produção pede confirmação e **avisa o PCP** (hoje pelo sino).
+- **Ideia guardada para depois (usuário, 22/12):** em cada tela/módulo, um **painel embaixo, expansível**, com busca
+  inteligente em linguagem natural ("onde está o orçamento O-912", "quero alterar tal coisa") que mostra onde está e leva
+  até a tela; o mesmo painel é a **caixa de avisos** do módulo (ex.: PCP recebe "pedido cancelado"). Não fazer ainda.
+
 ### Legibilidade no notebook e Ajuste de tela (decisão do usuário, 22/12; fotos 294–303)
 Muitos representantes usam notebook (1366×768) e são mais velhos. Aprovado e aplicado no protótipo e no sistema:
 - **Letra automática pela tela:** sem ninguém mexer, notebook (até 1440 px) abre na **Grande** e monitor maior na
@@ -1605,6 +1627,9 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Central › Aprovar e enviar (prospect) | Vendas › Prospects e clientes (cadastro automático: Receita + SEFAZ) | prospect completo |
 | Central › Conferido → enviar ao Crédito (prospect, 21/12) | Comercial › Crédito › Aguardando análise | prospect, valor, condição pedida |
 | Vendas › Orçamento rápido (interno, 21/12) | Follow-up + Meus orçamentos de quem atende + Crédito (prospect: automático ou em paralelo) + Aprovação de pedidos | orçamento O-nº sem a Central, itens, condição, quem atende |
+| Vendas › Prazos de pagamento | Solicitação, Orçamento rápido, Central/motor de preço (custo financeiro), Crédito | condições ativas, prazo médio, custo financeiro |
+| Vendas › Metas de vendas | Portal › Vendas × meta, Painel do supervisor, Relatórios | meta mês a mês (R$ ou t) por representante/equipe |
+| Vendas › Pedidos › Alterar / Cancelar | PCP (aviso), Portal › Acompanhar pedidos, Registro de ações | o que mudou (antes → depois), motivo, item/entrega cancelados |
 | Receita, protestos, certidões, histórico da fábrica, bureau (a contratar) | Crédito › Pesquisa automática do CNPJ (21/12) | sinais por fonte, semáforo, sugestão de condição e limite |
 | Crédito (decisão) | Portal › Meus orçamentos (orçamento liberado; aviso se a condição mudou) · Follow-up › Condição do Crédito (se o representante negociar) | condição liberada, limite, motivo |
 | Crédito › Liberar | Pedido → PCP; Prospects e clientes (vira cliente com limite e prazo) | decisão, limite, prazo |
