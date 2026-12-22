@@ -1933,3 +1933,7 @@ Botão no canto inferior direito de todas as telas, com o número de avisos pend
 
 ### Plano do Follow-up (aba Plano do Sirion) — 22/12
 Com o Follow-up aberto, o painel Sirion abre na aba **Plano**: quanto está parado (em aberto, parado 24 h+, vence esta semana, vencidos), o que isso representa (% da meta do mês, quanto deve virar pedido pela conversão, meta fechando metade, perda se vencerem), onde está parado (faixas, maiores clientes, ranking por representante) e o **plano de ação de hoje** (cobrar, decidir vencidos, conversar com representante) com Feito e Abrir; imprimível. Cada um vê o seu: representante só os dele, supervisor a equipe, Comercial/Diretoria a empresa toda. Também em Vendas › Relatórios › Plano do Follow-up. Integrações: lê Follow-up, Metas de vendas, histórico de vendas (faturado do mês) e equipes dos supervisores.
+
+
+### WhatsApp do representante (mensagem pronta) — 22/12
+Botão **WhatsApp** abre a conversa com o representante já com a mensagem escrita (cobrar orçamento parado, decidir vencido, conversar sobre a carteira, ou geral), usando o link do próprio WhatsApp, sem custo. Fica no Plano do Follow-up, no cabeçalho do orçamento no Follow-up e na ficha do representante; só para quem não é o próprio representante. Integrações: lê o celular do cadastro de Representantes; grava "conversa aberta" no histórico do orçamento. Envio automático pelo WhatsApp Business oficial (pago) fica para o fim.
