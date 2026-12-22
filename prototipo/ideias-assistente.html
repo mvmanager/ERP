@@ -119,6 +119,18 @@ table{color:inherit;font:inherit}.prev{border-top-color:var(--line)}.prev th{col
   .dli{animation:sobe .35s both}
 }
 @media(max-width:760px){.dlista{left:10px;right:10px;top:auto;bottom:8px;width:auto;grid-template-columns:1fr 1fr}.dlista .grupo{display:none}.dhud span{display:none}}
+
+.jan.D{background:#03040a;border-color:rgba(255,214,160,.28)}
+.D canvas.nebula{position:absolute;left:-4%;top:-4%;width:108%;height:108%;z-index:0;opacity:0;transition:opacity 1.2s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}.D canvas.nebula.pronta{opacity:1}
+.D .jtop{background:linear-gradient(180deg,rgba(3,4,10,.72),rgba(3,4,10,.25));border-bottom-color:rgba(255,214,160,.14)}
+.D .drod{background:linear-gradient(0deg,rgba(3,4,10,.8),rgba(3,4,10,.35));border-top-color:rgba(255,214,160,.14);backdrop-filter:blur(6px)}
+.D .orbe::before{display:none}.D .orbe img{filter:none}
+.D .dhud{color:rgba(255,228,190,.8);text-shadow:0 1px 6px #000}.D .dhud::before{box-shadow:none}
+.D .dtip{background:rgba(5,6,12,.9);border-color:rgba(255,220,175,.35);box-shadow:0 8px 24px -10px #000}
+.D .dli{background:rgba(5,6,12,.72);border-color:rgba(255,220,175,.2)}.D .dli.top,.D .dli:hover{border-color:rgba(255,220,175,.7);box-shadow:none}
+.D .dcard{background:linear-gradient(180deg,rgba(10,11,18,.86),rgba(5,6,12,.9));backdrop-filter:blur(10px);border-color:rgba(255,220,175,.38);box-shadow:0 30px 60px -20px #000,inset 0 1px 0 rgba(255,255,255,.06)}
+.D .dcard.lado{left:64%;width:min(540px,58%)}
+.D .dscan{opacity:.5}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @media(prefers-reduced-motion:no-preference){
   .jan{animation:abreIA .62s cubic-bezier(.2,.8,.2,1) both}
@@ -202,7 +214,7 @@ const janB = () => `<div class="jan B"><canvas class="ceu"></canvas><div class="
 const janC = () => `<div class="jan C"><canvas class="ceu"></canvas><div class="aurora"></div>${topo('Pergunte ao Sirion')}<div class="corpo"><div class="conversa"><div class="fala" id="fala">${st.conversa.length ? st.conversa.map(m => `<div class="eu">${esc(m)}</div><div class="ele"><p>${buscar(m) && (buscar(m).rel.length || buscar(m).reg.length || buscar(m).tel.length) ? 'Achei isto:' : 'Não encontrei.'}</p>${resultadosHTML(m)}</div>`).join('') : `<div class="ele"><p>Olá, Rafael. Pergunte do seu jeito: "relatório de clientes parados", "pedido 4534", "onde reajusto preço".</p></div>`}</div>
   <div class="rodape">${campo('Escreva e aperte Enter')}</div></div><aside class="lado"><div class="grupo" style="margin:4px 8px">Avisos</div>${avisosHTML()}</aside></div></div>`;
 const DS = { rx:-.28, ry:0, vx:0, vy:0, zoom:1, modo:'buscar', nodes:[], modoNos:null, card:null, fly:null, fa:1, alvo:null, match:null, best:-1, hover:null, semNada:false };
-const janD = () => `<div class="jan D"><canvas class="ceu"></canvas><div class="aurora"></div>${topo('Sirion')}
+const janD = () => `<div class="jan D"><canvas class="nebula"></canvas>${topo('Sirion')}
   <div class="dmodo"><span class="seg"><button type="button" data-dm="buscar" aria-pressed="${DS.modo === 'buscar'}">${esc(st.nomeB)}</button><button type="button" data-dm="avisos" aria-pressed="${DS.modo === 'avisos'}">Avisos · <span class="dpend">${pend()}</span></button></span></div>
   <div class="dpalco"><canvas class="esfera" aria-label="Esfera com as opções. Arraste para girar."></canvas><div class="dhud"></div><div class="dtip" hidden></div><div class="dlista"></div><div class="dcard" hidden></div></div>
   <div class="drod"></div></div>`;
@@ -240,10 +252,10 @@ const TIPO_NOME = { mod:'Módulo', tela:'Tela', rel:'Relatório', reg:'Registro'
 const itensD = () => DS.modo === 'avisos' ? AVISOS.map(a => ({ tipo:'av', nome:a.t, sub:a.d, txt:a.t + ' ' + a.d, a }))
   : [...fmods.map(m => ({ tipo:'mod', nome:m, sub:'Módulo do sistema', txt:m })), ...TELAS.map(x => ({ tipo:'tela', nome:x[0], sub:x[1], txt:x.join(' '), x })), ...RELS.map(x => ({ tipo:'rel', nome:x[0], sub:x[1], txt:x[0] + ' ' + x[1] + ' ' + x[2], x })), ...REGS.map(x => ({ tipo:'reg', nome:x[0], sub:x[1], txt:x.join(' '), x }))];
 const fib = (i, n) => { const y = 1 - (i + .5) / n * 2, r = Math.sqrt(1 - y * y), t = i * 2.399963; return [Math.cos(t) * r, y, Math.sin(t) * r]; };
-const montaNos = () => { const its = itensD(); DS.nodes = its.map((it, i) => { const alvo = fib(i, its.length); return { ...it, alvo, p: MOV ? [alvo[0] * .05, alvo[1] * .05, alvo[2] * .05] : alvo.slice() }; });
+const montaNos = () => { const its = itensD(); DS.vis = null; DS.nodes = its.map((it, i) => { const alvo = fib(i, its.length); return { ...it, idx: i, alvo, p: MOV ? [alvo[0] * .05, alvo[1] * .05, alvo[2] * .05] : alvo.slice() }; });
   const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
   DS.nodes.forEach((n, i) => { n.viz = DS.nodes.map((m, j) => [j, d2(m.alvo, n.alvo)]).filter(([j]) => j > i).sort((a, b) => a[1] - b[1]).slice(0, 2).map(([j]) => j); });
-  DS.match = null; DS.best = -1; DS.alvo = null; DS.modoNos = DS.modo; };
+  DS.nodes.forEach((n, i) => { n.cfg = cfgDe(n, i); }); DS.match = null; DS.best = -1; DS.alvo = null; DS.modoNos = DS.modo; };
 const rot = (v) => { const [x, y, z] = v, cy = Math.cos(DS.ry), sy = Math.sin(DS.ry), cx = Math.cos(DS.rx), sx = Math.sin(DS.rx); const x1 = x * cy + z * sy, z1 = -x * sy + z * cy; return [x1, y * cx - z1 * sx, y * sx + z1 * cx]; };
 const dAng = (alvo, a) => ((alvo - a + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
 const noFrente = (a) => { const r = Math.hypot(a[0], a[2]); return [Math.atan2(a[1], r), Math.atan2(-a[0], a[2])]; };
@@ -263,68 +275,138 @@ const cardHTML = (n) => { const ab = `<button class="go" type="button" data-dir=
   if (n.tipo === 'mod') meio = `<div class="dmeta"><span>Abre as áreas do módulo</span></div>`;
   if (n.tipo === 'av') meio = `<div class="dmeta"><span>${esc(n.a.dia)} · ${esc(n.a.h)}</span><span>Vai para: ${esc(n.a.tela)}</span></div>`;
   return `${cantos}<div class="dcab"><span class="dtag">${TIPO_NOME[n.tipo]}</span><button class="b2" type="button" data-dvolta>‹ Voltar</button></div><h4>${esc(n.nome)}</h4><p>${esc(n.tipo === 'reg' || n.tipo === 'mod' ? '' : n.sub)}</p>${meio}<div class="acoes">${bts}</div>`; };
-const mostraCard = (n) => { DS.card = n; DS.fly = null; const el = palco.querySelector('.dcard'); if (!el) return; el.classList.remove('sai'); el.hidden = false; el.innerHTML = cardHTML(n); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+const mostraCard = (n) => { DS.card = n; DS.fly = null; const el = palco.querySelector('.dcard'); if (!el) return; el.classList.remove('sai'); el.classList.toggle('lado', n.tipo !== 'nada' && el.parentElement.clientWidth > 760); el.hidden = false; el.innerHTML = cardHTML(n); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
   palco.querySelector('.dtip').hidden = true; if (n.tipo === 'av' && !n.a.lido) { n.a.lido = true; atualizaPend(); rodapeD(); } };
-const fechaCard = () => { const el = palco.querySelector('.dcard'); DS.card = null; if (!el) return; if (!MOV) { el.hidden = true; return; } el.classList.add('sai'); setTimeout(() => { if (!DS.card) el.hidden = true; }, 260); };
-const abrirNo = (n) => { if (DS.card || DS.fly) return; DS.alvo = null; if (!MOV) return mostraCard(n); DS.fly = { n, t0: performance.now(), de: [n.sx, n.sy, n.sr] }; };
+const fechaCard = () => { const el = palco.querySelector('.dcard'); DS.card = null; DS.vis = null; if (!el) return; if (!MOV) { el.hidden = true; return; } el.classList.add('sai'); setTimeout(() => { if (!DS.card) el.hidden = true; }, 260); };
+const abrirNo = (n) => { if (DS.card || DS.fly) return; DS.alvo = null; const hi = n.cfg ? texDe(n, 150) : null; if (!MOV || !hi || !n.sr) { if (hi) DS.vis = { n, hi }; return mostraCard(n); } DS.fly = { n, hi, t0: performance.now(), de: [n.sx, n.sy, n.sr] }; };
 const buscaD = (q) => { const lista = palco.querySelector('.dlista'); if (!lista || DS.modo !== 'buscar') return; DS.semNada = false; const nq = norm(q);
   if (!nq) { DS.match = null; DS.best = -1; DS.alvo = null; lista.innerHTML = ''; return; }
   const sc = DS.nodes.map((n, i) => { const v = pontua(q, n.txt); return [i, v ? v + (n.tipo === 'rel' && /relat/.test(nq) ? .5 : 0) : 0]; }).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
   DS.match = new Set(sc.map(x => x[0])); DS.best = sc.length ? sc[0][0] : -1; DS.alvo = DS.best >= 0 ? noFrente(DS.nodes[DS.best].alvo) : null; DS.semNada = !sc.length && nq.length >= 3;
   lista.innerHTML = sc.length ? `<div class="grupo">Mais perto</div>` + sc.slice(0, 5).map(([i], k) => { const n = DS.nodes[i]; return `<button type="button" class="dli${k ? '' : ' top'}" data-dn="${i}" style="animation-delay:${k * 50}ms"><i style="background:${TIPO_COR[n.tipo]};box-shadow:0 0 8px ${TIPO_COR[n.tipo]}"></i><b>${esc(n.nome)}</b><small>${TIPO_NOME[n.tipo]}</small></button>`; }).join('')
     : DS.semNada ? `<div class="dnada">Nada parecido com "${esc(q)}".<button class="go" type="button" data-dnada>Pedir ao suporte</button></div>` : ''; };
+// ── Cosmos realista: nebulosa e planetas gerados por ruído (sem imagens de fora) ──
+const hash3 = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+const vn3 = (x, y, z) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z); let xf = x - xi, yf = y - yi, zf = z - zi; xf = xf * xf * (3 - 2 * xf); yf = yf * yf * (3 - 2 * yf); zf = zf * zf * (3 - 2 * zf);
+  const c000 = hash3(xi, yi, zi), c100 = hash3(xi + 1, yi, zi), c010 = hash3(xi, yi + 1, zi), c110 = hash3(xi + 1, yi + 1, zi), c001 = hash3(xi, yi, zi + 1), c101 = hash3(xi + 1, yi, zi + 1), c011 = hash3(xi, yi + 1, zi + 1), c111 = hash3(xi + 1, yi + 1, zi + 1);
+  const a = c000 + (c100 - c000) * xf, b = c010 + (c110 - c010) * xf, c = c001 + (c101 - c001) * xf, d = c011 + (c111 - c011) * xf, e = a + (b - a) * yf, f = c + (d - c) * yf; return e + (f - e) * zf; };
+const fbm3 = (x, y, z, o) => { let s = 0, a = .5, f = 1; for (let i = 0; i < o; i++) { s += a * vn3(x * f, y * f, z * f); f *= 2.03; a *= .5; } return s; };
+const cl = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+const rampa = (pal, v) => { const t = cl(v) * .9999 * (pal.length - 1), i = t | 0, f = t - i, a = pal[i], b = pal[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; };
+const PAL = Object.fromEntries(Object.entries({ jup:['#6e4329','#9c6a45','#c89a6c','#e8cfa8','#f6ead6'], sat:['#8a6236','#b48a55','#d8b884','#efdcb4','#f8eed8'], nep:['#16305e','#244c8f','#3a6fb8','#6596d8','#a9c8ef'], ura:['#3c747c','#5c9aa1','#86c0c4','#b5dfe0','#e1f4f3'], mar:['#4a1d10','#7a321d','#a84b2c','#cf7a4f','#e6a77e'], mer:['#3f3c39','#5e5a56','#827d77','#a8a29b','#cbc5bd'], ven:['#8f6b3d','#b8955f','#d6b986','#ead5ae','#f6ead2'], lav:['#3d1206','#7c2a10','#c0521d','#ec8a38','#fbc472'], gel:['#5f7a92','#8ba4b8','#b8cad8','#dce6ee','#f6f9fb'], lua:['#3b3835','#5a5651','#7d7872','#a19b94','#c4beb6'] }).map(([k, v]) => [k, v.map(rgb)]));
+const ATM = { jup:'255,205,160', nep:'110,165,255', sat:'255,220,170', ura:'160,230,235', lav:'255,140,70', ven:'255,228,185', mar:'255,150,110', gel:'205,228,255' };
+const LUZ = (() => { const v = [-.58, -.48, .66], m = Math.hypot(...v); return v.map(x => x / m); })();
+const PRx = () => Math.min(devicePixelRatio || 1, 2);
+const TEX = new Map();
+const cfgDe = (n, i) => { const sd = (i * 37 + n.nome.length * 11) % 97;
+  if (n.tipo === 'mod') { const p = ['jup', 'nep', 'sat', 'ura', 'lav', 'ven', 'mar', 'gel'][i % 8]; return { pal:p, tipo: p === 'mar' ? 'rocha' : p === 'gel' ? 'gelo' : 'gas', anel: p === 'sat' || p === 'ura', sd }; }
+  if (n.tipo === 'tela') { const p = ['mar', 'ven', 'mer', 'jup', 'lav'][i % 5]; return { pal:p, tipo: p === 'jup' || p === 'ven' ? 'gas' : 'rocha', anel:false, sd }; }
+  if (n.tipo === 'rel') { const p = ['gel', 'nep', 'ura'][i % 3]; return { pal:p, tipo: p === 'gel' ? 'gelo' : 'gas', anel: i % 4 === 1, sd }; }
+  if (n.tipo === 'av') return n.a.lido ? { pal:'lua', tipo:'rocha', anel:false, sd } : { pal: i % 2 ? 'sat' : 'lav', tipo:'gas', anel: i % 2 === 1, sd };
+  return { pal: i % 2 ? 'mer' : 'lua', tipo:'rocha', anel:false, sd }; };
+const fazPlaneta = (cfg, Rcss) => { const R = Math.max(8, Math.round(Rcss * PRx())), pal = PAL[cfg.pal], sd = cfg.sd * 3.1, D2 = 2 * R;
+  const disco = document.createElement('canvas'); disco.width = disco.height = D2; const dg = disco.getContext('2d'), im = dg.createImageData(D2, D2), d = im.data;
+  for (let py = 0; py < D2; py++) for (let px = 0; px < D2; px++) { const nx = (px + .5 - R) / R, ny = (py + .5 - R) / R, rr = nx * nx + ny * ny, dr = Math.sqrt(rr); const a = cl((1 - dr) * R + .5); if (a <= 0) continue;
+    const nz = Math.sqrt(Math.max(0, 1 - Math.min(rr, 1))); let v;
+    if (cfg.tipo === 'gas') v = (fbm3(nx * 1.3 + sd, ny * 8.5, nz * 1.3, 5) - .28) / .44 + (fbm3(nx * 6 + sd, ny * 6, nz * 6, 3) - .44) * .45;
+    else if (cfg.tipo === 'gelo') v = (fbm3(nx * 2.4 + sd, ny * 4, nz * 2.4, 5) - .25) / .5;
+    else { v = (fbm3(nx * 2.8 + sd, ny * 2.8, nz * 2.8, 6) - .26) / .48; const cr = fbm3(nx * 9 + sd, ny * 9, nz * 9, 2); if (cr > .62) v -= (cr - .62) * 1.6; }
+    const [r, g, b] = rampa(pal, v); const dif = Math.max(0, nx * LUZ[0] + ny * LUZ[1] + nz * LUZ[2]); const k = (.025 + 1.02 * Math.pow(dif, .85)) * (.62 + .38 * Math.sqrt(nz));
+    const sp = Math.pow(dif, cfg.tipo === 'gelo' ? 22 : 45) * (cfg.tipo === 'gelo' ? 70 : 18); const i4 = (py * D2 + px) * 4;
+    d[i4] = Math.min(255, r * k + sp + 1); d[i4 + 1] = Math.min(255, g * k + sp + 2); d[i4 + 2] = Math.min(255, b * k + sp + 5); d[i4 + 3] = 255 * a; }
+  dg.putImageData(im, 0, 0);
+  const M = cfg.anel ? 2.35 : 1.32, S = Math.ceil(D2 * M), c = S / 2, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d');
+  const anel = (frente) => { g.save(); g.translate(c, c); g.rotate(-.36); if (frente) { g.beginPath(); g.rect(-S, 0, 2 * S, S); g.clip(); } const N = 60;
+    for (let i = 0; i < N; i++) { const t = i / (N - 1), rx = R * (1.3 + .88 * t), ry = rx * .27; let al = .12 + .55 * vn3(i * .55 + sd, 1.5, 2.5); if (t > .6 && t < .66) al *= .12; if (t < .05) al *= .3; const col = rampa(pal, .45 + .5 * vn3(i * .3, sd, 4.2));
+      g.strokeStyle = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${al.toFixed(3)})`; g.lineWidth = R * .88 / N * 1.5; g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.stroke(); }
+    g.restore(); };
+  if (cfg.anel) anel(false);
+  const atm = ATM[cfg.pal]; if (atm) { const tmp = document.createElement('canvas'); tmp.width = tmp.height = S; const tg = tmp.getContext('2d'), ag = tg.createRadialGradient(c, c, R * .96, c, c, R * 1.16);
+    ag.addColorStop(0, `rgba(${atm},.0)`); ag.addColorStop(.18, `rgba(${atm},.55)`); ag.addColorStop(1, `rgba(${atm},0)`); tg.fillStyle = ag; tg.beginPath(); tg.arc(c, c, R * 1.16, 0, 7); tg.fill();
+    tg.globalCompositeOperation = 'destination-in'; const lg = tg.createLinearGradient(c + LUZ[0] * R, c + LUZ[1] * R, c - LUZ[0] * R * .6, c - LUZ[1] * R * .6); lg.addColorStop(0, '#000'); lg.addColorStop(.6, 'rgba(0,0,0,.25)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); tg.fillStyle = lg; tg.fillRect(0, 0, S, S); g.drawImage(tmp, 0, 0); }
+  g.drawImage(disco, c - R, c - R);
+  if (atm) { const lim = g.createRadialGradient(c, c, R * .7, c, c, R); lim.addColorStop(0, `rgba(${atm},0)`); lim.addColorStop(1, `rgba(${atm},.22)`); g.save(); g.beginPath(); g.arc(c, c, R, 0, 7); g.clip(); g.globalCompositeOperation = 'screen'; const lg2 = g.createLinearGradient(c + LUZ[0] * R, c + LUZ[1] * R, c, c); lg2.addColorStop(0, `rgba(${atm},.35)`); lg2.addColorStop(1, `rgba(${atm},0)`); g.fillStyle = lim; g.fillRect(0, 0, S, S); g.fillStyle = lg2; g.fillRect(0, 0, S, S); g.restore(); }
+  if (cfg.anel) { // sombra do planeta no anel de trás já fica escondida; anel da frente
+    anel(true); }
+  return { cv, c, R }; };
+const texDe = (n, Rcss) => { if (n.tipo === 'av') n.cfg = cfgDe(n, n.idx); const k = n.tipo + '|' + n.nome + '|' + (n.a ? n.a.lido : '') + '|' + Rcss + '|' + PRx(); let t = TEX.get(k); if (!t) { t = fazPlaneta(n.cfg, Rcss); TEX.set(k, t); } return t; };
+const temTex = (n, Rcss) => TEX.has(n.tipo + '|' + n.nome + '|' + (n.a ? n.a.lido : '') + '|' + Rcss + '|' + PRx());
+const pinta = (g, t, x, y, r, al) => { const k = r / t.R; g.globalAlpha = al; g.drawImage(t.cv, x - t.c * k, y - t.c * k, t.cv.width * k, t.cv.width * k); g.globalAlpha = 1; };
+// nebulosa: feita aos poucos (sem travar a abertura)
+const NEB = { k:null, img:null };
+const nebulaJob = (w, h) => { const q = .5, nw = Math.ceil(w * q), nh = Math.ceil(h * q), low = document.createElement('canvas'); low.width = nw; low.height = nh; const lg = low.getContext('2d'), im = lg.createImageData(nw, nh), d = im.data, asp = nw / nh; let y = 0;
+  return () => { const t0 = performance.now(); while (y < nh && performance.now() - t0 < 10) { const v = y / nh; for (let x = 0; x < nw; x++) { const u = x / nh, X = u * 2.4, Y = v * 2.4;
+      const w1 = fbm3(X + 1.7, Y + 9.2, 1.3, 4), w2 = fbm3(X + 8.3, Y + 2.8, 4.1, 4), n = fbm3(X + 1.9 * w1, Y + 1.9 * w2, 7.7, 5);
+      const vc = .78 - .5 * (u / asp) + .09 * Math.sin(u * 3.2 + 1), band = Math.exp(-((v - vc) ** 2) / .035);
+      const warm = cl((n - .36) * 2.5) * (.18 + .82 * band), cool = cl((w2 - .4) * 2.3) * (1 - .65 * band), lane = cl((fbm3(X * 2.3 + 3, Y * 2.3 + 7, 9.1, 4) - .5) * 3) * (.3 + .7 * band), hot = cl((n - .6) * 4) * band;
+      const vg = cl(1.05 - .9 * (((u / asp) - .5) ** 2 + (v - .5) ** 2)), f = (1 - .78 * lane) * vg * .88, i4 = (y * nw + x) * 4;
+      d[i4] = (3 + 22 * cool + 200 * warm ** 1.6 + 70 * hot) * f; d[i4 + 1] = (5 + 50 * cool + 92 * warm ** 1.9 + 60 * hot) * f; d[i4 + 2] = (12 + 105 * cool + 34 * warm ** 2.6 + 38 * hot) * f; d[i4 + 3] = 255; } y++; }
+    if (y < nh) return null; lg.putImageData(im, 0, 0); const PR = PRx(), out = document.createElement('canvas'); out.width = Math.round(w * PR); out.height = Math.round(h * PR); const g = out.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(low, 0, 0, out.width, out.height); g.setTransform(PR, 0, 0, PR, 0, 0);
+    const cores = ['#ffffff', '#fff1dc', '#dce7ff', '#ffd9ae', '#cfe0ff'], N = Math.round(w * h / 650);
+    for (let i = 0; i < N; i++) { const x = Math.random() * w, y2 = Math.random() * h, br = Math.random(), r = br > .985 ? .9 + Math.random() * .6 : .25 + Math.random() * .55; g.globalAlpha = .3 + .7 * Math.random() * (br > .9 ? 1 : .8); g.fillStyle = cores[Math.random() * cores.length | 0]; g.beginPath(); g.arc(x, y2, r, 0, 7); g.fill();
+      if (br > .992) { g.globalAlpha = .9; const L = 5 + Math.random() * 9; [[1, 0], [0, 1]].forEach(([a, b]) => { const lgS = g.createLinearGradient(x - a * L, y2 - b * L, x + a * L, y2 + b * L); lgS.addColorStop(0, 'rgba(255,255,255,0)'); lgS.addColorStop(.5, 'rgba(255,250,240,.85)'); lgS.addColorStop(1, 'rgba(255,255,255,0)'); g.strokeStyle = lgS; g.lineWidth = .6; g.beginPath(); g.moveTo(x - a * L, y2 - b * L); g.lineTo(x + a * L, y2 + b * L); g.stroke(); });
+        const gl = g.createRadialGradient(x, y2, 0, x, y2, 4); gl.addColorStop(0, 'rgba(255,248,235,.7)'); gl.addColorStop(1, 'rgba(255,248,235,0)'); g.fillStyle = gl; g.beginPath(); g.arc(x, y2, 4, 0, 7); g.fill(); } }
+    g.globalAlpha = 1; return out; }; };
 let rafD = 0;
-const iniciaCosmos = () => { const cv = palco.querySelector('canvas.esfera'); if (!cv) return; const g = cv.getContext('2d'), PR = Math.min(devicePixelRatio || 1, 2); let W = 0, H = 0;
-  const tam = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * PR; cv.height = H * PR; g.setTransform(PR, 0, 0, PR, 0, 0); }; tam(); new ResizeObserver(tam).observe(cv);
-  if (DS.modoNos !== DS.modo || !DS.nodes.length) montaNos(); rodapeD(); if (st.q) buscaD(st.q); if (DS.card) mostraCard(DS.card);
+const iniciaCosmos = () => { const cv = palco.querySelector('canvas.esfera'), nb = palco.querySelector('canvas.nebula'); if (!cv) return; const g = cv.getContext('2d'); let W = 0, H = 0, PR = PRx();
+  const tam = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; PR = PRx(); cv.width = W * PR; cv.height = H * PR; g.setTransform(PR, 0, 0, PR, 0, 0); }; tam(); new ResizeObserver(tam).observe(cv);
+  if (DS.modoNos !== DS.modo || !DS.nodes.length) montaNos(); DS.nodes.forEach((n, i) => { if (!n.cfg) n.cfg = cfgDe(n, i); });
+  rodapeD(); if (st.q) buscaD(st.q); if (DS.card) mostraCard(DS.card);
+  // nebulosa (cache por tamanho)
+  let jobNeb = null; if (nb) { const r = nb.getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height) + 'x' + PR; nb.width = Math.round(r.width * PR); nb.height = Math.round(r.height * PR);
+    const poe = (img) => { nb.getContext('2d').drawImage(img, 0, 0, nb.width, nb.height); nb.classList.add('pronta'); };
+    if (NEB.k === k && NEB.img) poe(NEB.img); else { const j = nebulaJob(r.width, r.height); jobNeb = () => { const out = j(); if (out) { NEB.k = k; NEB.img = out; poe(out); return true; } return false; }; } }
   let arr = null; const tip = palco.querySelector('.dtip');
-  const acha = (x, y) => { let m = null, md = 1e9; DS.nodes.forEach(n => { if (n.k < .35 && !(DS.match && DS.match.has(DS.nodes.indexOf(n)))) return; const d = Math.hypot(n.sx - x, n.sy - y); if (d < n.sr + 10 && d - n.k * 6 < md) { md = d - n.k * 6; m = n; } }); return m; };
+  const acha = (x, y) => { let m = null, md = 1e9; DS.nodes.forEach((n, i) => { if (!n.sr || (n.k < .3 && !(DS.match && DS.match.has(i)))) return; const d = Math.hypot(n.sx - x, n.sy - y); if (d < n.sr + 8 && d - n.k * 6 < md) { md = d - n.k * 6; m = n; } }); return m; };
   cv.addEventListener('pointerdown', (e) => { if (DS.card) return; arr = { x: e.clientX, y: e.clientY, mov: 0 }; cv.setPointerCapture(e.pointerId); cv.classList.add('arrasta'); });
   cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
     if (arr) { const dx = e.clientX - arr.x, dy = e.clientY - arr.y; arr.x = e.clientX; arr.y = e.clientY; arr.mov += Math.abs(dx) + Math.abs(dy); DS.ry += dx * .008; DS.rx += dy * .008; DS.vy = dx * .008; DS.vx = dy * .008; if (arr.mov > 4) DS.alvo = null; }
-    const h = DS.card ? null : acha(x, y); DS.hover = h; cv.classList.toggle('mao', !!h && !arr);
+    const h = DS.card || DS.fly ? null : acha(x, y); DS.hover = h; cv.classList.toggle('mao', !!h && !arr);
     if (h && !arr) { tip.hidden = false; tip.style.left = h.sx + 'px'; tip.style.top = (h.sy - h.sr) + 'px'; tip.innerHTML = `<b>${esc(h.nome)}</b><small>${TIPO_NOME[h.tipo]} · ${esc(h.sub)}</small>`; } else tip.hidden = true; });
-  const solta = (e) => { if (!arr) return; const foi = arr.mov; arr = null; cv.classList.remove('arrasta'); if (foi < 5 && DS.hover) abrirNo(DS.hover); };
+  const solta = () => { if (!arr) return; const foi = arr.mov; arr = null; cv.classList.remove('arrasta'); if (foi < 5 && DS.hover) abrirNo(DS.hover); };
   cv.addEventListener('pointerup', solta); cv.addEventListener('pointercancel', () => { arr = null; cv.classList.remove('arrasta'); });
   cv.addEventListener('pointerleave', () => { tip.hidden = true; DS.hover = null; });
   cv.addEventListener('wheel', (e) => { e.preventDefault(); DS.zoom = Math.max(.7, Math.min(1.45, DS.zoom * (e.deltaY > 0 ? .93 : 1.07))); }, { passive: false });
-  cancelAnimationFrame(rafD); let t = 0;
+  cancelAnimationFrame(rafD); let t = 0, cad = null, proxCad = performance.now() + 2500;
+  const RAIO = (n) => (n.tipo === 'mod' ? 21 : n.tipo === 'av' ? (n.a.lido ? 13 : 22) : n.tipo === 'tela' ? 11.5 : n.tipo === 'rel' ? 10 : 7.5);
   const quadro = (agora) => { if (!cv.isConnected) return; t++;
-    if (!arr) { if (DS.alvo) { DS.rx += dAng(DS.alvo[0], DS.rx) * .085; DS.ry += dAng(DS.alvo[1], DS.ry) * .085; DS.vx = DS.vy = 0; }
-      else { DS.ry += DS.vy; DS.rx += DS.vx; DS.vy = DS.vy * .95 + (MOV ? .0022 : 0) * .05; DS.vx *= .93; if (MOV) DS.rx += (-.28 - DS.rx) * .006; } }
-    DS.fa += ((DS.card || DS.fly ? .16 : 1) - DS.fa) * .12;
-    g.clearRect(0, 0, W, H); const cx = W / 2, cy = H / 2 + 4, R = Math.min(W, H) * .37 * DS.zoom * (.8 + .2 * DS.fa), F = 3.2, fa = DS.fa;
+    // trabalho em partes: nebulosa e texturas
+    const t0 = performance.now(); if (jobNeb && jobNeb()) jobNeb = null;
+    if (!jobNeb) for (const n of DS.nodes) { if (performance.now() - t0 > 9) break; if (!temTex(n, 30)) texDe(n, 30); }
+    if (!arr) { if (DS.alvo) { DS.rx += dAng(DS.alvo[0], DS.rx) * .07; DS.ry += dAng(DS.alvo[1], DS.ry) * .07; DS.vx = DS.vy = 0; }
+      else { DS.ry += DS.vy; DS.rx += DS.vx; DS.vy = DS.vy * .95 + (MOV ? .0016 : 0) * .05; DS.vx *= .93; if (MOV) DS.rx += (-.28 - DS.rx) * .006; } }
+    DS.fa += ((DS.card || DS.fly ? 0 : 1) - DS.fa) * .1; const fa = DS.fa;
+    if (nb) nb.style.transform = `translate(${(Math.sin(DS.ry) * 14).toFixed(1)}px,${(Math.sin(DS.rx) * 9).toFixed(1)}px) scale(${(1 + (1 - fa) * .07).toFixed(3)})`;
+    g.clearRect(0, 0, W, H); const cx = W / 2, cy = H / 2 + 6, R = Math.min(W * .42, H * .42) * DS.zoom * (.86 + .14 * fa), F = 3.4;
     const pj = (v) => { const r = rot(v), s = F / (F - r[2]); return [cx + r[0] * R * s, cy - r[1] * R * s, s, (r[2] + 1) / 2]; };
-    // halo e núcleo
-    const pul = 1 + .07 * Math.sin(t * .045) + (DS.semNada ? .25 * Math.abs(Math.sin(t * .2)) : 0);
-    let gr = g.createRadialGradient(cx, cy, 0, cx, cy, R * 1.35); gr.addColorStop(0, `rgba(201,164,106,${.10 * fa})`); gr.addColorStop(1, 'rgba(201,164,106,0)'); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * 1.35, 0, 7); g.fill();
-    gr = g.createRadialGradient(cx, cy, 0, cx, cy, R * .3 * pul); gr.addColorStop(0, `rgba(255,240,214,${.95 * fa})`); gr.addColorStop(.35, `rgba(233,190,120,${.55 * fa})`); gr.addColorStop(1, 'rgba(201,164,106,0)'); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R * .3 * pul, 0, 7); g.fill();
-    g.strokeStyle = `rgba(227,192,138,${.18 * fa})`; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R * 1.02, 0, 7); g.stroke();
-    // anéis orbitais
-    [[1.25, .9, .004, 0], [1.42, -.55, -.0028, 1.3]].forEach(([rr, inc, vel, fase], k) => { let ant = null; for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2 + t * vel + fase; let v = [Math.cos(a) * rr, 0, Math.sin(a) * rr]; v = [v[0], v[1] * Math.cos(inc) - v[2] * Math.sin(inc), v[1] * Math.sin(inc) + v[2] * Math.cos(inc)]; const q = pj(v);
-        if (ant) { g.strokeStyle = `rgba(227,192,138,${(.06 + .3 * q[3]) * fa})`; g.lineWidth = .6 + q[3]; g.beginPath(); g.moveTo(ant[0], ant[1]); g.lineTo(q[0], q[1]); g.stroke(); }
-        if (i === 0) { g.fillStyle = `rgba(255,236,200,${(.4 + .6 * q[3]) * fa})`; g.beginPath(); g.arc(q[0], q[1], 2 + 2 * q[3], 0, 7); g.fill(); } ant = q; } });
-    // nós: posição, projeção
-    DS.nodes.forEach(n => { for (let i = 0; i < 3; i++) n.p[i] += (n.alvo[i] - n.p[i]) * (MOV ? .07 : 1); const q = pj(n.p); n.sx = q[0]; n.sy = q[1]; n.k = q[3]; n.s = q[2]; });
-    const temM = DS.match && DS.match.size;
-    // constelação
-    DS.nodes.forEach((n, i) => n.viz.forEach(j => { const m = DS.nodes[j], k = (n.k + m.k) / 2, on = temM && DS.match.has(i) && DS.match.has(j); g.strokeStyle = on ? `rgba(240,200,140,${(.25 + .5 * k) * fa})` : `rgba(201,164,106,${(.03 + .22 * k) * fa * (temM ? .4 : 1)})`; g.lineWidth = on ? 1.3 : .7; g.beginPath(); g.moveTo(n.sx, n.sy); g.lineTo(m.sx, m.sy); g.stroke(); }));
-    const ord = DS.nodes.map((n, i) => [n, i]).sort((a, b) => a[0].k - b[0].k);
-    g.textBaseline = 'middle';
-    ord.forEach(([n, i]) => { if (DS.fly && DS.fly.n === n) return; const av = n.tipo === 'av', esm = av && n.a.lido, cor = TIPO_COR[n.tipo]; const m = temM ? DS.match.has(i) : true;
-      let al = (.22 + .78 * n.k) * fa * (m ? 1 : .18) * (esm ? .45 : 1); let r = (2 + 3.6 * n.k) * (n.tipo === 'mod' ? 1.35 : 1) * (av ? 2.1 : 1) * (temM && m ? 1.35 : 1); if (DS.hover === n) r *= 1.4; n.sr = r;
-      const gl = g.createRadialGradient(n.sx, n.sy, 0, n.sx, n.sy, r * 4.2); gl.addColorStop(0, hexA(cor, .5 * al)); gl.addColorStop(1, hexA(cor, 0)); g.fillStyle = gl; g.beginPath(); g.arc(n.sx, n.sy, r * 4.2, 0, 7); g.fill();
-      g.fillStyle = hexA(cor, al); g.beginPath(); g.arc(n.sx, n.sy, r, 0, 7); g.fill(); g.fillStyle = `rgba(255,250,240,${al})`; g.beginPath(); g.arc(n.sx, n.sy, r * .45, 0, 7); g.fill();
-      if (av && !esm && MOV) { const ph = (t * .018 + i * .3) % 1; g.strokeStyle = hexA(cor, (1 - ph) * .8 * fa); g.lineWidth = 1.5; g.beginPath(); g.arc(n.sx, n.sy, r + ph * 18, 0, 7); g.stroke(); }
-      const rot_ = (temM && m && n.k > .15) || (!temM && n.k > (av ? .3 : .66)) || DS.hover === n;
-      if (rot_ && fa > .5) { g.font = `${n.tipo === 'mod' || i === DS.best ? 700 : 600} ${Math.round(10.5 + 2.5 * n.k)}px Inter,sans-serif`; g.fillStyle = `rgba(250,247,242,${Math.min(1, al * 1.15)})`; g.fillText(n.nome.length > 28 ? n.nome.slice(0, 27) + '…' : n.nome, n.sx + r + 6, n.sy); }
-      if (i === DS.best && fa > .5) { const rr = r + 10 + 2 * Math.sin(t * .1), a0 = t * .03; g.strokeStyle = `rgba(255,226,170,${.9 * fa})`; g.lineWidth = 1.6; for (let k = 0; k < 4; k++) { g.beginPath(); g.arc(n.sx, n.sy, rr, a0 + k * Math.PI / 2, a0 + k * Math.PI / 2 + .7); g.stroke(); } } });
-    // voo para fora
-    if (DS.fly) { const f = DS.fly, p = Math.min(1, (agora - f.t0) / 650), e = p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2, x = f.de[0] + (cx - f.de[0]) * e, y = f.de[1] + (cy - f.de[1]) * e, r = f.de[2] + (Math.min(W, H) * .22 - f.de[2]) * e ** 2, cor = TIPO_COR[f.n.tipo];
-      for (let k = 1; k <= 6; k++) { const e2 = Math.max(0, e - k * .06), x2 = f.de[0] + (cx - f.de[0]) * e2, y2 = f.de[1] + (cy - f.de[1]) * e2; g.fillStyle = hexA(cor, .16 * (1 - k / 7)); g.beginPath(); g.arc(x2, y2, Math.max(2, r * (1 - k * .12)), 0, 7); g.fill(); }
-      const gl = g.createRadialGradient(x, y, 0, x, y, r * 1.8); gl.addColorStop(0, 'rgba(255,248,232,.95)'); gl.addColorStop(.3, hexA(cor, .75)); gl.addColorStop(1, hexA(cor, 0)); g.fillStyle = gl; g.beginPath(); g.arc(x, y, r * 1.8, 0, 7); g.fill();
-      g.strokeStyle = `rgba(255,226,170,${.8 * (1 - e)})`; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r * (1.2 + e), 0, 7); g.stroke();
-      if (p >= 1) mostraCard(f.n); }
+    // estrela cadente
+    if (MOV && agora > proxCad && !cad) { const a = .5 + Math.random() * .5; cad = { x: Math.random() * W * .8 + W * .1, y: Math.random() * H * .4, vx: -Math.cos(a) * 9, vy: Math.sin(a) * 9, v: 1 }; proxCad = agora + 3500 + Math.random() * 4000; }
+    if (cad) { cad.x += cad.vx; cad.y += cad.vy; cad.v -= .02; const lg = g.createLinearGradient(cad.x, cad.y, cad.x - cad.vx * 11, cad.y - cad.vy * 11); lg.addColorStop(0, `rgba(255,250,240,${.9 * cad.v})`); lg.addColorStop(1, 'rgba(255,250,240,0)'); g.strokeStyle = lg; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cad.x, cad.y); g.lineTo(cad.x - cad.vx * 11, cad.y - cad.vy * 11); g.stroke(); if (cad.v <= 0) cad = null; }
+    // órbitas finas
+    [[1.18, .95, 0], [1.34, -.5, 1.3]].forEach(([rr, inc]) => { let ant = null; for (let i = 0; i <= 120; i++) { const a = i / 120 * Math.PI * 2; let v = [Math.cos(a) * rr, 0, Math.sin(a) * rr]; v = [v[0], -v[2] * Math.sin(inc), v[2] * Math.cos(inc)]; const q = pj(v);
+      if (ant) { g.strokeStyle = `rgba(255,222,180,${((.025 + .14 * q[3]) * fa).toFixed(3)})`; g.lineWidth = .8; g.beginPath(); g.moveTo(ant[0], ant[1]); g.lineTo(q[0], q[1]); g.stroke(); } ant = q; } });
+    DS.nodes.forEach(n => { for (let i = 0; i < 3; i++) n.p[i] += (n.alvo[i] - n.p[i]) * (MOV ? .06 : 1); const q = pj(n.p); n.sx = q[0]; n.sy = q[1]; n.k = q[3]; n.s = q[2]; });
+    const temM = DS.match && DS.match.size, ord = DS.nodes.map((n, i) => [n, i]).sort((a, b) => a[0].k - b[0].k);
+    g.textBaseline = 'middle'; const rotulos = [];
+    ord.forEach(([n, i]) => { if ((DS.fly && DS.fly.n === n) || (DS.vis && DS.vis.n === n)) { n.sr = 0; return; } const m = temM ? DS.match.has(i) : true; const r = RAIO(n) * n.s * DS.zoom * (temM && m ? 1.18 : 1) * (DS.hover === n ? 1.12 : 1); n.sr = r;
+      if (!temTex(n, 30)) { n.sr = 0; return; } const al = fa * (m ? 1 : .16) * (.5 + .5 * n.k); pinta(g, texDe(n, 30), n.sx, n.sy, r, al);
+      if (n.k < .55) { g.fillStyle = `rgba(2,3,8,${((.55 - n.k) * .9 * al).toFixed(3)})`; g.beginPath(); g.arc(n.sx, n.sy, r * 1.02, 0, 7); g.fill(); }
+      if (n.tipo === 'av' && !n.a.lido && MOV) { const ph = (t * .012 + i * .27) % 1; g.strokeStyle = `rgba(255,214,160,${((1 - ph) * .75 * fa).toFixed(3)})`; g.lineWidth = 1.1; g.beginPath(); g.arc(n.sx, n.sy, r * 1.15 + ph * 22, 0, 7); g.stroke(); }
+      if (DS.hover === n) { g.strokeStyle = `rgba(255,230,190,${.7 * fa})`; g.lineWidth = 1; g.beginPath(); g.arc(n.sx, n.sy, r * 1.25 + 3, 0, 7); g.stroke(); }
+      const mostra = (temM && m && n.k > .15) || (!temM && n.k > (n.tipo === 'av' ? .25 : n.tipo === 'mod' ? .5 : .68)) || DS.hover === n;
+      if (mostra && fa > .4) rotulos.push({ n, i, r, al, pri: (i === DS.best ? 9 : 0) + (DS.hover === n ? 8 : 0) + n.k });
+      if (i === DS.best && fa > .4) { const s = r * (n.cfg.anel ? 2.1 : 1.25) + 8, L = 7; g.strokeStyle = `rgba(255,228,184,${.95 * fa})`; g.lineWidth = 1.4; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { g.beginPath(); g.moveTo(n.sx + a * s, n.sy + b * (s - L)); g.lineTo(n.sx + a * s, n.sy + b * s); g.lineTo(n.sx + a * (s - L), n.sy + b * s); g.stroke(); }); } });
+    const usados = []; rotulos.sort((a, b) => b.pri - a.pri).forEach(({ n, i, r, al }) => { const fs = 11 + 2.6 * n.k; g.font = `${n.tipo === 'mod' || i === DS.best ? 650 : 550} ${fs.toFixed(1)}px Inter,sans-serif`;
+      const tx = n.nome.length > 30 ? n.nome.slice(0, 29) + '…' : n.nome, x = n.sx + r * (n.cfg.anel ? 2.1 : 1.2) + 6, w = g.measureText(tx).width, cx0 = x - 2, cy0 = n.sy - fs * .7, cx1 = x + w + 2, cy1 = n.sy + fs * .7;
+      if (usados.some(u => cx0 < u[2] && cx1 > u[0] && cy0 < u[3] && cy1 > u[1])) return; usados.push([cx0, cy0, cx1, cy1]);
+      g.shadowColor = 'rgba(0,0,0,.95)'; g.shadowBlur = 7; g.fillStyle = `rgba(248,244,238,${Math.min(1, al * 1.1 + .1).toFixed(3)})`; g.fillText(tx, x, n.sy); g.shadowBlur = 0; });
+    // voo para fora e planeta grande atrás do cartão
+    const lado = W > 760, dest = lado ? [W * .25, cy] : [cx, H * .3], rDest = lado ? Math.min(W, H) * .27 : Math.min(W, H) * .2;
+    if (DS.fly) { const f = DS.fly, p = Math.min(1, (agora - f.t0) / 750), e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2, x = f.de[0] + (dest[0] - f.de[0]) * e, y = f.de[1] + (dest[1] - f.de[1]) * e, r = f.de[2] + (rDest - f.de[2]) * e;
+      for (let k = 3; k >= 1; k--) { const e2 = Math.max(0, e - k * .05); pinta(g, f.hi, f.de[0] + (dest[0] - f.de[0]) * e2, f.de[1] + (dest[1] - f.de[1]) * e2, f.de[2] + (rDest - f.de[2]) * e2, .12); }
+      pinta(g, f.hi, x, y, r, 1); if (p >= 1) { DS.vis = { n: f.n, hi: f.hi }; mostraCard(f.n); } }
+    else if (DS.vis && DS.card === DS.vis.n) { const bob = MOV ? Math.sin(t * .02) * 2.5 : 0; if (lado || !DS.card) pinta(g, DS.vis.hi, dest[0], dest[1] + bob, rDest, 1); }
     rafD = requestAnimationFrame(quadro); };
   rafD = requestAnimationFrame(quadro); };
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; };
