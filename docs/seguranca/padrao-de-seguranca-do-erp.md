@@ -291,3 +291,11 @@ Protótipo: `prototipo/seguranca-de-acesso.html` (https://claude.ai/artifact/FLz
   é aproximada). Cidade/país vêm do cabeçalho da Vercel (sem pedir nada ao usuário).
 - Tudo configurável por fábrica (Suporte › Parâmetros de segurança) e visível ao Master (ficha da fábrica +
   Segurança). O que pedir à empresa e o passo a passo da implantação estão na aba "Guia" do protótipo.
+
+
+## Os 14 ataques comuns (vídeo de 21/12/2026) — conferir em toda tela nova
+Checklist completo, com defesa e teste de cada um, em `docs/seguranca/14-ataques/LEIAME.md` (serve também para os
+outros sistemas do usuário). Toda tela/rota nova só está **pronta** quando os itens que se aplicam a ela (endereço
+restrito, número na URL, segredo, preço/total, campos, pagamento, desconto, papel, códigos, IA, texto/script,
+upload, .env, busca) estão cobertos e com o **teste do hacker** correspondente (`sistema/testes/hacker.db.test.ts`),
+programado para ser criado conforme cada parte vira sistema de verdade.
