@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>html{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* Mãozinha em tudo que é clicável (usuário, 22/12); desabilitado/travado = "não permitido" */
 button,select,summary,a[href],[role=button],label:has(> input[type=checkbox]),label:has(> input[type=radio]),label:has(> input[type=file]),input[type=checkbox],input[type=radio],input[type=file],input[type=submit],input[type=button],.tile,[data-mod],[data-area],.rv-card,
-tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],tr[data-cr],tr[data-fb],tr[data-fo],tr[data-pc],tr[data-ped],tr[data-pr-abre],tr[data-ps],tr[data-rp-abre],tr[data-us-abre],[data-pr-abre],[data-at-fazer],[data-pc-orcab]{cursor:pointer}
+tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],tr[data-cr],tr[data-fb],tr[data-fo],tr[data-pc],tr[data-ped],tr[data-pr-abre],tr[data-ps],tr[data-rp-abre],tr[data-us-abre],tr[data-en-ped],[data-pr-abre],[data-at-fazer],[data-pc-orcab]{cursor:pointer}
 tr[data-ap]:hover,tr[data-apa]:hover,tr[data-apv]:hover,tr[data-au-abre]:hover,tr[data-ca]:hover,tr[data-cli]:hover,tr[data-cr]:hover,tr[data-fb]:hover,tr[data-fo]:hover,tr[data-pc]:hover,tr[data-ped]:hover,tr[data-pr-abre]:hover,tr[data-ps]:hover,tr[data-rp-abre]:hover,tr[data-us-abre]:hover{background:var(--surface-2)}
 button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=true],.rv-trav{cursor:not-allowed}
 </style>
@@ -3460,7 +3460,7 @@ const TOPICOS = {
        Pedidos › Pedidos (com filtros). Últimas compras e ocorrências do cliente vão para a
        ficha do cliente. Relação de entregas geradas de pedidos HP sai. */
     { nome:'Consultas', itens:[
-      { ic:'caminhao', t:'Entregas', d:'Entregas dos pedidos e plano de entregas' },
+      { ic:'caminhao', t:'Entregas', d:'Entregas programadas nos pedidos: data, cliente, quantidade, atrasadas, desta semana', tela:'vendasEntregas', chaves:'entregas programadas datas de entrega atrasadas semana plano de entregas cronograma' },
       { ic:'fone', t:'Atendimentos (SAC)', d:'Atendimentos e reclamações dos clientes' },
       { ic:'alerta', t:'Ocorrências e alterações', d:'Ocorrências, bloqueios e mudanças de datas e preços' },
     ]},
@@ -4723,7 +4723,7 @@ TELAS.pedidos = (box) => {
     if (e.target.matches('[data-qtd],[data-preco]')) recalcNovo(box);
   });
   box.addEventListener('change', (e) => { if (e.target.matches('#pdCli')) montarNovo(box, +e.target.value); });
-  if (box._abrirNovo) novoPedido(box, box._abrirNovo); else listaPedidos(box);
+  if (box._abrirNovo) novoPedido(box, box._abrirNovo); else if (box._abrirPed) { box._sel = box._abrirPed; abrirPedido(box); } else listaPedidos(box);
 };
 const FILTROS_PD = [ ['abertos','Em aberto', p => !p.cancelado && p.etapa < 5], ['aprov','Aguardando aprovação', p => p.etapa === 0], ['credito','No crédito', p => p.etapa === 1 || (p.bloqueio && p.etapa > 0)], ['producao','Em produção', p => p.etapa >= 2 && p.etapa <= 4], ['faturados','Faturados', p => p.etapa >= 5], ['todos','Todos', () => true] ];
 function listaPedidos(box, soLinhas){
@@ -7006,6 +7006,37 @@ TELAS.vendasParam = (box) => {
   desenha();
 };
 
+/* ── Vendas › Consultas › Entregas (usuário, 22/12): pelas datas dos pedidos; quando a Expedição existir, ganha
+   embarque e nota. Começa vazia; Filtrar, Limpar, Imprimir lista. ── */
+const entregasDosPedidos = () => PEDIDOS.filter(p => !p.cancelado).flatMap(p => (p.itens || []).filter(it => !it.cancelado).flatMap(it => (it.ents || []).filter(e => !e.cancelada).map(e => {
+  const pr = todosProdutos().find(x => x.cod === it.cod), c = cliDe(p.cli), feito = p.etapa >= ETAPA_FATURADO;
+  const dias = diasEntre(HOJE_ATV, String(e.data).length <= 5 ? e.data + '/2026' : e.data);
+  return { data: String(e.data).length <= 5 ? e.data + '/2026' : e.data, ped: p.n, cli: c ? nomeExib(c) : '—', rep: p.rep || (c && repDe(c)) || '—', cod: it.cod, desc: pr ? pr.desc : it.cod, qtd: e.qtd, etapa: ETAPAS[p.etapa] || '—',
+    sit: p.etapa >= ETAPAS.indexOf('Entregue') ? 'Entregue' : feito ? 'Faturado' : dias < 0 ? 'Atrasada' : dias <= 7 ? 'Esta semana' : 'Programada', dias }; })));
+TELAS.vendasEntregas = (box) => {
+  box.classList.add('cl-box'); const st = box._en || (box._en = { de:'', ate:'', cli:'', rep:'', sit:'', mostrar:false });
+  const filtra = () => entregasDosPedidos().filter(x => (!st.cli || x.cli === st.cli) && (!st.rep || x.rep === st.rep) && (!st.sit || x.sit === st.sit) && (!st.de || dataNumA(x.data) >= dataNumA(st.de)) && (!st.ate || dataNumA(x.data) <= dataNumA(st.ate))).sort((a, b) => dataNumA(a.data) - dataNumA(b.data));
+  const pill = (x) => `<span class="pill ${x === 'Atrasada' ? 'p-bad' : x === 'Esta semana' ? 'p-warn' : x === 'Programada' ? 'p-info' : 'p-ok'}">${x}</span>`;
+  const desenha = () => { const todas = entregasDosPedidos(), l = st.mostrar ? filtra() : [], sel = (k, ops) => `<select data-en="${k}"><option value="">Todos</option>${ops.map(o => `<option${o === st[k] ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    const atras = todas.filter(x => x.sit === 'Atrasada').length, sem = todas.filter(x => x.sit === 'Esta semana').length;
+    box.innerHTML = `<div class="cl-topo"><label class="cl-f"><span>De</span><input data-en="de" value="${esc(st.de)}" placeholder="dd/mm/aaaa"></label><label class="cl-f"><span>Até</span><input data-en="ate" value="${esc(st.ate)}" placeholder="dd/mm/aaaa"></label>
+      <label class="cl-f"><span>Cliente</span>${sel('cli', [...new Set(todas.map(x => x.cli))].sort())}</label><label class="cl-f"><span>Representante</span>${sel('rep', [...new Set(todas.map(x => x.rep))].sort())}</label><label class="cl-f"><span>Situação</span>${sel('sit', ['Atrasada', 'Esta semana', 'Programada', 'Faturado', 'Entregue'])}</label>
+      <button class="go" type="button" data-en-f>Filtrar</button><button class="btn2" type="button" data-en-l>Limpar filtros</button><span style="flex:1"></span>
+      <button class="mini" type="button" data-en-rap="Atrasada">${atras} atrasada(s)</button><button class="mini" type="button" data-en-rap="Esta semana">${sem} esta semana</button>${st.mostrar ? '<button class="mini" type="button" data-en-imp>Imprimir lista</button>' : ''}</div>
+      <div class="pd-corpo">${!st.mostrar ? '<div class="vazio cl-inicio"><b>Escolha os filtros e clique em Filtrar</b><span>Ou use os atalhos: atrasadas, esta semana.</span></div>'
+        : `<section class="cl-bloco"><h4>${l.length} entrega(s) <small>${un(l.reduce((t, x) => t + x.qtd, 0))} un.</small></h4><table class="pd-tab"><thead><tr><th>Data</th><th>Pedido</th><th>Cliente</th><th>Produto</th><th class="num">Qtde</th><th>Representante</th><th>Etapa do pedido</th><th>Situação</th></tr></thead><tbody>${l.map(x => `<tr data-en-ped="${x.ped}"><td class="mono">${x.data.slice(0, 5)}</td><td class="mono">${x.ped}</td><td><b>${esc(x.cli)}</b></td><td><span class="mono">${esc(x.cod)}</span> <small class="cl-txt">${esc(x.desc)}</small></td><td class="num">${un(x.qtd)}</td><td>${esc(x.rep)}</td><td class="cl-txt">${esc(x.etapa)}</td><td>${pill(x.sit)}${x.sit === 'Atrasada' ? ` <small class="cl-txt">${-x.dias} dia(s)</small>` : ''}</td></tr>`).join('') || '<tr><td colspan="8" class="cl-txt">Nada com esses filtros.</td></tr>'}</tbody></table></section>`}</div>`; };
+  box._redesenha = desenha;
+  const ler = () => box.querySelectorAll('[data-en]').forEach(el => { st[el.dataset.en] = el.value; });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.en) { ler(); st.mostrar = true; desenha(); } });
+  box.addEventListener('click', (e) => { const q = (x) => e.target.closest(x);
+    if (q('[data-en-f]')) { ler(); st.mostrar = true; return desenha(); }
+    if (q('[data-en-l]')) { Object.assign(st, { de:'', ate:'', cli:'', rep:'', sit:'', mostrar:false }); return desenha(); }
+    const rp = q('[data-en-rap]'); if (rp) { Object.assign(st, { de:'', ate:'', cli:'', rep:'', sit: rp.dataset.enRap, mostrar:true }); return desenha(); }
+    const pd = q('[data-en-ped]'); if (pd) return abrirTelaEm('comercial/vendas', 'pedidos', (n) => { n._abrirPed = pd.dataset.enPed; });
+    if (q('[data-en-imp]')) { const l = filtra(); return imprimirDoc(`<div class="a4"><h2>Entregas</h2><p class="pa-nota">Filtros: ${esc([st.de && 'de ' + st.de, st.ate && 'até ' + st.ate, st.cli, st.rep, st.sit].filter(Boolean).join(' · ') || 'todos')}</p><table class="pd-tab"><thead><tr><th>Data</th><th>Pedido</th><th>Cliente</th><th>Produto</th><th>Qtde</th><th>Representante</th><th>Situação</th></tr></thead><tbody>${l.map(x => `<tr><td>${x.data}</td><td>${x.ped}</td><td>${esc(x.cli)}</td><td>${esc(x.cod)} ${esc(x.desc)}</td><td>${un(x.qtd)}</td><td>${esc(x.rep)}</td><td>${x.sit}</td></tr>`).join('')}</tbody></table></div>`, 'Entregas'); } });
+  desenha();
+};
+
 /* ── Vendas › Follow-up › Atividades dos representantes (usuário, 22/12): o interno e o supervisor veem a agenda e o que
    cada representante registrou; próximos passos atrasados; clientes sem visita há X dias (Parâmetros de vendas). ── */
 TELAS.vendasAtividades = (box) => {
@@ -7729,6 +7760,15 @@ TELAS.vendasAprovados = (box) => {
 };
 
 /* Abre uma tela do Portal já preparada (cliente escolhido, solicitação aberta…), de qualquer lugar. */
+function abrirTelaEm(ctx, tela, prep){
+  const ir = () => {
+    const tp = TOPICOS[ctx].find(x => x.itens.some(i => i.tela === tela)), it = tp.itens.find(i => i.tela === tela);
+    abrirJanela(tp, it);
+    const j = JANELAS.find(x => x.chave === atual.ctx + '›' + tp.nome + '›' + it.t), velho = j.el.querySelector('.jan-corpo');
+    const novo = document.createElement('div'); novo.className = 'jan-corpo'; if (prep) prep(novo); velho.replaceWith(novo); TELAS[tela](novo);
+  };
+  if (!atual || atual.ctx !== ctx) { location.hash = ctx; setTimeout(ir, 80); } else ir();
+}
 function abrirTelaPortal(tela, prep){
   const ir = () => {
     const tp = TOPICOS['comercial/representantes'].find(x => x.itens.some(i => i.tela === tela)), it = tp.itens.find(i => i.tela === tela);

@@ -1266,6 +1266,13 @@ conclusão", lista por representante, Registrar contato, Recém enviados/Conclu�
 - **Regra:** toda tela nova que cria ou altera um cadastro grava o histórico (`registrar(tipo, cadastro, Criou/Alterou,
   [[campo, antes, depois]])`) e mostra o carimbo "criado por / alterado por".
 
+### Vendas › Consultas › Entregas (decisão do usuário, 22/12; foto 346)
+- Entregas programadas **pelas datas dos pedidos** (até a Expedição existir): data, pedido, cliente, produto, quantidade,
+  representante, etapa do pedido e situação (**Atrasada** com dias, **Esta semana**, Programada, Faturado, Entregue).
+- Começa vazia; filtros de período, cliente, representante e situação; atalhos "atrasadas" e "esta semana"; Imprimir lista;
+  clicar na linha abre o pedido. Com a Expedição (junto com o Industrial) ganha embarque e nota.
+- **Atendimentos (SAC) e Ocorrências:** dinâmica entre representante e interno, a combinar com o usuário depois.
+
 ### Revisar orçamento em 3 modos, produto cadastrado sozinho e versões (decisões do usuário, 22/12; fotos 338–345)
 - **Ficha do cliente** (Portal › Carteira e Vendas › Prospects e clientes): produtos do **grupo** (matriz e filiais),
   últimos orçamentos, últimos pedidos e **＋ Nova solicitação** já preenchida (cliente, empresa do grupo, contato, prazo).
