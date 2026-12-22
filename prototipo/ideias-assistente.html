@@ -55,7 +55,51 @@ b,h1,h2,h3,h4{font-weight:650}button{cursor:pointer;font:inherit;color:inherit}i
 .C .rodape{border-top:1px solid var(--line);padding:10px 16px}.C .lado{border-left:1px solid var(--line);background:var(--sf2);overflow:auto;padding:10px}
 @media(max-width:760px){.jan{width:94%;height:88%}.A .corpo,.C .corpo{grid-template-columns:1fr}.A .col+.col,.C .lado{border-left:0;border-top:1px solid var(--line)}.C .lado{max-height:40%}}
 .compara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.compara div{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px}.compara p{margin:4px 0 0;font-size:14px;color:var(--mut)}
-@media(prefers-reduced-motion:no-preference){.jan{animation:abre .18s ease-out}@keyframes abre{from{transform:scale(.94);opacity:0}}}
+
+/* ════ Visual "IA" (usuário, 22/12): escuro como a tela de entrada, estrelas, aurora dourada, abertura em círculo ════ */
+.veu{background:rgba(12,10,8,.38);backdrop-filter:blur(9px) saturate(.9);-webkit-backdrop-filter:blur(9px) saturate(.9)}
+.jan{--sf:rgba(255,255,255,.045);--sf2:rgba(255,255,255,.025);--ink:#faf7f2;--mut:#cbbfb1;--line:rgba(201,164,106,.18);--ks:rgba(201,164,106,.14);--kd:#e3c08a;--ouro:#c9a46a;
+  position:relative;color:var(--ink);background:radial-gradient(900px 420px at 85% -10%,rgba(201,164,106,.16),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(169,116,63,.14),transparent 60%),linear-gradient(180deg,#14100d,#0c0a08);
+  border:1px solid rgba(201,164,106,.35);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 40px 90px -20px rgba(0,0,0,.7),0 0 60px -10px rgba(201,164,106,.25)}
+.jan>*:not(canvas){position:relative;z-index:1}
+.jan canvas.ceu{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+.jan .aurora{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent 0 60%,rgba(201,164,106,.10) 70%,transparent 80%);filter:blur(40px)}
+.jtop{border-bottom:1px solid var(--line)}.jtop h3{letter-spacing:.02em}.jtop h3 small{display:block;font:500 11.5px Inter,sans-serif;color:var(--mut);letter-spacing:0}
+.orbe{position:relative;width:36px;height:36px;flex:none;display:grid;place-items:center}.orbe img{width:26px;height:26px;position:relative;z-index:1;filter:drop-shadow(0 0 6px rgba(201,164,106,.5))}
+.orbe::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,#c9a46a,transparent 40%);-webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
+.x{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink)}
+.campo{background:rgba(255,255,255,.05);border:1px solid transparent;position:relative;border-radius:14px;
+  background-image:linear-gradient(rgba(20,16,13,.92),rgba(20,16,13,.92)),conic-gradient(from var(--ang,0deg),rgba(201,164,106,.15),#c9a46a,rgba(201,164,106,.15) 40%,rgba(201,164,106,.15));background-origin:border-box;background-clip:padding-box,border-box}
+.campo svg{stroke:#c9a46a}.campo input::placeholder{color:#a8998a}
+.sug button{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--mut)}.sug button:hover{border-color:#c9a46a;color:var(--ink)}
+.res,.av,.nada{background:rgba(255,255,255,.045);border-color:var(--line);backdrop-filter:blur(2px)}.res:hover{border-color:rgba(201,164,106,.6);box-shadow:0 0 0 1px rgba(201,164,106,.25),0 8px 24px -12px rgba(201,164,106,.35)}
+.res .ic,.av .ic{background:radial-gradient(circle at 30% 30%,rgba(227,192,138,.35),rgba(201,164,106,.12));color:#f1d7ad;border:1px solid rgba(201,164,106,.35)}
+.b2{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--ink)}
+.go{background:linear-gradient(135deg,#d6ae73,#9a6430);box-shadow:0 6px 18px -8px rgba(201,164,106,.7)}
+table{color:inherit;font:inherit}.prev{border-top-color:var(--line)}.prev th{color:var(--mut)}
+.av{border-left:0;border-right:0;border-top:0;border-radius:0;background:transparent}.av:hover{background:rgba(255,255,255,.04)}
+.av .dot{background:#e3c08a;box-shadow:0 0 0 0 rgba(227,192,138,.6)}
+.dia,.grupo{color:#e3c08a}.seg{background:rgba(255,255,255,.05);border-color:var(--line)}.jan .seg button{color:var(--mut)}.jan .seg button[aria-pressed=true]{background:#c9a46a;color:#14100d}
+.B .abas button{color:var(--mut)}.B .abas button[aria-pressed=true]{background:rgba(255,255,255,.06);color:var(--ink)}.B .corpo{background:transparent}.B .campo{background-color:transparent}
+.A .col+.col,.C .lado{background:rgba(0,0,0,.18);border-color:var(--line)}.C .eu{background:linear-gradient(135deg,#d6ae73,#9a6430);color:#14100d;font-weight:600}.C .ele>p{background:rgba(255,255,255,.05);border-color:var(--line)}.C .rodape{border-color:var(--line)}
+.nada textarea,.nada input{background:rgba(0,0,0,.25)!important;border-color:var(--line)!important;color:var(--ink)}
+.pensando{height:3px;border-radius:2px;margin:10px 0 2px;background:linear-gradient(90deg,transparent,#c9a46a,transparent);background-size:40% 100%;background-repeat:no-repeat}
+.fab{background:radial-gradient(circle at 35% 30%,#2a211a,#0c0a08);border:1px solid rgba(201,164,106,.5)}
+.fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,164,106,.5);opacity:0}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@media(prefers-reduced-motion:no-preference){
+  .jan{animation:abreIA .62s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes abreIA{0%{clip-path:circle(0% at 100% 100%);transform:translate(8%,10%) scale(.9);opacity:.4}60%{opacity:1}100%{clip-path:circle(150% at 100% 100%);transform:none}}
+  .jan .aurora{animation:gira 22s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+  .orbe::before{animation:gira 2.4s linear infinite}
+  .campo{animation:borda 4s linear infinite}@keyframes borda{to{--ang:360deg}}
+  .jan .jtop,.jan .abas,.jan .corpo{animation:sobe .5s .25s both}@keyframes sobe{from{opacity:0;transform:translateY(14px)}}
+  .res,.av,.nada,.grupo,.dia{animation:sobe .42s both}
+  .av:not(.lido) .dot{animation:pulsa 1.8s ease-out infinite}@keyframes pulsa{0%{box-shadow:0 0 0 0 rgba(227,192,138,.7)}100%{box-shadow:0 0 0 9px rgba(227,192,138,0)}}
+  .pensando{animation:varre .9s linear infinite}@keyframes varre{from{background-position:-40% 0}to{background-position:140% 0}}
+  .fab:has(.n)::after{animation:onda 2.2s ease-out infinite}@keyframes onda{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
+}
+
 </style>
 <section class="band"><div class="wrap">
   <h1>Painel Sirion: busca e avisos num botão só</h1>
@@ -102,28 +146,31 @@ const AVISOS = [ { id:1, dia:'Hoje', h:'08:00', ic:'!', t:'O-912 sem resposta h�
   { id:6, dia:'Esta semana', h:'seg 10:20', ic:'%', t:'Preços reajustados +8%', d:'Aumento do papel · 12 preços seus', lido:true, tela:'Preços vigentes' } ];
 const st = { op:'B', aberto:false, q:'', aba:'buscar', filtro:'pend', nomeB:'Encontrar', nomeR:'Abrir', conversa:[], pedido:false, toast:'' };
 const pend = () => AVISOS.filter(a => !a.lido).length;
+const SAUD = (() => { const h = new Date().getHours(); return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'; })();
 const lupa = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 const campo = (ph) => `<label class="campo">${lupa}<input id="q" value="${esc(st.q)}" placeholder="${esc(ph)}" autocomplete="off"></label><div class="sug">${['faturamneto', 'clientes parados', 'O-912', 'pedidos atrasados', 'relatorio de sucata'].map(s => `<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`;
 const relCard = (o, prev) => `<div class="res"><span class="ic">≡</span><span><b>${esc(o.x[0])}</b><small>${esc(o.x[1])}</small></span><span class="acoes"><button class="go" type="button" data-ir="${esc(o.x[0])}">${esc(st.nomeR)}</button><button class="b2" type="button" data-t="Imprimindo ${esc(o.x[0])}">Imprimir</button><button class="b2" type="button" data-t="Baixado: ${esc(o.x[0])}.pdf">Baixar</button></span>
   ${prev ? `<div class="prev"><table><thead><tr>${o.x[3][0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${o.x[3].slice(1).map(l => `<tr>${l.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}</div>`;
 const linha = (o, ic) => `<div class="res"><span class="ic">${ic}</span><span><b>${esc(o.x[0])}</b><small>${esc(o.x[1])}</small></span><span class="acoes"><button class="go" type="button" data-ir="${esc(o.x[0])}">${esc(st.nomeR)}</button></span></div>`;
 const nadaHTML = (q) => `<div class="nada"><b>Não achei "${esc(q)}".</b><div style="font-size:13px;color:var(--mut)">Quer pedir esse relatório ao suporte?</div><textarea id="pedTxt">Relatório: ${esc(q)}</textarea><input id="pedPra" placeholder="Para que você precisa?" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--sf)"><div style="margin-top:8px"><button class="go" type="button" data-pedir>Pedir ao suporte</button></div></div>`;
-const resultadosHTML = (q) => { const r = buscar(q); if (!r) return '<p style="color:var(--mut);margin:14px 2px">Digite o que procura: uma tela, um relatório, um cliente, um número de pedido ou de orçamento.</p>';
+const atrasa = (h) => { let i = 0; return h.replace(/class="(res|grupo|nada)/g, (m) => m + `" style="animation-delay:${(i++) * 60}ms`); };
+const resultadosHTML0 = (q) => { const r = buscar(q); if (!r) return '<p style="color:var(--mut);margin:14px 2px">Digite o que procura: uma tela, um relatório, um cliente, um número de pedido ou de orçamento.</p>';
   if (!r.rel.length && !r.tel.length && !r.reg.length) return nadaHTML(q);
   return `${r.rel.length ? `<div class="grupo">${r.exato ? 'Relatório' : 'Relatórios parecidos'}</div>${r.rel.slice(0, 4).map((o, i) => relCard(o, i === 0)).join('')}` : ''}${r.reg.length ? `<div class="grupo">Registros</div>${r.reg.slice(0, 4).map(o => linha(o, '#')).join('')}` : ''}${r.tel.length ? `<div class="grupo">Telas</div>${r.tel.slice(0, 4).map(o => linha(o, '▢')).join('')}` : ''}
     ${!r.rel.length && /relat/.test(norm(q)) ? nadaHTML(q) : ''}`; };
+const resultadosHTML = (q) => atrasa(resultadosHTML0(q));
 const avisosHTML = () => { const l = AVISOS.filter(a => st.filtro === 'todos' || !a.lido); let ult = '';
   return `<div class="ferr"><span class="seg"><button type="button" data-f="pend" aria-pressed="${st.filtro === 'pend'}">Pendentes · ${pend()}</button><button type="button" data-f="todos" aria-pressed="${st.filtro === 'todos'}">Todos</button></span><span style="flex:1"></span><button class="b2" type="button" data-todos>Marcar todos como lidos</button></div>
     ${l.map(a => { const cab = a.dia !== ult ? `<div class="dia">${a.dia}</div>` : ''; ult = a.dia; return cab + `<button class="av${a.lido ? ' lido' : ''}" type="button" data-av="${a.id}"><span class="dot"></span><span class="ic">${a.ic}</span><span><b>${esc(a.t)}</b><small>${esc(a.d)}</small></span><time>${esc(a.h)}</time></button>`; }).join('') || '<p style="color:var(--mut);margin:14px 8px">Nenhum aviso pendente.</p>'}`; };
-const topo = (t) => `<div class="jtop"><img alt="" src="${LOGO}"><h3>${esc(t)}</h3><button class="x" type="button" data-fechar aria-label="Fechar">✕</button></div>`;
-const janA = () => `<div class="jan A">${topo('Sirion')}<div class="corpo"><div class="col"><div class="grupo" style="margin-top:0">${esc(st.nomeB)}</div>${campo('O que você procura?')}<div id="resul">${resultadosHTML(st.q)}</div></div><div class="col"><div class="grupo" style="margin-top:0">Avisos</div>${avisosHTML()}</div></div></div>`;
-const janB = () => `<div class="jan B">${topo('Sirion')}<div class="abas"><button type="button" data-aba="buscar" aria-pressed="${st.aba === 'buscar'}">${esc(st.nomeB)}</button><button type="button" data-aba="avisos" aria-pressed="${st.aba === 'avisos'}">Avisos · ${pend()}</button></div><div class="corpo">${st.aba === 'buscar' ? `${campo('O que você procura? Tela, relatório, cliente, pedido…')}<div class="resultados" id="resul">${resultadosHTML(st.q)}</div>` : avisosHTML()}</div></div>`;
-const janC = () => `<div class="jan C">${topo('Pergunte ao Sirion')}<div class="corpo"><div class="conversa"><div class="fala" id="fala">${st.conversa.length ? st.conversa.map(m => `<div class="eu">${esc(m)}</div><div class="ele"><p>${buscar(m) && (buscar(m).rel.length || buscar(m).reg.length || buscar(m).tel.length) ? 'Achei isto:' : 'Não encontrei.'}</p>${resultadosHTML(m)}</div>`).join('') : `<div class="ele"><p>Olá, Rafael. Pergunte do seu jeito: "relatório de clientes parados", "pedido 4534", "onde reajusto preço".</p></div>`}</div>
+const topo = (t) => `<div class="jtop"><span class="orbe"><img alt="" src="${LOGO}"></span><h3>${esc(t)}<small>${esc(SAUD)}, Rafael. ${pend() ? pend() + ' aviso(s) pendente(s).' : 'Tudo em dia.'}</small></h3><button class="x" type="button" data-fechar aria-label="Fechar">✕</button></div>`;
+const janA = () => `<div class="jan A"><canvas class="ceu"></canvas><div class="aurora"></div>${topo('Sirion')}<div class="corpo"><div class="col"><div class="grupo" style="margin-top:0">${esc(st.nomeB)}</div>${campo('O que você procura?')}<div id="resul">${resultadosHTML(st.q)}</div></div><div class="col"><div class="grupo" style="margin-top:0">Avisos</div>${avisosHTML()}</div></div></div>`;
+const janB = () => `<div class="jan B"><canvas class="ceu"></canvas><div class="aurora"></div>${topo('Sirion')}<div class="abas"><button type="button" data-aba="buscar" aria-pressed="${st.aba === 'buscar'}">${esc(st.nomeB)}</button><button type="button" data-aba="avisos" aria-pressed="${st.aba === 'avisos'}">Avisos · ${pend()}</button></div><div class="corpo">${st.aba === 'buscar' ? `${campo('O que você procura? Tela, relatório, cliente, pedido…')}<div class="resultados" id="resul">${resultadosHTML(st.q)}</div>` : avisosHTML()}</div></div>`;
+const janC = () => `<div class="jan C"><canvas class="ceu"></canvas><div class="aurora"></div>${topo('Pergunte ao Sirion')}<div class="corpo"><div class="conversa"><div class="fala" id="fala">${st.conversa.length ? st.conversa.map(m => `<div class="eu">${esc(m)}</div><div class="ele"><p>${buscar(m) && (buscar(m).rel.length || buscar(m).reg.length || buscar(m).tel.length) ? 'Achei isto:' : 'Não encontrei.'}</p>${resultadosHTML(m)}</div>`).join('') : `<div class="ele"><p>Olá, Rafael. Pergunte do seu jeito: "relatório de clientes parados", "pedido 4534", "onde reajusto preço".</p></div>`}</div>
   <div class="rodape">${campo('Escreva e aperte Enter')}</div></div><aside class="lado"><div class="grupo" style="margin:4px 8px">Avisos</div>${avisosHTML()}</aside></div></div>`;
 const OPS = { A:['A · Duas colunas','Busca e avisos lado a lado.', janA], B:['B · Abas (Spotlight)','Campo grande; abas Buscar e Avisos.', janB], C:['C · Conversa','Pergunte do seu jeito; avisos ao lado.', janC] };
 const fmods = ['Comercial','Industrial','Suprimentos','Qualidade','Financeiro','Controladoria','Recursos humanos','Gerencial'];
 const palco = document.getElementById('palco');
-const desenha = (foco) => {
+let desenha = (foco) => {
   document.getElementById('opcoes').innerHTML = Object.entries(OPS).map(([k, [t, d]]) => `<button class="op" type="button" data-op="${k}" aria-pressed="${st.op === k}"><b>${t}</b><small>${d}</small></button>`).join('');
   document.getElementById('nomeBusca').innerHTML = ['Encontrar', 'Pergunte ao Sirion', 'Buscar no sistema'].map(n => `<button type="button" data-nb="${n}" aria-pressed="${st.nomeB === n}">${n}</button>`).join('');
   document.getElementById('nomeBotao').innerHTML = ['Abrir', 'Ir para', 'Ir até a tela'].map(n => `<button type="button" data-nr="${n}" aria-pressed="${st.nomeR === n}">${n}</button>`).join('');
@@ -146,8 +193,17 @@ document.addEventListener('click', (e) => { const g = (s) => e.target.closest(s)
   if ((x = g('[data-ir]'))) { st.toast = st.nomeR + ': ' + x.dataset.ir; st.aberto = false; return desenha(); }
   if ((x = g('[data-t]'))) { st.toast = x.dataset.t; return desenha(); }
   if (g('[data-pedir]')) { st.toast = 'Pedido enviado ao suporte · você recebe a resposta nos Avisos'; AVISOS.unshift({ id: Date.now(), dia:'Hoje', h:'agora', ic:'?', t:'Pedido de relatório enviado ao suporte', d: (palco.querySelector('#pedTxt') || {}).value || '', lido:false, tela:'Chamados' }); st.q = ''; return desenha(); } });
-document.addEventListener('input', (e) => { if (e.target.id === 'q' && st.op !== 'C') { st.q = e.target.value; const r = palco.querySelector('#resul'); if (r) r.innerHTML = resultadosHTML(st.q); } });
+let tBusca; document.addEventListener('input', (e) => { if (e.target.id === 'q' && st.op !== 'C') { st.q = e.target.value; const r = palco.querySelector('#resul'); if (!r) return; r.innerHTML = '<div class="pensando"></div>'; clearTimeout(tBusca); tBusca = setTimeout(() => { r.innerHTML = resultadosHTML(st.q); }, 260); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && st.aberto) { st.aberto = false; desenha(); } if (e.key === 'Enter' && e.target.id === 'q' && st.op === 'C' && e.target.value.trim()) { st.conversa.push(e.target.value.trim()); st.q = ''; desenha(true); } });
+let paraCeu = null; const ceu = (cv) => { const r = cv.getBoundingClientRect(), D = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * D; cv.height = r.height * D; const g = cv.getContext('2d'); g.scale(D, D);
+  const es = Array.from({ length: Math.round(r.width * r.height / 2200) }, () => ({ x: Math.random() * r.width, y: Math.random() * r.height, z: .25 + Math.random() * .9, c: ['#fff', '#fff4e0', '#ffe2b8'][Math.random() * 3 | 0], f: Math.random() * 6 }));
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches; let t = 0, id; const pinta = () => { g.clearRect(0, 0, r.width, r.height); es.forEach(e => { if (!parado) { e.x -= e.z * .15; if (e.x < 0) e.x = r.width; } g.globalAlpha = (.3 + .5 * Math.abs(Math.sin(t * .02 + e.f))) * e.z; g.fillStyle = e.c; g.beginPath(); g.arc(e.x, e.y, e.z, 0, 7); g.fill(); }); t++; if (!parado) id = requestAnimationFrame(pinta); }; pinta(); return () => cancelAnimationFrame(id); };
+const EXEMPLOS = ['relatório de faturamento do mês', 'clientes que pararam de comprar', 'pedido 4534', 'onde reajusto os preços', 'amostras atrasadas'];
+let tDig = null; const digita = () => { clearTimeout(tDig); const q = palco.querySelector('#q'); if (!q || st.q) return; let i = 0, j = 0, apaga = false;
+  const passo = () => { const q2 = palco.querySelector('#q'); if (!q2 || q2 !== document.activeElement && q2.value) return; if (q2.value) return; const ex = EXEMPLOS[i % EXEMPLOS.length];
+    if (!apaga) { j++; if (j > ex.length) { apaga = true; tDig = setTimeout(passo, 1400); q2.placeholder = ex; return; } } else { j--; if (j < 0) { apaga = false; j = 0; i++; } }
+    q2.placeholder = (st.op === 'C' ? 'Pergunte: ' : 'Ex.: ') + ex.slice(0, Math.max(j, 0)) + '▍'; tDig = setTimeout(passo, apaga ? 22 : 55); }; passo(); };
+const desenha0 = desenha; desenha = (foco) => { if (paraCeu) { paraCeu(); paraCeu = null; } desenha0(foco); const cv = palco.querySelector('.jan canvas.ceu'); if (cv) paraCeu = ceu(cv); if (matchMedia('(prefers-reduced-motion: no-preference)').matches) digita(); };
 desenha();
 }
 </script>
