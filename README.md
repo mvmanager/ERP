@@ -1723,6 +1723,11 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - **Cálculos da Clicheria** (só o setor vê o detalhe): clichê novo ou aproveitamento, borracha ou cyrel, faca plana ou rotativa, arranjos por batida, anotações, valor sem acréscimo e com acréscimo (20% de exemplo, parâmetro). O representante vê só o valor final.
   - **Execução da amostra**: quem faz, data prevista, peças, custo e anotações.
   - Ações `atenderAmostra` / `atenderClicheria` para Administrador, Projeto e Desenvolvimento e Industrial. Sem a ação, só a consulta.
+- **Visual escolhido (22/12): B · Passo a passo** (`prototipo/ideias-amostra-clicheria.html`, https://claude.ai/artifact/B9nGSq8BrQcLYW6Jyd6jwz).
+  - Representante: Cliente → Itens → Serviços → Arquivos → Revisar, com resumo sempre ao lado (cliente, itens com desenho, serviços, arquivos, e-mail do representante).
+  - Cada item tem botões de clicar (tipo, onda, fechamento, cores, novo/alteração, único/conjunto), qualidade, Duplicar/Remover e desenho da caixa ao vivo.
+  - Passo com erro fica em vermelho, e o "Falta" do rodapé leva ao passo certo.
+  - Setor: chips por etapa (com Atrasadas) + lista; a linha escolhida abre a prévia ao lado com itens, arquivos, cálculos/execução, ações, motivos rápidos de devolução e histórico. A aba Consulta fica como estava.
 - **Pedir desenvolvimento** continua simples, esperando a definição do usuário.
 
 ### Escopo das entregas (decisão do usuário, 15/12)
