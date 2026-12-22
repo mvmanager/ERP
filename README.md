@@ -1714,7 +1714,7 @@ Administrador); o representante não vê essa precificação e continua pela Sol
     - Amostra: Custo · Desenho (A4) · **Produzir** (não é peça de teste: o cliente já aprovou o preço e é para fazer o produto; usuário, 22/12).
     - Clichê: Custo · Produzir · Desenho (A4) · Clichê · Faca.
   - Observações e até 5 anexos. No clichê, para produzir, a **arte do cliente é obrigatória**.
-  - Numeração AM-0001 / CC-0001. Só envia com os obrigatórios preenchidos.
+  - Numeração **CA-0001** (amostra) / **CC-0001** (clicheria), em sequência (usuário, 22/12). Só envia com os obrigatórios preenchidos.
 - **Setores** em Industrial › Engenharia de produto › **Amostras** e **Clicheria**:
   - **Painel** em quadradinhos: Novas, Em custo, Aguardando cliente, Em desenho/produção, Devolvidas, Atrasadas (prazo de 5 dias úteis).
   - **Consulta** que começa vazia, com filtros e Imprimir lista. **Histórico** de tudo em cada solicitação.
@@ -1728,6 +1728,12 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - Cada item tem botões de clicar (tipo, onda, fechamento, cores, novo/alteração, único/conjunto), qualidade, Duplicar/Remover e desenho da caixa ao vivo.
   - Passo com erro fica em vermelho, e o "Falta" do rodapé leva ao passo certo.
   - Setor: chips por etapa (com Atrasadas) + lista; a linha escolhida abre a prévia ao lado com itens, arquivos, cálculos/execução, ações, motivos rápidos de devolução e histórico. A aba Consulta fica como estava.
+- **Painéis dos setores melhorados** (usuário, 22/12: sem painel geral; fila única, quem pega assume):
+  - Números no alto: em aberto, novas hoje, atrasadas, cliente precisa até amanhã, concluídas no mês, média até o custo.
+  - Busca por nº, cliente ou referência, filtro por representante e **Pegar próxima** (assume a mais urgente livre).
+  - Lista **ordenada pela urgência**: atrasadas → data que o cliente precisa → mais antiga. Colunas Precisa até, Com quem, Na etapa (dias).
+  - Prévia com quadro **Prazo** e **Mensagem ao representante** (aparece na solicitação dele e no sino).
+  - Aviso no sino quando passa do prazo. Prazos por etapa em **Parâmetros de engenharia de produto**: assumir 1, custo 2, desenho/produção 5 dias úteis; acréscimo da clicheria 20%.
 - **Pedir desenvolvimento** continua simples, esperando a definição do usuário.
 
 ### Escopo das entregas (decisão do usuário, 15/12)
