@@ -53,7 +53,7 @@ export const ACOES: Acao[] = [
   ["industrial/engprod", "criarProduto", "Criar e alterar produto", "Engenharia de produto"],
   ["industrial/engprod", "produtosImprimirLista", "Imprimir lista de produtos", ""],
   ["industrial/pcp", "programarProducao", "Programar produção", "PCP"],
-  ["controladoria/custos", "editarPolitica", "Editar Política de preço", "Custos de tudo e regras de preço"],
+  ["controladoria/custos", "editarPoliticaPreco", "Editar Política de preço", "Custos de tudo e regras de preço"],
   ["usuarios-do-sistema/usuarios", "auditoriaVer", "Ver Painel de controle", "Histórico de todos os cadastros"],
   ["usuarios-do-sistema/usuarios", "auditoriaExportar", "Exportar histórico", ""],
   ["usuarios-do-sistema/usuarios", "gerirUsuarios", "Criar usuários e mudar permissões", "Usuários e permissões"],
@@ -117,12 +117,12 @@ export const PERFIS_MODELO: Modelo[] = [
     areas: "comercial/vendas industrial/engind industrial/engprod", acoes: "criarProduto produtosImprimirLista atenderAmostra atenderClicheria" },
   { modelo: "dir", nome: "Diretoria", descricao: "Vê e aprova tudo da empresa; não cria usuários nem muda permissões", carteira: 2,
     areas: "comercial/* industrial/* suprimentos/* qualidade/* financeiro/* controladoria/* recursos-humanos/* gerencial/*",
-    acoes: "verComissoesTodas atenderSAC reajustarPrecos liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPolitica" },
+    acoes: "verComissoesTodas atenderSAC reajustarPrecos liberarAcimaDiretoria gerarPedido aprovarPedidos corrigirPedido enviarOrcamento alterarMarkup verCusto orcRapido aprovarDesconto editarMetas alterarPedido cancelarPedido followupDecidir clientesImprimirLista clientesImprimirFicha repsVerComissao repsImprimirLista transferirCarteira solicitarOrcamento registrarAceite liberarCredito alterarLimite bloquearCliente criarProduto produtosImprimirLista programarProducao editarPoliticaPreco" },
   { modelo: "ind", nome: "Industrial", descricao: "Produção: engenharia, PCP, reporte, manutenção, materiais e qualidade", carteira: 2,
     areas: "industrial/* suprimentos/materiais qualidade/*", acoes: "programarProducao criarProduto produtosImprimirLista atenderAmostra atenderClicheria" },
   { modelo: "fin", nome: "Financeiro", descricao: "Crédito, faturamento, contas a pagar e a receber, fiscal e custos", carteira: 2,
     areas: "comercial/credito comercial/faturamento comercial/expedicao comercial/nfe suprimentos/* financeiro/* controladoria/* recursos-humanos/*",
-    acoes: "liberarCredito alterarLimite bloquearCliente docsCredito" },
+    acoes: "liberarCredito alterarLimite bloquearCliente docsCredito editarPoliticaPreco" },
 ];
 
 /** Regras de um modelo: os submódulos e ações autorizados (o resto fica de fora). */

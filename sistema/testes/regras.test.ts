@@ -7,6 +7,7 @@ import { esperaEmMinutos } from "../servidor/travaDeEntrada";
 import { CABECALHOS_DE_SEGURANCA } from "../servidor/cabecalhos";
 import { codigosDeSessao } from "../servidor/contexto";
 import { senhaDaTarefaConfere } from "../servidor/app";
+import { ACOES, PERFIS_MODELO } from "../compartilhado/permissoes";
 
 describe("regras de segurança (sem banco)", () => {
   it("senha forte: 10+, letras e números, sem o usuário", () => {
@@ -56,5 +57,14 @@ describe("regras de segurança (sem banco)", () => {
     expect(senhaDaTarefaConfere("Bearer outra", segredo)).toBe(false);
     expect(senhaDaTarefaConfere(undefined, segredo)).toBe(false);
     expect(senhaDaTarefaConfere("Bearer curta", "curta")).toBe(false);
+  });
+  it("cada ação especial tem chave única e os modelos só usam ações que existem", () => {
+    const chaves = ACOES.map(a => a.chave);
+    expect(chaves.length).toBe(new Set(chaves).size);
+    const existe = new Set(chaves);
+    for (const m of PERFIS_MODELO) {
+      if (m.acoes === "*") continue;
+      for (const k of m.acoes.split(" ").filter(Boolean)) expect(existe.has(k), `${m.nome}: ${k}`).toBe(true);
+    }
   });
 });
