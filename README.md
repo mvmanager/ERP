@@ -1937,3 +1937,7 @@ Com o Follow-up aberto, o painel Sirion abre na aba **Plano**: quanto está para
 
 ### WhatsApp do representante (mensagem pronta) — 22/12
 Botão **WhatsApp** abre a conversa com o representante já com a mensagem escrita (cobrar orçamento parado, decidir vencido, conversar sobre a carteira, ou geral), usando o link do próprio WhatsApp, sem custo. Fica no Plano do Follow-up, no cabeçalho do orçamento no Follow-up e na ficha do representante; só para quem não é o próprio representante. Integrações: lê o celular do cadastro de Representantes; grava "conversa aberta" no histórico do orçamento. Envio automático pelo WhatsApp Business oficial (pago) fica para o fim.
+
+
+### Mapa do Comercial em linhas (23/12)
+`prototipo/mapa-do-comercial.html` (https://claude.ai/artifact/3UaddX1kGomiChUwrEPc58): 8 linhas (principal, Crédito do prospect, Negociação, BID → Contrato, Amostra e clichê, Orçamento rápido, Depois do pedido, SAC), cada parada com quem faz, onde e o que entrega; tabela comparando as linhas e tabela de integrações. Check-up de 23/12: 119 telas, 815 cliques, 0 erros.

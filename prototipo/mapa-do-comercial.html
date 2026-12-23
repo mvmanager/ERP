@@ -1,0 +1,233 @@
+<title>Mapa do Comercial · MV Sirion</title>
+<meta name="claude:search" content="Mapa em linhas do módulo Comercial do MV Sirion: do pedido de orçamento ao PCP, com Crédito, Follow-up, negociação de preço, BID, amostra e clichê, SAC, orçamento rápido e o que acontece depois do pedido.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f4,#3a3937);--card:light-dark(#ffffff,#1f1e1d);--ink:light-dark(#1c1917,#f5f5f4);--mut:light-dark(#57534e,#c9c5c0);--line:light-dark(#e4e2df,#141312);--kraft:#a8692e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:450 16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+.hero{background:#1c1917;color:#f5f5f4;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero .marca{display:flex;align-items:center;gap:10px;color:#d6a46d;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.4vw,48px);max-width:22ch;margin-top:10px}
+.hero p{color:#cbbfb1;max-width:72ch;margin:.8em 0 0}
+.mapa{margin-top:26px;overflow-x:auto}
+.mapa svg{display:block;width:100%;min-width:900px;height:auto}
+.mapa .est{cursor:pointer}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#e7e2dc}
+.leg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px}
+.leg button:focus-visible{outline:2px solid #d6a46d}
+.leg i{width:26px;height:6px;border-radius:3px;display:inline-block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--cor)}
+.tabs button:focus-visible{outline:3px solid var(--kraft);outline-offset:2px}
+.intro{font-size:17px;max-width:78ch;margin:0 0 18px}
+ol.passos{list-style:none;margin:0;padding:0;position:relative}
+ol.passos::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:6px;border-radius:3px;background:var(--cor)}
+.passo{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:7px 0}
+.passo b.n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:5px solid var(--cor);font:800 17px "Inter Tight",sans-serif;z-index:1}
+.passo.fim b.n{background:var(--cor);color:#fff}
+.passo .c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.quem{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.quem strong{color:var(--ink);font-size:14px}
+.passo h3{font-size:19px;margin:2px 0 4px}
+.passo p{margin:0;max-width:80ch}
+.entrega{margin-top:6px;font-size:14px;color:var(--mut)}.entrega b{color:var(--ink)}
+h2{font-size:clamp(24px,3vw,34px);margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600}
+.nota{font-size:14px;color:var(--mut);margin-top:14px;max-width:84ch}
+.ok{color:#3d7a4c;font-weight:600}
+button,select,summary,a[href],[role=button]{cursor:pointer}
+@media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.tabs button{transition:background .15s}}
+</style>
+
+<section class="band hero"><div class="wrap">
+  <div class="marca">MV Sirion · Comercial</div>
+  <h1>Do pedido de orçamento ao PCP, em linhas</h1>
+  <p>A linha principal é igual para todos: o representante pede, o sistema monta, a Central confere, o cliente aceita, o Comercial aprova e o pedido chega ao PCP. As outras linhas saem dela e voltam a ela. Clique numa linha (no mapa ou na legenda) para ver cada parada: quem faz, onde e o que entrega para a próxima área.</p>
+  <div class="mapa">
+    <svg viewBox="0 0 1240 420" role="img" aria-label="Mapa das linhas do Comercial" id="svg">
+      <g font-family="Inter, sans-serif" font-size="13" fill="#f5f5f4">
+        <!-- linha principal -->
+        <path class="est" data-k="P" d="M40 200 H1200" stroke="#a8692e" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <!-- crédito do prospect -->
+        <path class="est" data-k="C" d="M360 200 L410 150 H590 L640 200" stroke="#3d7a4c" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- negociação -->
+        <path class="est" data-k="N" d="M640 200 L690 255 H750 L800 200" stroke="#c9915a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- BID -->
+        <path class="est" data-k="B" d="M200 200 L250 100 H1010 L1060 200" stroke="#6b4120" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>
+        <!-- amostra e clichê -->
+        <path class="est" data-k="A" d="M290 330 H110 L40 200" stroke="#8a7f74" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- orçamento rápido -->
+        <path class="est" data-k="R" d="M300 40 H740 L800 200" stroke="#d6a46d" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 8"/>
+        <!-- depois do pedido -->
+        <path class="est" data-k="D" d="M1060 200 L1100 300 H1200" stroke="#57534e" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- SAC -->
+        <path class="est" data-k="S" d="M820 380 H1130 L1200 300" stroke="#b0432f" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 10"/>
+        <g fill="#1c1917" stroke="#f5f5f4" stroke-width="4">
+          <circle cx="40" cy="200" r="11"/><circle cx="200" cy="200" r="11"/><circle cx="360" cy="200" r="11"/><circle cx="640" cy="200" r="11"/>
+          <circle cx="800" cy="200" r="11"/><circle cx="940" cy="200" r="11"/><circle cx="1060" cy="200" r="11"/><circle cx="1200" cy="200" r="14"/>
+          <circle cx="500" cy="150" r="9"/><circle cx="720" cy="255" r="9"/><circle cx="880" cy="100" r="9"/><circle cx="190" cy="330" r="9"/>
+          <circle cx="520" cy="40" r="9"/><circle cx="1150" cy="300" r="9"/><circle cx="950" cy="380" r="9"/>
+        </g>
+        <g text-anchor="middle" font-weight="600">
+          <text x="40" y="232">Solicitação</text><text x="200" y="232">Sistema monta</text><text x="360" y="232">Central confere</text>
+          <text x="640" y="180">Meus orçamentos</text><text x="800" y="180">Follow-up</text><text x="940" y="232">Aceite</text>
+          <text x="1060" y="232">Aprovação</text><text x="1200" y="240" font-weight="800">PCP</text>
+        </g>
+        <g text-anchor="middle" font-size="12.5">
+          <text x="500" y="134" fill="#bfe0c8">Crédito do prospect</text>
+          <text x="720" y="282" fill="#f0d2b0">Negociação de preço</text>
+          <text x="880" y="86" fill="#e8cfb2">BID → Contrato (preço fixo)</text>
+          <text x="190" y="356" fill="#dcd6cf">Amostra e clichê (Engenharia)</text>
+          <text x="520" y="26" fill="#f3dcbf">Orçamento rápido (interno)</text>
+          <text x="1150" y="326" fill="#dcd6cf">Depois do pedido</text>
+          <text x="950" y="406" fill="#f2b9ae">SAC (cliente reclama)</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="leg" id="leg"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="tabs" role="group" aria-label="Escolha a linha" id="tabs"></div>
+  <p class="intro" id="intro"></p>
+  <ol class="passos" id="passos"></ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>O que muda entre as linhas</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Linha</th><th>Quando usa</th><th>Quem decide</th><th>Passa pela Central?</th><th>Volta à linha principal em</th><th>Permissão especial</th></tr></thead>
+    <tbody id="comp"></tbody>
+  </table></div>
+
+  <h2 style="margin-top:34px">O que cada área entrega para a outra</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>De</th><th>Para</th><th>O que vai (sem digitar de novo)</th></tr></thead>
+    <tbody id="integ"></tbody>
+  </table></div>
+  <p class="nota">Exemplos fictícios. Check-up de 23/12: todas as telas do Comercial (Vendas, Portal, Crédito) e a Política de preço abertas como cada tipo de usuário, botões clicados, sem nenhum erro. Faturamento, NF-e e Expedição entram junto com o Industrial.</p>
+</div></section>
+
+<script>
+{
+const P0 = [
+  ['Representante','Portal › Solicitar orçamento','Pede o orçamento','Cliente ou prospect (CNPJ), comprador, e-mail da NF-e e da cobrança, condição, itens com desenho. Pode marcar BID.','a solicitação para o sistema montar'],
+  ['Sistema','automático','Monta tudo sozinho','Cadastra o produto (Em desenvolvimento), escolhe chapa, bobina, máquina mais barata, tinta e calcula o preço por quantidade. Prospect: cadastro pela Receita.','o orçamento montado para a Central'],
+  ['Comercial interno','Vendas › Central de orçamentos','Confere e envia','Confere máquina, tinta, markup e preço item a item. Nasce o O-nº.','o orçamento ao representante (ou ao Crédito, se prospect)'],
+  ['Representante','Portal › Meus orçamentos','Manda ao cliente','PDF ou e-mail só com a quantidade pedida; Total e Total com IPI.','o orçamento para o Follow-up acompanhar'],
+  ['Representante e supervisor','Vendas › Follow-up · Painel Sirion','Cobra a resposta','Lembrete todo dia a partir de 24 h úteis; o supervisor entra a partir de 48 h. Só para com aceite ou recusa. Plano do dia e WhatsApp com mensagem pronta.','aceite ou recusa'],
+  ['Representante','Portal › Cliente aceitou','Registra o aceite','Item a item, com a confirmação do cliente anexada.','o aceite para a Aprovação de pedidos'],
+  ['Comercial interno','Vendas › Pedidos › Aprovação de pedidos','Gera e aprova numa vez','Pedido montado e editável; devolve ao representante com motivo se precisar. Produto passa a Ativo.','o pedido aprovado ao PCP (prospect vira cliente)'],
+  ['PCP','Industrial › PCP','Recebe o pedido','Chega aprovado, com o crédito resolvido.','',true]
+];
+const L = {
+  P: { cor:'#a8692e', nome:'Linha principal', intro:'O caminho de todo orçamento feito pelo representante, de cliente já cadastrado.', passos:P0,
+    comp:['Todo orçamento do representante','Central e Comercial','Sim','—','enviarOrcamento, aprovarPedidos'] },
+  C: { cor:'#3d7a4c', nome:'Crédito do prospect', intro:'Prospect que não pediu à vista antecipado: o Crédito decide antes de o orçamento ir ao cliente.',
+    passos:[P0[0],P0[1],P0[2],
+      ['Sistema','automático','Pesquisa o CNPJ','Receita, protestos, certidões e histórico. Sinal verde, amarelo ou vermelho e sugestão de condição e limite pela Política de crédito.','a pesquisa e a sugestão para o Crédito'],
+      ['Crédito','Comercial › Crédito › Aguardando análise','Libera condição e limite','Liberou o pedido: segue. Liberou menos: o representante vê um aviso e escolhe continuar (preço recalculado), negociar ou cancelar. Vale 90 dias.','o orçamento liberado ao representante'],
+      P0[3],P0[4],P0[5],P0[6],['Sistema','automático','Pedido no PCP e prospect vira cliente','Aviso "convertido automaticamente" na ficha.','',true]],
+    comp:['Prospect a prazo','Crédito','Sim, antes do Crédito','Meus orçamentos','liberarCredito, alterarLimite'] },
+  N: { cor:'#c9915a', nome:'Negociação de preço', intro:'O cliente achou caro: o representante pede desconto com o preço-alvo; a Central refaz a conta.',
+    passos:[P0[3],
+      ['Representante','Portal › Meus orçamentos › Revisar › Pedir desconto','Pede o preço-alvo','Preço do concorrente ou o que o cliente aceita pagar, item a item.','o pedido de desconto à Central'],
+      ['Comercial interno','Vendas › Central › Negociações','Refaz a conta','Mexe em despesas, indiretos, comissão e lucro. Contraproposta, aceita ou recusa. Abaixo da margem C só com aprovarDesconto.','a contraproposta ao representante'],
+      ['Representante','Portal','Aceita ou recusa a comissão menor','Se recusar, abre a tratativa interna da Central com a Diretoria (resumo em R$ e anotações).','a decisão final'],
+      ['Sistema','automático','Nova revisão (Rev. n)','Só nos itens negociados, com o mesmo número.','a revisão para o Follow-up'],
+      P0[4],P0[5],P0[6],P0[7]],
+    comp:['Cliente pediu desconto','Central e Diretoria','Sim (aba Negociações)','Follow-up','aprovarDesconto'] },
+  B: { cor:'#6b4120', nome:'BID → Contrato', intro:'Concorrência semestral ou anual: a planilha do cliente monta os itens e a margem D vale só aqui.',
+    passos:[
+      ['Representante','Portal › Solicitar orçamento (marca BID)','Manda a planilha do cliente','Semestral ou anual; os itens saem da planilha.','o BID à Central'],
+      P0[1],
+      ['Comercial interno','Vendas › Central › aba BID','Precifica com a margem D','Aba destacada; margem D (concorrência).','o orçamento do BID'],
+      P0[3],P0[4],
+      ['Comercial interno','Vendas › Contratos (BID)','Ganho vira Contrato','Preço fixo pelo período; fica fora do reajuste em lote.','o contrato para os pedidos'],
+      ['Comercial interno','Vendas › Pedidos','Pedidos contra o contrato','O pedido puxa o preço do contrato (Preços vigentes).','o pedido aprovado ao PCP'],
+      P0[7]],
+    comp:['Concorrência do cliente','Central','Sim (aba BID)','Pedidos','enviarOrcamento'] },
+  A: { cor:'#8a7f74', nome:'Amostra e clichê', intro:'Item novo que precisa de amostra ou de clichê antes do orçamento ou do pedido.',
+    passos:[
+      ['Representante','Portal › Pedir amostra / Pedir clichê','Pede','Vários itens, serviços a executar e anexos; clichê exige a arte. Numeração CA-0001 / CC-0001.','o pedido à Engenharia de produto'],
+      ['Projeto e Desenvolvimento','Industrial › Engenharia de produto › Amostras / Clicheria','Assume e calcula o custo','Pegar próxima, prazos por etapa; devolve com motivo se faltar algo (Corrigir e reenviar, Rev. n).','o custo e o prazo ao representante'],
+      ['Representante','Portal','Cliente aprova ou reprova','A amostra ou o clichê vai para a produção.',''],
+      ['Projeto e Desenvolvimento','Engenharia de produto','Conclui','Produto pronto para entrar no orçamento.','o produto para a Solicitação de orçamento'],
+      P0[0],P0[1],P0[2]],
+    comp:['Item novo sem amostra ou sem clichê','Engenharia de produto','Depois, na solicitação','Solicitação de orçamento','atenderAmostra, atenderClicheria'] },
+  R: { cor:'#d6a46d', nome:'Orçamento rápido (interno)', intro:'Preço na hora, por telefone ou para cliente direto. Só o pessoal interno usa.',
+    passos:[
+      ['Comercial interno ou supervisor','Vendas › Orçamentos › Orçamento rápido','Calcula e junta os itens','Mesmo motor da Central.','a proposta'],
+      ['Comercial interno','Orçamento rápido','Formaliza e emite','CNPJ, comprador, e-mail; sem representante = venda direta do supervisor. O-nº na hora, sem a Central.','o orçamento ao Follow-up'],
+      ['Sistema','automático','Crédito sem travar','Prospect verde até R$ 20 mil libera sozinho; senão "sujeito à aprovação de crédito" e o Crédito analisa em paralelo.',''],
+      P0[4],P0[5],P0[6],P0[7]],
+    comp:['Preço na hora, cliente direto','Comercial interno','Não','Follow-up','orcRapido (abaixo da margem C: aprovarDesconto)'] },
+  D: { cor:'#57534e', nome:'Depois do pedido', intro:'O pedido já foi aprovado: mudanças, bloqueios e preços a partir daí.',
+    passos:[P0[6],
+      ['Comercial interno','Vendas › Pedidos','Alterar pedido','Antes do PCP: Comercial. Depois: só o PCP. Preço com confirmação e motivo.','a alteração ao PCP (avisado)'],
+      ['Comercial interno','Vendas › Pedidos','Cancelar pedido, item ou entrega','Até ser faturado; o PCP é avisado.','o aviso ao PCP'],
+      ['Comercial ou PCP','Vendas › Operações › Bloqueios','Bloquear entrega','Produto ou item de pedido; não cancela; liberar com motivo.','a etiqueta em Entregas, pedido e Portal'],
+      ['Administrador ou Diretoria','Vendas › Preços vigentes','Reajuste em lote','% e motivo, prévia; contratos ficam de fora; representantes avisados.','os novos preços para os próximos pedidos'],
+      ['Comercial interno','Vendas › Consultas › Entregas','Acompanha as entregas','Pelas datas do pedido; indicador OTIF.','',true]],
+    comp:['Pedido já aprovado','Comercial e PCP','Não','—','alterarPedido, cancelarPedido, bloquearEntrega, reajustarPrecos'] },
+  S: { cor:'#b0432f', nome:'SAC', intro:'O cliente reclama de entrega, qualidade ou preço.',
+    passos:[
+      ['Representante','Portal › Atendimento ao cliente','Abre o atendimento','Pedido, problema e anexos.','o atendimento ao SAC'],
+      ['Comercial interno','Vendas › Consultas › Atendimentos (SAC)','Encaminha','Qualidade (RNC), Central de orçamentos, PCP ou Comercial; prazos em Parâmetros de vendas.','o caso à área certa'],
+      ['Área responsável','conforme o caso','Resolve','Conversa no próprio atendimento.','a solução ao representante'],
+      ['Comercial interno','Atendimentos (SAC)','Resolver e encerrar','Fica em Ocorrências e alterações; quadradinho no Painel do supervisor.','',true]],
+    comp:['Reclamação do cliente','Área encaminhada','Se for preço','Depende do caso','atenderSAC'] }
+};
+const INTEG = [
+  ['Portal (representante)','Sistema / Central','Solicitação com cliente, itens e desenho; produto cadastrado sozinho'],
+  ['Central de orçamentos','Crédito','Orçamento do prospect + pesquisa do CNPJ'],
+  ['Crédito','Portal','Condição e limite liberados (valem 90 dias)'],
+  ['Central','Portal › Meus orçamentos','Orçamento com O-nº, PDF e e-mail'],
+  ['Meus orçamentos','Follow-up · Painel Sirion','Orçamento em aberto, lembretes de 24/48 h, Plano do dia'],
+  ['Portal › Cliente aceitou','Aprovação de pedidos','Itens aceitos + confirmação do cliente'],
+  ['Aprovação de pedidos','PCP · Crédito · Engenharia de produto','Pedido aprovado; prospect vira cliente; produto vira Ativo'],
+  ['Política de preço (Custos)','Central · Orçamento rápido · Negociações','Custos, hora máquina, margens A/B/C/D'],
+  ['Engenharia de produto (amostra/clichê)','Solicitação de orçamento','Produto pronto e custo do clichê'],
+  ['Pedidos (alterar, cancelar, bloquear)','PCP · Entregas · Portal','Aviso e etiqueta, sem digitar de novo'],
+  ['Preços vigentes','Pedido manual','Último preço válido (contrato > pedido de 3 meses)'],
+  ['SAC','Qualidade (RNC) · Central · PCP','O caso com pedido e anexos'],
+  ['Notas fiscais (Faturamento)','Metas · Comissões · Relatórios','Faturado do mês (quando o Faturamento for construído)']
+];
+const tabs = document.getElementById('tabs'), passos = document.getElementById('passos'), intro = document.getElementById('intro');
+const E = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const card = (n, [quem, onde, tit, txt, ent, fim]) => `<li class="passo${fim ? ' fim' : ''}"><b class="n">${n}</b><div class="c">
+  <div class="quem"><strong>${E(quem)}</strong><span>${E(onde)}</span></div><h3>${E(tit)}</h3>${txt ? `<p>${E(txt)}</p>` : ''}
+  ${ent ? `<div class="entrega">Entrega: <b>${E(ent)}</b></div>` : ''}</div></li>`;
+function mostra(k){
+  const c = L[k]; document.documentElement.style.setProperty('--cor', c.cor);
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  intro.textContent = c.intro;
+  passos.innerHTML = c.passos.map((p, i) => card(i + 1, p)).join('');
+  document.querySelectorAll('#svg .est').forEach(p => p.style.opacity = p.dataset.k === k || k === 'P' ? 1 : .35);
+  try { history.replaceState(null, '', '#linha-' + k.toLowerCase()); } catch {}
+}
+tabs.innerHTML = Object.entries(L).map(([k, c]) => `<button type="button" data-k="${k}" style="--cor:${c.cor}">${E(c.nome)}</button>`).join('');
+document.getElementById('leg').innerHTML = Object.entries(L).map(([k, c]) => `<button type="button" data-k="${k}"><i style="background:${c.cor}"></i>${E(c.nome)}</button>`).join('');
+document.getElementById('comp').innerHTML = Object.values(L).map(c => `<tr><td style="color:${c.cor}">${E(c.nome)}</td>${c.comp.map(x => `<td>${E(x)}</td>`).join('')}</tr>`).join('');
+document.getElementById('integ').innerHTML = INTEG.map(r => `<tr>${r.map(x => `<td>${E(x)}</td>`).join('')}</tr>`).join('');
+const ir = (k) => { mostra(k); document.getElementById('tabs').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) mostra(b.dataset.k); });
+document.getElementById('leg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(b.dataset.k); });
+document.getElementById('svg').addEventListener('click', e => { const p = e.target.closest('.est'); if (p) ir(p.dataset.k); });
+const ini = (location.hash.match(/linha-([pcnbards])/) || [])[1];
+mostra(ini ? ini.toUpperCase() : 'P');
+}
+</script>
