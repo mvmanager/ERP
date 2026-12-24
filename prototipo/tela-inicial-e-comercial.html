@@ -9383,7 +9383,7 @@ const PCP_PROC = [ ['RISC','Riscador'], ['LIMP','Limpeza de refile'], ['COLE','C
 const PCP_RANK = Object.fromEntries(PCP_PROC.map(([k], i) => [k, i]));
 const PCP_NOMEPROC = Object.fromEntries(PCP_PROC);
 const PCP_OPS = {
-  ond: [ ['mescla','Mesclada'], ['medida','Por medida'], ['onda','Por onda'], ['conj','Mais conjugação'], ['data','Por data'] ],
+  ond: [ ['medida','Por medida'], ['onda','Por onda'], ['conj','Mais conjugação'], ['data','Por data'], ['mescla','Menor custo'] ],
   cart: [ ['mescla','Mesclada'], ['cor','Por cor'], ['faca','Por faca e medida'], ['data','Por data'] ],
   acab: [ ['processo','Por processo'], ['caixa','Junto com a caixa'], ['data','Por data'] ],
 };
@@ -9399,7 +9399,7 @@ function pcpEstadoNovo(){
       proc: { RISC: { ph: 1500, acerto: 15, rsH: 90 }, LIMP: { ph: 900, acerto: 5, rsH: 80 }, COLE: { ph: 250, acerto: 15, rsH: 120 }, GRAM: { ph: 700, acerto: 10, rsH: 80 } } },
     feriados: ['25/12/2026','01/01/2027','26/03/2027','21/04/2027'],
     paradas: [ { maq: '103', ini: '23/12/2026 13:00', fim: '23/12/2026 17:00', motivo: 'Manutenção preventiva' } ],
-    fila: { ond: pcpFilaNova('mescla'), cart: pcpFilaNova('mescla'), acab: pcpFilaNova('processo') } };
+    fila: { ond: pcpFilaNova('medida'), cart: pcpFilaNova('mescla'), acab: pcpFilaNova('processo') } };
 }
 /* ── Datas: dias úteis, feriados e relógio de trabalho de cada máquina ── */
 const pcpBR = (d) => { const x = new Date(d); return String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0') + '/' + x.getFullYear(); };
@@ -9558,7 +9558,7 @@ function pcpSequenciar(jobs, c){
 }
 /* ── Onduladeira ── */
 const pcpCustoOnd = (T) => T.min * MOTOR.ond.rsMin + T.perdaKg * MOTOR.papelRsKg;
-/* Mesclada: monta a fila de vários jeitos, melhora cada uma e fica com a mais barata que não piora prazo. */
+/* Menor custo: monta a fila de vários jeitos, melhora cada uma e fica com a mais barata que não piora prazo. */
 function pcpOnduladeira(S, op){
   if (op !== 'mescla' || S.fila.ond.ordem) return pcpOndSeq(S, op);
   return ['medida', 'onda', 'conj', 'data'].map(b => { const l = pcpOndSeq(S, b, true), T = pcpTotais(S, l, 'ond'); return [T.risco, pcpCustoOnd(T), l]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2];
@@ -9777,7 +9777,7 @@ function pcpPrep(box){ box.classList.add('cl-box', 'pcp'); box.setAttribute('dat
 function pcpQuadroOps(setor){
   const F = PCPS.fila[setor], l = pcpCmpDe(setor), ond = setor === 'ond', custo = (T) => ond ? pcpCustoOnd(T) : T.min, od = l.slice().sort((a, b) => a.T.risco - b.T.risco || custo(a.T) - custo(b.T)), menor = od[0].T.risco < od[1].T.risco || custo(od[1].T) - custo(od[0].T) > 1 ? od[0].op : '';
   return `<section class="cl-bloco pcp-ops"><h4>Opções de planejamento</h4><div class="pcp-rol"><table class="pd-tab"><thead><tr><th></th><th class="num">Horas</th><th class="num">Em troca</th>${ond ? '<th class="num">Trocas de bobina</th><th class="num">Trocas de onda</th><th class="num">Conjugações</th><th class="num">Papel perdido</th>' : setor === 'cart' ? '<th class="num">Acertos</th><th class="num">Trocas de cor</th>' : '<th class="num">Acertos</th>'}<th class="num">Peso</th><th class="num">Fora do limite</th><th>Termina</th></tr></thead><tbody>
-    ${l.map(({ op, nome, T }) => `<tr class="pcp-op" data-pcp-op="${op}" aria-selected="${F.op === op}"><td><i class="pcp-ra"></i><b>${nome}</b>${op === menor ? ' <span class="pill p-warn">menor custo</span>' : ''}</td><td class="num">${pcpH(T.min)}</td><td class="num">${pcpH(T.setup)}</td>${ond ? `<td class="num">${T.tb}</td><td class="num">${T.to}</td><td class="num">${T.conj}</td><td class="num">${n2(T.perdaPct, 1)}%</td>` : setor === 'cart' ? `<td class="num">${T.ta}</td><td class="num">${T.tc}</td>` : `<td class="num">${T.ta}</td>`}<td class="num">${pcpT(T.kg)}</td><td class="num">${T.risco ? `<span class="pill p-bad">${T.risco}</span>` : '0'}</td><td>${T.fim ? pcpDH(T.fim) : '—'}</td></tr>`).join('')}</tbody></table></div></section>`;
+    ${l.map(({ op, nome, T }) => `<tr class="pcp-op" data-pcp-op="${op}" aria-selected="${F.op === op}"><td><i class="pcp-ra"></i><b>${nome}</b>${op === menor && !(ond && op === 'mescla') ? ' <span class="pill p-warn">menor custo</span>' : ''}</td><td class="num">${pcpH(T.min)}</td><td class="num">${pcpH(T.setup)}</td>${ond ? `<td class="num">${T.tb}</td><td class="num">${T.to}</td><td class="num">${T.conj}</td><td class="num">${n2(T.perdaPct, 1)}%</td>` : setor === 'cart' ? `<td class="num">${T.ta}</td><td class="num">${T.tc}</td>` : `<td class="num">${T.ta}</td>`}<td class="num">${pcpT(T.kg)}</td><td class="num">${T.risco ? `<span class="pill p-bad">${T.risco}</span>` : '0'}</td><td>${T.fim ? pcpDH(T.fim) : '—'}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function pcpKpis(l, setor){ const T = pcpTotais(PCPS, l, setor), ond = setor === 'ond';
   const k = [['Peso', pcpT(T.kg)], ['Área', un(T.m2) + ' m²'], ...(ond ? [['Metros', un(T.metros) + ' m'], ['Chapas', un(T.un)]] : [['Caixas', un(T.un)]]), ['Máquina', pcpH(T.min)], ['Em troca', pcpH(T.setup)], ...(ond ? [['Papel perdido', `${n2(T.perdaPct, 1)}% · ${un(T.perdaKg)} kg`]] : []), ['Fora do limite', String(T.risco)]];
@@ -9943,7 +9943,7 @@ TELAS.pcpCarga = (box) => { pcpPrep(box); const desenha = () => { const P = pcpP
     box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Programado sobre as horas disponíveis de cada dia</span></div><div class="pd-corpo pcp-rol"><table class="pd-tab pcp-carga"><thead><tr><th>Máquina</th>${dias.map(d => `<th>${d.slice(0, 5)}</th>`).join('')}<th class="num">Total</th><th class="num">Peso</th><th>Livre a partir de</th></tr></thead><tbody>${l.map(({ m, dias: D, tot, js }) => `<tr><td><b>${pcpNomeMaq(m)}</b></td>${dias.map(d => { const x = D[d]; if (!x) return '<td class="cl-txt">parada</td>'; const p = Math.round(x.usa / x.disp * 100); return `<td title="${pcpH(x.usa)} de ${pcpH(x.disp)} · ${pcpH(x.troca)} em troca"><span class="pcp-bar${p >= 95 ? ' cheia' : ''}"><i style="width:${Math.min(100, p)}%"></i></span><small>${p}%</small></td>`; }).join('')}<td class="num">${pcpH(tot)}</td><td class="num">${pcpT(js.reduce((s, j) => s + j.kg, 0))}</td><td>${js.length ? pcpDH(js[js.length - 1].fimD) : 'agora'}</td></tr>`).join('')}</tbody></table></div>`; }; box._redesenha = desenha; desenha(); };
 /* ── 6 · Parâmetros e calendário ── */
 const PCP_CAMPOS = [ ['Prazo', [['prazoDU', 'Prazo de entrega', 'dias úteis', 1, 60], ['folgaDU', 'Pronto antes da entrega', 'dias úteis', 0, 10], ['diasCart', 'Reservar para a cartonagem', 'dias úteis', 0, 10], ['diasAcab', 'Reservar para o acabamento', 'dias úteis', 0, 10], ['cura', 'Descanso da chapa antes de imprimir', 'horas', 0, 48]]],
-  ['Agrupamento', [['janela', 'Mesclada: juntar prazos a cada', 'dias úteis', 1, 10], ['perdaMed', 'Aceitar bobina maior para agrupar', 'pontos de perda', 0, 20]]],
+  ['Agrupamento', [['janela', 'Cartonagem mesclada: juntar prazos a cada', 'dias úteis', 1, 10], ['perdaMed', 'Aceitar bobina maior para agrupar', 'pontos de perda', 0, 20]]],
   ['Conjugação', [['conjPapel', 'Papéis diferentes, no máximo', 'papéis', 0, 5], ['conjDias', 'Diferença de prazo, no máximo', 'dias úteis', 0, 30], ['tolCorte', 'Diferença de corte aceita', 'mm', 0, 20]]],
   ['Trocas da onduladeira (min)', [['t.corte', 'Corte e vinco', 'min', 0, 240], ['t.papel', 'Cada papel', 'min', 0, 240], ['t.bobina', 'Largura da bobina', 'min', 0, 240], ['t.onda', 'Onda', 'min', 0, 240], ['t.parada', 'Parar e retomar', 'min', 0, 240]]],
   ['Papel perdido na troca (m)', [['p.corte', 'Corte e vinco', 'm', 0, 500], ['p.papel', 'Cada papel', 'm', 0, 500], ['p.bobina', 'Largura da bobina', 'm', 0, 500], ['p.onda', 'Onda', 'm', 0, 500], ['p.parada', 'Parar e retomar', 'm', 0, 500]]],
