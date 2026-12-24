@@ -17,7 +17,9 @@ const PULAR = /fechar|sair|voltar ao meu|imprimir/i;
   });
   await p0.close();
   const res = [];
-  for (const T of telas) for (let si = -1; si < T.subs; si++) {
+  const fila = telas.flatMap(T => Array.from({ length: T.subs + 1 }, (_, i) => ({ T, si: i - 1 })));
+  const trabalha = async () => { while (fila.length) { const { T, si } = fila.shift();
+    const ctx = await b.newContext({ viewport: { width: 1366, height: 860 } });
     const p = await ctx.newPage(); const e = [];
     p.on('pageerror', x => e.push(x.message)); p.on('dialog', d => d.dismiss().catch(() => {}));
     await p.addInitScript(() => { window.print = () => {}; window.open = () => null; });
@@ -42,11 +44,12 @@ const PULAR = /fechar|sair|voltar ao meu|imprimir/i;
       if (!(await p.$('.jan'))) break;
     }
     res.push([T.t + (si >= 0 ? ' › sub' + si : ''), ok2 || 'OK', cliques, e.slice(0, 2).join(' ; ')]);
-    await p.close();
-  }
+    await ctx.close();
+  } };
+  await Promise.all(Array.from({ length: +process.env.JUNTAS || 4 }, trabalha)); /* várias telas ao mesmo tempo */
   const falhas = res.filter(r => r[1] !== 'OK' || r[3]);
   console.log('telas', res.length, 'cliques', res.reduce((a, r) => a + r[2], 0), 'falhas', falhas.length);
   console.table(falhas);
-  require('fs').writeFileSync(__dirname + '/ck4.json', JSON.stringify(res));
+  require('fs').writeFileSync(require('os').tmpdir() + '/checkup-comercial.json', JSON.stringify(res));
   await b.close();
 })();

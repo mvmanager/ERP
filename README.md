@@ -1736,6 +1736,29 @@ Administrador); o representante não vê essa precificação e continua pela Sol
   - Aviso no sino quando passa do prazo. Prazos por etapa em **Parâmetros de engenharia de produto**: assumir 1, custo 2, desenho/produção 5 dias úteis; acréscimo da clicheria 20%.
 - **Pedir desenvolvimento saiu do menu** (usuário, 22/12): Pedir amostra (item novo ou alteração, custo, desenho, produzir) e Pedir clichê (clichê e faca) já cobrem.
 
+### Industrial › PCP: motor de programação (24/12; fotos 473–485; falta o usuário ajustar)
+Teste pedido pelo usuário: o módulo inteiro montado de uma vez, para ele ajustar depois. Só no protótipo, com dados fictícios.
+- **Caminho:** Pedidos a programar → gerar OF → onduladeira → cartonagem → acabamento. O motor sugere; o PCP escolhe a opção, arrasta, trava, libera.
+- **Opções comparadas lado a lado** (horas, trocas, papel perdido, peso, fora do limite). Onduladeira: Mesclada · Por medida · Por onda · Mais conjugação · Por data. Cartonagem: Mesclada · Por cor · Por faca e medida · Por data. Acabamento: Por processo · Junto com a caixa · Por data.
+- **Conjugação** só com mesma onda, mesmo corte do facão e papel compatível.
+- **Prazo:** 7 dias úteis (parâmetro), pronto 1 dia útil antes; o limite de cada setor sai de trás para a frente. Pedido novo não faz outro perder a entrega.
+- **Cartonagem** só libera o que já saiu da onduladeira; o resto é "previsto".
+- **Encaixe de urgência:** encaixar sem atrapalhar · passar na frente · parar a máquina agora, com horários, quem piora, troca, papel e custo (só com `verCusto`). Motivo obrigatório; avisa o Comercial se alguém piorar.
+- **Informar produzido** (boas, refugo, início, fim, parada, motivo, operador) é a ponte até o Reporte de produção.
+- **Fiz assim, por este motivo** (o usuário confirma ou muda):
+  1. Mesclada = a de menor custo (hora de máquina + papel) sem atrasar mais que as outras. Testa vários jeitos e melhora a ordem.
+  2. Por medida aceita bobina até 5 pontos de perda maior, para juntar mais pedidos na mesma largura.
+  3. Conjugação aceita 1 papel diferente (roda com o melhor dos dois) e até 3 dias úteis de diferença de prazo.
+  4. Descanso de 2 h da chapa antes de imprimir.
+  5. 1 dia útil reservado para a cartonagem e 1 para o acabamento.
+  6. Data combinada no pedido vale mais que os 7 dias úteis.
+  7. Tempos de troca e velocidades do acabamento são **exemplos**.
+  8. Urgente mantém a prioridade em todos os setores até ficar pronto.
+  9. O custo do encaixe conta só o setor onde ele entra.
+  10. Depois de mexer à mão, OF nova entra no fim da fila até clicar em "Refazer o resto".
+- **Só no menu:** Ordens de fabricação, Emissão de OF e etiquetas, Necessidades de materiais, Revisão de consumos, Horas extras, Regras de produção, Corrugado, Painel de atividades. O motor ainda não confere estoque de papel.
+- **Testes:** `docs/checkup/checkup-pcp.js` (contas do motor e cliques como Administrador, PCP, Comercial e Representante).
+
 ### Escopo das entregas (decisão do usuário, 15/12)
 - **Entrega 1 · primeiro cliente** (a empresa onde o usuário trabalha, que usa contabilidade e RH por fora): todos os
   módulos, menos Contabilidade e Folha/Treinamento. **RH › Cargos e salários entra**, feito por último.
@@ -1759,6 +1782,13 @@ módulos tiverem suas funcionalidades, faremos uma **revisão geral de integraç
 | Vendas › Pedidos (Gerar pedido / Novo pedido) | Vendas › Pedidos › Aprovação de pedidos | pedido na etapa Aprovação |
 | Aprovação de pedidos (aprovado) | PCP (cliente ativo) ou Crédito (prospect/bloqueado) | pedido liberado |
 | Aprovação de pedidos (devolvido) | Representante / Vendas | motivo da correção |
+| Vendas › Pedidos (etapa PCP, um por entrega) | PCP › Pedidos a programar | produto, quantidade e data; cancelado ou bloqueado sai da programação sozinho |
+| PCP › Pedidos a programar (Devolver) | Vendas › Aprovação de pedidos | motivo; pedido volta à etapa Aprovação + aviso |
+| PCP › Programação da onduladeira (liberada) / todas as OFs prontas | Vendas › Pedidos, Expedição | pedido passa a Produção / Expedição |
+| PCP › Encaixe de urgência | Vendas (Avisos do Sirion) | pedidos com prazo piorado |
+| Engenharia de produto / motor de preço | PCP | chapa aberta, bobina, máquinas possíveis, peso, velocidade |
+| Reporte de produção (futuro) | PCP | boas, refugo, início, fim, parada, máquina, operador (hoje "Informar produzido") |
+| PCP (futuro) | Suprimentos | papel necessário por programação |
 | Suporte › Usuários e permissões | Aprovação de pedidos | quem pode aprovar (permissão "Aprovar pedidos") |
 | Suporte › Usuários e permissões | Todos os módulos | o que cada usuário vê (áreas) e pode fazer (ações), carteira que enxerga |
 | Usuários do sistema (sistema) | Tela inicial, áreas de cada módulo e todas as funções do servidor | submódulos, funcionalidades e ações autorizadas da pessoa (perfil + exceções), conferidos no servidor |

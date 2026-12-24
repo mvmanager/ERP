@@ -9,6 +9,44 @@ tr[data-ap],tr[data-apa],tr[data-apv],tr[data-au-abre],tr[data-ca],tr[data-cli],
 tr[data-ap]:hover,tr[data-apa]:hover,tr[data-apv]:hover,tr[data-au-abre]:hover,tr[data-ca]:hover,tr[data-cli]:hover,tr[data-cr]:hover,tr[data-fb]:hover,tr[data-fo]:hover,tr[data-pc]:hover,tr[data-ped]:hover,tr[data-pr-abre]:hover,tr[data-ps]:hover,tr[data-rp-abre]:hover,tr[data-us-abre]:hover{background:var(--surface-2)}
 button:disabled,select:disabled,input:disabled,textarea:disabled,[aria-disabled=true],.rv-trav{cursor:not-allowed}
 
+/* ════ PCP (usuário, 24/12) ════ */
+.pcp-rol{overflow-x:auto}.pcp-dois{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:8px}
+.pcp .cl-f input,.pcp .cl-f select{width:100%;min-width:0}.pcp .pcp-un input{width:74px}.pcp-kp b{font-size:15px!important}
+.pcp-kp{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))!important}
+.pcp-op{cursor:pointer}.pcp-op:hover td{background:var(--surface-2)}.pcp-op[aria-selected="true"] td{background:var(--kraft-soft)}
+.pcp-ra{display:inline-block;width:12px;height:12px;border:1.5px solid var(--muted);border-radius:50%;margin-right:7px;vertical-align:-1px}.pcp-op[aria-selected="true"] .pcp-ra{border-color:var(--kraft);box-shadow:inset 0 0 0 2.5px var(--surface);background:var(--kraft)}
+.pcp-em{display:flex!important;align-items:center;gap:8px!important}.pcp-man{display:flex;gap:6px;align-items:center}
+.pcp-seq td{vertical-align:top}.pcp-seq .pcp-ped{white-space:normal;min-width:230px}.pcp-seq tr[draggable="true"]{cursor:grab}
+.pcp-dia td{background:var(--surface-2);font-weight:700}.pcp-dia small{font-weight:500;color:var(--muted);margin-left:6px}
+.pcp-lib td:first-child{box-shadow:inset 3px 0 0 var(--kraft)}
+.pcp-bob{display:inline-flex;height:14px;border:1px solid var(--line-2);border-radius:3px;overflow:hidden;background:repeating-linear-gradient(45deg,transparent 0 3px,var(--line-2) 3px 4px)}
+.pcp-bob i{background:var(--k2);border-right:1px solid var(--surface);box-sizing:border-box}.pcp-bob i.f1{background:var(--muted)}
+.pcp-q{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--k2);margin-right:5px}.pcp-q.f1{background:var(--muted)}
+.pcp-ac{display:flex;flex-wrap:wrap;gap:4px;align-items:center}td.pcp-ac{display:table-cell;white-space:normal!important;min-width:150px}td.pcp-ac>*{margin:0 3px 3px 0}
+.pcp-on{border-color:var(--kraft)!important;background:var(--kraft-soft)!important}
+.pcp-mot{color:var(--warn);font-weight:600;font-size:11.5px;white-space:normal}
+.pcp-leva{opacity:.45}.pcp-alvo,.pcp-alvo td{background:var(--kraft-soft)!important}
+.pcp-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;align-items:start}
+.pcp-col{border:1px solid var(--line-2);border-radius:10px;background:var(--surface-2);padding:8px;display:grid;gap:6px;min-width:0}
+.pcp-col header{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center}.pcp-col header b{font-size:14px}.pcp-col header small{color:var(--muted)}.pcp-col header .pcp-mot{color:var(--warn);width:100%}
+.pcp-dd{font-size:11.5px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line-2)}
+.pcp-card{border:1px solid var(--line-2);border-radius:8px;background:var(--surface);padding:7px 9px;display:grid;gap:2px;font-size:13px;min-width:0;overflow-wrap:anywhere}.pcp-card[draggable="true"]{cursor:grab}.pcp-card.lib{box-shadow:inset 3px 0 0 var(--kraft)}
+.pcp-c1,.pcp-tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pcp-tg small{color:var(--muted)}
+.pcp-cor{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 2px;border:1px solid var(--line-2);vertical-align:-1px}
+.pcp-lin{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.pcp input:not([type=checkbox]),.pcp-modal input:not([type=checkbox]),.pcp-modal select,.pcp .cl-f select{font:inherit;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;min-height:34px;box-sizing:border-box;max-width:100%}
+.pcp-ck{display:flex;gap:7px;align-items:center;font-size:13px;cursor:pointer}
+.pcp-veu{position:fixed;inset:0;z-index:9000;background:rgba(20,18,16,.45);display:grid;place-items:center;padding:16px;overflow:auto}
+.pcp-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:14px;padding:18px;width:min(720px,100%);display:grid;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)}.pcp-modal h3{margin:0;font-size:17px}.pcp-modal h3 small{color:var(--muted);font-weight:500}.pcp-modal .pcp-lin>b{flex:1 1 100%}.pcp-modal .cl-f{flex:1 1 120px}.pcp-modal input:not([type=checkbox]){width:100%}
+.pcp-pe{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.pcp-sais{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px;align-items:start}.pcp-sai.on{border-color:var(--kraft)}.pcp-sai .pd-tab td{white-space:normal}.pcp-sai .pd-tab td:first-child{color:var(--muted);width:42%}
+.pcp-pr{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.pcp-pr small{width:100%;color:var(--muted)}.pcp-pr b{font-size:22px;font-family:var(--f-display)}
+.pcp-pi{font-size:12.5px;border-top:1px solid var(--line);padding-top:4px}.pcp-info{margin:0;font-size:13.5px}
+.pcp-tri{display:inline-flex;flex-wrap:wrap;gap:3px}.pcp-tri span{font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--info-soft);color:var(--info)}.pcp-tri .ok{background:var(--ok-soft);color:var(--ok)}.pcp-tri .meio{background:var(--warn-soft);color:var(--warn)}
+.pcp-fi{display:grid;gap:8px;white-space:normal}
+.pcp-bar{display:inline-block;width:64px;height:9px;border-radius:5px;background:var(--line-2);overflow:hidden;margin-right:6px;vertical-align:-1px}.pcp-bar i{display:block;height:100%;background:var(--kraft)}.pcp-bar.cheia i{background:var(--kraft-deep)}
+.pcp-par{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:8px;align-items:start}.pcp-gc{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.pcp-un{display:flex;align-items:center;gap:6px}.pcp-un input{width:74px}.pcp-un em{font-style:normal;color:var(--muted);font-size:12px;font-weight:500}
+.pcp-tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:8px;align-items:start}.pcp-tres .pm-in{width:84px}.pcp-fer{display:flex;flex-wrap:wrap;gap:6px}.pcp-fer button{border:0;background:none;color:inherit;cursor:pointer;min-height:0;padding:0 2px}
+.pcp h4{font-weight:700}
 /* ════ Painel Sirion (substitui o sino; usuário, 22/12) ════ */
 #notif{display:none!important}
 .ps-fab{position:fixed;right:18px;bottom:18px;transition:bottom .2s;z-index:8000;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--surface);box-shadow:0 10px 26px -10px rgba(28,25,23,.5);display:grid;place-items:center;padding:0}
@@ -3249,15 +3287,19 @@ const TOPICOS = {
   /* Industrial › PCP (a partir do sistema atual: ~60 itens → 16). Tudo de uma OF fica na OF. */
   'industrial/pcp': [
     { nome:'Pedidos', itens:[
-      { ic:'importar', t:'Pedidos a programar', d:'Liberar no PCP ou devolver para Vendas' },
+      { ic:'importar', t:'Pedidos a programar', d:'Pedidos liberados por Vendas: gerar a OF ou devolver', tela:'pcpProgramar', chaves:'gerar of ordem de fabricacao fila pcp pedidos liberados devolver para vendas' },
+      { ic:'alerta', t:'Encaixe de urgência', d:'Onde encaixar um pedido urgente e o que isso muda nos outros', tela:'pcpEncaixe', chaves:'urgente urgencia encaixar encaixe passar na frente parar a maquina prioridade adiantar pedido impacto' },
     ]},
     { nome:'Ordens de fabricação', itens:[
       { ic:'doc', t:'Ordens de fabricação', d:'Gerar, alterar, cancelar, recursos, troca de máquina e mão de obra' },
       { ic:'impr', t:'Emissão de OF e etiquetas', d:'Emitir a OF e (re)emitir etiquetas de acompanhamento' },
     ]},
     { nome:'Programação', itens:[
-      { ic:'tabela', t:'Programação da onduladeira', d:'Combinações e programação do corrugado' },
-      { ic:'troca', t:'Sequenciamento da produção', d:'Sequenciar, alterar e cancelar a sequência por máquina' },
+      { ic:'tabela', t:'Programação da onduladeira', d:'Sequência das corridas, conjugação e peso', tela:'pcpOnd', chaves:'onduladeira corrugado sequencia combinacao conjugacao largura bobina facao corte onda papel qualidade peso programacao',
+        subs:[ { t:'Onduladeira por medida', d:'Agrupa pela largura da bobina', chaves:'medida largura bobina', prep:(b) => { b._preOp = 'medida'; } }, { t:'Onduladeira por onda', d:'Tudo em B, tudo em C, tudo em BC', chaves:'onda b c bc', prep:(b) => { b._preOp = 'onda'; } }, { t:'Onduladeira com mais conjugação', d:'Dois pedidos lado a lado na mesma bobina', chaves:'conjugar conjugacao lado a lado combinar', prep:(b) => { b._preOp = 'conj'; } } ] },
+      { ic:'impr', t:'Programação da cartonagem', d:'Sequência das impressoras por cor, data, faca e medida', tela:'pcpCart', chaves:'sequenciamento da producao sequenciar impressora impressoras cartonagem cor cores tinta setup lavagem faca medida',
+        subs:[ { t:'Cartonagem por cor', d:'Mesma tinta em sequência', chaves:'cor tinta setup lavagem', prep:(b) => { b._preOp = 'cor'; } }, { t:'Cartonagem por data', d:'Prazo mais apertado primeiro', chaves:'data prazo entrega', prep:(b) => { b._preOp = 'data'; } } ] },
+      { ic:'troca', t:'Programação do acabamento', d:'Colagem, grampo, refile, riscador e acessórios', tela:'pcpAcab', chaves:'acabamento colagem manual grampeagem grampo limpeza refile cola especial riscador acessorios divisoria tabuleiro montagem coladeira' },
     ]},
     { nome:'Materiais', itens:[
       { ic:'caixa', t:'Necessidades de materiais', d:'Explosão dos pedidos, compras para OF, sugestão de chapas, empenhados' },
@@ -3265,18 +3307,19 @@ const TOPICOS = {
     ]},
     { nome:'Capacidade', itens:[
       { ic:'relogio', t:'Horas extras e jornada', d:'Pedir prolongamento de jornada e autorizar horas extras' },
-      { ic:'alerta', t:'Paradas previstas', d:'Máquinas e ferramentas com parada prevista' },
+      { ic:'alerta', t:'Paradas previstas', d:'Máquinas com parada prevista', tela:'pcpParadas', chaves:'parada prevista manutencao maquina parada' },
     ]},
     { nome:'Cadastros', itens:[
-      { ic:'calendario', t:'Calendário, turnos e equipes', d:'Calendário, jornadas por máquina, turmas, equipes e tempos' },
+      { ic:'calendario', t:'Calendário, turnos e equipes', d:'Jornada por máquina, sábado e feriados', tela:'pcpCalendario', chaves:'calendario feriado jornada turno sabado horas por dia maquina' },
       { ic:'regua', t:'Regras de produção', d:'Transferência, bloqueios para sequenciar, lavagem de tinteiros' },
       { ic:'caixa', t:'Corrugado', d:'Cadastros da onduladeira' },
-      { ic:'engrenagem', t:'Parâmetros de PCP', d:'Inclui layouts do painel e volume para carga máquina' },
+      { ic:'engrenagem', t:'Parâmetros de PCP', d:'Prazo em dias úteis, folga, agrupamento, conjugação e tempos de troca', tela:'pcpParam', chaves:'prazo de entrega dias uteis folga tempo de troca setup perda conjugacao parametro' },
     ]},
     { nome:'Consultas', itens:[
       { ic:'grafico', t:'Painel de atividades (PCA)', d:'Visão geral das atividades da produção' },
-      { ic:'tabela', t:'Andamento das OFs', d:'Andamento, sequenciadas, saldo por operação, estoques no processo' },
-      { ic:'tendencia', t:'Carga máquina e utilização', d:'Carga das máquinas e uso de máquinas e mão de obra' },
+      { ic:'tabela', t:'Andamento das OFs', d:'Onde está cada OF, saldo por etapa e quando fica pronta', tela:'pcpAndamento', chaves:'onde esta a of andamento ordem de fabricacao of saldo etapa atrasada pronta situacao da producao',
+        subs:[ { t:'OFs que atrasam', d:'Passam da data de entrega', chaves:'of atrasada atraso producao', prep:(b) => { b._preS = 'atrasa'; } } ] },
+      { ic:'tendencia', t:'Carga máquina e utilização', d:'Ocupação de cada máquina por dia', tela:'pcpCarga', chaves:'carga capacidade ocupacao utilizacao maquina horas livre' },
     ]},
   ],
   /* Suprimentos: vieram da Engenharia de produto do sistema atual. */
@@ -3778,7 +3821,7 @@ const USUARIO = { nome:'Rafael', setor:'Vendedor' };
    conferidas NO SERVIDOR; cada impressão fica registrada (quem, quando, o quê). */
 const PERMS = { clientesImprimirLista:true, clientesImprimirFicha:true, aprovarPedidos:true }; /* aprovarPedidos: Comercial interno (Usuários do sistema) */
 const pode = (k) => !!PERMS[k];
-PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.bloquearEntrega = true; PERMS.atenderAmostra = true; PERMS.atenderClicheria = true; PERMS.reajustarPrecos = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
+PERMS.programarProducao = true; PERMS.followupDecidir = true; PERMS.orcRapido = true; PERMS.alterarPedido = true; PERMS.cancelarPedido = true; PERMS.docsCredito = true; PERMS.atenderSAC = true; PERMS.verCusto = true; PERMS.bloquearEntrega = true; PERMS.atenderAmostra = true; PERMS.atenderClicheria = true; PERMS.reajustarPrecos = true; PERMS.verComissoesTodas = true; PERMS.repsImprimirLista = true; PERMS.repsVerComissao = true; PERMS.produtosImprimirLista = true; PERMS.auditoriaVer = true; PERMS.auditoriaExportar = true;
 /* ── Histórico de cada cadastro (decisão do usuário, 30/11): NÃO é vigiar tudo o que o usuário faz; é anotar, em cada
    registro (cliente, prospect, produto, material, orçamento, pedido, política de preço, permissão), QUEM CRIOU e QUANDO
    e, a cada alteração, QUEM ALTEROU, O QUE mudou (antes → depois) e QUANDO. Consulta em Suporte › Usuários e
@@ -9324,6 +9367,610 @@ TELAS.vendasPainelSup = (box) => {
 };
 
 mostrarTela();
+
+/* ════ Industrial › PCP (usuário, 24/12): MOTOR DE PROGRAMAÇÃO + telas ════
+   Como o motor de preço: o motor SUGERE a sequência de cada setor, o PCP confere, ajusta e libera.
+   · Setores: onduladeira → cartonagem (impressoras) → acabamento. Cada um só recebe o que o anterior produziu.
+   · Prazo: entrega em N dias úteis (por empresa) e tudo pronto N dias úteis ANTES. Daí sai a data-limite de cada setor.
+   · Várias opções por setor (medida, onda, conjugação, cor, data, mesclada…), comparadas lado a lado.
+   · TRAVA DO PRAZO (vale para todas as opções): um grupo de cor/medida só "puxa" um pedido se isso não fizer
+     nenhum outro passar da data-limite dele. A régua é a sequência por data: nenhuma opção atrasa quem a data salvaria.
+   As funções do motor não tocam na tela: recebem o estado S e devolvem o plano. No sistema de verdade rodam no
+   servidor; pedidos fictícios aqui ficam só no PCP (não entram nos relatórios de Vendas). */
+const PCP_AGORA = new Date(2026, 11, 22, 6, 0).getTime(), PCP_DIA = 864e5;
+const pcpFilaNova = (op) => ({ op, onda: '', travas: {}, ordem: null, sep: {}, fix: [], maq: {}, prev: {} });
+const PCP_PROC = [ ['RISC','Riscador'], ['LIMP','Limpeza de refile'], ['COLE','Cola especial'], ['GRAM','Grampeagem'], ['COLM','Colagem manual'], ['COLA','Coladeira automática'], ['MONT','Montagem de acessórios'] ];
+const PCP_RANK = Object.fromEntries(PCP_PROC.map(([k], i) => [k, i]));
+const PCP_NOMEPROC = Object.fromEntries(PCP_PROC);
+const PCP_OPS = {
+  ond: [ ['mescla','Mesclada'], ['medida','Por medida'], ['onda','Por onda'], ['conj','Mais conjugação'], ['data','Por data'] ],
+  cart: [ ['mescla','Mesclada'], ['cor','Por cor'], ['faca','Por faca e medida'], ['data','Por data'] ],
+  acab: [ ['processo','Por processo'], ['caixa','Junto com a caixa'], ['data','Por data'] ],
+};
+function pcpEstadoNovo(){
+  const cal = { ond: { ini: '06:00', h: 16 } };
+  ['101','102','103','104'].forEach(k => { cal[k] = { ini: '06:00', h: 16 }; });
+  PCP_PROC.forEach(([k]) => { cal[k] = { ini: '07:00', h: 9 }; });
+  return { seq: 9960, ofs: [], cal,
+    /* Prazo e limites: por empresa. Tempos de troca e perdas: EXEMPLO, cada fábrica põe os seus. */
+    par: { prazoDU: 7, folgaDU: 1, diasCart: 1, diasAcab: 1, janela: 2, tolCorte: 0, conjPapel: 1, conjDias: 3, perdaMed: 5, cura: 2, sabado: false,
+      t: { corte: 2, papel: 3, bobina: 6, onda: 25, parada: 5, cor: 8, escuro: 10, medida: 10 },
+      p: { corte: 4, papel: 8, bobina: 15, onda: 40, parada: 25 },
+      proc: { RISC: { ph: 1500, acerto: 15, rsH: 90 }, LIMP: { ph: 900, acerto: 5, rsH: 80 }, COLE: { ph: 250, acerto: 15, rsH: 120 }, GRAM: { ph: 700, acerto: 10, rsH: 80 } } },
+    feriados: ['25/12/2026','01/01/2027','26/03/2027','21/04/2027'],
+    paradas: [ { maq: '103', ini: '23/12/2026 13:00', fim: '23/12/2026 17:00', motivo: 'Manutenção preventiva' } ],
+    fila: { ond: pcpFilaNova('mescla'), cart: pcpFilaNova('mescla'), acab: pcpFilaNova('processo') } };
+}
+/* ── Datas: dias úteis, feriados e relógio de trabalho de cada máquina ── */
+const pcpBR = (d) => { const x = new Date(d); return String(x.getDate()).padStart(2, '0') + '/' + String(x.getMonth() + 1).padStart(2, '0') + '/' + x.getFullYear(); };
+const pcpHr = (d) => { const x = new Date(d); return String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'); };
+const pcpDt = (s) => { const [d, h] = String(s).split(' '), [dd, mm, aa] = d.split('/').map(Number), [hh, mi] = (h || '0:0').split(':').map(Number); return new Date(aa, mm - 1, dd, hh, mi).getTime(); };
+const pcpDia0 = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x.getTime(); };
+const pcpMais = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x.getTime(); };
+const pcpUtil = (S, d) => { const w = new Date(d).getDay(); return w !== 0 && (w !== 6 || S.par.sabado) && !S.feriados.includes(pcpBR(d)); };
+function pcpSomaDU(S, d, n){ let x = pcpDia0(d), f = Math.abs(n), s = n < 0 ? -1 : 1; while (f > 0) { x = pcpMais(x, s); if (pcpUtil(S, x)) f--; } return x; }
+function pcpDifDU(S, a, b){ let x = pcpDia0(a), y = pcpDia0(b), n = 0; if (x === y) return 0; const s = x < y ? 1 : -1; while (x !== y) { x = pcpMais(x, s); if (pcpUtil(S, x)) n += s; } return n; }
+const pcpFimDia = (d) => pcpMais(pcpDia0(d), 1) - 6e4;
+/* Relógio: converte minutos de trabalho ↔ data, pulando noite, fim de semana, feriado e parada prevista. */
+function pcpRelogio(S, maq){
+  const c = S.cal[maq], [hh, mm] = c.ini.split(':').map(Number), par = S.paradas.filter(p => p.maq === maq).map(p => [pcpDt(p.ini), pcpDt(p.fim)]), iv = []; let w = 0;
+  for (let i = 0, d = pcpDia0(PCP_AGORA); i < 150; i++, d = pcpMais(d, 1)) { if (!pcpUtil(S, d) || !(c.h > 0)) continue;
+    let l = [[d + (hh * 60 + mm) * 6e4, d + (hh * 60 + mm + c.h * 60) * 6e4]];
+    par.forEach(([a, b]) => { l = l.flatMap(([x, y]) => b <= x || a >= y ? [[x, y]] : [[x, a], [b, y]].filter(([p, q]) => q > p)); });
+    l.forEach(([x, y]) => { x = Math.max(x, PCP_AGORA); if (y > x) { iv.push([x, y, w]); w += (y - x) / 6e4; } }); }
+  return { iv, total: w,
+    d: (t, fim) => { for (const [x, y, w0] of iv) { const n = (y - x) / 6e4; if (fim ? t <= w0 + n : t < w0 + n) return x + Math.max(0, t - w0) * 6e4; } return iv.length ? iv[iv.length - 1][1] : PCP_AGORA; },
+    w: (d) => { let r = 0; for (const [x, y, w0] of iv) { if (d <= x) return w0; if (d < y) return w0 + (d - x) / 6e4; r = w0 + (y - x) / 6e4; } return r; } };
+}
+/* ── Papel ── */
+const PCP_COMP = Object.fromEntries(PM_QUALIDADES.map(q => [q[0], q.slice(2, 7).map(x => x ? x[0] + x[1] : '')]));
+function pcpDifPapel(a, b){ if (a === b) return 0; const x = PCP_COMP[a], y = PCP_COMP[b]; if (!x || !y) return 5; return x.reduce((n, v, i) => n + (v !== y[i] ? 1 : 0), 0); }
+/* Conjugando com 1 papel diferente, os dois rodam no papel melhor (ninguém recebe menos do que comprou). */
+function pcpMelhorPapel(a, b){ if (a === b) return a; const g = (q) => QD[q].gram, v = (q) => (PCP_COMP[q] || []).reduce((s, x) => s + ((PM.papeis.find(p => x && p[0] === x.replace(/\d+$/, '')) || [0,0,0,0])[3]) * (+x.replace(/\D/g, '') || 0), 0); return v(a) !== v(b) ? (v(a) > v(b) ? a : b) : g(a) >= g(b) ? a : b; }
+/* ── Ordem de fabricação: medidas, rota e saldo ── */
+function pcpGeo(o){ const r = calcMotorBase({ tipo: o.tipo, c: o.c, l: o.l, a: o.a, qual: o.qual, fech: o.fech, cores: o.cores, chImpr: o.tipo === 'CH' && o.cores.length ? '1' : '' }, { qtd: Math.max(1, o.qtd) });
+  if (r.erros && r.erros.length) return { erro: r.erros[0] };
+  return { corte: r.chapa.comp, larg: r.chapa.larg, onda: r.onda, gram: r.gram, pesoUn: r.pesoUn, n: r.bob.n, fmt: r.bob.fmt, viab: r.viab.filter(v => v.ok).map(v => v.m.id) }; }
+const pcpTemCart = (o) => o.tipo !== 'CH' || o.cores.length > 0;
+function pcpFech(o, maq){ if (o.tipo !== 'MN' || o.fech === 'S/ F.') return null; if (o.fech === 'GRAMPO') return 'GRAM'; if (o.colaEsp) return 'COLE'; if (o.c >= MOTOR.manualAPartirC) return 'COLM';
+  const m = MOTOR.maquinas.find(x => x.id === maq); return !m || m.colaNaMaq ? null : m.colaDepois === 'manual' ? 'COLM' : 'COLA'; }
+function pcpRota(o, maq){ const f = pcpFech(o, maq || o.maq), ac = [...(o.acab || []), ...(o.tipo === 'CV' ? ['LIMP'] : []), ...(f ? [f] : [])];
+  return ['ond', ...(pcpTemCart(o) ? ['cart'] : []), ...[...new Set(ac)].sort((a, b) => PCP_RANK[a] - PCP_RANK[b])]; }
+const pcpR = (o, e) => (o.r && o.r[e]) || { boa: 0, ref: 0 };
+/* Saldo de uma etapa: o que ainda falta fazer (contando o refugo das etapas seguintes) e o que já dá para fazer agora. */
+function pcpSaldo(o, e, rota){ const R = rota || pcpRota(o), i = R.indexOf(e); if (i < 0) return { falta: 0, disp: 0 };
+  const alvo = o.alvo ?? o.qtd, falta = Math.max(0, alvo + R.slice(i + 1).reduce((s, x) => s + pcpR(o, x).ref, 0) - pcpR(o, e).boa);
+  return { falta, disp: i === 0 ? falta : Math.max(0, Math.min(falta, pcpR(o, R[i - 1]).boa - pcpR(o, e).boa - pcpR(o, e).ref)) }; }
+function pcpEtapaDe(o){ if (!o.of) return 'fila'; const R = pcpRota(o); for (const e of R) if (pcpSaldo(o, e, R).falta > 0) return e; return 'pronto'; }
+const pcpNomeEtapa = (e) => ({ fila: 'A programar', ond: 'Onduladeira', cart: 'Cartonagem', pronto: 'Pronto' }[e] || PCP_NOMEPROC[e] || e);
+/* ── Data-limite de cada setor, de trás para a frente ── */
+function pcpEntrega(S, o){ return o.data ? pcpDt(o.data) : pcpSomaDU(S, pcpDt(o.entrada), S.par.prazoDU); }
+function pcpLimites(S, o, maq){
+  let pronto = pcpSomaDU(S, pcpEntrega(S, o), -S.par.folgaDU);
+  if (o.pai) { const p = S.ofs.find(x => x.id === o.pai); if (p) pronto = Math.min(pronto, pcpSomaDU(S, pcpEntrega(S, p), -S.par.folgaDU)); }
+  const temAc = pcpRota(o, maq).some(e => e in PCP_RANK), cart = temAc ? pcpSomaDU(S, pronto, -S.par.diasAcab) : pronto;
+  return { entrega: pcpFimDia(pcpEntrega(S, o)), pronto: pcpFimDia(pronto), cart: pcpFimDia(cart), ond: pcpFimDia(pcpTemCart(o) ? pcpSomaDU(S, cart, -S.par.diasCart) : cart) };
+}
+/* ── Conjugação: dois pedidos lado a lado na mesma bobina. O facão corta os dois no MESMO comprimento. ── */
+function pcpPodeConjugar(S, a, b){ return a.g.onda === b.g.onda && Math.abs(a.g.corte - b.g.corte) <= S.par.tolCorte && pcpDifPapel(a.qual, b.qual) <= S.par.conjPapel; }
+const pcpBobina = (usado) => Math.max(MOTOR.bob.min, Math.ceil((usado + MOTOR.bob.refileLarg) / MOTOR.bob.passo) * MOTOR.bob.passo);
+const pcpCorteM = (o) => (o.g.corte + MOTOR.bob.refileComp) / 1000;
+function pcpConjugar(S, a, qa, b, qb){
+  if (!pcpPodeConjugar(S, a, b)) return null;
+  const solo = (o, q) => q > 0 ? Math.ceil(q / o.g.n) * pcpCorteM(o) * o.g.fmt / 1000 : 0, antes = solo(a, qa) + solo(b, qb), qual = pcpMelhorPapel(a.qual, b.qual); let m = null;
+  for (let na = 1; na < MOTOR.bob.maxChapas; na++) for (let nb = 1; na + nb <= MOTOR.bob.maxChapas; nb++) {
+    const usado = na * a.g.larg + nb * b.g.larg, fmt = pcpBobina(usado); if (fmt > MOTOR.bob.max) continue;
+    const cortes = Math.ceil(Math.min(qa / na, qb / nb)), ja = Math.min(qa, cortes * na), jb = Math.min(qb, cortes * nb), met = cortes * Math.max(pcpCorteM(a), pcpCorteM(b));
+    const melhora = [[a, ja], [b, jb]].reduce((s, [o, q]) => s + q * pcpCorteM(o) * o.g.larg / 1000 * (QD[qual].gram / o.g.gram - 1), 0);
+    const ganho = antes - met * fmt / 1000 - solo(a, qa - ja) - solo(b, qb - jb) - Math.max(0, melhora);
+    if (!m || ganho > m.ganho + 1e-6) m = { na, nb, fmt, ja, jb, ganho, pct: antes ? ganho / antes * 100 : 0, qual }; }
+  return m;
+}
+const pcpChave = (its) => its.map(i => i.of).sort().join('+');
+function pcpCorrida(S, its, fmt, qual, extra){
+  const os = its.map(i => S.ofs.find(o => o.of === i.of)), usado = its.reduce((s, i, k) => s + i.n * os[k].g.larg, 0), corte = Math.max(...os.map(pcpCorteM)), q = qual || os[0].qual;
+  const metros = Math.max(...its.map(i => Math.ceil(i.q / i.n))) * corte, kgm2 = QD[q].gram / 1000, kg = its.reduce((s, i, k) => s + i.q * os[k].g.pesoUn, 0), f = fmt || pcpBobina(usado);
+  return { k: pcpChave(its), its, os, fmt: f, usado, qual: q, onda: os[0].g.onda, corte: Math.max(...os.map(o => o.g.corte)), metros, m2: metros * f / 1000, kg, perdaKg: Math.max(0, metros * f / 1000 * kgm2 - kg), chapas: its.reduce((s, i) => s + i.q, 0), ...extra };
+}
+function pcpCorridas(S, op){
+  const F = S.fila.ond, preso = {}, fixas = [];
+  F.fix.forEach(s => { const its = s.its.map(i => { const o = S.ofs.find(x => x.of === i.of), f = o && !o.canc ? pcpSaldo(o, 'ond').falta - (preso[i.of] || 0) : 0; return { ...i, q: Math.min(i.q, Math.max(0, f)) }; }).filter(i => i.q > 0);
+    if (!its.length) return; its.forEach(i => { preso[i.of] = (preso[i.of] || 0) + i.q; }); fixas.push(pcpCorrida(S, its, its.length === s.its.length ? s.fmt : 0, its.length === s.its.length ? s.qual : '', { fixa: true, retoma: !!s.retoma })); });
+  const pool = S.ofs.filter(o => o.of && !o.canc && !o.g.erro).map(o => ({ o, q: pcpSaldo(o, 'ond').falta - (preso[o.of] || 0) })).filter(x => x.q > 0);
+  const lim = Object.fromEntries(pool.map(x => [x.o.of, pcpLimites(S, x.o).ond])), falta = Object.fromEntries(pool.map(x => [x.o.of, x.q])), usados = new Set(), out = [];
+  const junta = (a, b, c) => { usados.add(a.of); usados.add(b.of); out.push(pcpCorrida(S, [{ of: a.of, n: c.na, q: c.ja }, { of: b.of, n: c.nb, q: c.jb }], c.fmt, c.qual, { ganho: c.ganho })); falta[a.of] -= c.ja; falta[b.of] -= c.jb; };
+  const de = (n) => (pool.find(x => x.o.of === n) || {}).o, presas = [...Object.keys(F.travas), ...(F.ordem || [])];
+  presas.filter(k => k.includes('+')).forEach(k => { const [x, y] = k.split('+').map(de); if (x && y && !usados.has(x.of) && !usados.has(y.of)) { const c = pcpConjugar(S, x, falta[x.of], y, falta[y.of]); if (c) junta(x, y, c); } });
+  const sozinha = new Set(presas.filter(k => !k.includes('+'))), pares = [];
+  if (!F.ordem) for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) { const a = pool[i].o, b = pool[j].o;
+    if (usados.has(a.of) || usados.has(b.of) || sozinha.has(a.of) || sozinha.has(b.of) || F.sep[pcpChave([a, b])] || a.urg === 2 || b.urg === 2) continue;
+    if (op !== 'conj' && Math.abs(pcpDifDU(S, lim[a.of], lim[b.of])) > (op === 'data' ? 1 : S.par.conjDias)) continue;
+    const c = pcpConjugar(S, a, falta[a.of], b, falta[b.of]); if (!c) continue; const g = c.ganho + S.par.p.bobina * c.fmt / 1000; if (g > 0 && (op === 'conj' || c.ganho > 0)) pares.push([a, b, { ...c, nota: g }]); }
+  pares.sort((x, y) => y[2].nota - x[2].nota).forEach(([a, b, c]) => { if (!usados.has(a.of) && !usados.has(b.of)) junta(a, b, c); });
+  pool.forEach(({ o }) => { if (falta[o.of] > 0) out.push(pcpCorrida(S, [{ of: o.of, n: Math.min(o.g.n, falta[o.of]), q: falta[o.of] }])); });
+  /* Concentrar em poucas larguras de bobina: um pedido aceita a largura do grupo se perder no máximo X pontos a mais que na melhor dele. */
+  /* ordem fixada (à mão ou por encaixe): cada corrida mantém a largura de bobina que tinha */
+  if (F.ordem) out.forEach((c, i) => { const g = F.larg && F.larg[c.k]; if (!g || g.n.length !== c.its.length || c.its.some((x, k) => c.its.length === 1 ? g.n[k] > x.q : g.n[k] !== x.n)) return; c.its.forEach((x, k) => { x.n = g.n[k]; }); out[i] = pcpCorrida(S, c.its, g.fmt, c.qual, c.ganho != null ? { ganho: c.ganho } : {}); });
+  if (!F.ordem && (op === 'medida' || op === 'onda')) { const alt = out.map(c => { const l = [], um = c.its.length === 1;
+      for (let n = um ? 1 : 0; n <= (um ? Math.min(MOTOR.bob.maxChapas, c.its[0].q) : 0); n++) { const u = um ? n * c.os[0].g.larg : c.usado; for (let f = pcpBobina(u); f <= MOTOR.bob.max; f += MOTOR.bob.passo) l.push({ n, f, q: (f - u) / f * 100 }); }
+      const m = Math.min(...l.map(x => x.q)); return l.filter(x => x.q <= m + S.par.perdaMed); }), resta = new Set(out.map((_, i) => i));
+    while (resta.size) { const w = {}; resta.forEach(i => { const v = {}; alt[i].forEach(x => { if (!v[x.f] || x.q < v[x.f].q) v[x.f] = x; }); Object.values(v).forEach(x => { const g = w[x.f] || (w[x.f] = { n: 0, q: 0, l: [] }); g.n++; g.q += x.q; g.l.push([i, x]); }); });
+      const [f, g] = Object.entries(w).sort((a, b) => b[1].n - a[1].n || a[1].q / a[1].n - b[1].q / b[1].n)[0];
+      g.l.forEach(([i, x]) => { resta.delete(i); const c = out[i], best = alt[i].reduce((a, b) => b.q < a.q ? b : a), y = g.n > 1 ? x : best; if (c.its.length === 1) c.its[0].n = y.n; out[i] = pcpCorrida(S, c.its, g.n > 1 ? +f : y.f, c.qual, c.ganho != null ? { ganho: c.ganho } : {}); }); } }
+  return { fixas, livres: out };
+}
+/* ── Troca (tempo e papel perdido) entre uma corrida e a seguinte ── */
+function pcpTrocaOnd(S, a, b){
+  const t = S.par.t, p = S.par.p, tags = []; let min = 0, m = 0;
+  if (a && a.k === b.k && a.qual === b.qual && !b.retoma) return { min: 0, m: 0, tags, n: {} };
+  const n = { onda: !!a && a.onda !== b.onda, bobina: !!a && a.fmt !== b.fmt, papel: 0 }; if (a && !n.onda && !n.bobina) n.papel = pcpDifPapel(a.qual, b.qual);
+  if (n.onda) { min += t.onda; m += p.onda; tags.push(`onda ${a.onda} → ${b.onda}`); }
+  if (n.bobina) { min += t.bobina; m += p.bobina; tags.push('bobina'); }
+  if (n.papel) { min += t.papel * n.papel; m += p.papel * n.papel; tags.push(n.papel + (n.papel > 1 ? ' papéis' : ' papel')); }
+  min += t.corte; m += p.corte; if (b.retoma) { min += t.parada; m += p.parada; tags.push('retomada'); }
+  return { min, m, tags, n };
+}
+const PCP_LUM = { Branco: 0, Amarelo: 1, Laranja: 2, Verde: 3, Vermelho: 4, Azul: 5, Marrom: 6, Preto: 7 };
+const pcpLum = (c) => Math.max(0, ...c.map(x => PCP_LUM[x] ?? 4));
+const pcpMed = (o) => o.tipo + ' ' + [o.c, o.l, o.a].filter(Boolean).join('×');
+function pcpTrocaCart(S, a, b, m){
+  const t = S.par.t, tags = []; if (a && a.o.of === b.o.of && !b.retoma) return { min: 0, m: 0, tags, n: {} };
+  const igual = !!a && (a.o.faca && a.o.faca === b.o.faca || pcpMed(a.o) === pcpMed(b.o)), novas = b.o.cores.filter(c => !a || !a.o.cores.includes(c)).length;
+  const escuro = !!a && b.o.cores.length > 0 && a.o.cores.length > 0 && novas > 0 && pcpLum(a.o.cores) > pcpLum(b.o.cores);
+  let min = igual ? t.medida : m.acerto; if (!igual) tags.push('acerto'); if (novas) { min += novas * t.cor; tags.push(novas + (novas > 1 ? ' cores' : ' cor')); } if (escuro) { min += t.escuro; tags.push('lavar'); } if (b.retoma) { min += t.parada; tags.push('retomada'); }
+  return { min, m: 0, tags, n: { acerto: !igual, cor: novas, escuro } };
+}
+const pcpJuntos = (a, b) => a.tipo === b.tipo && a.qual === b.qual && a.g.corte === b.g.corte && a.g.larg === b.g.larg;
+function pcpProcDe(S, k){ if (k === 'COLA') return { ph: MOTOR.coladeira.cxh, acerto: MOTOR.coladeira.acerto, rsH: MOTOR.coladeira.rsH }; if (k === 'COLM') return { ph: MOTOR.manual.cxh, acerto: MOTOR.manual.acerto, rsH: MOTOR.manual.rsH }; if (k === 'MONT') return { ph: MOTOR.montagem.cph, acerto: MOTOR.montagem.acerto, rsH: MOTOR.montagem.rsH }; return S.par.proc[k]; }
+function pcpTrocaAcab(S, a, b, m){ if (a && !b.retoma && (a.o.of === b.o.of || pcpJuntos(a.o, b.o))) return { min: 0, m: 0, tags: a.o.of === b.o.of ? [] : ['sai junto'], n: { junto: true } }; return { min: m.acerto + (b.retoma ? S.par.t.parada : 0), m: 0, tags: ['acerto'], n: { acerto: true } }; }
+/* ── O coração: põe em sequência respeitando a preferência da opção, as travas e a TRAVA DO PRAZO ──
+   jobs: { k, run, lim, rel, ent, urg } em minutos de trabalho da máquina. */
+function pcpCmp(a, b){ for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; }
+function pcpSequenciar(jobs, c){
+  const travas = c.travas || {}, presos = jobs.filter(j => travas[j.k] != null).sort((a, b) => travas[a.k] - travas[b.k]);
+  const edd = (a, b) => (b.urg === 2) - (a.urg === 2) || a.lim - b.lim || a.ent - b.ent || (a.k < b.k ? -1 : 1);
+  const com = (livres, ini) => { const out = [], L = livres.slice(), P = presos.filter(j => !c._feito.has(j.k)); let i = ini; while (L.length || P.length) { if (P.length && (travas[P[0].k] <= i || !L.length)) out.push(P.shift()); else out.push(L.shift()); i++; } return out; };
+  c._feito = new Set();
+  const anda = (t, prev, j) => { const s = c.troca(prev, j), ini = Math.max(t, j.rel - s.min); return { s, ini, fim: Math.max(t + s.min, j.rel) + j.run }; };
+  const simula = (ord) => { let t = c.t0, prev = c.prev; return ord.map(j => { const x = anda(t, prev, j); t = x.fim; prev = j; return { ...j, troca: x.s, ini: x.ini, fim: x.fim }; }); };
+  const livres0 = jobs.filter(j => travas[j.k] == null).sort(edd);
+  if (c.ordem) { const pos = Object.fromEntries(c.ordem.map((k, i) => [k, i])); return simula(jobs.slice().sort((a, b) => (pos[a.k] ?? 1e6) - (pos[b.k] ?? 1e6) || edd(a, b))); }
+  const regua = simula(com(livres0, 0)), ate = Object.fromEntries(regua.map(j => [j.k, j.fim > j.lim ? c.fimDia(j.fim) : j.lim]));
+  const cabe = (ord, t, prev) => { for (const j of ord) { const x = anda(t, prev, j); if (x.fim > ate[j.k] + 0.01) return j; t = x.fim; prev = j; } return null; };
+  let L = livres0.slice(), t = c.t0, prev = c.prev; const out = [];
+  while (out.length < jobs.length) { const i = out.length, pr = presos.find(j => !c._feito.has(j.k)); let j = null, motivo = '';
+    if (pr && (travas[pr.k] <= i || !L.length)) { j = pr; c._feito.add(j.k); }
+    else { const urg = L.find(x => x.urg === 2 && x.rel <= t + 60); if (urg) j = urg;
+      else { const cand = L.map(x => [x, [x.rel > t + (c.espera || 30) ? 1 : 0, x.urg ? 0 : 1, ...c.pref(prev, x, L)]]).sort((a, b) => pcpCmp(a[1], b[1]) || edd(a[0], b[0])); let viola = null;
+        /* urgente a caminho: a máquina pega antes só o que termina até ele chegar */
+        const uv = L.find(x => x.urg === 2); if (uv) cand.sort((a, b) => (anda(t, prev, a[0]).fim > uv.rel + 30) - (anda(t, prev, b[0]).fim > uv.rel + 30));
+        for (const [x] of cand) { const y = anda(t, prev, x); if (y.fim > ate[x.k] + 0.01) { viola = viola || x; continue; } const r = cabe(com(L.filter(z => z !== x), i + 1), y.fim, x); if (!r) { j = x; break; } viola = viola || r; }
+        if (!j) j = L[0]; if (j !== cand[0][0] && viola) motivo = viola === j ? 'Passou na frente do grupo: estava no limite do prazo' : `Passou na frente do grupo para não atrasar ${viola.nome}`; } 
+      L = L.filter(x => x !== j); }
+    const x = anda(t, prev, j); out.push({ ...j, motivo, troca: x.s, ini: x.ini, fim: x.fim }); t = x.fim; prev = j; }
+  const fica = out.some(j => j.fim > ate[j.k] + 0.01) ? simula(com(livres0, 0)) : out; if (!c.custo) return fica;
+  /* Mesclada: parte da melhor sequência e vai trocando pedidos de lugar enquanto o custo cair e ninguém passar do prazo. */
+  const monta = (l) => { c._feito = new Set(); return com(l, 0); }, val = (ord) => { let x = c.t0, p = c.prev, v = 0; for (const j of ord) { const y = anda(x, p, j); if (y.fim > ate[j.k] + 0.01) return Infinity; v += c.custo(y.s, j); x = y.fim; p = j; } return v + x * (c.pesoFim || 0); };
+  fica.forEach(j => { if (j.urg === 2) ate[j.k] = Math.min(ate[j.k], j.fim); }); /* o urgente não perde a vez */
+  let M = fica.filter(j => travas[j.k] == null), v0 = val(monta(M)), mexeu = v0 < Infinity, volta = 0; const ini0 = v0;
+  while (mexeu && volta++ < 12) { mexeu = false; for (let i = 0; i < M.length; i++) { let mel = null; for (let p = 0; p < M.length; p++) { if (p === i) continue; const l = M.slice(), [j] = l.splice(i, 1); l.splice(p, 0, j); const v = val(monta(l)); if (v < (mel ? mel[0] : v0) - 0.01) mel = [v, l]; } if (mel) { v0 = mel[0]; M = mel[1]; mexeu = true; } } }
+  return v0 < ini0 - 0.01 ? simula(monta(M)).map(j => ({ ...j, motivo: '' })) : fica;
+}
+/* ── Onduladeira ── */
+const pcpCustoOnd = (T) => T.min * MOTOR.ond.rsMin + T.perdaKg * MOTOR.papelRsKg;
+/* Mesclada: monta a fila de vários jeitos, melhora cada uma e fica com a mais barata que não piora prazo. */
+function pcpOnduladeira(S, op){
+  if (op !== 'mescla' || S.fila.ond.ordem) return pcpOndSeq(S, op);
+  return ['medida', 'onda', 'conj', 'data'].map(b => { const l = pcpOndSeq(S, b, true), T = pcpTotais(S, l, 'ond'); return [T.risco, pcpCustoOnd(T), l]; }).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0][2];
+}
+function pcpOndSeq(S, op, melhora){
+  const F = S.fila.ond, W = pcpRelogio(S, 'ond'), { fixas, livres } = pcpCorridas(S, op), dia = (w) => pcpDia0(W.d(w, true));
+  const arruma = (c) => { const ls = c.os.map(o => pcpLimites(S, o).ond), lim = Math.min(...ls); return Object.assign(c, { limD: lim, lim: W.w(lim), rel: 0, ent: Math.min(...c.os.map(o => pcpDt(o.entrada))), urg: Math.max(...c.os.map(o => o.urg || 0)), nome: 'OF ' + c.os[ls.indexOf(lim)].of, run: c.metros / MOTOR.ond.metrosMin }); };
+  fixas.forEach(arruma); livres.forEach(arruma);
+  const troca = (a, b) => pcpTrocaOnd(S, a, b); let t = 0, prev = F.prev.ond || null;
+  const lf = fixas.map(j => { const s = troca(prev, j), ini = t; t += s.min + j.run; prev = j; return { ...j, troca: s, ini, fim: t }; });
+  const min = (L, f) => Math.min(...L.filter(f).map(x => x.lim)), dist = (a, x) => a ? [a.onda !== x.onda ? 1 : 0, pcpDifPapel(a.qual, x.qual), a.corte !== x.corte ? 1 : 0] : [0, 0, 0];
+  const porMed = (a, x, L) => { const d = dist(a, x), nova = a && a.fmt === x.fmt ? 0 : 1; return [nova, nova ? min(L, y => y.fmt === x.fmt) : 0, nova ? x.fmt : 0, ...d]; };
+  const pref = { medida: porMed, conj: porMed,
+    onda: (a, x, L) => { const n = a && a.onda === x.onda ? 0 : 1; return [F.onda && x.onda !== F.onda ? 1 : 0, n, n ? min(L, y => y.onda === x.onda) : 0, ...porMed(a, x, L.filter(y => y.onda === x.onda))]; },
+    data: (a, x) => [dia(x.lim), ...dist(a, x), a && a.fmt === x.fmt ? 0 : 1],
+    mescla: porMed }[op];
+  const seq = pcpSequenciar(livres, { t0: t, prev, troca, pref, custo: melhora ? (s, j) => s.min * MOTOR.ond.rsMin + s.m * j.fmt / 1000 * QD[j.qual].gram / 1000 * MOTOR.papelRsKg : null, travas: F.travas, ordem: F.ordem, fimDia: (w) => W.w(pcpFimDia(W.d(w, true))) });
+  return lf.concat(seq).map(j => ({ ...j, iniD: W.d(j.ini), fimD: W.d(j.fim, true) }));
+}
+/* ── Trabalhos de uma etapa depois da onduladeira: o que já chegou (dá para liberar) e o que ainda vem (previsto) ── */
+function pcpTrabalhos(S, F, etapa, prevFim, rotaDe){
+  const preso = {}, fix = [], out = [];
+  F.fix.filter(s => s.e === etapa).forEach(s => { const o = S.ofs.find(x => x.of === s.of); if (!o || o.canc) return; const q = Math.min(s.q, pcpSaldo(o, etapa, rotaDe(o)).disp - (preso[o.of] || 0)); if (q <= 0) return; preso[o.of] = (preso[o.of] || 0) + q; fix.push({ k: o.of, o, q, pronta: true, fixa: true, maq: s.maq, retoma: !!s.retoma, relD: PCP_AGORA }); });
+  S.ofs.forEach(o => { if (!o.of || o.canc || o.g.erro) return; const R = rotaDe(o); if (!R.includes(etapa)) return; const s = pcpSaldo(o, etapa, R), p = preso[o.of] || 0, d = s.disp - p, v = s.falta - s.disp;
+    if (d > 0) out.push({ k: o.of, o, q: d, pronta: true, relD: PCP_AGORA }); if (v > 0) out.push({ k: d > 0 || p > 0 ? o.of + '#p' : o.of, o, q: v, pronta: false, relD: prevFim(o) }); });
+  return { fix, out };
+}
+function pcpMaqAtiva(S){ return MOTOR.maquinas.filter(m => S.cal[m.id] && S.cal[m.id].h > 0); }
+function pcpCartonagem(S, op, ondFim){
+  const F = S.fila.cart, ms = pcpMaqAtiva(S), W = Object.fromEntries(ms.map(m => [m.id, pcpRelogio(S, m.id)])), { fix, out } = pcpTrabalhos(S, F, 'cart', (o) => (ondFim[o.of] || PCP_AGORA) + S.par.cura * 36e5, (o) => pcpRota(o)), por = Object.fromEntries(ms.map(m => [m.id, { fix: [], out: [] }]));
+  fix.forEach(j => { if (por[j.maq]) por[j.maq].fix.push(j); }); const carga = {}, cores = {}, dona = {}; ms.forEach(m => { carga[m.id] = por[m.id].fix.reduce((s, j) => s + m.acerto + j.q / m.cxh * 60, 0); cores[m.id] = new Set(por[m.id].fix.map(j => j.o.cores.join())); });
+  out.sort((a, b) => (b.o.urg === 2) - (a.o.urg === 2) || pcpLimites(S, a.o).pronto - pcpLimites(S, b.o).pronto || a.relD - b.relD || (a.k < b.k ? -1 : 1)).forEach(j => { const quer = F.maq[j.o.of] || dona[j.o.of]; let mel = null;
+    ms.filter(m => j.o.g.viab.includes(m.id)).forEach(m => { if (quer && quer !== m.id) return; const cor = j.o.cores.join(), extra = pcpFech(j.o, m.id) && !pcpFech(j.o, '101') ? 45 : 0;
+      const v = Math.max(carga[m.id], j.o.urg === 2 ? 0 : W[m.id].w(j.relD)) + m.acerto + j.q / m.cxh * 60 + extra - (op !== 'data' && cores[m.id].has(cor) ? 60 : 0); if (!mel || v < mel[1]) mel = [m, v]; });
+    if (!mel) return; const m = mel[0]; dona[j.o.of] = m.id; carga[m.id] += (cores[m.id].has(j.o.cores.join()) ? S.par.t.medida : m.acerto) + j.q / m.cxh * 60; cores[m.id].add(j.o.cores.join()); por[m.id].out.push(j); });
+  const R = {}; ms.forEach(m => { const w = W[m.id], arr = (j) => { const l = pcpLimites(S, j.o, m.id).cart; return Object.assign(j, { maq: m.id, limD: l, lim: w.w(l), rel: w.w(j.relD), ent: pcpDt(j.o.entrada), urg: j.o.urg || 0, nome: 'OF ' + j.o.of, run: j.q / m.cxh * 60, kg: j.q * j.o.g.pesoUn }); };
+    por[m.id].fix.forEach(arr); por[m.id].out.forEach(arr); const troca = (a, b) => pcpTrocaCart(S, a, b, m); let t = 0, prev = F.prev[m.id] ? { o: S.ofs.find(o => o.of === F.prev[m.id]) } : null; if (prev && !prev.o) prev = null;
+    const lf = por[m.id].fix.map(j => { const s = troca(prev, j), ini = t; t += s.min + j.run; prev = j; return { ...j, troca: s, ini, fim: t }; });
+    const cor = (a, x) => { const n = x.o.cores.filter(c => !a || !a.o.cores.includes(c)).length, l = pcpLum(x.o.cores); return [n, a && a.o.cores.length && l < pcpLum(a.o.cores) && n ? 1 : 0, l]; }, med = (a, x) => a && (a.o.faca && a.o.faca === x.o.faca || pcpMed(a.o) === pcpMed(x.o)) ? 0 : 1, dia = (x) => pcpDia0(x.limD), jan = (x) => Math.floor(Math.max(0, pcpDifDU(S, PCP_AGORA, x.limD)) / Math.max(1, S.par.janela));
+    const pref = { cor: (a, x) => [...cor(a, x), med(a, x)], faca: (a, x) => [med(a, x), a && a.o.tipo === x.o.tipo ? 0 : 1, ...cor(a, x)], data: (a, x) => [dia(x), ...cor(a, x)], mescla: (a, x) => [jan(x), ...cor(a, x), med(a, x)] }[op];
+    R[m.id] = lf.concat(pcpSequenciar(por[m.id].out, { t0: t, prev, troca, pref, custo: op === 'mescla' ? (s) => s.min : null, pesoFim: 1, travas: F.travas[m.id], ordem: F.ordem && F.ordem[m.id], espera: op === 'cor' || op === 'faca' ? 60 : 30, fimDia: (z) => w.w(pcpFimDia(w.d(z, true))) })).map(j => ({ ...j, iniD: w.d(j.ini), fimD: w.d(j.fim, true) })); });
+  return R;
+}
+/* ── Acabamento: cada processo é uma bancada; quem tem dois processos só entra no segundo depois do primeiro ── */
+function pcpAcabamento(S, op, prevFim, maqDe){
+  const F = S.fila.acab, R = {}, fim = { ...prevFim }, rota = (o) => pcpRota(o, maqDe[o.of]);
+  PCP_PROC.forEach(([p]) => { if (!(S.cal[p] && S.cal[p].h > 0)) { R[p] = []; return; } const m = pcpProcDe(S, p), w = pcpRelogio(S, p), { fix, out } = pcpTrabalhos(S, F, p, (o) => fim[o.of] || PCP_AGORA, rota);
+    const arr = (j) => { const l = pcpLimites(S, j.o, maqDe[j.o.of]).pronto; return Object.assign(j, { maq: p, limD: l, lim: w.w(l), rel: w.w(j.relD), ent: pcpDt(j.o.entrada), urg: j.o.urg || 0, nome: 'OF ' + j.o.of, run: j.q * (p === 'MONT' ? j.o.casas || 1 : 1) / m.ph * 60, kg: j.q * j.o.g.pesoUn }); };
+    fix.forEach(arr); out.forEach(arr); const troca = (a, b) => pcpTrocaAcab(S, a, b, m); let t = 0, prev = F.prev[p] ? { o: S.ofs.find(o => o.of === F.prev[p]) } : null; if (prev && !prev.o) prev = null;
+    const lf = fix.map(j => { const s = troca(prev, j), ini = t; t += s.min + j.run; prev = j; return { ...j, troca: s, ini, fim: t }; });
+    const jt = (a, x) => a && pcpJuntos(a.o, x.o) ? 0 : 1, fam = (x) => x.o.pai ? (fim[(S.ofs.find(y => y.id === x.o.pai) || {}).of] || 0) : fim[x.o.of] || 0;
+    const pref = { processo: (a, x) => [jt(a, x), x.lim], data: (a, x) => [pcpDia0(x.limD), jt(a, x)], caixa: (a, x) => [x.o.pai ? 0 : 1, pcpDia0(fam(x)), jt(a, x), x.lim] }[op];
+    R[p] = lf.concat(pcpSequenciar(out, { t0: t, prev, troca, pref, travas: F.travas[p], ordem: F.ordem && F.ordem[p], fimDia: (z) => w.w(pcpFimDia(w.d(z, true))) })).map(j => ({ ...j, iniD: w.d(j.ini), fimD: w.d(j.fim, true) }));
+    const nf = {}; R[p].forEach(j => { nf[j.o.of] = Math.max(nf[j.o.of] || 0, j.fimD); }); Object.assign(fim, nf); });
+  return { R, fim };
+}
+/* ── Plano completo: encadeia os três setores e diz quando cada OF fica pronta ── */
+function pcpPlano(S, ops = {}, pronta = null){
+  const ond = pronta || pcpOnduladeira(S, ops.ond || S.fila.ond.op), ondFim = {}; ond.forEach(c => c.its.forEach(i => { ondFim[i.of] = Math.max(ondFim[i.of] || 0, c.fimD); }));
+  const cart = pcpCartonagem(S, ops.cart || S.fila.cart.op, ondFim), fim = { ...ondFim }, maqDe = {}, cf = {};
+  Object.values(cart).flat().forEach(j => { cf[j.o.of] = Math.max(cf[j.o.of] || 0, j.fimD); if (!j.o.maq || !pcpR(j.o, 'cart').boa) maqDe[j.o.of] = j.maq; }); Object.assign(fim, cf); S.ofs.forEach(o => { if (o.of && !maqDe[o.of]) maqDe[o.of] = o.maq; });
+  const ac = pcpAcabamento(S, ops.acab || S.fila.acab.op, fim, maqDe), P = { ond, cart, acab: ac.R, of: {}, maqDe, ondFim };
+  S.ofs.forEach(o => { if (!o.of || o.canc) return; const l = pcpLimites(S, o, maqDe[o.of]), pronto = pcpEtapaDe({ ...o, maq: maqDe[o.of] }) === 'pronto', f = pronto ? o.fimReal || PCP_AGORA : ac.fim[o.of] || 0;
+    P.of[o.of] = { fim: f, lim: l, pronto, sit: pronto ? 'pronto' : !f ? 'semprev' : f > l.entrega ? 'atrasa' : f > l.pronto ? 'semfolga' : 'ok', dias: f > l.entrega ? Math.max(1, pcpDifDU(S, l.entrega, f)) : 0 }; });
+  return P;
+}
+/* ── Totais automáticos de qualquer lista programada ── */
+function pcpTotais(S, l, setor){
+  const T = { n: l.length, kg: 0, m2: 0, metros: 0, un: 0, min: 0, setup: 0, trocas: 0, tb: 0, to: 0, ta: 0, tc: 0, perdaKg: 0, conj: 0, risco: 0, fim: 0, onda: {}, dia: {} }, tarde = new Set();
+  l.forEach(j => { const ond = setor === 'ond', q = ond ? j.chapas : j.q, met = j.troca.m || 0, pk = ond ? j.perdaKg + met * j.fmt / 1000 * QD[j.qual].gram / 1000 : 0, min = j.run + j.troca.min, m2 = ond ? j.m2 : q * pcpCorteM(j.o) * j.o.g.larg / 1000, on = ond ? j.onda : j.o.g.onda, d = pcpBR(j.fimD);
+    T.kg += j.kg; T.m2 += m2; T.metros += ond ? j.metros : 0; T.un += q; T.min += min; T.setup += j.troca.min; T.perdaKg += pk; T.trocas += ond ? (j.troca.n.onda ? 1 : 0) + (j.troca.n.bobina ? 1 : 0) + (j.troca.n.papel ? 1 : 0) : (j.troca.n.acerto ? 1 : 0) + (j.troca.n.cor || 0); const tn = j.troca.n; T.tb += tn.bobina ? 1 : 0; T.to += tn.onda ? 1 : 0; T.ta += tn.acerto ? 1 : 0; T.tc += tn.cor || 0; if (ond && j.its.length > 1) T.conj++; if (j.fimD > j.limD) (ond ? j.os : [j.o]).forEach(o => { if (j.fimD > pcpLimites(S, o, ond ? undefined : j.maq)[ond ? 'ond' : setor === 'cart' ? 'cart' : 'pronto']) tarde.add(o.of); }); T.fim = Math.max(T.fim, j.fimD);
+    [[T.onda, on], [T.dia, d]].forEach(([o, k]) => { const x = o[k] || (o[k] = { n: 0, kg: 0, m2: 0, min: 0, un: 0 }); x.n++; x.kg += j.kg; x.m2 += m2; x.min += min; x.un += q; }); });
+  T.risco = tarde.size; T.perdaPct = T.kg + T.perdaKg ? T.perdaKg / (T.kg + T.perdaKg) * 100 : 0; return T;
+}
+const pcpLargDe = (l) => Object.fromEntries(l.map(j => [j.k, { fmt: j.fmt, n: j.its.map(i => i.n) }]));
+/* Compara as opções do setor (mesmos pedidos, mesma situação). */
+function pcpComparar(S, setor, P){ return PCP_OPS[setor].map(([op, nome]) => { const S2 = { ...S, fila: { ...S.fila, [setor]: { ...S.fila[setor], ordem: null } } };
+  const l = setor === 'ond' ? pcpOnduladeira(S2, op) : setor === 'cart' ? Object.values(pcpCartonagem(S2, op, P.ondFim)).flat() : Object.values(pcpAcabamento(S2, op, Object.fromEntries(Object.entries(P.of).map(([k]) => [k, Math.max(P.ondFim[k] || 0, ...Object.values(P.cart).flat().filter(j => j.o.of === k).map(j => j.fimD), 0)])), P.maqDe).R).flat(); return { op, nome, T: pcpTotais(S, l, setor) }; }); }
+/* ── Encaixe de urgência: três saídas, cada uma com o plano INTEIRO refeito (os três setores) ── */
+const pcpClone = (S) => JSON.parse(JSON.stringify(S));
+function pcpProduzir(S, o, e, boa, ref, info){ o.r = o.r || {}; const r = o.r[e] || (o.r[e] = { boa: 0, ref: 0, log: [] }); r.boa += boa; r.ref += ref; (r.log = r.log || []).push({ boa, ref, ...info }); if (pcpEtapaDe(o) === 'pronto') o.fimReal = PCP_AGORA; }
+/* Setor da vez da OF: onde ela tem algo para fazer agora. */
+function pcpOndeEsta(S, o, P){ const R = pcpRota(o, P.maqDe[o.of] || o.maq); for (const e of R) if (pcpSaldo(o, e, R).falta > 0) return e; return null; }
+function pcpEstacao(S, P, e, maq){ return e === 'ond' ? P.ond : e === 'cart' ? P.cart[maq] || [] : P.acab[e] || []; }
+/* Monta um estado novo com a fila da estação numa ordem dada (chaves). A OF urgente entra sozinha e liberada. */
+function pcpAplicaOrdem(S, e, maq, ordem, U, modo, fixasAte){
+  const setor = e === 'ond' || e === 'cart' ? e : 'acab', F = S.fila[setor], est = e === 'ond' ? null : maq;
+  if (setor === 'ond') { F.fix = ordem.slice(0, fixasAte).map(x => x.spec); F.ordem = ordem.slice(fixasAte).map(x => x.k); F.travas = {}; if (F.ordem.includes(U.of)) F.travas[U.of] = F.ordem.indexOf(U.of); }
+  else { F.fix = F.fix.filter(s => s.maq !== est && !(s.of === U.of && s.e === e)).concat(ordem.slice(0, fixasAte).map(x => x.spec)); F.ordem = { ...(F.ordem || {}), [est]: ordem.slice(fixasAte).map(x => x.k) }; if (setor === 'cart') F.maq[U.of] = est; }
+  U.urg = modo;
+}
+function pcpEncaixe(S0, of, pct = 40){
+  const t0 = Date.now(), S = pcpClone(S0), P0 = pcpPlano(S), u = S.ofs.find(o => o.of === of), e = pcpOndeEsta(S, u, P0); if (!e) return null;
+  const setor = e === 'ond' || e === 'cart' ? e : 'acab', maqs = e === 'cart' ? pcpMaqAtiva(S).filter(m => u.g.viab.includes(m.id)).map(m => m.id) : [e], esp = pcpSaldo(u, e, pcpRota(u, P0.maqDe[of])), chegou = e === 'ond' || esp.disp > 0;
+  /* a máquina está rodando a 1ª da fila: o que já rodou sai da conta (para as três saídas partirem do mesmo ponto) */
+  const spec = (j) => setor === 'ond' ? { its: j.its.map(i => ({ ...i })), fmt: j.fmt, qual: j.qual } : { e, of: j.o.of, q: j.q, maq: j.maq };
+  const base = pcpClone(S), rod = {};
+  maqs.forEach(m => { const l = pcpEstacao(S, P0, e, m), j = l[0]; if (!j || (setor !== 'ond' && !j.pronta)) return; const F = base.fila[setor], f = pct / 100; rod[m] = { nome: j.nome, k: j.k, eh: setor === 'ond' ? j.its.some(i => i.of === of) : j.o.of === of }; if (rod[m].eh) return;
+    if (setor === 'ond') { j.its.forEach(i => pcpProduzir(base, base.ofs.find(o => o.of === i.of), 'ond', Math.floor(i.q * f), 0, { parcial: true })); F.prev.ond = { k: j.k, onda: j.onda, fmt: j.fmt, qual: j.qual, corte: j.corte }; const s = spec(j); s.its.forEach(i => { i.q -= Math.floor(i.q * f); }); if (j.fixa) F.fix[0] = s; else F.fix.unshift(s); }
+    else { const b = base.ofs.find(o => o.of === j.o.of), q = Math.floor(j.q * f); pcpProduzir(base, b, e, q, 0, { parcial: true }); if (e === 'cart') b.maq = m; F.prev[m] = j.o.of; const s = spec(j); s.q -= q; const i = F.fix.findIndex(x => x.maq === m && x.e === e); if (j.fixa && i >= 0) F.fix[i] = s; else F.fix.unshift(s); } });
+  const B0 = pcpPlano(base); /* congela a ordem de todas as estações deste setor, para a comparação ser justa */
+  if (setor === 'ond') { base.fila.ond.larg = pcpLargDe(B0.ond); base.fila.ond.ordem = B0.ond.filter(j => !j.fixa).map(j => j.k); } else { const X = setor === 'cart' ? B0.cart : B0.acab; base.fila[setor].ordem = Object.fromEntries(Object.entries(X).map(([m, l]) => [m, l.filter(j => !j.fixa).map(j => j.k)])); if (setor === 'cart') Object.entries(X).forEach(([m, l]) => l.forEach(j => { base.fila.cart.maq[j.o.of] = m; })); }
+  const ondP = setor === 'ond' ? null : B0.ond, B = pcpPlano(base, {}, ondP), soma = (P) => { let min = 0, kg = 0, rs = 0; /* só o setor do encaixe: o replanejamento dos seguintes não é custo da urgência */ if (setor === 'ond') P.ond.forEach(j => { const k = j.perdaKg + j.troca.m * j.fmt / 1000 * QD[j.qual].gram / 1000; min += j.troca.min; kg += k; rs += (j.troca.min + j.run) * MOTOR.ond.rsMin + k * MOTOR.papelRsKg; });
+    if (setor === 'cart') Object.entries(P.cart).forEach(([m, l]) => { const r = MOTOR.maquinas.find(x => x.id === m).rsH; l.forEach(j => { min += j.troca.min; rs += (j.troca.min + j.run) * r / 60; }); }); if (setor === 'acab') Object.entries(P.acab).forEach(([p, l]) => l.forEach(j => { min += j.troca.min; rs += (j.troca.min + j.run) * pcpProcDe(S, p).rsH / 60; })); return { min, kg, rs }; };
+  const sb = soma(B), rank = { ok: 0, pronto: 0, semprev: 0, semfolga: 1, atrasa: 2 };
+  const medir = (St, modo, extra) => { const P = pcpPlano(St, {}, ondP), s = soma(P), l = []; Object.keys(P.of).forEach(k => { if (k === of) return; const a = B.of[k], d = P.of[k]; if (!a || d.pronto) return; const pior = rank[d.sit] > rank[a.sit] || d.sit === 'atrasa' && d.dias > a.dias; if (pior || Math.abs(d.fim - a.fim) >= 6e4) l.push({ of: k, de: a, para: d, pior }); });
+    return { modo, S: St, P, fim: P.of[of], antes: B.of[of], muda: l.sort((x, y) => y.pior - x.pior || y.para.fim - x.para.fim), piora: l.filter(x => x.pior), min: s.min - sb.min, kg: s.kg - sb.kg, rs: s.rs - sb.rs, ...extra }; };
+  /* fila da estação sem a urgente (se ela estava conjugada, o parceiro passa a rodar sozinho) */
+  const filaSem = (m) => pcpEstacao(base, B, e, m).flatMap(j => { if (setor !== 'ond') return j.o.of === of ? [] : [{ k: j.k, fixa: !!j.fixa, spec: spec(j), nome: j.nome, j }]; const r = j.its.filter(i => i.of !== of); if (r.length === j.its.length) return [{ k: j.k, fixa: !!j.fixa, spec: spec(j), nome: j.nome, j }]; if (!r.length) return []; const ex = pcpCorrida(base, [{ of: r[0].of, n: base.ofs.find(o => o.of === r[0].of).g.n, q: r[0].q }]); return [{ k: ex.k, fixa: !!j.fixa, spec: spec(ex), nome: 'OF ' + r[0].of, j: ex }]; }).filter((x, i, l) => l.findIndex(y => y.k === x.k && y.fixa === x.fixa) === i);
+  const ub = base.ofs.find(o => o.of === of), lu = setor === 'ond' && base.fila.ond.larg[of], eu = (m, bs = base) => setor === 'ond' ? { k: of, nome: 'OF ' + of, spec: { its: [{ of, n: lu ? lu.n[0] : Math.min(ub.g.n, esp.falta), q: esp.falta }], fmt: lu ? lu.fmt : ub.g.fmt, qual: ub.qual } } : { k: of, nome: 'OF ' + of, spec: { e, of, q: esp.disp, maq: m } };
+  const testa = (m, pos, modo, prep) => { const St = pcpClone(base), U = St.ofs.find(o => o.of === of), l = filaSem(m).map(x => ({ ...x, spec: pcpClone(x.spec) })), nf = l.filter(x => x.fixa).length; if (prep) prep(l); l.splice(pos, 0, eu(m)); const fx = pos <= nf ? (chegou ? Math.max(nf, pos) + 1 : nf) : nf; pcpAplicaOrdem(St, e, m, l, U, modo, fx); return { St, l }; };
+  const saidas = []; const jaRoda = Object.values(rod).some(r => r.eh);
+  if (jaRoda) return { of, e, setor, rodando: true, base: B, saidas, chegou, ms: Date.now() - t0 };
+  /* 1 · encaixar sem atrapalhar: o lugar mais cedo e com menos troca em que ninguém piora */
+  const lugares = []; maqs.forEach(m => { const l = filaSem(m); for (let p = rod[m] ? 1 : 0; p <= l.length; p++) lugares.push([m, p]); });
+  let um = null; for (const [m, p] of lugares) { const { St, l } = testa(m, p, 1), r = medir(St, 1, { maq: m, pos: p, apos: p ? l[p - 1].nome : '', antesDe: l[p + 1] ? l[p + 1].nome : '' }); if (r.piora.length) continue; const nota = [r.fim.sit === 'atrasa' ? 2 : r.fim.sit === 'semfolga' ? 1 : 0, Math.floor((r.fim.fim - PCP_AGORA) / PCP_DIA), Math.round(r.min), r.fim.fim]; if (!um || pcpCmp(nota, um.nota) < 0) um = { ...r, nota }; }
+  /* conjugar com uma corrida que já está na fila também é um encaixe */
+  if (setor === 'ond') filaSem('ond').forEach((x, p) => { if (x.fixa || x.k.includes('+')) return; const par = base.ofs.find(o => o.of === x.k); if (!par || !pcpPodeConjugar(base, ub, par)) return; const c = pcpConjugar(base, ub, esp.falta, par, pcpSaldo(par, 'ond').falta); if (!c || c.ganho <= 0) return;
+    const St = pcpClone(base), U = St.ofs.find(o => o.of === of), F = St.fila.ond, l = filaSem('ond'), nf = l.filter(y => y.fixa).length; F.fix = l.slice(0, nf).map(y => y.spec); const ks = l.slice(nf).map(y => y.k); ks.splice(p - nf, 1, [of, x.k].sort().join('+')); F.ordem = ks; F.travas = {}; U.urg = 1; const r = medir(St, 1, { maq: 'ond', conj: x.nome, pos: p }); if (r.piora.length) return;
+    const nota = [r.fim.sit === 'atrasa' ? 2 : r.fim.sit === 'semfolga' ? 1 : 0, Math.floor((r.fim.fim - PCP_AGORA) / PCP_DIA), Math.round(r.min), r.fim.fim]; if (!um || pcpCmp(nota, um.nota) < 0) um = { ...r, nota }; });
+  saidas.push(um || { modo: 1, nao: true });
+  /* 2 · passar na frente: logo depois do que está rodando   3 · parar a máquina agora */
+  const melhor = (modo) => { let b = null; maqs.forEach(m => { if (!chegou) return; const temRod = rod[m]; if (modo === 3 && !temRod) return; const { St, l } = testa(m, modo === 2 && temRod ? 1 : 0, 2, modo === 3 ? (l => { l[0].spec.retoma = true; }) : null); const est = pcpClone(St), r = medir(St, modo, { maq: m, apos: modo === 2 && temRod ? temRod.nome : '', para: modo === 3 ? temRod.nome : '' });
+    if (modo === 3) { const li = pcpEstacao(est, r.P, e, m), a = li[0], c = li[1]; r.parado = a.troca.min + a.run + (c ? c.troca.min : 0); r.trocaExtra = a.troca.min + (c ? c.troca.min : 0); }
+    if (!b || r.fim.fim < b.fim.fim || r.fim.fim === b.fim.fim && r.piora.length < b.piora.length) b = r; }); return b || { modo, nao: true }; };
+  saidas.push(melhor(2), melhor(3));
+  return { of, e, setor, base: B, saidas, chegou, ms: Date.now() - t0 };
+}
+/* ── Carteira fictícia do PCP (clientes, medidas e quantidades inventados) ──
+   [pedido, cliente, produto, tipo, C, L, A, qualidade, cores, fechamento, quantidade, entrada, data combinada, extras] */
+const PCP_CARTEIRA = [
+  ['4601','Bebidas Rio Claro','Caixa refrigerante 6 un.','MN',400,300,200,'C-05',['Vermelho'],'COLA',12000,'14/12/2026','',{ gerada:1, ond:1 }],
+  ['4602','Bebidas Rio Claro','Caixa água 12 un.','MN',420,280,240,'C-05',['Azul'],'COLA',9000,'14/12/2026','',{ gerada:1, ond:1 }],
+  ['4603','Pet Feliz','Caixa ração 10 kg','MN',450,250,300,'C-04',['Preto','Vermelho'],'COLA',6000,'14/12/2026','',{ gerada:1, ond:1 }],
+  ['4604','Doces Bela Vista','Display bombom','CV',620,480,0,'B-03',['Vermelho'],'S/ F.',5000,'15/12/2026','',{ gerada:1, ond:1, faca:'F-118' }],
+  ['4605','Lar Limpo','Caixa detergente 24 un.','MN',480,320,230,'BC-02',['Azul'],'COLA',5000,'15/12/2026','',{ gerada:1, ond:1 }],
+  ['4606','Cosméticos Aurora','Caixa creme 12 un.','MN',300,200,150,'B-03',['Preto'],'COLA',8000,'15/12/2026','',{ gerada:1, ond:1 }],
+  ['4607','Cosméticos Aurora','Caixa perfume 24 un.','MN',320,240,180,'B-03',['Preto'],'COLA',7000,'16/12/2026','',{ gerada:1, ond:1 }],
+  ['4608','Frutas Vale do Sol','Caixa exportação manga','MN',500,300,280,'BC-04',['Verde','Laranja'],'GRAMPO',9000,'15/12/2026','',{ gerada:1, ond:1, meio:1 }],
+  ['4609','Móveis Araucária','Caixa cabeceira','MN',1000,400,250,'BC-02',['Preto'],'COLA',900,'15/12/2026','',{ gerada:1, ond:1, cart:'104' }],
+  ['4610','Farma Campinas','Caixa frascos 48 un.','MN',360,260,200,'C-04',['Azul'],'COLA',6500,'16/12/2026','',{ gerada:1, ond:1, conj:1 }],
+  ['4610','Farma Campinas','Divisória frascos','CH',250,190,0,'B-03',[],'S/ F.',26000,'16/12/2026','',{ gerada:1, ond:1, acab:['RISC','MONT'], casas:1, pref:'DIV', pai:1 }],
+  ['4611','Bebidas Rio Claro','Caixa suco 12 un.','MN',380,320,230,'C-05',['Laranja'],'COLA',10000,'16/12/2026','',{ gerada:1, ond:1 }],
+  ['4612','Pet Feliz','Caixa petisco 5 kg','MN',400,300,180,'C-04',['Vermelho'],'COLA',8000,'16/12/2026','',{ gerada:1, ond:1 }],
+  ['4613','Doces Bela Vista','Caixa bala 20 pct.','MN',380,240,160,'B-03',['Vermelho'],'COLA',9000,'16/12/2026','',{ gerada:1, ond:1 }],
+  ['4614','Lar Limpo','Caixa sabão 10 un.','MN',360,340,240,'C-05',['Azul'],'COLA',7000,'16/12/2026','',{ gerada:1, ond:1 }],
+  ['4615','Frutas Vale do Sol','Bandeja uva','CV',560,420,0,'B-04',['Verde'],'S/ F.',12000,'16/12/2026','',{ gerada:1, faca:'F-204' }],
+  ['4616','Calçados Passo Firme','Caixa 12 pares','MN',620,380,400,'BC-02',['Preto'],'COLA',3500,'17/12/2026','',{ gerada:1 }],
+  ['4617','Calçados Passo Firme','Caixa 6 pares','MN',600,400,300,'BC-03',['Preto'],'COLA',4200,'17/12/2026','',{ gerada:1 }],
+  ['4618','Farma Campinas','Caixa ampolas','MN',300,200,120,'B-04',['Azul'],'COLA',11000,'17/12/2026','',{ gerada:1 }],
+  ['4619','Cosméticos Aurora','Caixa sabonete 48 un.','MN',280,220,140,'B-03',['Preto'],'COLA',9500,'17/12/2026','',{ gerada:1, ond:1 }],
+  ['4620','Móveis Araucária','Chapa proteção','CH',1500,740,0,'C-01',[],'S/ F.',3000,'17/12/2026','',{ gerada:1 }],
+  ['4621','Móveis Araucária','Tabuleiro separador','CH',740,520,0,'C-01',[],'S/ F.',6000,'17/12/2026','',{ gerada:1, acab:['RISC'], pref:'TAB' }],
+  ['4622','Bebidas Rio Claro','Caixa cerveja 12 un.','MN',400,300,240,'C-06',['Vermelho','Amarelo'],'COLA',14000,'17/12/2026','',{ gerada:1 }],
+  ['4623','Pet Feliz','Caixa areia 4 un.','MN',420,360,260,'BC-02',['Azul','Preto'],'COLA',4500,'17/12/2026','',{ gerada:1 }],
+  ['4624','Frutas Vale do Sol','Caixa melão','MN',480,300,220,'BC-04',['Amarelo'],'GRAMPO',5500,'17/12/2026','',{ gerada:1 }],
+  ['4625','Lar Limpo','Caixa amaciante 6 un.','MN',420,280,560,'C-04',['Azul'],'COLA',6000,'18/12/2026','',{ gerada:1 }],
+  ['4626','Doces Bela Vista','Caixa pirulito','MN',340,280,170,'B-03',['Vermelho'],'COLA',7500,'18/12/2026','',{ gerada:1, ond:1 }],
+  ['4627','Farma Campinas','Caixa soro 12 un.','MN',450,310,250,'C-07',['Azul'],'COLA',5000,'18/12/2026','',{ gerada:1, colaEsp:1 }],
+  ['4628','Cosméticos Aurora','Maleta kit presente','CV',720,520,0,'B-05',['Vermelho'],'S/ F.',4000,'18/12/2026','',{ gerada:1, faca:'F-118' }],
+  ['4629','Móveis Araucária','Caixa painel TV','MN',1050,350,300,'BC-02',['Preto'],'COLA',800,'18/12/2026','',{ gerada:1 }],
+  ['4630','Calçados Passo Firme','Caixa bota 6 pares','MN',560,440,250,'BC-02',['Marrom'],'COLA',3000,'18/12/2026','',{ gerada:1 }],
+  ['4631','Bebidas Rio Claro','Caixa isotônico','MN',360,240,210,'C-05',['Laranja'],'COLA',8000,'18/12/2026','',{ gerada:1 }],
+  ['4632','Pet Feliz','Caixa sachê 48 un.','MN',360,260,140,'B-06',['Verde'],'COLA',9000,'18/12/2026','',{ gerada:1 }],
+  ['4633','Frutas Vale do Sol','Calço vincado','CV',400,300,0,'C-02',[],'S/ F.',10000,'18/12/2026','',{ gerada:1, faca:'F-310', pref:'CAL' }],
+  ['4634','Farma Campinas','Caixa curativo','MN',320,180,160,'B-03',['Azul'],'COLA',7000,'21/12/2026','',{ gerada:1 }],
+  ['4635','Lar Limpo','Caixa esponja','MN',500,400,300,'C-04',['Verde'],'COLA',4000,'21/12/2026','',{ gerada:1 }],
+  ['4636','Doces Bela Vista','Caixa panetone','MN',400,320,200,'C-05',['Vermelho'],'COLA',9000,'21/12/2026','28/12/2026',{}],
+  ['4637','Bebidas Rio Claro','Caixa refrigerante 6 un.','MN',400,300,200,'C-05',['Vermelho'],'COLA',10000,'21/12/2026','',{}],
+  ['4638','Cosméticos Aurora','Caixa batom 96 un.','MN',300,220,120,'B-04',['Preto'],'COLA',6000,'21/12/2026','',{}],
+  ['4639','Calçados Passo Firme','Caixa 12 pares','MN',620,380,350,'BC-02',['Preto'],'COLA',2500,'21/12/2026','',{}],
+  ['4640','Pet Feliz','Caixa ração 10 kg','MN',450,250,300,'C-04',['Preto','Vermelho'],'COLA',5000,'22/12/2026','',{}],
+  ['4641','Farma Campinas','Caixa vacina','MN',340,260,220,'C-05',['Azul'],'COLA',3000,'22/12/2026','29/12/2026',{}],
+  ['4642','Móveis Araucária','Chapa proteção','CH',1500,740,0,'C-01',[],'S/ F.',2000,'22/12/2026','',{}],
+  ['4643','Lar Limpo','Caixa detergente 24 un.','MN',480,320,230,'BC-02',['Azul'],'COLA',4000,'22/12/2026','',{}],
+];
+let PCPS = pcpEstadoNovo();
+function pcpNovaOF(S, d){ const o = { id: d.id, ped: d.ped, cli: d.cli, prod: d.prod, cod: d.cod || '', tipo: d.tipo, c: d.c, l: d.l, a: d.a, qual: d.qual, cores: d.cores || [], fech: d.fech, qtd: d.qtd, entrada: d.entrada, data: d.data || '', acab: d.acab || [], faca: d.faca || '', casas: d.casas || 0, colaEsp: !!d.colaEsp, pai: d.pai || '', pref: d.pref || '', of: '', r: {}, hist: [], real: !!d.real }; o.g = pcpGeo(o); S.ofs.push(o); return o; }
+function pcpGerarOF(S, o){ o.of = String(S.seq++); return o.of; }
+(() => { let pai = ''; PCP_CARTEIRA.forEach((x, i) => { const [ped, cli, prod, tipo, c, l, a, qual, cores, fech, qtd, entrada, data, e] = x;
+  const o = pcpNovaOF(PCPS, { id: 'f' + i, ped, cli, prod, tipo, c, l, a, qual, cores, fech, qtd, entrada, data, acab: e.acab, faca: e.faca, casas: e.casas, colaEsp: e.colaEsp, pref: e.pref, pai: e.pai ? pai : '' }); if (e.conj) pai = o.id;
+  if (e.gerada) pcpGerarOF(PCPS, o); const inf = (d, h, m, maq) => ({ ini: pcpDt(d + ' ' + h), fim: pcpDt(d + ' ' + h) + m * 6e4, maq, parada: 0, quem: 'Encarregado da produção' });
+  if (e.ond) o.r.ond = { boa: e.meio ? 2500 : qtd, ref: 0, log: [{ boa: e.meio ? 2500 : qtd, ref: 0, ...inf(i < 6 ? '18/12/2026' : '21/12/2026', String(7 + i % 9).padStart(2, '0') + ':10', 35, 'ond') }] };
+  if (e.cart) { o.maq = e.cart; o.r.cart = { boa: qtd, ref: 0, log: [{ boa: qtd, ref: 0, ...inf('21/12/2026', '15:20', 40, e.cart) }] }; } }); })();
+/* Pedidos de Vendas que o Comercial liberou entram sozinhos na fila (uma OF por entrega). */
+const PCP_QUALPAD = { B: 'B-03', C: 'C-05', BC: 'BC-02' };
+function pcpSincronizar(S){
+  PEDIDOS.forEach(p => { if (p.etapa !== 2 && !S.ofs.some(o => o.real && o.ped === p.n)) return; const c = cliDe(p.cli);
+    p.itens.forEach((it, k) => (it.ents || []).forEach((en, x) => { const id = `v${p.n}.${k}.${x}`, morto = p.cancelado || it.cancelado || en.cancelada || p.etapa < 2; let o = S.ofs.find(y => y.id === id);
+      if (o) { const antes = o.canc; o.canc = morto; if (!morto) { if (o.data !== en.data) o.data = en.data; if (o.qtd !== en.qtd) { o.qtd = en.qtd; o.alvo = undefined; } } if (antes !== o.canc && morto) o.urg = 0; }
+      else if (!morto && p.etapa === 2) { const pr = prodDe(p.cli, it.cod) || {}, m = String(pr.med || '').split('×').map(Number), pf = prefDe(it.cod), tipo = pf === 'CH' || ['SEP','TAB','DIV'].includes(pf) ? 'CH' : pf === 'CV' || pf === 'CAL' ? 'CV' : 'MN';
+        if (!m[0] || !m[1]) return; o = pcpNovaOF(S, { id, real: true, ped: p.n, cli: nomeExib(c), prod: pr.desc || it.cod, cod: it.cod, tipo, c: m[0], l: m[1], a: m[2] || 0, qual: QD[pr.qual] ? pr.qual : PCP_QUALPAD[pr.onda] || 'C-05', cores: tipo === 'CH' ? [] : (PROD_EXTRA[it.cod] || {}).cores || [], fech: pr.fech || (tipo === 'MN' ? 'COLA' : 'S/ F.'), qtd: en.qtd, entrada: dataPed(p.data), data: en.data }); } if (o) o.bloq = (bloqueioDe(p.n, k, it.cod) || {}).motivo || ''; })); });
+}
+/* ════ Telas do PCP ════ */
+const PCP_ONDE = 'Industrial › PCP';
+if (!TIPOS_REG.includes('Ordem de fabricação')) TIPOS_REG.push('Ordem de fabricação', 'Programação', 'Parâmetros de PCP');
+let PCP_CACHE = null, PCP_VER = 0;
+/* Se Vendas mudou, cancelou ou bloqueou um pedido, o plano é refeito sozinho. */
+const pcpSinal = () => JSON.stringify([PEDIDOS.map(p => [p.n, p.etapa, p.cancelado, p.itens.map(i => [i.cod, i.cancelado, i.ents])]), BLOQUEIOS.filter(b => b.ativo).map(b => [b.tipo, b.cod, b.ped, b.item])]);
+function pcpP(){ const s = pcpSinal(); if (PCP_CACHE && PCP_CACHE.s !== s) { PCP_CACHE = null; PCP_VER++; } if (!PCP_CACHE) { pcpSincronizar(PCPS); PCP_CACHE = { P: pcpPlano(PCPS), cmp: {}, s }; } return PCP_CACHE.P; }
+function pcpCmpDe(setor){ const P = pcpP(); return PCP_CACHE.cmp[setor] || (PCP_CACHE.cmp[setor] = pcpComparar(PCPS, setor, P)); }
+function pcpMudou(){ PCP_CACHE = null; PCP_VER++; document.querySelectorAll('.jan [data-pcp]').forEach(b => b._redesenha && b._redesenha()); }
+const pcpPode = () => pode('programarProducao');
+const pcpOF = (n) => PCPS.ofs.find(o => o.of === n);
+const pcpT = (kg) => n2(kg / 1000, 1) + ' t', pcpH = (min) => n2(min / 60, 1) + ' h', pcpDH = (d) => pcpBR(d).slice(0, 5) + ' ' + pcpHr(d);
+const pcpNomeMaq = (k) => k === 'ond' ? 'Onduladeira' : (MOTOR.maquinas.find(m => m.id === k) || {}).nome || PCP_NOMEPROC[k] || k;
+const PCP_SIT = { ok: ['p-info', 'No prazo'], semfolga: ['p-warn', 'Sem folga'], atrasa: ['p-bad', 'Atrasa'], pronto: ['p-ok', 'Pronto'], semprev: ['p-info', '—'] };
+const pcpPill = (x) => { const [c, t] = PCP_SIT[x.sit]; return `<span class="pill ${c}">${t}${x.sit === 'atrasa' ? ' ' + x.dias + (x.dias > 1 ? ' dias' : ' dia') : ''}</span>`; };
+const PCP_TINTA = { Preto: '#222', Azul: '#2559a8', Vermelho: '#c22f2a', Verde: '#2f8a48', Amarelo: '#e6bd1e', Laranja: '#e07a1f', Marrom: '#6d4325', Branco: '#fff' };
+const pcpCores = (l) => l.length ? l.map(c => `<i class="pcp-cor" style="background:${PCP_TINTA[c] || '#999'}"></i>${esc(c)}`).join(' ') : 'sem impressão';
+const pcpLimTag = (j) => { const at = j.fimD > j.limD; return `<span class="pill ${at ? 'p-bad' : 'p-info'}" title="Data-limite deste setor">até ${pcpBR(j.limD).slice(0, 5)}</span>`; };
+const pcpSeg = (attr, l, sel) => `<span class="calc-seg">${l.map(([k, t]) => `<button type="button" ${attr}="${k}" aria-pressed="${sel === k}">${t}</button>`).join('')}</span>`;
+const pcpCab = (tit) => `<div class="pa-cab"><div class="pa-emp">INDÚSTRIA EXEMPLO<br>PAPELÃO ONDULADO LTDA</div><div class="pa-tit">${tit}</div><div class="pa-num"><div>Emitida <b>${HOJE_ATV}</b></div><div>Por <b>${esc(USUARIO.nome)}</b></div></div></div>`;
+function pcpPrep(box){ box.classList.add('cl-box', 'pcp'); box.setAttribute('data-pcp', ''); box.setAttribute('data-audit', ''); }
+/* Comparação das opções, lado a lado */
+function pcpQuadroOps(setor){
+  const F = PCPS.fila[setor], l = pcpCmpDe(setor), ond = setor === 'ond', custo = (T) => ond ? pcpCustoOnd(T) : T.min, od = l.slice().sort((a, b) => a.T.risco - b.T.risco || custo(a.T) - custo(b.T)), menor = od[0].T.risco < od[1].T.risco || custo(od[1].T) - custo(od[0].T) > 1 ? od[0].op : '';
+  return `<section class="cl-bloco pcp-ops"><h4>Opções de planejamento</h4><div class="pcp-rol"><table class="pd-tab"><thead><tr><th></th><th class="num">Horas</th><th class="num">Em troca</th>${ond ? '<th class="num">Trocas de bobina</th><th class="num">Trocas de onda</th><th class="num">Conjugações</th><th class="num">Papel perdido</th>' : setor === 'cart' ? '<th class="num">Acertos</th><th class="num">Trocas de cor</th>' : '<th class="num">Acertos</th>'}<th class="num">Peso</th><th class="num">Fora do limite</th><th>Termina</th></tr></thead><tbody>
+    ${l.map(({ op, nome, T }) => `<tr class="pcp-op" data-pcp-op="${op}" aria-selected="${F.op === op}"><td><i class="pcp-ra"></i><b>${nome}</b>${op === menor ? ' <span class="pill p-warn">menor custo</span>' : ''}</td><td class="num">${pcpH(T.min)}</td><td class="num">${pcpH(T.setup)}</td>${ond ? `<td class="num">${T.tb}</td><td class="num">${T.to}</td><td class="num">${T.conj}</td><td class="num">${n2(T.perdaPct, 1)}%</td>` : setor === 'cart' ? `<td class="num">${T.ta}</td><td class="num">${T.tc}</td>` : `<td class="num">${T.ta}</td>`}<td class="num">${pcpT(T.kg)}</td><td class="num">${T.risco ? `<span class="pill p-bad">${T.risco}</span>` : '0'}</td><td>${T.fim ? pcpDH(T.fim) : '—'}</td></tr>`).join('')}</tbody></table></div></section>`;
+}
+function pcpKpis(l, setor){ const T = pcpTotais(PCPS, l, setor), ond = setor === 'ond';
+  const k = [['Peso', pcpT(T.kg)], ['Área', un(T.m2) + ' m²'], ...(ond ? [['Metros', un(T.metros) + ' m'], ['Chapas', un(T.un)]] : [['Caixas', un(T.un)]]), ['Máquina', pcpH(T.min)], ['Em troca', pcpH(T.setup)], ...(ond ? [['Papel perdido', `${n2(T.perdaPct, 1)}% · ${un(T.perdaKg)} kg`]] : []), ['Fora do limite', String(T.risco)]];
+  return `<div class="fu-rel-kpis pcp-kp">${k.map(([a, b]) => `<div>${a}<b>${b}</b></div>`).join('')}</div>`; }
+function pcpResumo(l, setor){ const T = pcpTotais(PCPS, l, setor), tab = (tit, o) => `<section class="cl-bloco"><h4>${tit}</h4><table class="pd-tab"><tbody>${Object.entries(o).map(([k, x]) => `<tr><td><b>${k}</b></td><td class="num">${pcpT(x.kg)}</td><td class="num">${un(x.m2)} m²</td><td class="num">${un(x.un)} un.</td><td class="num">${pcpH(x.min)}</td></tr>`).join('')}</tbody></table></section>`;
+  return `<div class="pcp-dois">${tab('Por dia', T.dia)}${tab('Por onda', T.onda)}</div>`; }
+/* Desenho da largura da bobina: cada faixa é uma chapa; o risco no fim é o refile */
+function pcpDesenho(c){ let h = ''; c.its.forEach((i, k) => { for (let n = 0; n < i.n; n++) h += `<i class="f${k}" style="width:${c.os[k].g.larg / c.fmt * 100}%"></i>`; }); return `<span class="pcp-bob" style="width:${Math.round(c.fmt / 1600 * 150)}px" title="${c.its.map((i, k) => `${i.n} × ${c.os[k].g.larg} mm (OF ${i.of})`).join(' + ')} · refile ${c.fmt - c.usado} mm">${h}</span>`; }
+/* ── Informar produzido: a ponte até o Reporte de produção existir (mesmos campos) ── */
+const PCP_PARADAS = ['—', 'Falta de papel', 'Quebra de máquina', 'Falta de energia', 'Ajuste de qualidade', 'Troca de turno'];
+function pcpInformar(setor, est, j){
+  const its = setor === 'ond' ? j.its.map((i, k) => ({ of: i.of, q: i.q, o: j.os[k] })) : [{ of: j.o.of, q: j.q, o: j.o }], e = setor === 'acab' ? est : setor, f = document.createElement('div'); f.className = 'pcp-veu';
+  f.innerHTML = `<div class="pcp-modal" role="dialog" aria-modal="true" aria-label="Informar produzido"><h3>Informar produzido <small>${pcpNomeMaq(est)}</small></h3>
+    ${its.map((i, k) => `<div class="pcp-lin"><b>OF ${i.of} · ${esc(i.o.prod)}</b><label class="cl-f"><span>Boas</span><input data-i="boa${k}" inputmode="numeric" value="${i.q}"></label><label class="cl-f"><span>Refugo</span><input data-i="ref${k}" inputmode="numeric" value="0"></label></div>`).join('')}
+    <div class="pcp-lin"><label class="cl-f"><span>Início</span><input data-i="ini" value="${pcpBR(j.iniD)} ${pcpHr(j.iniD)}"></label><label class="cl-f"><span>Fim</span><input data-i="fim" value="${pcpBR(j.fimD)} ${pcpHr(j.fimD)}"></label><label class="cl-f"><span>Parada (min)</span><input data-i="parada" inputmode="numeric" value="0"></label><label class="cl-f"><span>Motivo da parada</span><select data-i="motivo">${PCP_PARADAS.map(m => `<option>${m}</option>`).join('')}</select></label><label class="cl-f"><span>Operador</span><input data-i="quem" value=""></label></div>
+    <label class="pcp-ck"><input type="checkbox" data-i="enc"> Encerrar com esta quantidade (não produzir o saldo)</label>
+    <div class="pcp-pe"><button class="btn2" type="button" data-x>Cancelar</button><button class="go" type="button" data-ok>Gravar</button></div></div>`;
+  document.body.appendChild(f); const g = (k) => f.querySelector(`[data-i="${k}"]`), num = (k) => Math.round(parseBR(g(k).value)); g('boa0').focus();
+  f.addEventListener('click', (ev) => { if (ev.target === f || ev.target.closest('[data-x]')) return f.remove(); if (!ev.target.closest('[data-ok]')) return;
+    if (!pcpPode()) return toast('🔒 Só quem programa a produção'); const v = its.map((_, k) => [num('boa' + k), num('ref' + k)]); if (v.some(([a, b]) => a < 0 || b < 0) || v.every(([a, b]) => a + b <= 0)) return toast('Informe a quantidade produzida');
+    if (setor !== 'ond' && v[0][0] + v[0][1] > pcpSaldo(its[0].o, e, pcpRota(its[0].o, pcpP().maqDe[its[0].of])).disp) return toast('Maior que o que chegou do setor anterior');
+    const ini = pcpDt(g('ini').value), fim = pcpDt(g('fim').value); if (!(fim >= ini)) return toast('Confira o início e o fim');
+    pcpGravarProducao(setor, est, j, v, { ini, fim, parada: num('parada') || 0, motivo: g('motivo').value, quem: g('quem').value.trim() || USUARIO.nome, maq: est }, g('enc').checked); f.remove(); pcpMudou(); toast('Produção gravada'); });
+}
+function pcpGravarProducao(setor, est, j, v, info, enc){
+  const e = setor === 'acab' ? est : setor, F = PCPS.fila[setor], its = setor === 'ond' ? j.its : [{ of: j.o.of }], maqDe = pcpP().maqDe;
+  its.forEach((i, k) => { const o = pcpOF(i.of); if (setor === 'cart') o.maq = est; else if (!o.maq && setor === 'acab') o.maq = maqDe[i.of]; if (enc) o.alvo = pcpR(o, e).boa + v[k][0]; pcpProduzir(PCPS, o, e, v[k][0], v[k][1], info);
+    registrar('Ordem de fabricação', 'OF ' + o.of, 'Alterou', [[pcpNomeEtapa(e) + ' · produzido', '', un(v[k][0]) + ' boas' + (v[k][1] ? ' · ' + un(v[k][1]) + ' refugo' : '')]], PCP_ONDE);
+    if (o.real) { const p = PEDIDOS.find(x => x.n === o.ped), l = PCPS.ofs.filter(x => x.real && x.ped === o.ped && !x.canc); if (p && l.every(x => pcpEtapaDe(x) === 'pronto') && p.etapa < 4) { p.etapa = 4; p.hist.push(['agora', 'Produção concluída: liberado para a Expedição', 'PCP']); } } });
+  if (setor === 'ond') { F.fix = F.fix.filter(s => pcpChave(s.its) !== j.k); F.prev.ond = { k: j.k, onda: j.onda, fmt: j.fmt, qual: j.qual, corte: j.corte }; } else { F.fix = F.fix.filter(s => !(s.of === j.o.of && s.e === e && s.maq === est)); F.prev[est] = j.o.of; }
+}
+/* ── Ações comuns: liberar, voltar, travar, mover ── */
+const pcpLista = (setor, est) => pcpEstacao(PCPS, pcpP(), setor === 'acab' ? est : setor, est);
+const pcpEspec = (setor, est, j) => setor === 'ond' ? { its: j.its.map(i => ({ ...i })), fmt: j.fmt, qual: j.qual, ...(j.retoma ? { retoma: true } : {}) } : { e: setor === 'acab' ? est : setor, of: j.o.of, q: j.q, maq: est, ...(j.retoma ? { retoma: true } : {}) };
+const pcpTr = (setor, est) => { const F = PCPS.fila[setor]; return setor === 'ond' ? F.travas : F.travas[est] || (F.travas[est] = {}); };
+const pcpGetOrd = (setor, est) => { const F = PCPS.fila[setor]; return setor === 'ond' ? F.ordem : F.ordem && F.ordem[est]; };
+function pcpSetOrd(setor, est, v){ const F = PCPS.fila[setor]; if (setor === 'ond') { if (v && !F.ordem) F.larg = pcpLargDe(pcpP().ond); F.ordem = v; } else { F.ordem = { ...(F.ordem || {}) }; if (v) F.ordem[est] = v; else delete F.ordem[est]; if (!Object.keys(F.ordem).length) F.ordem = null; } }
+function pcpLiberar(setor, est, js){
+  const F = PCPS.fila[setor], T = pcpTr(setor, est), livres = pcpLista(setor, est).filter(j => !j.fixa).map(j => j.k), ks = js.map(j => j.k); js.forEach(j => { F.fix.push(pcpEspec(setor, est, j)); delete T[j.k]; if (setor === 'cart') F.maq[j.o.of] = est;
+    (setor === 'ond' ? j.os : [j.o]).forEach(o => { if (o.real && setor === 'ond') { const p = PEDIDOS.find(x => x.n === o.ped); if (p && p.etapa === 2) { p.etapa = 3; p.hist.push(['agora', `Programado na onduladeira (OF ${o.of})`, 'PCP']); } } }); });
+  Object.keys(T).forEach(k => { T[k] = Math.max(0, T[k] - livres.slice(0, livres.indexOf(k)).filter(x => ks.includes(x)).length); }); const o = pcpGetOrd(setor, est); if (o) pcpSetOrd(setor, est, o.filter(k => !ks.includes(k)));
+  registrar('Programação', pcpNomeMaq(est), 'Alterou', [['Liberado', '', js.map(j => 'OF ' + j.k.replace('#p', '')).join(', ')]], PCP_ONDE); pcpMudou(); toast(js.length > 1 ? js.length + ' liberadas para a produção' : 'Liberada para a produção');
+}
+function pcpMover(setor, est, k, para){ const l = pcpLista(setor, est).filter(j => !j.fixa).map(j => j.k), de = l.indexOf(k); if (de < 0) return; para = Math.max(0, Math.min(l.length - 1, para)); if (para === de) return; l.splice(de, 1); l.splice(para, 0, k); const T = pcpTr(setor, est); pcpSetOrd(setor, est, l); T[k] = para; Object.keys(T).forEach(x => { if (l.includes(x)) T[x] = l.indexOf(x); }); pcpMudou(); }
+function pcpAcoes(setor, est, j, i, n){ if (!pcpPode()) return j.fixa ? '<span class="pill p-warn">liberada</span>' : ''; const d = `data-s="${setor}" data-e="${est}" data-k="${esc(j.k)}"`, tr = pcpTr(setor, est)[j.k] != null;
+  if (j.fixa) return `<span class="pill p-warn">liberada</span><button class="mini" type="button" data-pcp-inf ${d}>Informar</button><button class="mini" type="button" data-pcp-volta ${d} title="Tirar da liberação">↩</button>`;
+  return `<button class="mini${tr ? ' pcp-on' : ''}" type="button" data-pcp-trava ${d} aria-pressed="${tr}" title="${tr ? 'Destravar' : 'Travar nesta posição'}">${tr ? 'Travada' : 'Travar'}</button><button class="mini" type="button" data-pcp-sobe ${d} title="Subir" aria-label="Subir"${i === 0 ? ' disabled' : ''}>↑</button><button class="mini" type="button" data-pcp-desce ${d} title="Descer" aria-label="Descer"${i === n - 1 ? ' disabled' : ''}>↓</button>`; }
+function pcpManual(setor){ const F = PCPS.fila[setor], tr = setor === 'ond' ? Object.keys(F.travas).length : Object.values(F.travas).reduce((s, x) => s + Object.keys(x).length, 0), o = F.ordem; if (!o && !tr && !Object.keys(F.sep).length) return '';
+  return `<div class="pcp-man"><span class="pill p-warn">${o ? 'Ordem ajustada à mão' : tr ? tr + (tr > 1 ? ' travadas' : ' travada') : 'Conjugação separada'}</span>${pcpPode() ? `${o ? '<button class="mini" type="button" data-pcp-refaz>Refazer o resto</button>' : ''}<button class="mini" type="button" data-pcp-limpa>Voltar à sugestão</button>` : ''}</div>`; }
+function pcpEventos(box, setor){
+  const quem = (b) => { const l = pcpLista(setor, b.dataset.e), j = l.find(x => x.k === b.dataset.k && (!!x.fixa === (b.matches('[data-pcp-inf],[data-pcp-volta]')))); return { l, j, livres: l.filter(x => !x.fixa) }; };
+  box.addEventListener('click', (ev) => { const q = (s) => ev.target.closest(s), F = PCPS.fila[setor]; let b;
+    if (q('[data-pcp-imp]')) return pcpImprimir(setor);
+    const op = q('[data-pcp-op]'); if (op || q('[data-pcp-onda],[data-pcp-trava],[data-pcp-sobe],[data-pcp-desce],[data-pcp-lib],[data-pcp-libt],[data-pcp-inf],[data-pcp-volta],[data-pcp-sep],[data-pcp-refaz],[data-pcp-limpa]')) { if (!pcpPode()) return toast('🔒 Só quem programa a produção'); } else return;
+    if (op) { F.op = op.dataset.pcpOp; F.ordem = null; return pcpMudou(); }
+    if ((b = q('[data-pcp-onda]'))) { F.onda = b.dataset.pcpOnda; F.op = 'onda'; F.ordem = null; return pcpMudou(); }
+    if (q('[data-pcp-refaz]')) { F.ordem = null; pcpMudou(); return toast('Refeito em volta das travadas'); }
+    if (q('[data-pcp-limpa]')) { F.ordem = null; F.travas = {}; F.sep = {}; return pcpMudou(); }
+    if ((b = q('[data-pcp-libt]'))) { const l = pcpLista(setor, b.dataset.e).filter(j => !j.fixa && j.pronta); return l.length ? pcpLiberar(setor, b.dataset.e, l) : toast('Nada pronto para liberar'); }
+    b = q('[data-k]'); if (!b) return; const { j, livres } = quem(b); if (!j) return; const i = livres.indexOf(j), T = pcpTr(setor, b.dataset.e);
+    if (b.matches('[data-pcp-trava]')) { if (T[j.k] != null) delete T[j.k]; else T[j.k] = i; return pcpMudou(); }
+    if (b.matches('[data-pcp-sobe]')) return pcpMover(setor, b.dataset.e, j.k, i - 1);
+    if (b.matches('[data-pcp-desce]')) return pcpMover(setor, b.dataset.e, j.k, i + 1);
+    if (b.matches('[data-pcp-lib]')) return pcpLiberar(setor, b.dataset.e, setor === 'ond' ? livres.slice(0, i + 1) : [j]);
+    if (b.matches('[data-pcp-inf]')) return pcpInformar(setor, b.dataset.e, j);
+    if (b.matches('[data-pcp-volta]')) { F.fix = F.fix.filter(s => setor === 'ond' ? pcpChave(s.its) !== j.k : !(s.of === j.o.of && s.maq === b.dataset.e)); return pcpMudou(); }
+    if (b.matches('[data-pcp-sep]')) { F.sep[j.k] = 1; delete F.travas[j.k]; F.ordem = null; return pcpMudou(); } });
+  box.addEventListener('change', (ev) => { const s = ev.target.closest('[data-pcp-maq]'); if (!s || !pcpPode()) return; const F = PCPS.fila.cart, of = s.dataset.pcpMaq, de = s.dataset.e; F.maq[of] = s.value; [de, s.value].forEach(m => { if (F.travas[m]) delete F.travas[m][of]; if (F.ordem && F.ordem[m]) pcpSetOrd('cart', m, F.ordem[m].filter(k => k !== of)); }); pcpMudou(); toast(`OF ${of} na ${pcpNomeMaq(s.value)}`); });
+  let pega = null;
+  box.addEventListener('dragstart', (ev) => { const r = ev.target.closest('[data-pcp-arr]'); if (!r || !pcpPode()) return; pega = { k: r.dataset.pcpArr, e: r.dataset.e }; ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', pega.k); } catch {} r.classList.add('pcp-leva'); });
+  box.addEventListener('dragend', () => { pega = null; box.querySelectorAll('.pcp-leva,.pcp-alvo').forEach(x => x.classList.remove('pcp-leva', 'pcp-alvo')); });
+  box.addEventListener('dragover', (ev) => { if (!pega) return; const r = ev.target.closest('[data-pcp-arr],[data-pcp-col]'); if (!r) return; ev.preventDefault(); box.querySelectorAll('.pcp-alvo').forEach(x => x !== r && x.classList.remove('pcp-alvo')); r.classList.add('pcp-alvo'); });
+  box.addEventListener('drop', (ev) => { if (!pega) return; ev.preventDefault(); const r = ev.target.closest('[data-pcp-arr]'), col = ev.target.closest('[data-pcp-col]'), e = r ? r.dataset.e : col ? col.dataset.pcpCol : pega.e, P = pega; pega = null;
+    if (e !== P.e) { if (setor !== 'cart') return toast('Cada processo tem a sua bancada'); const of = P.k.replace('#p', ''), o = pcpOF(of); if (!o.g.viab.includes(e)) return toast(`${pcpNomeMaq(e)} não comporta esta caixa`); PCPS.fila.cart.maq[of] = e; if (PCPS.fila.cart.travas[P.e]) delete PCPS.fila.cart.travas[P.e][P.k]; if (pcpGetOrd('cart', P.e)) pcpSetOrd('cart', P.e, pcpGetOrd('cart', P.e).filter(k => k !== P.k)); PCP_CACHE = null; }
+    const l = pcpLista(setor, e).filter(j => !j.fixa).map(j => j.k); if (r && l.includes(r.dataset.pcpArr) && r.dataset.pcpArr !== P.k) pcpMover(setor, e, P.k, l.indexOf(r.dataset.pcpArr)); else pcpMudou(); });
+}
+function pcpImprimir(setor){ const P = pcpP(), est = setor === 'ond' ? ['ond'] : setor === 'cart' ? Object.keys(P.cart) : Object.keys(P.acab), op = PCP_OPS[setor].find(x => x[0] === PCPS.fila[setor].op)[1];
+  imprimirDoc(`<div class="pa-folha">${pcpCab('PROGRAMAÇÃO · ' + { ond: 'ONDULADEIRA', cart: 'CARTONAGEM', acab: 'ACABAMENTO' }[setor])}<p class="pa-nota">Planejamento: ${op}</p>${est.map(e => { const l = pcpEstacao(PCPS, P, e === 'ond' ? 'ond' : setor === 'cart' ? 'cart' : e, e); if (!l.length) return ''; const T = pcpTotais(PCPS, l, setor);
+    return `<h4 style="margin:10px 0 4px">${pcpNomeMaq(e)} · ${pcpT(T.kg)} · ${pcpH(T.min)}</h4><table class="pa-tab"><thead><tr>${(setor === 'ond' ? ['#', 'Início', 'Fim', 'Bobina', 'Onda', 'Papel', 'OF', 'Pedido e produto', 'Chapas', 'Corte', 'Metros', 'kg', 'Limite'] : ['#', 'Início', 'Fim', 'OF', 'Pedido e produto', 'Medidas', 'Cores', 'Qtde', 'kg', 'Limite']).map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.map((j, i) => setor === 'ond' ? `<tr><td>${i + 1}</td><td>${pcpDH(j.iniD)}</td><td>${pcpDH(j.fimD)}</td><td>${un(j.fmt)}</td><td>${j.onda}</td><td>${j.qual}</td><td>${j.its.map(x => x.of).join('<br>')}</td><td>${j.os.map(o => `${esc(o.ped)} · ${esc(o.cli)} · ${esc(o.prod)}`).join('<br>')}</td><td class="num">${j.its.map(x => `${un(x.q)} (${x.n} na largura)`).join('<br>')}</td><td class="num">${un(j.corte)}</td><td class="num">${un(j.metros)}</td><td class="num">${un(j.kg)}</td><td>${pcpBR(j.limD).slice(0, 5)}</td></tr>`
+      : `<tr><td>${i + 1}</td><td>${pcpDH(j.iniD)}</td><td>${pcpDH(j.fimD)}</td><td>${j.o.of}</td><td>${esc(j.o.ped)} · ${esc(j.o.cli)} · ${esc(j.o.prod)}</td><td>${pcpMed(j.o)}</td><td>${esc(j.o.cores.join(', ') || '—')}</td><td class="num">${un(j.q)}</td><td class="num">${un(j.kg)}</td><td>${pcpBR(j.limD).slice(0, 5)}</td></tr>`).join('')}</tbody></table>`; }).join('')}</div>`, 'Programação ' + { ond: 'da onduladeira', cart: 'da cartonagem', acab: 'do acabamento' }[setor]); }
+/* ── 1 · Pedidos a programar ── */
+TELAS.pcpProgramar = (box) => { pcpPrep(box); const sel = new Set(); let dev = null;
+  const desenha = () => { pcpP(); const l = PCPS.ofs.filter(o => !o.of && !o.canc), S2 = pcpClone(PCPS); S2.ofs.forEach(o => { if (!o.of && !o.canc && !o.g.erro) pcpGerarOF(S2, o); }); const P2 = pcpPlano(S2), prev = (o) => P2.of[(S2.ofs.find(x => x.id === o.id) || {}).of]; l.sort((a, b) => pcpLimites(PCPS, a).ond - pcpLimites(PCPS, b).ond); [...sel].forEach(i => { if (!l.some(o => o.id === i)) sel.delete(i); });
+    const ed = pcpPode(), kg = l.reduce((s, o) => s + (o.g.pesoUn || 0) * o.qtd, 0);
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt"><b>${l.length}</b> a programar · <b>${pcpT(kg)}</b></span><span style="flex:1"></span>${ed ? `<button class="go" type="button" data-gera${sel.size ? '' : ' disabled'}>Gerar OF${sel.size ? ` (${sel.size})` : ''}</button>` : '<span class="pill p-info">Só consulta</span>'}</div>
+      <div class="pd-corpo pcp-rol">${l.length ? `<table class="pd-tab"><thead><tr>${ed ? `<th><input type="checkbox" data-todos aria-label="Marcar todos"${sel.size && l.filter(o => !o.bloq && !o.g.erro).every(o => sel.has(o.id)) ? ' checked' : ''}></th>` : ''}<th>Pedido</th><th>Cliente e produto</th><th>Medidas</th><th>Papel</th><th class="num">Qtde</th><th class="num">Peso</th><th>Entrega</th><th>Onduladeira até</th><th>Fica pronto</th><th></th></tr></thead><tbody>
+      ${l.map(o => { const p = prev(o), L = pcpLimites(PCPS, o), no = o.bloq || o.g.erro; return `<tr>${ed ? `<td><input type="checkbox" data-m="${o.id}" aria-label="Marcar pedido ${o.ped}"${sel.has(o.id) ? ' checked' : ''}${no ? ' disabled' : ''}></td>` : ''}<td><b>${esc(o.ped)}</b></td><td><b>${esc(o.cli)}</b><br><small class="cl-txt">${esc(o.prod)}</small></td><td>${pcpMed(o)}</td><td>${o.qual}</td><td class="num">${un(o.qtd)}</td><td class="num">${pcpT((o.g.pesoUn || 0) * o.qtd)}</td><td>${pcpBR(L.entrega)}${o.data ? '' : ` <small class="cl-txt">${PCPS.par.prazoDU} dias úteis</small>`}</td><td>${pcpBR(L.ond).slice(0, 5)}</td><td>${no ? `<span class="pill p-bad">${esc(o.bloq ? 'Bloqueado: ' + o.bloq : o.g.erro)}</span>` : p ? pcpDH(p.fim) + ' ' + pcpPill(p) : '—'}</td><td>${ed ? `<button class="mini" type="button" data-dev="${o.id}">Devolver</button>` : ''}</td></tr>${dev === o.id ? `<tr class="fu-det"><td colspan="11"><div class="pcp-lin"><label class="cl-f" style="flex:1"><span>Motivo da devolução</span><input data-dmot></label><button class="go" type="button" data-dok>Devolver para Vendas</button><button class="btn2" type="button" data-dx>Cancelar</button></div></td></tr>` : ''}`; }).join('')}</tbody></table>` : '<div class="vazio"><b>Nada a programar</b></div>'}</div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { const m = e.target.closest('[data-m]'); if (m) { m.checked ? sel.add(m.dataset.m) : sel.delete(m.dataset.m); return desenha(); } if (e.target.matches('[data-todos]')) { PCPS.ofs.filter(o => !o.of && !o.canc && !o.bloq && !o.g.erro).forEach(o => e.target.checked ? sel.add(o.id) : sel.delete(o.id)); desenha(); } });
+  box.addEventListener('click', (e) => { const q = (s) => e.target.closest(s); let b; if (!q('[data-gera],[data-dev],[data-dok],[data-dx]')) return; if (!pcpPode()) return toast('🔒 Só quem programa a produção');
+    if (q('[data-gera]')) { const l = PCPS.ofs.filter(o => sel.has(o.id) && !o.of); l.forEach(o => { pcpGerarOF(PCPS, o); registrar('Ordem de fabricação', 'OF ' + o.of, 'Criou', [['Pedido', '', o.ped], ['Produto', '', o.prod], ['Quantidade', '', un(o.qtd)]], PCP_ONDE); const p = o.real && PEDIDOS.find(x => x.n === o.ped); if (p) p.hist.push(['agora', 'OF ' + o.of + ' gerada', 'PCP']); }); sel.clear(); pcpMudou(); return toast(l.length + (l.length > 1 ? ' OFs geradas' : ' OF gerada') + ': já estão na onduladeira'); }
+    if ((b = q('[data-dev]'))) { dev = dev === b.dataset.dev ? null : b.dataset.dev; desenha(); const i = box.querySelector('[data-dmot]'); return i && i.focus(); } if (q('[data-dx]')) { dev = null; return desenha(); }
+    if (q('[data-dok]')) { const m = box.querySelector('[data-dmot]').value.trim(); if (!m) return toast('Escreva o motivo'); const o = PCPS.ofs.find(x => x.id === dev); dev = null; const p = o.real && PEDIDOS.find(x => x.n === o.ped);
+      if (p) { p.etapa = 0; p.devolvido = 'PCP: ' + m; p.hist.push(['agora', 'Devolvido pelo PCP: ' + m, USUARIO.nome]); } else o.canc = true; registrar('Pedido', 'Pedido ' + o.ped, 'Alterou', [['PCP', 'a programar', 'devolvido: ' + m]], PCP_ONDE); NOTIF_FIXAS.unshift({ t: `Pedido ${o.ped} devolvido pelo PCP`, d: m, tela: p ? 'vendasAprovPed' : 'pedidos' }); marcarNotif(); pcpMudou(); toast(`Pedido ${o.ped} devolvido para Vendas`); } });
+  desenha(); };
+/* ── 2 · Programação da onduladeira ── */
+TELAS.pcpOnd = (box) => { pcpPrep(box);
+  const desenha = () => { const F = PCPS.fila.ond, P = pcpP(), tudo = P.ond, l = F.op === 'onda' && F.onda ? tudo.filter(j => j.onda === F.onda) : tudo, livres = tudo.filter(j => !j.fixa), topo = box.scrollTop, ed = pcpPode(), T = pcpTotais(PCPS, l, 'ond'); let dia = '';
+    box.innerHTML = `<div class="cl-topo"><label class="cl-f pcp-em"><span>Onda</span>${pcpSeg('data-pcp-onda', [['', 'Todas'], ['B', 'B'], ['C', 'C'], ['BC', 'BC']], F.op === 'onda' ? F.onda : null)}</label>${pcpManual('ond')}<span style="flex:1"></span>${ed ? '' : '<span class="pill p-info">Só consulta</span>'}<button class="btn2" type="button" data-pcp-imp>Imprimir</button></div>
+      <div class="pd-corpo">${pcpQuadroOps('ond')}${pcpKpis(l, 'ond')}
+      <section class="cl-bloco pcp-rol">${l.length ? `<table class="pd-tab pcp-seq"><thead><tr><th>Hora</th><th>Bobina</th><th>Onda e papel</th><th>Pedidos</th><th class="num">Corte</th><th class="num">Metros</th><th class="num">Peso</th><th>Troca</th><th>Limite</th><th></th></tr></thead><tbody>${l.map(j => { const d = pcpBR(j.iniD), x = livres.indexOf(j), cab = d !== dia ? `<tr class="pcp-dia"><td colspan="10">${d} <small>${(() => { const y = l.filter(z => pcpBR(z.iniD) === d), t = pcpTotais(PCPS, y, 'ond'); return `${y.length} corridas · ${pcpT(t.kg)} · ${un(t.metros)} m · ${pcpH(t.min)}`; })()}</small></td></tr>` : ''; dia = d;
+        return cab + `<tr${j.fixa ? ' class="pcp-lib"' : ` draggable="${ed}" data-pcp-arr="${esc(j.k)}" data-e="ond"`}><td><b>${pcpHr(j.iniD)}</b><br><small class="cl-txt">${pcpHr(j.fimD)}</small></td><td><b>${un(j.fmt)}</b><br>${pcpDesenho(j)}</td><td><b>${j.onda}</b> · ${j.qual}</td><td class="pcp-ped">${j.its.map((i, k) => `<div><i class="pcp-q f${k}"></i><b>OF ${i.of}</b> ${esc(j.os[k].cli)} · ${esc(j.os[k].prod)} <small class="cl-txt">${un(i.q)} ch. · ${i.n} na largura</small></div>`).join('')}${j.motivo ? `<small class="pcp-mot">${esc(j.motivo)}</small>` : ''}</td><td class="num">${un(j.corte)}</td><td class="num">${un(j.metros)}</td><td class="num">${un(j.kg)} kg</td><td><small>${j.troca.tags.join('<br>') || '—'}</small></td><td>${pcpLimTag(j)}</td><td class="pcp-ac">${pcpAcoes('ond', 'ond', j, x, livres.length)}${!j.fixa && ed ? `${j.its.length > 1 ? `<button class="mini" type="button" data-pcp-sep data-s="ond" data-e="ond" data-k="${esc(j.k)}">Separar</button>` : ''}<button class="mini" type="button" data-pcp-lib data-s="ond" data-e="ond" data-k="${esc(j.k)}">Liberar até aqui</button>` : ''}</td></tr>`; }).join('')}</tbody></table>` : '<div class="vazio"><b>Nenhuma corrida na fila</b></div>'}</section>${T.n ? pcpResumo(l, 'ond') : ''}</div>`; box.scrollTop = topo; };
+  box._redesenha = desenha; pcpEventos(box, 'ond'); if (box._preOp) { PCPS.fila.ond.op = box._preOp; PCPS.fila.ond.ordem = null; PCP_CACHE = null; } desenha(); };
+/* ── 3 e 7 · Cartonagem e acabamento: uma coluna por máquina ou bancada ── */
+function pcpColunas(box, setor){ pcpPrep(box);
+  const desenha = () => { const P = pcpP(), cols = setor === 'cart' ? P.cart : P.acab, tudo = Object.values(cols).flat(), ed = pcpPode(), topo = box.scrollTop, vis = Object.entries(cols).filter(([, l]) => setor === 'cart' || l.length), parad = PCPS.paradas.filter(p => pcpDt(p.fim) > PCP_AGORA);
+    box.innerHTML = `<div class="cl-topo">${pcpManual(setor)}<span style="flex:1"></span>${ed ? '' : '<span class="pill p-info">Só consulta</span>'}<button class="btn2" type="button" data-pcp-imp>Imprimir</button></div>
+      <div class="pd-corpo">${pcpQuadroOps(setor)}${pcpKpis(tudo, setor)}
+      <div class="pcp-cols">${vis.map(([m, l]) => { const T = pcpTotais(PCPS, l, setor), livres = l.filter(j => !j.fixa), pr = livres.filter(j => j.pronta).length; let dia = '';
+        return `<section class="pcp-col" data-pcp-col="${m}"><header><b>${pcpNomeMaq(m)}</b><small>${un(T.un)} un. · ${pcpT(T.kg)} · ${pcpH(T.min)}</small>${ed && pr ? `<button class="mini" type="button" data-pcp-libt data-e="${m}">Liberar prontas (${pr})</button>` : ''}${parad.filter(p => p.maq === m).map(p => `<small class="pcp-mot">Parada ${p.ini.slice(0, 5)} ${p.ini.slice(11)}–${p.fim.slice(11)}</small>`).join('')}</header>
+        ${l.map(j => { const d = pcpBR(j.iniD), cab = d !== dia ? `<div class="pcp-dd">${d.slice(0, 5)}</div>` : ''; dia = d; const pai = j.o.pai && PCPS.ofs.find(o => o.id === j.o.pai), t = j.troca.tags;
+          return cab + `<article class="pcp-card${j.fixa ? ' lib' : ''}"${j.fixa ? '' : ` draggable="${ed}" data-pcp-arr="${esc(j.k)}" data-e="${m}"`}><div class="pcp-c1"><b>${pcpHr(j.iniD)}–${pcpHr(j.fimD)}</b><span style="flex:1"></span>${pcpLimTag(j)}</div><div><b>OF ${j.o.of}</b> ${esc(j.o.cli)}</div><div>${esc(j.o.prod)}</div><div class="cl-txt">${pcpMed(j.o)} · ${un(j.q)} un. · ${un(j.kg)} kg</div>${setor === 'cart' ? `<div>${pcpCores(j.o.cores)}${j.o.faca ? ` · faca ${esc(j.o.faca)}` : ''}</div>` : ''}${pai ? `<div class="cl-txt">acompanha a OF ${pai.of}</div>` : ''}
+            <div class="pcp-tg">${j.fixa ? '' : j.pronta ? '<span class="pill p-ok">chegou</span>' : `<span class="pill p-info">previsto ${pcpDH(j.relD)}</span>`}${t.length ? `<small>${t.join(' · ')}</small>` : ''}</div>${j.motivo ? `<small class="pcp-mot">${esc(j.motivo)}</small>` : ''}
+            <div class="pcp-ac">${pcpAcoes(setor, m, j, livres.indexOf(j), livres.length)}${ed && !j.fixa && j.pronta ? `<button class="mini" type="button" data-pcp-lib data-s="${setor}" data-e="${m}" data-k="${esc(j.k)}">Liberar</button>` : ''}${ed && !j.fixa && setor === 'cart' && j.o.g.viab.length > 1 ? `<select class="ps-sel" data-pcp-maq="${j.o.of}" data-e="${m}" aria-label="Trocar de máquina">${j.o.g.viab.map(v => `<option value="${v}"${v === m ? ' selected' : ''}>${pcpNomeMaq(v)}</option>`).join('')}</select>` : ''}</div></article>`; }).join('') || '<div class="cl-txt" style="padding:8px">Sem programação</div>'}</section>`; }).join('') || '<div class="vazio"><b>Nada nesta etapa</b></div>'}</div>${tudo.length ? pcpResumo(tudo, setor) : ''}</div>`; box.scrollTop = topo; };
+  box._redesenha = desenha; pcpEventos(box, setor); if (box._preOp) { PCPS.fila[setor].op = box._preOp; PCPS.fila[setor].ordem = null; PCP_CACHE = null; } desenha(); }
+TELAS.pcpCart = (box) => pcpColunas(box, 'cart');
+TELAS.pcpAcab = (box) => pcpColunas(box, 'acab');
+/* ── 4 · Encaixe de urgência ── */
+TELAS.pcpEncaixe = (box) => { pcpPrep(box); const st = box._enc || (box._enc = { id: '', pct: 40, res: null, ver: 0, mot: '' });
+  const ler = () => { ['pct', 'mot'].forEach(k => { const e = box.querySelector(`[data-f="${k}"]`); if (e) st[k] = k === 'pct' ? Math.max(0, Math.min(95, Math.round(parseBR(e.value)))) : e.value; }); };
+  const sinal = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v)), TIT = { 1: 'Encaixar sem atrapalhar', 2: 'Passar na frente', 3: 'Parar a máquina agora' };
+  const cartao = (r, R) => { if (r.nao) return `<section class="cl-bloco pcp-sai"><h4>${TIT[r.modo]}</h4><p class="cl-txt">${r.modo === 1 ? 'Não há lugar na fila sem piorar o prazo de outro pedido.' : r.modo === 3 ? 'Nada rodando nesta máquina agora.' : 'Não se aplica.'}</p></section>`;
+    const ganhoMin = (r.antes.fim - r.fim.fim) / 36e5, onde = r.conj ? `conjugado com a ${r.conj}` : r.modo === 3 ? `no lugar da ${r.para}` : r.apos ? `depois da ${r.apos}` : 'primeiro da fila';
+    return `<section class="cl-bloco pcp-sai${st.ver === r.modo ? ' on' : ''}"><h4>${TIT[r.modo]}</h4><div class="pcp-pr"><small>Fica pronto</small><b>${pcpDH(r.fim.fim)}</b>${pcpPill(r.fim)}</div>
+      <table class="pd-tab"><tbody><tr><td>Onde</td><td>${pcpNomeMaq(r.maq)}, ${onde}</td></tr><tr><td>Antes ficaria</td><td>${pcpDH(r.antes.fim)}</td></tr>${r.modo === 3 ? `<tr><td>${r.para} espera</td><td>${un(r.parado)} min</td></tr>` : ''}<tr><td>Tempo de troca (${{ ond: 'onduladeira', cart: 'cartonagem', acab: 'acabamento' }[R.setor]})</td><td>${sinal(Math.round(r.min), v => v + ' min')}</td></tr><tr><td>Papel perdido</td><td>${sinal(Math.round(r.kg), v => v + ' kg')}</td></tr>${pode('verCusto') ? `<tr><td>Custo</td><td>${sinal(Math.round(r.rs), v => brl(v))}</td></tr>` : ''}<tr><td>Prazo dos outros</td><td>${r.piora.length ? `<span class="pill p-bad">${r.piora.length} ${r.piora.length > 1 ? 'pioram' : 'piora'}</span>` : '<span class="pill p-ok">ninguém piora</span>'}</td></tr></tbody></table>
+      ${r.modo === 3 && R.saidas[1].fim && r.fim.fim >= R.saidas[1].fim.fim - 6e5 ? '<p class="pcp-mot" style="margin:0">' + (R.saidas[1].fim.fim > r.fim.fim ? `Parar ganha só ${Math.round((R.saidas[1].fim.fim - r.fim.fim) / 6e4)} min sobre passar na frente.` : 'Parar não ganha tempo sobre passar na frente.') + '</p>' : ''}${r.piora.slice(0, 5).map(x => `<div class="pcp-pi"><b>OF ${x.of}</b> ${esc(pcpOFde(r, x.of))} · ${pcpDH(x.de.fim)} → ${pcpDH(x.para.fim)} ${pcpPill(x.para)}</div>`).join('')}${r.piora.length > 5 ? `<small class="cl-txt">e mais ${r.piora.length - 5}</small>` : ''}
+      <div class="pcp-pe"><button class="mini" type="button" data-ver="${r.modo}">${st.ver === r.modo ? 'Fechar' : 'Ver'} horários (${r.muda.length})</button>${pcpPode() ? `<button class="${r.modo === 1 ? 'go' : 'btn2'}" type="button" data-usa="${r.modo}">Usar esta</button>` : ''}</div></section>`; };
+  const pcpOFde = (r, n) => { const o = r.S.ofs.find(x => x.of === n); return o ? o.cli + ' · ' + o.prod : ''; };
+  const calcula = () => { const o = PCPS.ofs.find(x => x.id === st.id); st.res = null; st.ver = 0; if (!o || o.canc || o.bloq || o.g.erro) return; const S = pcpClone(PCPS), u = S.ofs.find(x => x.id === st.id); if (!u.of) pcpGerarOF(S, u); st.res = pcpEncaixe(S, u.of, st.pct); st.of = u.of; st.v = PCP_VER; };
+  const desenha = () => { pcpP(); if (st.res && st.v !== PCP_VER) { st.res = null; st.ver = 0; } const l = PCPS.ofs.filter(o => !o.canc && !o.bloq && !o.g.erro && pcpEtapaDe(o) !== 'pronto').sort((a, b) => a.ped.localeCompare(b.ped)), R = st.res, r = R && R.saidas.find(x => x.modo === st.ver);
+    box.innerHTML = `<div class="cl-topo"><label class="cl-f" style="flex:1 1 320px;max-width:560px"><span>Pedido urgente</span><select data-f="id"><option value="">Escolha…</option>${l.map(o => `<option value="${o.id}"${o.id === st.id ? ' selected' : ''}>${esc(o.ped)} · ${esc(o.cli)} · ${esc(o.prod)} · ${un(o.qtd)} un.${o.of ? ' · OF ' + o.of : ' · sem OF'}</option>`).join('')}</select></label>
+      <label class="cl-f" style="width:150px"><span>Já rodou da atual (%)</span><input data-f="pct" inputmode="numeric" value="${st.pct}" style="width:100%"></label><button class="go" type="button" data-calc${st.id ? '' : ' disabled'}>Calcular</button></div>
+      <div class="pd-corpo">${!R ? '<div class="vazio"><b>Escolha o pedido e clique em Calcular</b></div>' : R.rodando ? `<div class="vazio"><b>Esta OF já é a que está rodando</b><span>${pcpNomeEtapa(R.e)}</span></div>` : `<p class="pcp-info"><b>OF ${R.of}</b> está na etapa <b>${pcpNomeEtapa(R.e)}</b>. Os horários somam todos os setores até ficar pronta.</p><div class="pcp-sais">${R.saidas.map(x => cartao(x, R)).join('')}</div>
+      ${pcpPode() ? `<div class="pcp-lin"><label class="cl-f" style="flex:1"><span>Motivo do encaixe *</span><input data-f="mot" value="${esc(st.mot)}"></label></div>` : ''}
+      ${r ? `<section class="cl-bloco pcp-rol"><h4>${TIT[r.modo]} · horários que mudam</h4><table class="pd-tab"><thead><tr><th>OF</th><th>Cliente e produto</th><th>Pronto antes</th><th>Pronto depois</th><th>Diferença</th><th>Prazo</th></tr></thead><tbody>${r.muda.map(x => `<tr><td><b>${x.of}</b></td><td>${esc(pcpOFde(r, x.of))}</td><td>${pcpDH(x.de.fim)}</td><td>${pcpDH(x.para.fim)}</td><td>${sinal((x.para.fim - x.de.fim) / 36e5, v => n2(v, 1) + ' h')}</td><td>${x.pior ? pcpPill(x.de) + ' → ' : ''}${pcpPill(x.para)}</td></tr>`).join('')}</tbody></table></section>` : ''}`}</div>`; };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { if (e.target.dataset.f === 'id') { ler(); st.id = e.target.value; st.res = null; desenha(); } });
+  box.addEventListener('click', (e) => { const q = (s) => e.target.closest(s); let b; if (q('[data-calc]')) { ler(); calcula(); return desenha(); } if ((b = q('[data-ver]'))) { ler(); st.ver = st.ver === +b.dataset.ver ? 0 : +b.dataset.ver; return desenha(); }
+    if ((b = q('[data-usa]'))) { ler(); pcpP(); if (st.v !== PCP_VER) { desenha(); return toast('A programação mudou: calcule de novo'); } if (!pcpPode()) return toast('🔒 Só quem programa a produção'); if (!st.mot.trim()) { toast('Escreva o motivo do encaixe'); const i = box.querySelector('[data-f="mot"]'); return i && i.focus(); }
+      const r = st.res.saidas.find(x => x.modo === +b.dataset.usa), o = r.S.ofs.find(x => x.of === st.of); PCPS = r.S; registrar('Ordem de fabricação', 'OF ' + o.of, 'Alterou', [['Encaixe', '', TIT[r.modo]], ['Fica pronto', pcpDH(r.antes.fim), pcpDH(r.fim.fim)], ['Pedidos que pioram', '', String(r.piora.length)], ['Motivo', '', st.mot.trim()]], PCP_ONDE);
+      if (r.piora.length) { const ped = [...new Set(r.piora.map(x => r.S.ofs.find(y => y.of === x.of).ped))]; NOTIF_FIXAS.unshift({ t: `PCP · encaixe do pedido ${o.ped} mexeu no prazo de ${ped.length}`, d: 'Pedidos ' + ped.join(', '), tela: 'pedidos' }); marcarNotif(); }
+      st.id = ''; st.res = null; st.mot = ''; pcpMudou(); toast(`OF ${o.of} encaixada${r.piora.length ? ' · Comercial avisado' : ''}`); } });
+  desenha(); };
+/* ── 5 · Andamento das OFs ── */
+TELAS.pcpAndamento = (box) => { pcpPrep(box); const st = box._and || (box._and = { t: '', e: '', s: '', on: false, abre: '' }), ET = ['ond', 'cart', ...PCP_PROC.map(x => x[0]), 'pronto'];
+  const lista = () => { const P = pcpP(), t = norma(st.t); return PCPS.ofs.filter(o => o.of && !o.canc).map(o => ({ o, x: P.of[o.of], e: pcpEtapaDe({ ...o, maq: P.maqDe[o.of] }) })).filter(({ o, x, e }) => (!t || norma([o.of, o.ped, o.cli, o.prod, o.cod].join(' ')).includes(t)) && (!st.e || e === st.e) && (!st.s || x.sit === st.s)).sort((a, b) => a.x.lim.pronto - b.x.lim.pronto || a.o.of.localeCompare(b.o.of)); };
+  const norma = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const trilho = (o, m) => { const R = pcpRota(o, m); return `<span class="pcp-tri">${R.map(e => { const s = pcpSaldo(o, e, R), b = pcpR(o, e).boa; return `<span class="${s.falta <= 0 ? 'ok' : b > 0 ? 'meio' : ''}">${pcpNomeEtapa(e)}${b > 0 && s.falta > 0 ? ' ' + Math.round(b / (b + s.falta) * 100) + '%' : ''}</span>`; }).join('')}</span>`; };
+  const ficha = ({ o, x }) => { const P = pcpP(), R = pcpRota(o, P.maqDe[o.of]), prog = (e) => (e === 'ond' ? P.ond.filter(j => j.its.some(i => i.of === o.of)) : e === 'cart' ? Object.values(P.cart).flat().filter(j => j.o.of === o.of) : (P.acab[e] || []).filter(j => j.o.of === o.of));
+    return `<div class="pcp-fi"><div class="cl-txt">Pedido <b>${esc(o.ped)}</b> · ${pcpMed(o)} · ${o.qual} · chapa ${o.g.corte}×${o.g.larg} · ${pcpCores(o.cores)} · entrega ${pcpBR(x.lim.entrega)}</div><table class="pd-tab"><thead><tr><th>Etapa</th><th>Limite</th><th>Programado</th><th class="num">Boas</th><th class="num">Refugo</th><th class="num">Falta</th><th>Apontamentos</th></tr></thead><tbody>${R.map(e => { const s = pcpSaldo(o, e, R), p = prog(e), r = pcpR(o, e); return `<tr><td><b>${pcpNomeEtapa(e)}</b></td><td>${pcpBR(e === 'ond' ? x.lim.ond : e === 'cart' ? x.lim.cart : x.lim.pronto).slice(0, 5)}</td><td>${p.map(j => `${pcpNomeMaq(e === 'ond' ? 'ond' : j.maq)} · ${pcpDH(j.iniD)} a ${pcpDH(j.fimD)}`).join('<br>') || '—'}</td><td class="num">${un(r.boa)}</td><td class="num">${un(r.ref)}</td><td class="num">${un(s.falta)}</td><td>${(r.log || []).map(g => g.ini ? `${pcpDH(g.ini)} a ${pcpHr(g.fim)} · ${esc(g.quem || '')}${g.parada ? ` · parada ${g.parada} min (${esc(g.motivo)})` : ''}` : 'parcial no encaixe').join('<br>') || '—'}</td></tr>`; }).join('')}</tbody></table><div class="cl-txt">${carimbo(['Ordem de fabricação'], 'OF ' + o.of, ['Tiago Alves', o.entrada])}</div></div>`; };
+  const desenha = () => { const l = st.on ? lista() : null, P = pcpP();
+    box.innerHTML = `<div class="cl-topo"><label class="cl-f" style="flex:1 1 200px;max-width:320px"><span>OF, pedido, cliente ou produto</span><input data-f="t" value="${esc(st.t)}" style="width:100%"></label><label class="cl-f"><span>Etapa</span><select data-f="e"><option value="">Todas</option>${ET.map(e => `<option value="${e}"${st.e === e ? ' selected' : ''}>${pcpNomeEtapa(e)}</option>`).join('')}</select></label><label class="cl-f"><span>Prazo</span><select data-f="s"><option value="">Todos</option>${['ok', 'semfolga', 'atrasa', 'pronto'].map(s => `<option value="${s}"${st.s === s ? ' selected' : ''}>${PCP_SIT[s][1]}</option>`).join('')}</select></label><button class="go" type="button" data-fil>Filtrar</button><button class="btn2" type="button" data-lim>Limpar filtros</button><span style="flex:1"></span>${l && l.length ? '<button class="btn2" type="button" data-imp>Imprimir lista</button>' : ''}</div>
+      <div class="pd-corpo pcp-rol">${!l ? '<div class="vazio"><b>Escolha os filtros e clique em Filtrar</b></div>' : `<div class="cl-res"><span><b>${l.length}</b> OFs · ${pcpT(l.reduce((s, { o }) => s + o.g.pesoUn * o.qtd, 0))}</span></div><table class="pd-tab"><thead><tr><th>OF</th><th>Pedido</th><th>Cliente e produto</th><th class="num">Qtde</th><th>Andamento</th><th>Entrega</th><th>Fica pronto</th><th>Prazo</th></tr></thead><tbody>${l.map(z => `<tr data-of="${z.o.of}" style="cursor:pointer"><td><b>${z.o.of}</b></td><td>${esc(z.o.ped)}</td><td><b>${esc(z.o.cli)}</b><br><small class="cl-txt">${esc(z.o.prod)}</small></td><td class="num">${un(z.o.qtd)}</td><td>${trilho(z.o, P.maqDe[z.o.of])}</td><td>${pcpBR(z.x.lim.entrega).slice(0, 5)}</td><td>${z.x.pronto ? '—' : pcpDH(z.x.fim)}</td><td>${pcpPill(z.x)}</td></tr>${st.abre === z.o.of ? `<tr class="fu-det"><td colspan="8">${ficha(z)}</td></tr>` : ''}`).join('') || '<tr><td colspan="8" class="cl-txt">Nenhuma OF com esses filtros.</td></tr>'}</tbody></table>`}</div>`; };
+  box._redesenha = desenha; const ler = () => box.querySelectorAll('[data-f]').forEach(e => { st[e.dataset.f] = e.value; });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.f === 't') { ler(); st.on = true; desenha(); } });
+  box.addEventListener('click', (e) => { const q = (s) => e.target.closest(s); if (q('[data-fil]')) { ler(); st.on = true; return desenha(); } if (q('[data-lim]')) { Object.assign(st, { t: '', e: '', s: '', on: false, abre: '' }); return desenha(); } const r = q('[data-of]'); if (r) { st.abre = st.abre === r.dataset.of ? '' : r.dataset.of; return desenha(); }
+    if (q('[data-imp]')) { const l = lista(); imprimirDoc(`<div class="pa-folha">${pcpCab('ANDAMENTO DAS OFS')}<p class="pa-nota">Etapa: ${st.e ? pcpNomeEtapa(st.e) : 'todas'} · Prazo: ${st.s ? PCP_SIT[st.s][1] : 'todos'}${st.t ? ' · busca: ' + esc(st.t) : ''}</p><table class="pa-tab"><thead><tr>${['OF', 'Pedido', 'Cliente', 'Produto', 'Qtde', 'Etapa', 'Entrega', 'Fica pronto', 'Prazo'].map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${l.map(({ o, x, e }) => `<tr><td>${o.of}</td><td>${esc(o.ped)}</td><td>${esc(o.cli)}</td><td>${esc(o.prod)}</td><td class="num">${un(o.qtd)}</td><td>${pcpNomeEtapa(e)}</td><td>${pcpBR(x.lim.entrega)}</td><td>${x.pronto ? '—' : pcpDH(x.fim)}</td><td>${PCP_SIT[x.sit][1]}</td></tr>`).join('')}</tbody></table></div>`, 'Andamento das OFs'); } });
+  if (box._preS) { st.s = box._preS; st.on = true; } desenha(); };
+/* ── Carga máquina e utilização ── */
+function pcpCargaDe(S, P){ const l = [['ond', P.ond], ...Object.entries(P.cart), ...Object.entries(P.acab)], out = [];
+  l.forEach(([m, js]) => { const R = pcpRelogio(S, m), dias = {}; R.iv.forEach(([a, b, w]) => { const d = pcpBR(a), n = (b - a) / 6e4, x = dias[d] || (dias[d] = { disp: 0, usa: 0, troca: 0 }); x.disp += n; js.forEach(j => { const c = (p, q) => Math.max(0, Math.min(q, w + n) - Math.max(p, w)); x.usa += c(Math.max(0, j.ini), j.fim); x.troca += c(Math.max(0, j.ini), Math.max(0, j.ini) + j.troca.min); }); }); out.push({ m, dias, tot: js.reduce((s, j) => s + j.run + j.troca.min, 0), js }); }); return out; }
+TELAS.pcpCarga = (box) => { pcpPrep(box); const desenha = () => { const P = pcpP(), l = pcpCargaDe(PCPS, P), dias = []; for (let d = pcpDia0(PCP_AGORA); dias.length < 7; d = pcpMais(d, 1)) if (pcpUtil(PCPS, d)) dias.push(pcpBR(d));
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">Programado sobre as horas disponíveis de cada dia</span></div><div class="pd-corpo pcp-rol"><table class="pd-tab pcp-carga"><thead><tr><th>Máquina</th>${dias.map(d => `<th>${d.slice(0, 5)}</th>`).join('')}<th class="num">Total</th><th class="num">Peso</th><th>Livre a partir de</th></tr></thead><tbody>${l.map(({ m, dias: D, tot, js }) => `<tr><td><b>${pcpNomeMaq(m)}</b></td>${dias.map(d => { const x = D[d]; if (!x) return '<td class="cl-txt">parada</td>'; const p = Math.round(x.usa / x.disp * 100); return `<td title="${pcpH(x.usa)} de ${pcpH(x.disp)} · ${pcpH(x.troca)} em troca"><span class="pcp-bar${p >= 95 ? ' cheia' : ''}"><i style="width:${Math.min(100, p)}%"></i></span><small>${p}%</small></td>`; }).join('')}<td class="num">${pcpH(tot)}</td><td class="num">${pcpT(js.reduce((s, j) => s + j.kg, 0))}</td><td>${js.length ? pcpDH(js[js.length - 1].fimD) : 'agora'}</td></tr>`).join('')}</tbody></table></div>`; }; box._redesenha = desenha; desenha(); };
+/* ── 6 · Parâmetros e calendário ── */
+const PCP_CAMPOS = [ ['Prazo', [['prazoDU', 'Prazo de entrega', 'dias úteis', 1, 60], ['folgaDU', 'Pronto antes da entrega', 'dias úteis', 0, 10], ['diasCart', 'Reservar para a cartonagem', 'dias úteis', 0, 10], ['diasAcab', 'Reservar para o acabamento', 'dias úteis', 0, 10], ['cura', 'Descanso da chapa antes de imprimir', 'horas', 0, 48]]],
+  ['Agrupamento', [['janela', 'Mesclada: juntar prazos a cada', 'dias úteis', 1, 10], ['perdaMed', 'Aceitar bobina maior para agrupar', 'pontos de perda', 0, 20]]],
+  ['Conjugação', [['conjPapel', 'Papéis diferentes, no máximo', 'papéis', 0, 5], ['conjDias', 'Diferença de prazo, no máximo', 'dias úteis', 0, 30], ['tolCorte', 'Diferença de corte aceita', 'mm', 0, 20]]],
+  ['Trocas da onduladeira (min)', [['t.corte', 'Corte e vinco', 'min', 0, 240], ['t.papel', 'Cada papel', 'min', 0, 240], ['t.bobina', 'Largura da bobina', 'min', 0, 240], ['t.onda', 'Onda', 'min', 0, 240], ['t.parada', 'Parar e retomar', 'min', 0, 240]]],
+  ['Papel perdido na troca (m)', [['p.corte', 'Corte e vinco', 'm', 0, 500], ['p.papel', 'Cada papel', 'm', 0, 500], ['p.bobina', 'Largura da bobina', 'm', 0, 500], ['p.onda', 'Onda', 'm', 0, 500], ['p.parada', 'Parar e retomar', 'm', 0, 500]]],
+  ['Trocas da cartonagem (min)', [['t.cor', 'Cada cor nova', 'min', 0, 240], ['t.escuro', 'Lavar do escuro para o claro', 'min', 0, 240], ['t.medida', 'Acerto na mesma medida ou faca', 'min', 0, 240]]],
+  ['Acabamento', ['RISC', 'LIMP', 'COLE', 'GRAM'].flatMap(p => [[`proc.${p}.ph`, PCP_NOMEPROC[p], 'por hora', 1, 100000], [`proc.${p}.acerto`, 'Acerto', 'min', 0, 240]])] ];
+const pcpGet = (o, k) => k.split('.').reduce((a, x) => a[x], o), pcpSet = (o, k, v) => { const p = k.split('.'), u = p.pop(); p.reduce((a, x) => a[x], o)[u] = v; };
+TELAS.pcpParam = (box) => { pcpPrep(box); const desenha = () => { const ed = pcpPode();
+    box.innerHTML = `<div class="cl-topo"><span class="cl-txt">${carimbo(['Parâmetros de PCP'], 'Parâmetros', ['Tiago Alves', '01/12/2026'])}</span><span style="flex:1"></span>${ed ? '<button class="go" type="button" data-sal>Salvar</button>' : '<span class="pill p-info">Só consulta</span>'}</div><div class="pd-corpo pcp-par">${PCP_CAMPOS.map(([t, l]) => `<section class="cl-bloco"><h4>${t}</h4><div class="pcp-gc">${l.map(([k, r, u]) => `<label class="cl-f"><span>${r}</span><span class="pcp-un"><input data-p="${k}" inputmode="decimal" value="${pmN(pcpGet(PCPS.par, k))}"${ed ? '' : ' disabled'}><em>${u}</em></span></label>`).join('')}</div></section>`).join('')}</div>`; };
+  box._redesenha = desenha; box.addEventListener('click', (e) => { if (!e.target.closest('[data-sal]')) return; if (!pcpPode()) return toast('🔒 Só quem programa a produção'); const mud = [], nv = []; for (const [t, l] of PCP_CAMPOS) for (const [k, r, , mi, ma] of l) { const s = box.querySelector(`[data-p="${k}"]`).value.trim(), v = parseBR(s); if (!/^\d/.test(s) || v < mi || v > ma || (/DU$|dias|janela|conj|tolCorte/.test(k) && v !== Math.round(v))) return toast(`${t} › ${r}: use de ${mi} a ${un(ma)}`); const a = pcpGet(PCPS.par, k); if (a !== v) { mud.push([t + ' · ' + r, pmN(a), pmN(v)]); nv.push([k, v]); } }
+    if (!mud.length) return toast('Nada mudou'); nv.forEach(([k, v]) => pcpSet(PCPS.par, k, v)); registrar('Parâmetros de PCP', 'Parâmetros', 'Alterou', mud, PCP_ONDE); pcpMudou(); toast('Parâmetros salvos: programação recalculada'); }); desenha(); };
+TELAS.pcpCalendario = (box) => { pcpPrep(box); const data = (s) => /^\d{2}\/\d{2}\/\d{4}$/.test(s) && pcpBR(pcpDt(s)) === s, dh = (s) => /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/.test(s) && data(s.slice(0, 10)) && +s.slice(11, 13) < 24 && +s.slice(14) < 60, ms = () => ['ond', ...MOTOR.maquinas.map(m => m.id), ...PCP_PROC.map(p => p[0])];
+  const desenha = () => { const ed = pcpPode(), dis = ed ? '' : ' disabled'; box.innerHTML = `<div class="cl-topo"><label class="pcp-ck"><input type="checkbox" data-sab${PCPS.par.sabado ? ' checked' : ''}${dis}> Trabalha aos sábados</label><span style="flex:1"></span>${ed ? '<button class="go" type="button" data-sal>Salvar jornadas</button>' : '<span class="pill p-info">Só consulta</span>'}</div><div class="pd-corpo pcp-tres">
+      <section class="cl-bloco"><h4>Jornada por máquina</h4><table class="pd-tab"><thead><tr><th>Máquina</th><th>Começa</th><th>Horas por dia</th></tr></thead><tbody>${ms().map(m => `<tr><td><b>${pcpNomeMaq(m)}</b></td><td><input class="pm-in" data-ini="${m}" value="${PCPS.cal[m].ini}"${dis}></td><td><input class="pm-in" data-h="${m}" inputmode="decimal" value="${pmN(PCPS.cal[m].h)}"${dis}></td></tr>`).join('')}</tbody></table></section>
+      <section class="cl-bloco"><h4>Paradas previstas</h4><table class="pd-tab"><tbody>${PCPS.paradas.map((p, i) => `<tr><td><b>${pcpNomeMaq(p.maq)}</b><br><small class="cl-txt">${esc(p.motivo)}</small></td><td>${p.ini}<br>${p.fim}</td><td>${ed ? `<button class="mini" type="button" data-px="${i}" aria-label="Excluir parada">✕</button>` : ''}</td></tr>`).join('') || '<tr><td class="cl-txt">Nenhuma</td></tr>'}</tbody></table>${ed ? `<div class="pcp-gc"><label class="cl-f"><span>Máquina</span><select data-n="maq">${ms().map(m => `<option value="${m}">${pcpNomeMaq(m)}</option>`).join('')}</select></label><label class="cl-f"><span>Motivo</span><input data-n="motivo"></label><label class="cl-f"><span>Início</span><input data-n="ini" placeholder="dd/mm/aaaa hh:mm"></label><label class="cl-f"><span>Fim</span><input data-n="fim" placeholder="dd/mm/aaaa hh:mm"></label></div><button class="btn2" type="button" data-pad>Incluir parada</button>` : ''}</section>
+      <section class="cl-bloco"><h4>Feriados</h4><div class="pcp-fer">${PCPS.feriados.slice().sort((a, b) => pcpDt(a) - pcpDt(b)).map(f => `<span class="pill p-info">${f}${ed ? ` <button type="button" data-fx="${f}" aria-label="Excluir ${f}">✕</button>` : ''}</span>`).join('')}</div>${ed ? '<div class="pcp-lin"><label class="cl-f"><span>Novo feriado</span><input data-nf placeholder="dd/mm/aaaa"></label><button class="btn2" type="button" data-fad>Incluir</button></div>' : ''}</section></div>`; if (box._preAba) { const h = [...box.querySelectorAll('h4')].find(x => x.textContent === box._preAba); if (h) h.scrollIntoView({ block: 'nearest' }); } };
+  const grava = (mud) => { registrar('Parâmetros de PCP', 'Calendário', 'Alterou', mud, PCP_ONDE); pcpMudou(); toast('Calendário salvo: programação recalculada'); };
+  box._redesenha = desenha;
+  box.addEventListener('change', (e) => { if (e.target.matches('[data-sab]') && pcpPode()) { PCPS.par.sabado = e.target.checked; grava([['Sábado', e.target.checked ? 'não' : 'sim', e.target.checked ? 'sim' : 'não']]); } });
+  box.addEventListener('click', (e) => { const q = (s) => e.target.closest(s); let b; if (!q('[data-sal],[data-px],[data-pad],[data-fx],[data-fad]')) return; if (!pcpPode()) return toast('🔒 Só quem programa a produção');
+    if (q('[data-sal]')) { const nv = {}, mud = []; for (const m of ms()) { const i = box.querySelector(`[data-ini="${m}"]`).value.trim(), h = parseBR(box.querySelector(`[data-h="${m}"]`).value), c = PCPS.cal[m]; if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(i) || !(h >= 0 && h <= 24) || +i.slice(0, 2) + i.slice(3) / 60 + h > 24) return toast(`${pcpNomeMaq(m)}: a jornada precisa caber no mesmo dia (até 24:00)`); nv[m] = { ini: i, h }; if (c.ini !== i || c.h !== h) mud.push([pcpNomeMaq(m), `${c.ini} · ${pmN(c.h)} h`, `${i} · ${pmN(h)} h`]); } if (!mud.length) return toast('Nada mudou'); PCPS.cal = nv; return grava(mud); }
+    if ((b = q('[data-px]'))) { const p = PCPS.paradas.splice(+b.dataset.px, 1)[0]; return grava([['Parada', pcpNomeMaq(p.maq) + ' ' + p.ini, 'excluída']]); }
+    if (q('[data-pad]')) { const g = (k) => box.querySelector(`[data-n="${k}"]`).value.trim(), p = { maq: g('maq'), motivo: g('motivo'), ini: g('ini'), fim: g('fim') }; if (!dh(p.ini) || !dh(p.fim) || pcpDt(p.fim) <= pcpDt(p.ini)) return toast('Confira o início e o fim (dd/mm/aaaa hh:mm)'); if (!p.motivo) return toast('Escreva o motivo'); PCPS.paradas.push(p); return grava([['Parada', '', `${pcpNomeMaq(p.maq)} · ${p.ini} a ${p.fim} · ${p.motivo}`]]); }
+    if ((b = q('[data-fx]'))) { PCPS.feriados = PCPS.feriados.filter(f => f !== b.dataset.fx); return grava([['Feriado', b.dataset.fx, 'excluído']]); }
+    if (q('[data-fad]')) { const f = box.querySelector('[data-nf]').value.trim(); if (!data(f)) return toast('Data inválida'); if (PCPS.feriados.includes(f)) return toast('Já está na lista'); PCPS.feriados.push(f); return grava([['Feriado', '', f]]); } });
+  desenha(); };
+
+TELAS.pcpParadas = (box) => { box._preAba = 'Paradas previstas'; TELAS.pcpCalendario(box); };
 
 /* ════ Painel Sirion (usuário, 22/12): botão no canto inferior direito → janela no centro com fundo embaçado.
    Buscar em forma de conversa (caminho + "Ir até a área"; minimiza e continua de onde parou) e Avisos estilo

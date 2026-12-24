@@ -67,13 +67,13 @@ As decisões e o porquê de cada agrupamento estão no `README.md`.
 
 ### PCP
 
-- **Pedidos:** Pedidos a programar
+- **Pedidos:** Pedidos a programar ✓ · Encaixe de urgência ✓
 - **Ordens de fabricação:** Ordens de fabricação · Emissão de OF e etiquetas
-- **Programação:** Programação da onduladeira · Sequenciamento da produção
+- **Programação:** Programação da onduladeira ✓ · Programação da cartonagem ✓ (era Sequenciamento da produção) · Programação do acabamento ✓
 - **Materiais:** Necessidades de materiais · Revisão de consumos
-- **Capacidade:** Horas extras e jornada · Paradas previstas
-- **Cadastros:** Calendário, turnos e equipes · Regras de produção · Corrugado · Parâmetros de PCP
-- **Consultas:** Painel de atividades (PCA) · Andamento das OFs · Carga máquina e utilização
+- **Capacidade:** Horas extras e jornada · Paradas previstas ✓
+- **Cadastros:** Calendário, turnos e equipes ✓ · Regras de produção · Corrugado · Parâmetros de PCP ✓
+- **Consultas:** Painel de atividades (PCA) · Andamento das OFs ✓ · Carga máquina e utilização ✓
 
 ### Segurança
 
