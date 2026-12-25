@@ -1739,14 +1739,16 @@ Administrador); o representante não vê essa precificação e continua pela Sol
 ### Industrial › PCP: motor de programação (24/12; fotos 473–485; falta o usuário ajustar)
 Teste pedido pelo usuário: o módulo inteiro montado de uma vez, para ele ajustar depois. Só no protótipo, com dados fictícios.
 - **Caminho:** Pedidos a programar → gerar OF → onduladeira → cartonagem → acabamento. O motor sugere; o PCP escolhe a opção, arrasta, trava, libera.
-- **Opções comparadas lado a lado** (horas, trocas, papel perdido, peso, fora do limite). Onduladeira: **Por medida (sugerida)** · Por onda (todas, B, C, BC) · Mais conjugação · Por data · Menor custo. Cartonagem: Mesclada · Por cor · Por faca e medida · Por data. Acabamento: Por processo · Junto com a caixa · Por data.
+- **Opções comparadas lado a lado** (horas, trocas, papel perdido, peso, fora do limite). Onduladeira: **Por medida (sugerida)**, subindo ou descendo · Por onda (todas, B, C, BC) · Mais conjugação · Por data · Menor custo. Cartonagem: Mesclada · Por cor · Por faca e medida · Por data. Acabamento: Por processo · Junto com a caixa · Por data.
 - **Conjugação** só com mesma onda, mesmo corte do facão e papel compatível.
 - **Prazo:** 7 dias úteis (parâmetro), pronto 1 dia útil antes; o limite de cada setor sai de trás para a frente. Pedido novo não faz outro perder a entrega.
 - **Cartonagem** só libera o que já saiu da onduladeira; o resto é "previsto".
 - **Encaixe de urgência:** encaixar sem atrapalhar · passar na frente · parar a máquina agora, com horários, quem piora, troca, papel e custo (só com `verCusto`). Motivo obrigatório; avisa o Comercial se alguém piorar.
 - **Informar produzido** (boas, refugo, início, fim, parada, motivo, operador) é a ponte até o Reporte de produção.
 - **Fiz assim, por este motivo** (o usuário confirma ou muda):
-  1. **Por medida é a sugerida** (regra do usuário: medida é o fator principal; dentro dela, mesma onda, mesmo papel, depois o que muda menos papel). "Menor custo" (hora de máquina + papel) é só para comparar: testa vários jeitos e melhora a ordem. A largura só reabre quando o prazo obriga.
+  1. **Por medida é a sugerida** (regra do usuário: medida é o fator principal; dentro dela, mesma onda, mesmo papel, depois o que muda menos papel). "Menor custo" (hora de máquina + papel) é só para comparar: testa vários jeitos e melhora a ordem.
+     **Escada de medidas (usuário, 25/12):** botão Subindo (850, 900, 950…) ou Descendo (1.600, 1.550…), sem pular, cada medida num bloco só; vale em Por medida, Por onda (dentro de cada onda) e Mais conjugação. O prazo não quebra a escada: a tela avisa quem passa do prazo e o PCP decide em **Rodar primeiro**. Só saem da escada: urgente, Rodar primeiro, travada e o que foi movido à mão.
+     **Tela da onduladeira refeita (usuário achou poluída, 25/12):** um bloco por bobina (ou por dia, em Por data e Menor custo), linha curta, detalhes e botões só ao clicar na linha, comparação das opções numa janela, liberar a bobina inteira. Se aprovada, levar o mesmo desenho para cartonagem e acabamento.
   2. Por medida aceita bobina até 5 pontos de perda maior, para juntar mais pedidos na mesma largura.
   3. Conjugação aceita 1 papel diferente (roda com o melhor dos dois) e até 3 dias úteis de diferença de prazo.
   4. Descanso de 2 h da chapa antes de imprimir.
