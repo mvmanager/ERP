@@ -44,7 +44,7 @@ function AjusteDeTela() {
     return () => { document.removeEventListener("pointerdown", fora, true); document.removeEventListener("keydown", esc); };
   }, [aberto]);
   const opcoes: { m: ModoLetra; nome: string; amostra: number; d: string }[] = [
-    { m: "auto", nome: "Automático", amostra: 15, d: "segue a tela" },
+    { m: "auto", nome: "Automático", amostra: 15, d: "letra Grande" },
     ...LETRAS.map((l, i) => ({ m: String(i) as ModoLetra, nome: l.nome, amostra: l.amostra, d: Math.round(l.zoom * 100) + "%" })),
   ];
   return (
@@ -64,7 +64,6 @@ function AjusteDeTela() {
               </button>
             ))}
           </div>
-          <p>No notebook o Automático usa a Grande; em monitor grande, a Média.</p>
         </div>
       )}
     </div>

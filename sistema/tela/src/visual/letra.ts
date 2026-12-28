@@ -1,4 +1,4 @@
-/* Tamanho da letra (usuário, 22/12): Automático por tela (notebook até 1440 px → Grande; monitor maior → Média),
+/* Tamanho da letra (usuário, 22/12): Automático = letra Grande em qualquer tela (28/12),
    ou a escolha da pessoa no painel "Ajuste de tela". A impressão não muda (regra @media print em prototipo.css). */
 export const LETRAS = [
   { nome: "Pequena", zoom: 0.82, amostra: 12 },
@@ -20,7 +20,7 @@ export function modoGuardado(): ModoLetra {
   return "auto";
 }
 
-export const letraAutomatica = () => (window.innerWidth <= 1440 ? 2 : 1);
+export const letraAutomatica = () => 2;
 export const indiceDoModo = (m: ModoLetra) => (m === "auto" ? letraAutomatica() : Number(m));
 
 export function aplicarLetra(m: ModoLetra = modoGuardado()) {
@@ -40,10 +40,7 @@ export function escolherLetra(m: ModoLetra) {
   aplicarLetra(m);
 }
 
-/** Liga a letra ao abrir o sistema e acompanha o tamanho da janela no modo Automático. */
+/** Liga a letra ao abrir o sistema. */
 export function iniciarLetra() {
   aplicarLetra();
-  window.addEventListener("resize", () => {
-    if (modoGuardado() === "auto") aplicarLetra("auto");
-  });
 }
