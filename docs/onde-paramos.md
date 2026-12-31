@@ -1,35 +1,22 @@
-# Onde paramos (29/12/2026) — ler primeiro
+# Onde paramos (31/12/2026) — ler primeiro
 
 Folha curta para quem abre um chat novo. O histórico completo está no `CLAUDE.md`; as regras de cada tela, no `README.md`.
 Ao fim de cada entrega, **atualizar esta folha** (ela substitui o que estiver mais antigo em outro lugar).
 
 ## 1. Pergunta para fazer primeiro ao usuário
 
-Ele perguntou: *"O que acontece quando clica em liberar dia e fala que está liberado para produção?"* e pediu para
-**refazer esta pergunta no chat novo**. Responder em linguagem simples e perguntar (com `AskUserQuestion`, pode marcar mais de uma):
+**A onduladeira fecha assim?** Falta ele ver no protótipo o "Liberar o dia" novo e dizer se a folha impressa está boa.
 
-**O que "Liberar o dia" faz hoje** (Industrial › PCP › Programação da onduladeira):
-- Trava a ordem das OFs daquele dia: trocar o jeito de programar não mexe mais nelas.
-- As OFs vão para o bloco "Liberadas para produção", com **Informar** (o que foi produzido) e **↩** (desfazer).
-- O pedido passa de PCP para **Produção**, e o Comercial vê isso em Pedidos.
-- Fica anotado no histórico.
-- **Não** pede confirmação, **não** imprime e o **operador não recebe nada**.
-
-**O que você quer que aconteça ao liberar?**
-1. **Confirmar antes** (recomendado): resumo curto com quantas OFs, toneladas, bobinas e quem passa do prazo.
-2. **Já abrir a folha para imprimir** (recomendado): ninguém imprime uma programação que não foi liberada.
-3. **Tela do operador:** as OFs liberadas aparecem num tablet ao lado da máquina; ele começa, termina e informa ali.
-4. **Deixar como está.**
-
-**Defeito a corrigir junto, qualquer que seja a resposta:** ao desfazer a liberação (↩), o pedido continua como "Produção"
-em vez de voltar para PCP. Código: `pcpLiberar` e o botão `data-pcp-volta` em `pcpEventos`.
+"Liberar o dia" foi **respondido em 31/12**: confirmar antes e já abrir a folha. Feito no protótipo (fotos 504–507), junto com
+o defeito do ↩, que agora devolve o pedido ao PCP. Detalhes no `README.md` › "Industrial › PCP: motor de programação".
+Se ele aprovar, perguntar se **cartonagem e acabamento** devem liberar do mesmo jeito (hoje liberam sem perguntar).
 
 ## 2. Situação de cada parte
 
 | Parte | Situação |
 |---|---|
 | **Comercial** (Vendas, Portal, Crédito) | Desenhado e conferido no protótipo. **O usuário ainda vai fazer a revisão final antes de aprovar** |
-| **PCP › Onduladeira** | Quase fechada. Falta ele dizer se a folha impressa nova está boa e responder a pergunta acima |
+| **PCP › Onduladeira** | Quase fechada. "Liberar o dia" pronto (31/12). Falta ele ver e dizer se a folha impressa está boa |
 | **PCP › Cartonagem e Acabamento** | Montadas no mesmo desenho da onduladeira. **Ele ainda não olhou**; quer fechar a onduladeira antes |
 | **PCP › Pedidos a programar, Encaixe de urgência, Andamento, Carga, Parâmetros, Calendário** | Montadas; ele ainda não marcou aprovado, ajustar ou refazer |
 | **Sistema de verdade** (`sistema/`) | Só o alicerce: entrada, painel do Master, usuários e permissões, filiais. **Nada do Comercial nem do PCP foi construído** |
@@ -79,7 +66,7 @@ As decisões que tomei sozinho, para ele confirmar, estão no `README.md` › "I
 
 ## 6. O que vem depois, em ordem
 
-1. Resposta sobre "Liberar o dia" → ajustar → fechar a onduladeira.
+1. Ele vê o "Liberar o dia" e a folha → fechar a onduladeira.
 2. Ele olha a cartonagem, depois o acabamento e as outras telas do PCP.
 3. Revisão final e aprovação do Comercial.
 4. No sistema: Etapa 2b (segurança de entrada), Etapa 3 (cadastros-base), depois o Comercial (Fase 1).
@@ -99,16 +86,16 @@ As decisões que tomei sozinho, para ele confirmar, estão no `README.md` › "I
 
 | O quê | Onde |
 |---|---|
-| Protótipo | `prototipo/tela-inicial-e-comercial.html` · link: https://claude.ai/artifact/GkW4m8ELy1hy7sbRaEgKyi |
+| Protótipo | `prototipo/tela-inicial-e-comercial.html` · link: https://claude.ai/artifact/YCzMiUEY68xmuZhYumAbjy |
 | Mapa do Comercial em linhas | `prototipo/mapa-do-comercial.html` · https://claude.ai/artifact/3UaddX1kGomiChUwrEPc58 |
 | Segurança de acesso | `prototipo/seguranca-de-acesso.html` · https://claude.ai/artifact/FLzd1tYMVu3KYL28aibUgg |
 | Decisões de cada tela | `README.md` |
-| Fotos | `docs/fotos/` (as últimas: 494 a 503, onduladeira) |
+| Fotos | `docs/fotos/` (as últimas: 494 a 507, onduladeira) |
 | Sistema de verdade | `sistema/` e `sistema/LEIAME.md` |
 | Regras de segurança | `docs/seguranca/padrao-de-seguranca-do-erp.md` e `docs/seguranca/revisao-comercial.md` |
 | Conferências automáticas | `docs/checkup/` |
 
-**Atualizar o link do protótipo:** `get_artifact` com o código `7f8bf94e-8622-45b0-89f1-017b290fb1e9` para pegar a versão atual e
+**Atualizar o link do protótipo:** `get_artifact` com o código `fcb7d3d9-2975-421d-a28c-c1d9cb69fcec` para pegar a versão atual e
 depois `publish_files` nesse mesmo código, com o arquivo servido como `index.html`. De outra conta pode não abrir: aí criar um novo
 e trocar o link aqui, no `CLAUDE.md` e no `README.md`.
 
@@ -122,5 +109,5 @@ NODE_PATH=$(npm root -g) node docs/checkup/checkup-pcp.js
 NODE_PATH=$(npm root -g) node docs/checkup/checkup-comercial.js
 ```
 
-Último resultado (28/12): PCP 280 certas e 0 erradas; Comercial 119 telas, 815 cliques e 0 falhas.
+Último resultado (31/12): PCP 291 certas e 0 erradas; Comercial 119 telas, 815 cliques e 0 falhas.
 Também há `checkup-fluxo-1.js`, `-2.js` e `-3.js` (do pedido de orçamento ao PCP) e `checkup-busca.js` (busca do Painel Sirion).
